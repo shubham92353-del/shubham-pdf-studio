@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<!-- Shubham PDF Print Studio Pro v3.0 Textbook Laser Edition — 100% Offline 5-in-1 Chained PDF Studio | Owner: Shubham Patel -->
+<!-- Shubham PDF Print Studio Pro v4.0 Turbo Laser Edition — 100% Offline 5-in-1 Chained PDF Studio | Owner: Shubham Patel -->
 <html lang="hi">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#040814" />
-  <title>🖨️ Shubham PDF Print Studio Pro v3.0</title>
+  <title>🖨️ Shubham PDF Print Studio Pro v4.0</title>
   <link rel="manifest" href="manifest.json" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
@@ -295,10 +295,24 @@
       padding: 11px 10px; text-align: left; cursor: pointer; color: var(--text);
       transition: transform .15s, border-color .15s;
     }
+    .next-tile { position: relative; }
     .next-tile.highlight {
       border: 1.5px solid #38bdf8;
-      background: linear-gradient(135deg, rgba(56,189,248,0.22), rgba(59,130,246,0.16));
+      background: linear-gradient(135deg, rgba(56,189,248,0.24), rgba(59,130,246,0.18));
+      box-shadow: 0 4px 14px rgba(56,189,248,0.22);
     }
+    .next-tile.tile-done {
+      border: 1.5px solid rgba(74,222,128,0.80) !important;
+      background: linear-gradient(135deg, rgba(22,163,74,0.28), rgba(16,185,129,0.16)) !important;
+    }
+    .tile-pill {
+      display: inline-block; font-size: 0.65rem; font-weight: 900; padding: 2px 7px;
+      border-radius: 999px; margin-bottom: 4px;
+    }
+    .tile-pill-done { background: rgba(34,197,94,0.28); color: #86efac; border: 1px solid rgba(134,239,172,0.65); }
+    .tile-pill-next { background: rgba(56,189,248,0.28); color: #7dd3fc; border: 1px solid rgba(125,211,252,0.65); }
+    body[data-theme="light"] .tile-pill-done { color: #15803d; background: rgba(34,197,94,0.16); }
+    body[data-theme="light"] .tile-pill-next { color: #1d4ed8; background: rgba(59,130,246,0.14); }
     .next-tile:hover { border-color: #60a5fa; transform: translateY(-2px); }
     .next-tile strong { display: block; font-size: 0.84rem; margin-bottom: 2px; }
     .next-tile span { font-size: 0.72rem; color: var(--muted); }
@@ -326,7 +340,7 @@
   <div class="brand">
     <div class="brand-ico">🖨️</div>
     <div>
-      <div class="brand-t">Shubham PDF Print Studio v3.0</div>
+      <div class="brand-t">Shubham PDF Print Studio v4.0</div>
       <div class="brand-s" data-i18n="hdr_sub">Genius Offline Engine • Unlimited Size &amp; Pages • Owner: Shubham Patel</div>
     </div>
   </div>
@@ -366,23 +380,28 @@
     <button id="btnHandoffFastCrop" type="button" class="btn btn-amber hidden" style="width:100%; margin-bottom:12px;" onclick="handoffTo('crop')" data-i18n="ho_post_mp_crop">✂️ Side Margins Cut Karein (Margin Editor Kholein)</button>
     <div style="font-size:0.84rem; font-weight:800; margin-bottom:4px;" data-i18n="ho_next_q">Aage is Output PDF par kya karna chahte hain?</div>
     <div class="next-grid">
-      <button type="button" class="next-tile" onclick="handoffTo('remove')">
+      <button id="tileNext_remove" type="button" class="next-tile" onclick="handoffTo('remove')">
+        <div id="tilePill_remove"></div>
         <strong data-i18n="t_remove">🗑️ Remove Pages</strong>
         <span data-i18n="t_remove_d">Big preview se faltu pages hatayein</span>
       </button>
-      <button type="button" class="next-tile" onclick="handoffTo('color')">
+      <button id="tileNext_color" type="button" class="next-tile" onclick="handoffTo('color')">
+        <div id="tilePill_color"></div>
         <strong data-i18n="t_color">🎨 Color &amp; Brush Studio</strong>
         <span data-i18n="t_color_d">Genius B&amp;W/Color + Whiteout Brush &amp; Lasso</span>
       </button>
-      <button id="tileNextCrop" type="button" class="next-tile" onclick="handoffTo('crop')">
+      <button id="tileNext_crop" type="button" class="next-tile" onclick="handoffTo('crop')">
+        <div id="tilePill_crop"></div>
         <strong data-i18n="t_crop">✂️ Margin &amp; Crop</strong>
         <span data-i18n="t_crop_d">All-Pages Live Preview + Apply All</span>
       </button>
-      <button type="button" class="next-tile" onclick="handoffTo('multi')">
+      <button id="tileNext_multi" type="button" class="next-tile" onclick="handoffTo('multi')">
+        <div id="tilePill_multi"></div>
         <strong data-i18n="t_multi">📄 Multi-Page (1×3)</strong>
         <span data-i18n="t_multi_d">0-Gap 1×3, 1×4, 2×2, Smart Flow A4</span>
       </button>
-      <button type="button" class="next-tile" onclick="handoffTo('merge')">
+      <button id="tileNext_merge" type="button" class="next-tile" onclick="handoffTo('merge')">
+        <div id="tilePill_merge"></div>
         <strong data-i18n="t_merge_more">➕ Merge More PDFs</strong>
         <span data-i18n="t_merge_more_d">Is PDF ke saath aur files jodein</span>
       </button>
@@ -492,7 +511,7 @@
   <section id="sec-color" class="hidden">
     <div class="card">
       <div class="between" style="margin-bottom:8px;">
-        <h2 style="margin:0;" data-i18n="c_title">3. Genius Color Cleaner &amp; Whiteout Studio v3</h2>
+        <h2 style="margin:0;" data-i18n="c_title">3. Genius Color Cleaner &amp; Whiteout Studio v4</h2>
         <span id="colorGroupSummary" class="badge b-purple">Scanning Groups...</span>
       </div>
 
@@ -586,17 +605,21 @@
         </div>
       </div>
 
-      <!-- APPLY COLOR CLEANING TO FULL PDF -->
-      <div class="between" style="margin-top:12px;">
+      <!-- APPLY COLOR CLEANING TO FULL PDF (MULTI-CORE TURBO + LASER CRISP PNG/JPEG) -->
+      <div class="between" style="margin-top:12px; gap:10px;">
         <div class="row" style="gap:8px;">
-          <label style="margin:0;" data-i18n="c_dpi_lbl">Export Clarity:</label>
-          <select id="cfgExportDpi" style="width:auto; padding:6px 10px; font-size:0.78rem;">
-            <option value="1250" data-i18n="c_dpi_fast">⚡ Fast &amp; Light (1250px)</option>
-            <option value="1550" selected data-i18n="c_dpi_hd">🔥 Sharp Print HD (1550px)</option>
-            <option value="1950" data-i18n="c_dpi_ultra">💎 Ultra Laser HD (1950px)</option>
+          <label class="chk-row"><input type="checkbox" id="chkTypedSharp" checked onchange="onColorSettingChanged()" /> <span data-i18n="c_typed_sharp">✨ Typed-Crisp Laser Sharpen</span></label>
+          <select id="cfgExportDpi" style="width:auto; padding:6px 9px; font-size:0.76rem;">
+            <option value="1300" data-i18n="c_dpi_fast">⚡ Fast HD (1300px)</option>
+            <option value="1600" selected data-i18n="c_dpi_hd">🔥 Laser Print HD (1600px)</option>
+            <option value="2000" data-i18n="c_dpi_ultra">💎 Ultra Typed HD (2000px)</option>
+          </select>
+          <select id="cfgExportFmt" style="width:auto; padding:6px 9px; font-size:0.76rem;">
+            <option value="png" selected data-i18n="c_fmt_png">💎 Lossless PNG (Zero Text Blur)</option>
+            <option value="jpg" data-i18n="c_fmt_jpg">⚡ Fast Compact JPEG</option>
           </select>
         </div>
-        <button type="button" class="btn btn-green" onclick="applyColorStudioToPdf()" data-i18n="c_apply_pdf">✅ Apply Color &amp; Touch-Up to Full PDF</button>
+        <button type="button" class="btn btn-green" onclick="applyColorStudioToPdf()" data-i18n="c_apply_pdf">⚡ Apply Color &amp; Touch-Up (Multi-Core Turbo)</button>
       </div>
     </div>
   </section>
@@ -761,7 +784,7 @@ const I18N = {
     r_btn_range: 'Mark Range', r_keep_all: '✅ Keep All', r_invert: '🔁 Invert',
     r_desc: 'Har page bada-bada dikhega — jo page hatana ho us par red Remove button tick kar dein, aur end mein Apply daba dein (100% lossless).',
     r_apply_btn: '✅ Apply & Remove Selected Pages',
-    c_title: '3. Genius Color Cleaner & Whiteout Studio v3',
+    c_title: '3. Genius Color Cleaner & Whiteout Studio v4',
     c_grp_lbl: 'Auto-Detected Page Groups (Concept + Question Dono Crystal-Clear):',
     c_pg_custom: 'Only This Page Custom',
     c_out_lbl: '🖨️ Output Color Style',
@@ -778,7 +801,8 @@ const I18N = {
     c_apply_all: 'Apply Settings to ALL', c_apply_cust: 'Apply Custom Pages',
     tb_pan: '👀 View', tb_brush: '🖌️ White Brush', tb_lasso: '⭕ Closed Shape (Lasso)', tb_rect: '▭ Box Whiteout',
     tb_size: 'Size:', tb_clr: 'Clear', tb_grp: '📋 → This Group', tb_all: '✅ Apply Whiteout → ALL Pages',
-    c_dpi_lbl: 'Export Clarity:', c_dpi_fast: '⚡ Fast & Light (1250px)', c_dpi_hd: '🔥 Sharp Print HD (1550px)', c_dpi_ultra: '💎 Ultra Laser HD (1950px)',
+    c_typed_sharp: '✨ Typed-Crisp Laser Sharpen', c_fmt_png: '💎 Lossless PNG (Zero Text Blur)', c_fmt_jpg: '⚡ Fast Compact JPEG',
+    c_dpi_lbl: 'Export Clarity:', c_dpi_fast: '⚡ Fast HD (1300px)', c_dpi_hd: '🔥 Laser Print HD (1600px)', c_dpi_ultra: '💎 Ultra Typed HD (2000px)',
     c_apply_pdf: '✅ Apply Color & Touch-Up to Full PDF',
     cr_title: '4. Margin & Crop Editor (All Pages Live Preview)',
     cr_blended: '🔀 Blended Overlay', cr_single: '📄 Edit + All Pages Live',
@@ -842,7 +866,8 @@ const I18N = {
     c_apply_all: 'सभी पेजों पर लागू करें', c_apply_cust: 'कस्टम पेजों पर लागू करें',
     tb_pan: '👀 देखें', tb_brush: '🖌️ सफेद ब्रश', tb_lasso: '⭕ बंद आकृति (लैसो)', tb_rect: '▭ बॉक्स वाइटआउट',
     tb_size: 'साइज:', tb_clr: 'हटाएँ', tb_grp: '📋 → इस ग्रुप में', tb_all: '✅ वाइटआउट → सभी पेजों पर लागू',
-    c_dpi_lbl: 'एक्सपोर्ट क्वालिटी:', c_dpi_fast: '⚡ तेज़ व हल्का (1250px)', c_dpi_hd: '🔥 शार्प प्रिंट HD (1550px)', c_dpi_ultra: '💎 अल्ट्रा लेज़र HD (1950px)',
+    c_typed_sharp: '✨ टाइप-जैसा लेज़र शार्पन', c_fmt_png: '💎 लॉसलेस PNG (बिल्कुल साफ टेक्स्ट)', c_fmt_jpg: '⚡ तेज़ व हल्का JPEG',
+    c_dpi_lbl: 'एक्सपोर्ट क्वालिटी:', c_dpi_fast: '⚡ तेज़ HD (1300px)', c_dpi_hd: '🔥 लेज़र प्रिंट HD (1600px)', c_dpi_ultra: '💎 अल्ट्रा टाइप HD (2000px)',
     c_apply_pdf: '✅ पूरी PDF पर कलर व टच-अप लागू करें',
     cr_title: '4. मार्जिन व क्रॉप एडिटर (सभी पेजों का लाइव प्रीव्यू)',
     cr_blended: '🔀 ब्लेंडेड ओवरले', cr_single: '📄 एडिट + सभी पेज लाइव',
@@ -889,7 +914,7 @@ const I18N = {
     r_btn_range: 'Mark Range', r_keep_all: '✅ Keep All', r_invert: '🔁 Invert',
     r_desc: 'Scroll through large previews, mark unwanted slides to remove, and tap Apply for an instant lossless output PDF.',
     r_apply_btn: '✅ Apply & Remove Selected Pages',
-    c_title: '3. Genius Color Cleaner & Whiteout Studio v3',
+    c_title: '3. Genius Color Cleaner & Whiteout Studio v4',
     c_grp_lbl: 'Auto-Detected Page Groups (Concept + Question Both Crystal-Clear):',
     c_pg_custom: 'Only This Page Custom',
     c_out_lbl: '🖨️ Output Color Style',
@@ -906,7 +931,8 @@ const I18N = {
     c_apply_all: 'Apply Settings to ALL', c_apply_cust: 'Apply Custom Pages',
     tb_pan: '👀 View', tb_brush: '🖌️ White Brush', tb_lasso: '⭕ Closed Shape (Lasso)', tb_rect: '▭ Box Whiteout',
     tb_size: 'Size:', tb_clr: 'Clear', tb_grp: '📋 → This Group', tb_all: '✅ Apply Whiteout → ALL Pages',
-    c_dpi_lbl: 'Export Clarity:', c_dpi_fast: '⚡ Fast & Light (1250px)', c_dpi_hd: '🔥 Sharp Print HD (1550px)', c_dpi_ultra: '💎 Ultra Laser HD (1950px)',
+    c_typed_sharp: '✨ Typed-Crisp Laser Sharpen', c_fmt_png: '💎 Lossless PNG (Zero Text Blur)', c_fmt_jpg: '⚡ Fast Compact JPEG',
+    c_dpi_lbl: 'Export Clarity:', c_dpi_fast: '⚡ Fast HD (1300px)', c_dpi_hd: '🔥 Laser Print HD (1600px)', c_dpi_ultra: '💎 Ultra Typed HD (2000px)',
     c_apply_pdf: '✅ Apply Color & Touch-Up to Full PDF',
     cr_title: '4. Margin & Crop Editor (All Pages Live Preview)',
     cr_blended: '🔀 Blended Overlay', cr_single: '📄 Edit + All Pages Live',
@@ -1024,7 +1050,7 @@ function renderStepDoneStates() {
   }
 }
 
-async function loadIntoWorkspace(bytes, fileName, stageLabel, pushHistory = true) {
+async function loadIntoWorkspace(bytes, fileName, stageLabel, pushHistory = true, preloadedDoc = null) {
   if (pushHistory && ws.bytes) {
     ws.history.push({
       bytes: ws.bytes, fileName: ws.fileName, stageLabel: ws.stageLabel, numPages: ws.numPages,
@@ -1033,7 +1059,7 @@ async function loadIntoWorkspace(bytes, fileName, stageLabel, pushHistory = true
     if (ws.history.length > 5) ws.history.shift();
   }
   const u8 = bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes);
-  const pdfDoc = await pdfjsLib.getDocument({ data: u8.slice(0) }).promise;
+  const pdfDoc = preloadedDoc || await pdfjsLib.getDocument({ data: u8.slice(0) }).promise;
   ws.bytes = u8; ws.pdfDoc = pdfDoc; ws.numPages = pdfDoc.numPages;
   ws.fileName = fileName || ws.fileName;
   ws.stageLabel = stageLabel || 'Updated';
@@ -1104,7 +1130,29 @@ function openHandoffModal(stepDoneLabel, highlightPostMpCrop = false) {
   document.getElementById('handoffTitle').textContent = `✅ ${stepDoneLabel}`;
   document.getElementById('handoffStats').textContent = `${ws.fileName}.pdf • ${ws.numPages} Pages • ${fmtSize(ws.bytes.byteLength)}`;
   document.getElementById('btnHandoffFastCrop').classList.toggle('hidden', !highlightPostMpCrop);
-  document.getElementById('tileNextCrop').classList.toggle('highlight', !!highlightPostMpCrop);
+
+  // Recommend next logical uncompleted step
+  const order = ['merge', 'remove', 'color', 'crop', 'multi'];
+  const recNext = highlightPostMpCrop ? 'crop' : (order.find(k => !ws.completedSteps.has(k)) || null);
+
+  order.forEach(k => {
+    const tile = document.getElementById('tileNext_' + k);
+    const pill = document.getElementById('tilePill_' + k);
+    if (!tile || !pill) return;
+    const isDone = ws.completedSteps.has(k);
+    const isNext = (k === recNext);
+    tile.classList.toggle('tile-done', isDone && !isNext);
+    tile.classList.toggle('highlight', isNext);
+    if (isNext && isDone) {
+      pill.innerHTML = `<span class="tile-pill tile-pill-next">👉 ${tl('Next Recommended', 'अगला कदम', 'Next Step')}</span> <span class="tile-pill tile-pill-done">✅ ${tl('Done', 'पूर्ण', 'Done')}</span>`;
+    } else if (isNext) {
+      pill.innerHTML = `<span class="tile-pill tile-pill-next">👉 ${tl('Next Step', 'अगला कदम', 'Next Step')}</span>`;
+    } else if (isDone) {
+      pill.innerHTML = `<span class="tile-pill tile-pill-done">✅ ${tl('Completed', 'पूर्ण', 'Completed')}</span>`;
+    } else {
+      pill.innerHTML = '';
+    }
+  });
   document.getElementById('handoffModal').classList.remove('hidden');
 }
 function closeHandoffModal() { document.getElementById('handoffModal').classList.add('hidden'); }
@@ -1155,26 +1203,32 @@ document.getElementById('pdfUpload').addEventListener('change', e => { if (e.tar
 async function addMergeFiles(fileList) {
   const files = Array.from(fileList).filter(f => f.type === 'application/pdf' || /\.pdf$/i.test(f.name));
   if (!files.length) return;
-  openProcModal(tl('PDF Load ho rahi hai...', 'PDF लोड हो रही है...', 'Loading PDF(s)...'));
+  openProcModal(tl('⚡ Fast PDF Load ho rahi hai...', '⚡ तेज़ PDF लोड हो रही है...', '⚡ Fast Loading PDF(s)...'));
   try {
-    for (let i = 0; i < files.length; i++) {
-      const f = files[i];
-      updateProcModal(((i + 1) / files.length) * 95, `${f.name} (${i + 1}/${files.length})`);
+    // Read all files in parallel for instant Step 1 speed!
+    const loadedArr = await Promise.all(files.map(async (f, i) => {
       const ab = await f.arrayBuffer();
       const u8 = new Uint8Array(ab);
       const doc = await pdfjsLib.getDocument({ data: u8.slice(0) }).promise;
-      mergeQueue.push({ id: 'mq_' + Date.now() + '_' + i, name: f.name, bytes: u8, numPages: doc.numPages, size: u8.byteLength });
-      try { doc.destroy(); } catch {}
-    }
-    renderMergeQueue();
-    if (mergeQueue.length === 1 && !ws.bytes) {
-      const only = mergeQueue[0];
-      await loadIntoWorkspace(only.bytes, only.name.replace(/\.pdf$/i, ''), 'Original', false);
+      return { id: 'mq_' + Date.now() + '_' + i, name: f.name, bytes: u8, numPages: doc.numPages, size: u8.byteLength, doc };
+    }));
+    updateProcModal(95, tl('Almost ready...', 'तैयार हो रहा है...', 'Almost ready...'));
+
+    // Single PDF on fresh workspace -> reuse loaded pdfDoc directly (0ms double-parse!)
+    if (mergeQueue.length === 0 && loadedArr.length === 1 && !ws.bytes) {
+      const only = loadedArr[0];
+      await loadIntoWorkspace(only.bytes, only.name.replace(/\.pdf$/i, ''), 'Original', false, only.doc);
       markStepDone('merge', false);
       closeProcModal();
       openHandoffModal(tl('PDF Ready hai!', 'PDF तैयार है!', 'PDF Loaded & Ready!'));
       return;
     }
+
+    for (const item of loadedArr) {
+      try { item.doc.destroy(); } catch {}
+      mergeQueue.push({ id: item.id, name: item.name, bytes: item.bytes, numPages: item.numPages, size: item.size });
+    }
+    renderMergeQueue();
   } catch (err) {
     toast('Error: ' + err.message);
   } finally {
@@ -1389,10 +1443,10 @@ function defaultSettingsForSlideType(medRgb, darkFrac) {
   const isDarkBoard = lum < 120 || darkFrac > 0.42;
   const isCream = lum > 195 && (medRgb[0] - medRgb[2] > 10 || medRgb[1] - medRgb[2] > 10);
   // ALWAYS default to `genius_auto` so Concept slides, Dark Boxes, Cream Question Slides, AND Colored Exam Tag Pills ALL come out 100% pure white BG + crisp black text!
-  if (isPureBlack) return { typeName: 'Dark Board (PW)', outStyle: 'bw', mode: 'genius_auto', bgCut: 3, inkDark: 3.5, stripFrame: true, stripTmpl: true };
-  if (isDarkBoard) return { typeName: 'Concept / Dark Slides', outStyle: 'bw', mode: 'genius_auto', bgCut: 3, inkDark: 3.5, stripFrame: true, stripTmpl: true };
-  if (isCream) return { typeName: 'Cream Question Slides', outStyle: 'bw', mode: 'genius_auto', bgCut: 3, inkDark: 3.5, stripFrame: true, stripTmpl: true };
-  return { typeName: 'Light / Mixed Slides', outStyle: 'bw', mode: 'genius_auto', bgCut: 3, inkDark: 3.5, stripFrame: true, stripTmpl: true };
+  if (isPureBlack) return { typeName: 'Dark Board (PW)', outStyle: 'bw', mode: 'genius_auto', bgCut: 3, inkDark: 3.5, stripFrame: true, stripTmpl: true, typedSharp: true };
+  if (isDarkBoard) return { typeName: 'Concept / Dark Slides', outStyle: 'bw', mode: 'genius_auto', bgCut: 3, inkDark: 3.5, stripFrame: true, stripTmpl: true, typedSharp: true };
+  if (isCream) return { typeName: 'Cream Question Slides', outStyle: 'bw', mode: 'genius_auto', bgCut: 3, inkDark: 3.5, stripFrame: true, stripTmpl: true, typedSharp: true };
+  return { typeName: 'Light / Mixed Slides', outStyle: 'bw', mode: 'genius_auto', bgCut: 3, inkDark: 3.5, stripFrame: true, stripTmpl: true, typedSharp: true };
 }
 
 async function initColorStudio() {
@@ -1401,14 +1455,20 @@ async function initColorStudio() {
     openProcModal(tl('Slides scan aur smart groups taiyar ho rahe hain...', 'स्लाइड स्कैन व स्मार्ट ग्रुप तैयार हो रहे हैं...', 'Scanning slides & building smart groups...'));
     try {
       const stats = [];
-      for (let p = 1; p <= ws.numPages; p++) {
+      const SCAN_BATCH = 6;
+      for (let base = 1; base <= ws.numPages; base += SCAN_BATCH) {
         if (procCancelFlag) break;
-        if (p === 1 || p % 4 === 0 || p === ws.numPages) {
-          updateProcModal((p / ws.numPages) * 70, `Scanning Page ${p} / ${ws.numPages}...`);
-        }
-        const c = await renderPdfPageCanvas(ws.pdfDoc, p, 120);
-        stats.push({ p, ...computeCanvasStats(c) });
-        c.width = 0; c.height = 0;
+        const end = Math.min(ws.numPages, base + SCAN_BATCH - 1);
+        updateProcModal((end / ws.numPages) * 70, `⚡ Parallel Scan ${end} / ${ws.numPages}...`);
+        const batchP = [];
+        for (let p = base; p <= end; p++) batchP.push(p);
+        const batchStats = await Promise.all(batchP.map(async p => {
+          const c = await renderPdfPageCanvas(ws.pdfDoc, p, 84);
+          const st = computeCanvasStats(c);
+          c.width = 0; c.height = 0;
+          return { p, ...st };
+        }));
+        stats.push(...batchStats);
       }
 
       const groups = [];
@@ -1426,7 +1486,7 @@ async function initColorStudio() {
           const def = defaultSettingsForSlideType(st.medRgb, st.darkFrac);
           const g = {
             id: gid, name: def.typeName, medRgb: st.medRgb, darkFrac: st.darkFrac, pages: [st.p],
-            settings: { outStyle: def.outStyle, mode: def.mode, bgCut: def.bgCut, inkDark: def.inkDark, stripFrame: def.stripFrame, stripTmpl: def.stripTmpl }
+            settings: { outStyle: def.outStyle, mode: def.mode, bgCut: def.bgCut, inkDark: def.inkDark, stripFrame: def.stripFrame, stripTmpl: def.stripTmpl, typedSharp: def.typedSharp !== false }
           };
           groups.push(g);
           colorState.pageGroup[st.p] = gid;
@@ -1451,17 +1511,16 @@ async function initColorStudio() {
 }
 
 async function buildColorGroupTemplate(grp) {
-  const kMax = Math.min(11, grp.pages.length);
+  const kMax = Math.min(9, grp.pages.length);
   const samplePages = [];
   for (let k = 0; k < kMax; k++) samplePages.push(grp.pages[Math.floor(k * (grp.pages.length - 1) / Math.max(1, kMax - 1))]);
-  const TW = 400;
+  const TW = 320;
   let TH = 0;
   const frames = [];
-  for (const p of samplePages) {
-    const c = await renderPdfPageCanvas(ws.pdfDoc, p, TW);
+  const rendered = await Promise.all(samplePages.map(p => renderPdfPageCanvas(ws.pdfDoc, p, TW)));
+  for (const c of rendered) {
     if (!TH) TH = c.height;
-    if (c.height !== TH) { c.width = 0; c.height = 0; continue; }
-    frames.push(c.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, TW, TH).data);
+    if (c.height === TH) frames.push(c.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, TW, TH).data);
     c.width = 0; c.height = 0;
   }
   if (frames.length < 4) return;
@@ -1489,7 +1548,7 @@ function getGroupObj(gid) { return colorState.groups.find(g => g.id === gid) || 
 function getEffectiveSettingsForPage(p) {
   if (colorState.pageCustom[p]) return colorState.pageCustom[p];
   const g = getGroupObj(colorState.pageGroup[p]);
-  return g ? g.settings : { outStyle: 'bw', mode: 'genius_auto', bgCut: 3, inkDark: 3.5, stripFrame: true, stripTmpl: true };
+  return g ? g.settings : { outStyle: 'bw', mode: 'genius_auto', bgCut: 3, inkDark: 3.5, stripFrame: true, stripTmpl: true, typedSharp: true };
 }
 
 function renderColorGroupPills() {
@@ -1530,6 +1589,7 @@ function syncColorControlsFromCurrentPage() {
   document.getElementById('cfgBgCut').value = s.bgCut;
   document.getElementById('cfgInkDark').value = s.inkDark;
   document.getElementById('chkStripFrame').checked = s.stripFrame !== false;
+  document.getElementById('chkTypedSharp').checked = s.typedSharp !== false;
   document.getElementById('chkStripTmpl').checked = !!s.stripTmpl;
   document.getElementById('lblBgCut').textContent = s.bgCut;
   document.getElementById('lblInkDark').textContent = s.inkDark;
@@ -1550,7 +1610,8 @@ function onColorSettingChanged() {
     bgCut: parseFloat(document.getElementById('cfgBgCut').value),
     inkDark: parseFloat(document.getElementById('cfgInkDark').value),
     stripFrame: document.getElementById('chkStripFrame').checked,
-    stripTmpl: document.getElementById('chkStripTmpl').checked
+    stripTmpl: document.getElementById('chkStripTmpl').checked,
+    typedSharp: document.getElementById('chkTypedSharp').checked
   };
   document.getElementById('lblBgCut').textContent = s.bgCut;
   document.getElementById('lblInkDark').textContent = s.inkDark;
@@ -1598,207 +1659,16 @@ async function loadColorPage(p) {
 function stepColorPage(d) { loadColorPage(((colorState.curPage - 1 + d + ws.numPages) % ws.numPages) + 1); }
 function jumpColorPage(v) { const n = parseInt(v, 10); if (!isNaN(n)) loadColorPage(n); }
 
-// ==================== v3.0 TEXTBOOK LASER ENGINE (CONNECTED-BACKGROUND SEGMENTATION + PURE LIGHT-PAPER CURVE) ====================
-// Zero smudging, zero horizontal text striping, zero hollow bold titles, zero black boxes on exam tags or concept slides!
-function buildConnectedBackgroundMap(srcCanvas) {
-  const sw = srcCanvas.width, sh = srcCanvas.height;
-  const scale = Math.min(1.0, 380.0 / Math.max(1, sw));
-  const dw = Math.max(32, Math.round(sw * scale));
-  const dh = Math.max(32, Math.round(sh * scale));
-
-  const small = document.createElement('canvas');
-  small.width = dw; small.height = dh;
-  const sctx = small.getContext('2d', { willReadFrequently: true });
-  sctx.drawImage(srcCanvas, 0, 0, dw, dh);
-  const sData = sctx.getImageData(0, 0, dw, dh).data;
-  small.width = 0; small.height = 0;
-
-  const N = dw * dh;
-  // 1) Flat-pixel detector: low gradient pixels belong to uniform background panels/pills (NOT letter edges!)
-  const flatPx = new Uint8Array(N);
-  for (let y = 0; y < dh; y++) {
-    const rOff = y * dw;
-    for (let x = 0; x < dw; x++) {
-      const p = rOff + x;
-      const i = p << 2;
-      const r = sData[i], g = sData[i+1], b = sData[i+2];
-      let gx = 0, gy = 0;
-      if (x > 0) {
-        const li = (p - 1) << 2;
-        gx = Math.max(Math.abs(r - sData[li]), Math.abs(g - sData[li+1]), Math.abs(b - sData[li+2]));
-      }
-      if (y > 0) {
-        const ui = (p - dw) << 2;
-        gy = Math.max(Math.abs(r - sData[ui]), Math.abs(g - sData[ui+1]), Math.abs(b - sData[ui+2]));
-      }
-      flatPx[p] = (gx < 26 && gy < 26) ? 1 : 0;
-    }
-  }
-
-  // 2) Ultra-fast typed-array BFS Connected-Component labeling of flat color regions
-  const labels = new Int32Array(N);
-  labels.fill(-1);
-  const qBuf = new Int32Array(N);
-  const compIsBg = [];
-  const compR = [], compG = [], compB = [];
-  let compId = 0;
-
-  const minBgArea = Math.max(36, Math.round(N * 0.0011));
-  const minWide = dw * 0.068;
-  const minTall = dh * 0.13;
-  const bigArea = N * 0.0028;
-  const whiteCardMin = N * 0.015; // Prevents small bright white bold letters like (संख्याएँ) from ever becoming bg!
-  const tol = 22, seedTol = 42;
-
-  for (let start = 0; start < N; start++) {
-    if (labels[start] !== -1 || !flatPx[start]) continue;
-    const si = start << 2;
-    const seedR = sData[si], seedG = sData[si+1], seedB = sData[si+2];
-    let qHead = 0, qTail = 0;
-    qBuf[qTail++] = start;
-    labels[start] = compId;
-
-    let cnt = 0, sumR = 0, sumG = 0, sumB = 0;
-    let minX = start % dw, maxX = minX, minY = (start / dw) | 0, maxY = minY;
-
-    while (qHead < qTail) {
-      const cur = qBuf[qHead++];
-      const ci = cur << 2;
-      const pr = sData[ci], pg = sData[ci+1], pb = sData[ci+2];
-      cnt++;
-      sumR += pr; sumG += pg; sumB += pb;
-      const cx = cur % dw, cy = (cur / dw) | 0;
-      if (cx < minX) minX = cx; if (cx > maxX) maxX = cx;
-      if (cy < minY) minY = cy; if (cy > maxY) maxY = cy;
-
-      // 4-neighbors
-      if (cx > 0) {
-        const nb = cur - 1;
-        if (labels[nb] === -1 && flatPx[nb]) {
-          const ni = nb << 2;
-          const nr = sData[ni], ng = sData[ni+1], nbv = sData[ni+2];
-          if (Math.abs(nr-pr)<=tol && Math.abs(ng-pg)<=tol && Math.abs(nbv-pb)<=tol &&
-              Math.abs(nr-seedR)<=seedTol && Math.abs(ng-seedG)<=seedTol && Math.abs(nbv-seedB)<=seedTol) {
-            labels[nb] = compId; qBuf[qTail++] = nb;
-          }
-        }
-      }
-      if (cx + 1 < dw) {
-        const nb = cur + 1;
-        if (labels[nb] === -1 && flatPx[nb]) {
-          const ni = nb << 2;
-          const nr = sData[ni], ng = sData[ni+1], nbv = sData[ni+2];
-          if (Math.abs(nr-pr)<=tol && Math.abs(ng-pg)<=tol && Math.abs(nbv-pb)<=tol &&
-              Math.abs(nr-seedR)<=seedTol && Math.abs(ng-seedG)<=seedTol && Math.abs(nbv-seedB)<=seedTol) {
-            labels[nb] = compId; qBuf[qTail++] = nb;
-          }
-        }
-      }
-      if (cy > 0) {
-        const nb = cur - dw;
-        if (labels[nb] === -1 && flatPx[nb]) {
-          const ni = nb << 2;
-          const nr = sData[ni], ng = sData[ni+1], nbv = sData[ni+2];
-          if (Math.abs(nr-pr)<=tol && Math.abs(ng-pg)<=tol && Math.abs(nbv-pb)<=tol &&
-              Math.abs(nr-seedR)<=seedTol && Math.abs(ng-seedG)<=seedTol && Math.abs(nbv-seedB)<=seedTol) {
-            labels[nb] = compId; qBuf[qTail++] = nb;
-          }
-        }
-      }
-      if (cy + 1 < dh) {
-        const nb = cur + dw;
-        if (labels[nb] === -1 && flatPx[nb]) {
-          const ni = nb << 2;
-          const nr = sData[ni], ng = sData[ni+1], nbv = sData[ni+2];
-          if (Math.abs(nr-pr)<=tol && Math.abs(ng-pg)<=tol && Math.abs(nbv-pb)<=tol &&
-              Math.abs(nr-seedR)<=seedTol && Math.abs(ng-seedG)<=seedTol && Math.abs(nbv-seedB)<=seedTol) {
-            labels[nb] = compId; qBuf[qTail++] = nb;
-          }
-        }
-      }
-    }
-
-    const mr = sumR / cnt, mg = sumG / cnt, mb = sumB / cnt;
-    const mLum = 0.299 * mr + 0.587 * mg + 0.114 * mb;
-    const bwC = maxX - minX + 1, bhC = maxY - minY + 1;
-    let isBg = (cnt >= minBgArea) && (bwC >= minWide || bhC >= minTall || cnt >= bigArea);
-    // Protect giant white title letters (like NUMBERS / संख्याएँ on dark pills): small pure-white blobs are LETTERS, not boxes!
-    if (isBg && mLum > 224 && cnt < whiteCardMin) isBg = false;
-
-    compIsBg.push(isBg ? 1 : 0);
-    compR.push(mr); compG.push(mg); compB.push(mb);
-    compId++;
-  }
-
-  // 3) Multi-source BFS propagates EVERY text pixel's exact containing box/pill background RGB!
-  const bgMaskS = new Uint8Array(N);
-  const bgRgbS = new Uint8Array(N * 3);
-  const filled = new Uint8Array(N);
-  let pHead = 0, pTail = 0;
-
-  for (let p = 0; p < N; p++) {
-    const cid = labels[p];
-    if (cid >= 0 && compIsBg[cid]) {
-      bgMaskS[p] = 1;
-      filled[p] = 1;
-      const p3 = p * 3;
-      bgRgbS[p3] = Math.round(compR[cid]);
-      bgRgbS[p3 + 1] = Math.round(compG[cid]);
-      bgRgbS[p3 + 2] = Math.round(compB[cid]);
-    }
-  }
-  for (let p = 0; p < N; p++) {
-    if (!filled[p]) continue;
-    const x = p % dw, y = (p / dw) | 0;
-    if ((x > 0 && !filled[p - 1]) || (x + 1 < dw && !filled[p + 1]) ||
-        (y > 0 && !filled[p - dw]) || (y + 1 < dh && !filled[p + dw])) {
-      qBuf[pTail++] = p;
-    }
-  }
-  while (pHead < pTail) {
-    const cur = qBuf[pHead++];
-    const c3 = cur * 3;
-    const cr = bgRgbS[c3], cg = bgRgbS[c3 + 1], cb = bgRgbS[c3 + 2];
-    const x = cur % dw, y = (cur / dw) | 0;
-    if (x > 0 && !filled[cur - 1]) {
-      const nb = cur - 1, n3 = nb * 3;
-      filled[nb] = 1; bgRgbS[n3] = cr; bgRgbS[n3+1] = cg; bgRgbS[n3+2] = cb; qBuf[pTail++] = nb;
-    }
-    if (x + 1 < dw && !filled[cur + 1]) {
-      const nb = cur + 1, n3 = nb * 3;
-      filled[nb] = 1; bgRgbS[n3] = cr; bgRgbS[n3+1] = cg; bgRgbS[n3+2] = cb; qBuf[pTail++] = nb;
-    }
-    if (y > 0 && !filled[cur - dw]) {
-      const nb = cur - dw, n3 = nb * 3;
-      filled[nb] = 1; bgRgbS[n3] = cr; bgRgbS[n3+1] = cg; bgRgbS[n3+2] = cb; qBuf[pTail++] = nb;
-    }
-    if (y + 1 < dh && !filled[cur + dw]) {
-      const nb = cur + dw, n3 = nb * 3;
-      filled[nb] = 1; bgRgbS[n3] = cr; bgRgbS[n3+1] = cg; bgRgbS[n3+2] = cb; qBuf[pTail++] = nb;
-    }
-  }
-
-  return { dw, dh, bgMaskS, bgRgbS };
-}
-
-// v3.0 TEXTBOOK LASER PIXEL CLEANER (Crystal-Clear Print Quality on BOTH Question Slides & Concept Slides!)
-function processSlideCanvas(srcCanvas, pageNum, settings, tmplObj, masksArr) {
-  const w = srcCanvas.width, h = srcCanvas.height;
-  const outC = document.createElement('canvas');
-  outC.width = w; outC.height = h;
-  const octx = outC.getContext('2d', { willReadFrequently: true });
-
+// ==================== v4.0 TURBO LASER ENGINE (STROKE-BRIDGE + SEAM-KILLER + UNSHARP TYPED CRISP + MULTI-CORE WEB WORKERS!) ====================
+// Shared pure-JS core function — runs identically inside Multi-Core Web Workers (fast batch export) AND on Main Thread (instant live preview)!
+function coreCleanPixelsV4(sData, w, h, settings, tmplObj) {
+  const out = new Uint8ClampedArray(w * h * 4);
   if (settings.mode === 'original') {
-    octx.drawImage(srcCanvas, 0, 0);
-    drawWhiteoutMasksOnCtx(octx, w, h, masksArr);
-    return outC;
+    out.set(sData);
+    return out;
   }
 
-  const sData = srcCanvas.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, w, h).data;
-  const outImg = octx.createImageData(w, h);
-  const oData = outImg.data;
-
-  // Quick slide luminance profile check (sampled every 4th pixel)
+  // 1) Quick slide luminance profile (sampled every 4th pixel)
   let sampCnt = 0, brightCnt = 0, darkCnt = 0;
   for (let i = 0; i < sData.length; i += 16) {
     const lum = 0.299 * sData[i] + 0.587 * sData[i+1] + 0.114 * sData[i+2];
@@ -1811,17 +1681,214 @@ function processSlideCanvas(srcCanvas, pageNum, settings, tmplObj, masksArr) {
   const isPureLightSlide = (settings.mode === 'light_clean') || (settings.mode === 'genius_auto' && brightFrac > 0.62 && darkFrac < 0.20);
   const isPureDarkSlide = (settings.mode === 'pw_invert');
 
-  // Build connected-background map ONLY for mixed/dark concept slides!
-  const bgMap = (!isPureLightSlide && !isPureDarkSlide) ? buildConnectedBackgroundMap(srcCanvas) : null;
+  // 2) Compute native luminance + Optional 3x3 Unsharp Mask for razor-sharp "Typed-Like" typography!
+  const Npix = w * h;
+  const lumArr = new Float32Array(Npix);
+  for (let p = 0; p < Npix; p++) {
+    const i = p << 2;
+    lumArr[p] = 0.299 * sData[i] + 0.587 * sData[i+1] + 0.114 * sData[i+2];
+  }
+  let sharpLum = lumArr;
+  if (settings.typedSharp !== false) {
+    sharpLum = new Float32Array(Npix);
+    const amount = 0.72;
+    // Copy borders
+    for (let x = 0; x < w; x++) { sharpLum[x] = lumArr[x]; sharpLum[(h - 1) * w + x] = lumArr[(h - 1) * w + x]; }
+    for (let y = 1; y < h - 1; y++) {
+      const rOff = y * w;
+      sharpLum[rOff] = lumArr[rOff];
+      sharpLum[rOff + w - 1] = lumArr[rOff + w - 1];
+      const uOff = rOff - w, dOff = rOff + w;
+      for (let x = 1; x < w - 1; x++) {
+        const c = lumArr[rOff + x];
+        const blur = (lumArr[uOff + x - 1] + 2 * lumArr[uOff + x] + lumArr[uOff + x + 1] +
+                      2 * lumArr[rOff + x - 1] + 4 * c + 2 * lumArr[rOff + x + 1] +
+                      lumArr[dOff + x - 1] + 2 * lumArr[dOff + x] + lumArr[dOff + x + 1]) * 0.0625;
+        let v = c + amount * (c - blur);
+        sharpLum[rOff + x] = v < 0 ? 0 : (v > 255 ? 255 : v);
+      }
+    }
+  }
 
+  // 3) For Mixed/Dark Concept Slides: Build Stroke-Bridging Connected-Background Panel Map (fixes ALL narrow colored pills like "Non-negative integers" & "Positive integers"!)
+  let bgMap = null;
+  if (!isPureLightSlide && !isPureDarkSlide) {
+    const scale = Math.min(1.0, 360.0 / Math.max(1, w));
+    const dw = Math.max(32, Math.round(w * scale));
+    const dh = Math.max(32, Math.round(h * scale));
+    const N = dw * dh;
+    const small = new Uint8Array(N * 3);
+    // Fast bilinear/nearest downsample directly from sData (works inside Web Workers with zero DOM/Canvas!)
+    for (let sy = 0; sy < dh; sy++) {
+      const oy = Math.min(h - 1, Math.floor(sy * h / dh));
+      const oRow = oy * w;
+      const sRow = sy * dw;
+      for (let sx = 0; sx < dw; sx++) {
+        const ox = Math.min(w - 1, Math.floor(sx * w / dw));
+        const oi = (oRow + ox) << 2;
+        const si = (sRow + sx) * 3;
+        small[si] = sData[oi]; small[si + 1] = sData[oi + 1]; small[si + 2] = sData[oi + 2];
+      }
+    }
+
+    // Flat-pixel detector
+    const flat = new Uint8Array(N);
+    for (let y = 0; y < dh; y++) {
+      const rOff = y * dw;
+      for (let x = 0; x < dw; x++) {
+        const p = rOff + x, i3 = p * 3;
+        const r = small[i3], g = small[i3+1], b = small[i3+2];
+        let gx = 0, gy = 0;
+        if (x > 0) { const l3 = (p - 1) * 3; gx = Math.max(Math.abs(r - small[l3]), Math.abs(g - small[l3+1]), Math.abs(b - small[l3+2])); }
+        if (y > 0) { const u3 = (p - dw) * 3; gy = Math.max(Math.abs(r - small[u3]), Math.abs(g - small[u3+1]), Math.abs(b - small[u3+2])); }
+        flat[p] = (gx < 28 && gy < 28) ? 1 : 0;
+      }
+    }
+
+    // GENIUS STROKE-BRIDGE PASS: bridges 1..7px horizontal letter stems & 1..5px vertical strokes inside narrow colored pills!
+    const bridged = new Uint8Array(small);
+    const bflat = new Uint8Array(flat);
+    for (let y = 0; y < dh; y++) {
+      const rOff = y * dw;
+      let lastX = -99;
+      for (let x = 0; x < dw; x++) {
+        const p = rOff + x;
+        if (flat[p]) {
+          if (lastX >= 0 && (x - lastX) > 1 && (x - lastX) <= 7) {
+            const p1 = (rOff + lastX) * 3, p2 = p * 3;
+            const d = Math.max(Math.abs(small[p1]-small[p2]), Math.abs(small[p1+1]-small[p2+1]), Math.abs(small[p1+2]-small[p2+2]));
+            if (d <= 34) {
+              const mr = (small[p1] + small[p2]) >> 1, mg = (small[p1+1] + small[p2+1]) >> 1, mb = (small[p1+2] + small[p2+2]) >> 1;
+              for (let xx = lastX + 1; xx < x; xx++) {
+                const bp = rOff + xx, b3 = bp * 3;
+                bridged[b3] = mr; bridged[b3+1] = mg; bridged[b3+2] = mb; bflat[bp] = 1;
+              }
+            }
+          }
+          lastX = x;
+        }
+      }
+    }
+    for (let x = 0; x < dw; x++) {
+      let lastY = -99;
+      for (let y = 0; y < dh; y++) {
+        const p = y * dw + x;
+        if (bflat[p]) {
+          if (lastY >= 0 && (y - lastY) > 1 && (y - lastY) <= 5) {
+            const p1 = (lastY * dw + x) * 3, p2 = p * 3;
+            const d = Math.max(Math.abs(bridged[p1]-bridged[p2]), Math.abs(bridged[p1+1]-bridged[p2+1]), Math.abs(bridged[p1+2]-bridged[p2+2]));
+            if (d <= 34) {
+              const mr = (bridged[p1] + bridged[p2]) >> 1, mg = (bridged[p1+1] + bridged[p2+1]) >> 1, mb = (bridged[p1+2] + bridged[p2+2]) >> 1;
+              for (let yy = lastY + 1; yy < y; yy++) {
+                const bp = yy * dw + x, b3 = bp * 3;
+                bridged[b3] = mr; bridged[b3+1] = mg; bridged[b3+2] = mb; bflat[bp] = 1;
+              }
+            }
+          }
+          lastY = y;
+        }
+      }
+    }
+
+    // BFS Connected Components
+    const labels = new Int32Array(N); labels.fill(-1);
+    const qBuf = new Int32Array(N);
+    const compIsBg = [], compR = [], compG = [], compB = [];
+    let compId = 0;
+    const minBgArea = Math.max(32, Math.round(N * 0.0009));
+    const minWide = dw * 0.065, minTall = dh * 0.12, bigArea = N * 0.0025, whiteCardMin = N * 0.015;
+    const tol = 24, seedTol = 46;
+
+    for (let start = 0; start < N; start++) {
+      if (labels[start] !== -1 || !bflat[start]) continue;
+      const si = start * 3;
+      const sr0 = bridged[si], sg0 = bridged[si+1], sb0 = bridged[si+2];
+      let qh = 0, qt = 0; qBuf[qt++] = start; labels[start] = compId;
+      let cnt = 0, sumR = 0, sumG = 0, sumB = 0;
+      let minX = start % dw, maxX = minX, minY = (start / dw) | 0, maxY = minY;
+
+      while (qh < qt) {
+        const cur = qBuf[qh++];
+        const c3 = cur * 3;
+        const pr = bridged[c3], pg = bridged[c3+1], pb = bridged[c3+2];
+        cnt++; sumR += pr; sumG += pg; sumB += pb;
+        const cx = cur % dw, cy = (cur / dw) | 0;
+        if (cx < minX) minX = cx; if (cx > maxX) maxX = cx;
+        if (cy < minY) minY = cy; if (cy > maxY) maxY = cy;
+
+        const tryNb = nb => {
+          if (labels[nb] === -1 && bflat[nb]) {
+            const n3 = nb * 3;
+            const nr = bridged[n3], ng = bridged[n3+1], nbv = bridged[n3+2];
+            if (Math.abs(nr-pr)<=tol && Math.abs(ng-pg)<=tol && Math.abs(nbv-pb)<=tol &&
+                Math.abs(nr-sr0)<=seedTol && Math.abs(ng-sg0)<=seedTol && Math.abs(nbv-sb0)<=seedTol) {
+              labels[nb] = compId; qBuf[qt++] = nb;
+            }
+          }
+        };
+        if (cx > 0) tryNb(cur - 1);
+        if (cx + 1 < dw) tryNb(cur + 1);
+        if (cy > 0) tryNb(cur - dw);
+        if (cy + 1 < dh) tryNb(cur + dw);
+      }
+
+      const mr = sumR / cnt, mg = sumG / cnt, mb = sumB / cnt;
+      const mLum = 0.299 * mr + 0.587 * mg + 0.114 * mb;
+      let isBg = (cnt >= minBgArea) && ((maxX - minX + 1) >= minWide || (maxY - minY + 1) >= minTall || cnt >= bigArea);
+      if (isBg && mLum > 224 && cnt < whiteCardMin) isBg = false;
+      compIsBg.push(isBg ? 1 : 0);
+      compR.push(mr); compG.push(mg); compB.push(mb);
+      compId++;
+    }
+
+    // Multi-source BFS propagates exact containing box/pill background RGB to every pixel
+    const bgMaskS = new Uint8Array(N);
+    const bgRgbS = new Uint8Array(N * 3);
+    const filled = new Uint8Array(N);
+    let ph = 0, pt = 0;
+
+    for (let p = 0; p < N; p++) {
+      const cid = labels[p];
+      if (cid >= 0 && compIsBg[cid]) {
+        bgMaskS[p] = 1; filled[p] = 1;
+        const p3 = p * 3;
+        bgRgbS[p3] = Math.round(compR[cid]); bgRgbS[p3+1] = Math.round(compG[cid]); bgRgbS[p3+2] = Math.round(compB[cid]);
+      }
+    }
+    for (let p = 0; p < N; p++) {
+      if (!filled[p]) continue;
+      const x = p % dw, y = (p / dw) | 0;
+      if ((x > 0 && !filled[p-1]) || (x+1 < dw && !filled[p+1]) || (y > 0 && !filled[p-dw]) || (y+1 < dh && !filled[p+dw])) {
+        qBuf[pt++] = p;
+      }
+    }
+    while (ph < pt) {
+      const cur = qBuf[ph++];
+      const c3 = cur * 3;
+      const cr = bgRgbS[c3], cg = bgRgbS[c3+1], cb = bgRgbS[c3+2];
+      const x = cur % dw, y = (cur / dw) | 0;
+      const fillNb = nb => {
+        if (!filled[nb]) {
+          const n3 = nb * 3;
+          filled[nb] = 1; bgRgbS[n3] = cr; bgRgbS[n3+1] = cg; bgRgbS[n3+2] = cb; qBuf[pt++] = nb;
+        }
+      };
+      if (x > 0) fillNb(cur - 1);
+      if (x + 1 < dw) fillNb(cur + 1);
+      if (y > 0) fillNb(cur - dw);
+      if (y + 1 < dh) fillNb(cur + dw);
+    }
+    bgMap = { dw, dh, bgMaskS, bgRgbS };
+  }
+
+  // 4) Textbook Laser Contrast & Seam-Killer Loop
   const ltWhite = Math.max(145, Math.min(225, 218 - settings.bgCut * 11));
   const ltBlack = Math.max(45, Math.min(ltWhite - 22, 50 + settings.inkDark * 18));
   const invLtSpan = 1.0 / Math.max(1, ltWhite - ltBlack);
-
   const lowT = 18 + settings.bgCut * 5.5;
-  const highT = Math.max(lowT + 18, 122 - settings.inkDark * 12);
+  const highT = Math.max(lowT + 18, 120 - settings.inkDark * 12);
   const invCCSpan = 1.0 / (highT - lowT);
-  const gamma = Math.max(0.55, 1.15 - settings.inkDark * 0.10);
+  const gamma = Math.max(0.52, 1.15 - settings.inkDark * 0.105);
   const keepColor = settings.outStyle === 'color_ink';
   const useTmpl = !!(settings.stripTmpl && tmplObj);
 
@@ -1830,21 +1897,22 @@ function processSlideCanvas(srcCanvas, pageNum, settings, tmplObj, masksArr) {
     const by = bgMap ? Math.min(bgMap.dh - 1, Math.floor(y * bgMap.dh / h)) : 0;
     const rOff = y * w;
     for (let x = 0; x < w; x++) {
-      const idx = (rOff + x) << 2;
+      const pIdx = rOff + x;
+      const idx = pIdx << 2;
       const r = sData[idx], g = sData[idx+1], b = sData[idx+2];
-      const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+      const lum = lumArr[pIdx];
+      const sLum = sharpLum[pIdx];
       const maxC = r > g ? (r > b ? r : b) : (g > b ? g : b);
       const minC = r < g ? (r < b ? r : b) : (g < b ? g : b);
       const sat = maxC - minC;
 
-      // Repeating static template/footer/logo erasure
       if (useTmpl) {
         const tx = Math.min(tmplObj.w - 1, Math.floor(x * tmplObj.w / w));
         const tp = ty * tmplObj.w + tx;
         if (tmplObj.staticMask[tp]) {
           const tp3 = tp * 3;
           if (Math.abs(r - tmplObj.medRgbData[tp3]) < 30 && Math.abs(g - tmplObj.medRgbData[tp3+1]) < 30 && Math.abs(b - tmplObj.medRgbData[tp3+2]) < 30) {
-            oData[idx] = 255; oData[idx+1] = 255; oData[idx+2] = 255; oData[idx+3] = 255;
+            out[idx] = 255; out[idx+1] = 255; out[idx+2] = 255; out[idx+3] = 255;
             continue;
           }
         }
@@ -1854,37 +1922,50 @@ function processSlideCanvas(srcCanvas, pageNum, settings, tmplObj, masksArr) {
       let isDarkLocal = false;
 
       if (isPureLightSlide) {
-        // CASE 1: PURE TEXTBOOK LIGHT-PAPER CURVE (Zero smudging, 100% razor-sharp English, Hindi, Maths, Exam Tags!)
         const isYellowHl = lum > 148 && (r > 165 || g > 165) && sat > 40;
         if (!isYellowHl) {
-          const effLum = (sat > 55 && lum < 175) ? (lum - sat * 0.28) : lum;
+          const effLum = (sat > 55 && lum < 175) ? (sLum - sat * 0.28) : sLum;
           ink = (ltWhite - effLum) * invLtSpan;
         }
       } else if (isPureDarkSlide) {
-        // CASE 2: PURE PW BLACK BOARD INVERT
         isDarkLocal = true;
-        ink = (lum - lowT) * invCCSpan;
+        ink = (sLum - lowT) * invCCSpan;
       } else {
-        // CASE 3: MIXED / DARK CONCEPT SLIDE — CONNECTED-BACKGROUND PANEL ENGINE!
         const bx = Math.min(bgMap.dw - 1, Math.floor(x * bgMap.dw / w));
         const bp = by * bgMap.dw + bx;
         const b3 = bp * 3;
         const br = bgMap.bgRgbS[b3], bg = bgMap.bgRgbS[b3 + 1], bb = bgMap.bgRgbS[b3 + 2];
         const bgLum = 0.299 * br + 0.587 * bg + 0.114 * bb;
         isDarkLocal = bgLum < 148;
-        const diffRgb = Math.max(Math.abs(r - br), Math.abs(g - bg), Math.abs(b - bb));
+        let minDiff = Math.max(Math.abs(r - br), Math.abs(g - bg), Math.abs(b - bb));
 
-        if (bgMap.bgMaskS[bp] && diffRgb < 36) {
-          ink = 0; // Flat background panel -> 100% PURE WHITE!
+        // SEAM-KILLER: check 4 adjacent low-res cells so box-to-box borders never leave thick black outlines!
+        if (minDiff >= 36) {
+          const checkNb = nb => {
+            const n3 = nb * 3;
+            const nr = bgMap.bgRgbS[n3], ng = bgMap.bgRgbS[n3+1], nbv = bgMap.bgRgbS[n3+2];
+            const d1 = Math.max(Math.abs(r - nr), Math.abs(g - ng), Math.abs(b - nbv));
+            if (d1 < minDiff) minDiff = d1;
+            const d2 = Math.max(Math.abs(r - ((br+nr)>>1)), Math.abs(g - ((bg+ng)>>1)), Math.abs(b - ((bb+nbv)>>1)));
+            if (d2 < minDiff) minDiff = d2;
+          };
+          if (bx > 0) checkNb(bp - 1);
+          if (bx + 1 < bgMap.dw) checkNb(bp + 1);
+          if (by > 0) checkNb(bp - bgMap.dw);
+          if (by + 1 < bgMap.dh) checkNb(bp + bgMap.dw);
+        }
+
+        if (minDiff < 36) {
+          ink = 0;
         } else {
-          const lumContrast = isDarkLocal ? Math.max(0, lum - bgLum) : Math.max(0, bgLum - lum);
-          const signal = Math.max(lumContrast, 0.72 * diffRgb);
+          const lumContrast = isDarkLocal ? Math.max(0, sLum - bgLum) : Math.max(0, bgLum - sLum);
+          const signal = Math.max(lumContrast, 0.72 * minDiff);
           ink = (signal - lowT) * invCCSpan;
         }
       }
 
       if (ink <= 0) {
-        oData[idx] = 255; oData[idx+1] = 255; oData[idx+2] = 255; oData[idx+3] = 255;
+        out[idx] = 255; out[idx+1] = 255; out[idx+2] = 255; out[idx+3] = 255;
         continue;
       }
       if (ink > 1) ink = 1;
@@ -1892,73 +1973,112 @@ function processSlideCanvas(srcCanvas, pageNum, settings, tmplObj, masksArr) {
 
       if (!keepColor) {
         const gray = Math.round(255 * (1 - ink));
-        oData[idx] = gray; oData[idx+1] = gray; oData[idx+2] = gray; oData[idx+3] = 255;
+        out[idx] = gray; out[idx+1] = gray; out[idx+2] = gray; out[idx+3] = 255;
       } else {
         if (sat > 38) {
           let cr = r, cg = g, cb = b;
           if (isDarkLocal && lum > 145) {
             const sc = 140 / Math.max(1, lum);
-            cr = Math.min(255, Math.round(r * sc));
-            cg = Math.min(255, Math.round(g * sc));
-            cb = Math.min(255, Math.round(b * sc));
+            cr = Math.min(255, Math.round(r * sc)); cg = Math.min(255, Math.round(g * sc)); cb = Math.min(255, Math.round(b * sc));
           }
-          oData[idx] = Math.round(255 * (1 - ink) + cr * ink);
-          oData[idx+1] = Math.round(255 * (1 - ink) + cg * ink);
-          oData[idx+2] = Math.round(255 * (1 - ink) + cb * ink);
-          oData[idx+3] = 255;
+          out[idx] = Math.round(255 * (1 - ink) + cr * ink);
+          out[idx+1] = Math.round(255 * (1 - ink) + cg * ink);
+          out[idx+2] = Math.round(255 * (1 - ink) + cb * ink);
+          out[idx+3] = 255;
         } else {
           const gray = Math.round(255 * (1 - ink));
-          oData[idx] = gray; oData[idx+1] = gray; oData[idx+2] = gray; oData[idx+3] = 255;
+          out[idx] = gray; out[idx+1] = gray; out[idx+2] = gray; out[idx+3] = 255;
         }
       }
     }
   }
 
-  // SAFE 4-SIDE OUTER SLIDE BORDER LINE REMOVER (ONLY erases continuous straight border lines >72% span in outer 5.5% edges — NEVER touches titles!)
+  // 5) SAFE 4-Side Outer Slide Border Line Remover (>72% full-span edge line only)
   if (settings.stripFrame !== false) {
     const wipeRow = y => {
       for (let yy = Math.max(0, y - 3); yy <= Math.min(h - 1, y + 3); yy++) {
         const off = yy * w;
-        for (let x = 0; x < w; x++) { const i = (off + x) << 2; oData[i] = 255; oData[i+1] = 255; oData[i+2] = 255; }
+        for (let x = 0; x < w; x++) { const i = (off + x) << 2; out[i] = 255; out[i+1] = 255; out[i+2] = 255; }
       }
     };
     const wipeCol = x => {
       for (let xx = Math.max(0, x - 3); xx <= Math.min(w - 1, x + 3); xx++) {
-        for (let y = 0; y < h; y++) { const i = (y * w + xx) << 2; oData[i] = 255; oData[i+1] = 255; oData[i+2] = 255; }
+        for (let y = 0; y < h; y++) { const i = (y * w + xx) << 2; out[i] = 255; out[i+1] = 255; out[i+2] = 255; }
       }
     };
     const topLim = Math.round(h * 0.058), botStart = Math.round(h * 0.942);
     const leftLim = Math.round(w * 0.048), rightStart = Math.round(w * 0.952);
     const rowThresh = Math.round(w * 0.72), colThresh = Math.round(h * 0.72);
-
     const rowsToWipe = [], colsToWipe = [];
-    for (let y = 0; y < topLim; y++) {
-      let c = 0, off = y * w;
-      for (let x = 0; x < w; x++) if (oData[(off + x) << 2] < 205) c++;
-      if (c >= rowThresh) rowsToWipe.push(y);
-    }
-    for (let y = botStart; y < h; y++) {
-      let c = 0, off = y * w;
-      for (let x = 0; x < w; x++) if (oData[(off + x) << 2] < 205) c++;
-      if (c >= rowThresh) rowsToWipe.push(y);
-    }
-    for (let x = 0; x < leftLim; x++) {
-      let c = 0;
-      for (let y = 0; y < h; y++) if (oData[(y * w + x) << 2] < 205) c++;
-      if (c >= colThresh) colsToWipe.push(x);
-    }
-    for (let x = rightStart; x < w; x++) {
-      let c = 0;
-      for (let y = 0; y < h; y++) if (oData[(y * w + x) << 2] < 205) c++;
-      if (c >= colThresh) colsToWipe.push(x);
-    }
+    for (let y = 0; y < topLim; y++) { let c = 0, off = y * w; for (let x = 0; x < w; x++) if (out[(off + x) << 2] < 205) c++; if (c >= rowThresh) rowsToWipe.push(y); }
+    for (let y = botStart; y < h; y++) { let c = 0, off = y * w; for (let x = 0; x < w; x++) if (out[(off + x) << 2] < 205) c++; if (c >= rowThresh) rowsToWipe.push(y); }
+    for (let x = 0; x < leftLim; x++) { let c = 0; for (let y = 0; y < h; y++) if (out[(y * w + x) << 2] < 205) c++; if (c >= colThresh) colsToWipe.push(x); }
+    for (let x = rightStart; x < w; x++) { let c = 0; for (let y = 0; y < h; y++) if (out[(y * w + x) << 2] < 205) c++; if (c >= colThresh) colsToWipe.push(x); }
     rowsToWipe.forEach(wipeRow);
     colsToWipe.forEach(wipeCol);
   }
+  return out;
+}
 
-  octx.putImageData(outImg, 0, 0);
+function processSlideCanvas(srcCanvas, pageNum, settings, tmplObj, masksArr) {
+  const w = srcCanvas.width, h = srcCanvas.height;
+  const outC = document.createElement('canvas');
+  outC.width = w; outC.height = h;
+  const octx = outC.getContext('2d', { willReadFrequently: true });
+  const sData = srcCanvas.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, w, h).data;
+  const cleaned = coreCleanPixelsV4(sData, w, h, settings, tmplObj);
+  octx.putImageData(new ImageData(cleaned, w, h), 0, 0);
   drawWhiteoutMasksOnCtx(octx, w, h, masksArr);
   return outC;
+}
+
+// MULTI-CORE INLINE BLOB WEB WORKER POOL (3x–5x Faster Full PDF Color Export across all CPU cores!)
+let _turboWorkers = null;
+function getTurboWorkerPool() {
+  if (_turboWorkers) return _turboWorkers;
+  try {
+    const workerSrc = `
+      ${coreCleanPixelsV4.toString()}
+      self.onmessage = function(e) {
+        const { id, buf, w, h, settings, tmpl } = e.data;
+        const sData = new Uint8ClampedArray(buf);
+        const out = coreCleanPixelsV4(sData, w, h, settings, tmpl);
+        self.postMessage({ id, outBuf: out.buffer, w, h }, [out.buffer]);
+      };
+    `;
+    const blob = new Blob([workerSrc], { type: 'application/javascript' });
+    const url = URL.createObjectURL(blob);
+    const nWorkers = Math.min(4, Math.max(2, (navigator.hardwareConcurrency || 4) - 1));
+    _turboWorkers = Array.from({ length: nWorkers }, () => {
+      const wk = new Worker(url);
+      const pending = new Map();
+      wk.onmessage = e => {
+        const { id, outBuf, w, h } = e.data;
+        const cb = pending.get(id);
+        if (cb) { pending.delete(id); cb({ outBuf, w, h }); }
+      };
+      return { wk, pending, seq: 0 };
+    });
+    return _turboWorkers;
+  } catch {
+    return null;
+  }
+}
+
+function runInTurboWorker(workerSlot, srcCanvas, settings, tmplObj) {
+  return new Promise((resolve, reject) => {
+    const w = srcCanvas.width, h = srcCanvas.height;
+    const imgData = srcCanvas.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, w, h);
+    const buf = imgData.data.buffer;
+    const id = ++workerSlot.seq;
+    workerSlot.pending.set(id, ({ outBuf }) => resolve(new Uint8ClampedArray(outBuf)));
+    try {
+      workerSlot.wk.postMessage({ id, buf, w, h, settings, tmpl: tmplObj || null }, [buf]);
+    } catch (err) {
+      workerSlot.pending.delete(id);
+      reject(err);
+    }
+  });
 }
 
 function drawWhiteoutMasksOnCtx(ctx, w, h, masksArr) {
@@ -2148,45 +2268,90 @@ function applyPageMasksToScope(scope) {
   toast(tl(`✅ Same whiteout poori PDF ke sabhi ${cnt + 1} pages par apply ho gaya!`, `✅ यही वाइटआउट सभी ${cnt + 1} पेजों पर लागू हो गया!`, `✅ Applied whiteout to all ${cnt + 1} pages!`));
 }
 
-function canvasToJpegBytes(canvas, quality = 0.87) {
+function canvasToImgBytes(canvas, fmt = 'png') {
   return new Promise((resolve, reject) => {
+    const mime = fmt === 'png' ? 'image/png' : 'image/jpeg';
+    const q = fmt === 'png' ? undefined : 0.92;
     canvas.toBlob(blob => {
       if (!blob) { reject(new Error('Blob encode failed')); return; }
       blob.arrayBuffer().then(ab => resolve(new Uint8Array(ab))).catch(reject);
-    }, 'image/jpeg', quality);
+    }, mime, q);
   });
 }
 
 async function applyColorStudioToPdf() {
-  const targetW = parseInt(document.getElementById('cfgExportDpi').value, 10) || 1550;
-  openProcModal(tl('Genius Color Cleaning & Whiteout apply ho raha hai...', 'जीनियस कलर क्लीनिंग व वाइटआउट लागू हो रहा है...', 'Applying Genius Color Clean & Whiteout...'));
+  const targetW = parseInt(document.getElementById('cfgExportDpi').value, 10) || 1600;
+  const exportFmt = document.getElementById('cfgExportFmt')?.value || 'png';
+  const pool = getTurboWorkerPool();
+  const batchSz = pool ? pool.length : 1;
+
+  openProcModal(tl(`⚡ Multi-Core Turbo (${batchSz}x) Color Cleaning...`, `⚡ मल्टी-कोर टर्बो (${batchSz}x) कलर क्लीनिंग...`, `⚡ Multi-Core Turbo (${batchSz}x) Color Cleaning...`));
   const t0 = Date.now();
   try {
     const outPdf = await PDFLib.PDFDocument.create();
-    for (let p = 1; p <= ws.numPages; p++) {
+    let doneCount = 0;
+
+    for (let base = 1; base <= ws.numPages; base += batchSz) {
       if (procCancelFlag) { closeProcModal(); return; }
+      const end = Math.min(ws.numPages, base + batchSz - 1);
+      const batchPages = [];
+      for (let p = base; p <= end; p++) batchPages.push(p);
+
+      // Step A: Render batch of pages in parallel
+      const renderedBatch = await Promise.all(batchPages.map(async p => {
+        const pdfPage = await ws.pdfDoc.getPage(p);
+        const vp1 = pdfPage.getViewport({ scale: 1.0 });
+        const sc = targetW / Math.max(1, vp1.width);
+        const vp = pdfPage.getViewport({ scale: sc });
+        const c = document.createElement('canvas');
+        c.width = Math.max(1, Math.round(vp.width));
+        c.height = Math.max(1, Math.round(vp.height));
+        const ctx = c.getContext('2d', { willReadFrequently: true });
+        ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, c.width, c.height);
+        await pdfPage.render({ canvasContext: ctx, viewport: vp }).promise;
+        return { p, vpW: vp1.width, vpH: vp1.height, canvas: c };
+      }));
+
+      // Step B: Clean ALL pages in this batch SIMULTANEOUSLY across multi-core Web Workers!
+      const cleanedBatch = await Promise.all(renderedBatch.map(async (item, idx) => {
+        const s = getEffectiveSettingsForPage(item.p);
+        const tmpl = colorState.templates[colorState.pageGroup[item.p]] || null;
+        const masks = colorState.masks[item.p] || [];
+        let cleanC;
+        if (pool) {
+          const w = item.canvas.width, h = item.canvas.height;
+          const outU8 = await runInTurboWorker(pool[idx % pool.length], item.canvas, s, tmpl);
+          item.canvas.width = 0; item.canvas.height = 0;
+          cleanC = document.createElement('canvas');
+          cleanC.width = w; cleanC.height = h;
+          const octx = cleanC.getContext('2d');
+          octx.putImageData(new ImageData(outU8, w, h), 0, 0);
+          drawWhiteoutMasksOnCtx(octx, w, h, masks);
+        } else {
+          cleanC = processSlideCanvas(item.canvas, item.p, s, tmpl, masks);
+          item.canvas.width = 0; item.canvas.height = 0;
+        }
+        const imgBytes = await canvasToImgBytes(cleanC, exportFmt);
+        cleanC.width = 0; cleanC.height = 0;
+        return { p: item.p, vpW: item.vpW, vpH: item.vpH, imgBytes };
+      }));
+
+      // Step C: Embed in EXACT page order (1 -> N)
+      cleanedBatch.sort((a, b) => a.p - b.p);
+      for (const res of cleanedBatch) {
+        const emb = exportFmt === 'png' ? await outPdf.embedPng(res.imgBytes) : await outPdf.embedJpg(res.imgBytes);
+        const outPage = outPdf.addPage([res.vpW, res.vpH]);
+        outPage.drawImage(emb, { x: 0, y: 0, width: res.vpW, height: res.vpH });
+        doneCount++;
+      }
+
       const elapsed = Math.max(0.2, (Date.now() - t0) / 1000);
-      const speed = (p / elapsed).toFixed(1);
-      const eta = Math.max(1, Math.round((ws.numPages - p) / Math.max(0.3, p / elapsed)));
-      updateProcModal((p / ws.numPages) * 95, `Cleaning Page ${p} / ${ws.numPages} • ${speed} pg/s • ETA ~${eta}s`);
-
-      const pdfPage = await ws.pdfDoc.getPage(p);
-      const vp1 = pdfPage.getViewport({ scale: 1.0 });
-      const rawC = await renderPdfPageCanvas(ws.pdfDoc, p, targetW);
-      const s = getEffectiveSettingsForPage(p);
-      const tmpl = colorState.templates[colorState.pageGroup[p]] || null;
-      const cleanC = processSlideCanvas(rawC, p, s, tmpl, colorState.masks[p] || []);
-      rawC.width = 0; rawC.height = 0;
-
-      const jpgBytes = await canvasToJpegBytes(cleanC, 0.88);
-      cleanC.width = 0; cleanC.height = 0;
-
-      const jpgImg = await outPdf.embedJpg(jpgBytes);
-      const outPage = outPdf.addPage([vp1.width, vp1.height]);
-      outPage.drawImage(jpgImg, { x: 0, y: 0, width: vp1.width, height: vp1.height });
-      if (p % 2 === 0) await new Promise(r => setTimeout(r, 0));
+      const speed = (doneCount / elapsed).toFixed(1);
+      const eta = Math.max(1, Math.round((ws.numPages - doneCount) / Math.max(0.3, doneCount / elapsed)));
+      updateProcModal((doneCount / ws.numPages) * 95, `⚡ ${batchSz}x Turbo • Page ${doneCount} / ${ws.numPages} • ${speed} pg/s • ETA ~${eta}s`);
     }
-    updateProcModal(98, 'Saving clean PDF...');
+
+    updateProcModal(98, 'Saving Laser Clean PDF...');
     const outBytes = await outPdf.save();
     await loadIntoWorkspace(outBytes, ws.fileName, 'Color_Cleaned', true);
     markStepDone('color', false);
@@ -2276,7 +2441,7 @@ function updateAllMiniCropBoxes() {
   }
 }
 
-function selectCropPageFromGrid(p) {
+function selectCropPageFromGrid(p, shouldScroll = true) {
   cropState.curPage = p;
   if (cropState.mode !== 'single') setCropPreviewMode('single');
   else renderCropBasePreview();
@@ -2284,7 +2449,9 @@ function selectCropPageFromGrid(p) {
     const c = document.getElementById('crmini_' + i);
     if (c) c.classList.toggle('active', i === p);
   }
-  document.getElementById('cropBaseCanvas').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  if (shouldScroll) {
+    document.getElementById('cropBaseCanvas').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
 }
 
 function setCropPreviewMode(mode) {
@@ -2295,7 +2462,8 @@ function setCropPreviewMode(mode) {
   renderCropBasePreview();
 }
 function stepCropPage(d) {
-  selectCropPageFromGrid(((cropState.curPage - 1 + d + ws.numPages) % ws.numPages) + 1);
+  // ZERO auto-scroll when pressing Prev / Next buttons!
+  selectCropPageFromGrid(((cropState.curPage - 1 + d + ws.numPages) % ws.numPages) + 1, false);
 }
 
 async function renderCropBasePreview() {
