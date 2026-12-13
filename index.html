@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<!-- Shubham PDF Print Studio Pro v5.1 Per-Page + Apply-All Control — 100% Offline 5-in-1 Chained PDF Studio | Owner: Shubham Patel -->
+<!-- Shubham PDF Print Studio Pro v6.0 Dual-Engine + All-Pages Live Preview — 100% Offline 5-in-1 Chained PDF Studio | Owner: Shubham Patel -->
 <html lang="hi">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#040814" />
-  <title>🖨️ Shubham PDF Print Studio Pro v5.1</title>
+  <title>🖨️ Shubham PDF Print Studio Pro v6.0</title>
   <link rel="manifest" href="manifest.json" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
@@ -329,6 +329,48 @@
       padding: 9px 16px; border-radius: 14px; font-size: 0.82rem; font-weight: 800;
       box-shadow: 0 12px 30px rgba(0,0,0,0.48); max-width: 92vw; text-align: center;
     }
+    .allprev-modal-card {
+      background: var(--glass); border: 1px solid var(--border); border-radius: 22px;
+      padding: 14px; width: 100%; max-width: 960px; height: 92vh;
+      display: flex; flex-direction: column;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.68);
+    }
+    .allprev-scroll {
+      flex: 1; overflow-y: auto; padding: 6px 2px 18px; margin-top: 8px;
+      -webkit-overflow-scrolling: touch;
+    }
+    .allprev-list { display: flex; flex-direction: column; gap: 14px; }
+    .allprev-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 11px; }
+    .allprev-item {
+      position: relative; background: var(--card2); border: 1.5px solid var(--border);
+      border-radius: 15px; padding: 8px; cursor: pointer; transition: border-color .15s, transform .15s;
+    }
+    .allprev-item:hover { border-color: #38bdf8; }
+    .allprev-item.active-pg { border-color: #22c55e; box-shadow: 0 0 0 2px rgba(34,197,94,0.30); }
+    .allprev-canvas-box {
+      position: relative; width: 100%; background: #ffffff; border-radius: 9px; overflow: hidden;
+      min-height: 150px; display: flex; align-items: center; justify-content: center;
+    }
+    .allprev-canvas-box canvas { width: 100%; height: auto; display: block; }
+    .corner-pg-badge {
+      position: absolute; top: 7px; left: 7px; z-index: 4;
+      background: rgba(15, 23, 42, 0.86); color: #ffffff;
+      border: 1px solid rgba(147, 197, 253, 0.70); border-radius: 999px;
+      padding: 3px 10px; font-size: 0.74rem; font-weight: 900;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.42);
+    }
+    .corner-edit-btn {
+      position: absolute; top: 7px; right: 7px; z-index: 4;
+      background: linear-gradient(180deg, #60a5fa, #2563eb); color: #fff;
+      border: 1px solid rgba(255,255,255,0.55); border-radius: 999px;
+      padding: 3px 10px; font-size: 0.72rem; font-weight: 800; cursor: pointer;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.38);
+    }
+    .corner-meta-pill {
+      position: absolute; bottom: 7px; left: 7px; z-index: 4;
+      background: rgba(22, 163, 74, 0.88); color: #fff;
+      border-radius: 999px; padding: 2px 8px; font-size: 0.66rem; font-weight: 800;
+    }
   </style>
 </head>
 <body>
@@ -340,7 +382,7 @@
   <div class="brand">
     <div class="brand-ico">🖨️</div>
     <div>
-      <div class="brand-t">Shubham PDF Print Studio v5.1.1</div>
+      <div class="brand-t">Shubham PDF Print Studio v6.0</div>
       <div class="brand-s" data-i18n="hdr_sub">Genius Offline Engine • Unlimited Size &amp; Pages • Owner: Shubham Patel</div>
     </div>
   </div>
@@ -405,6 +447,26 @@
         <strong data-i18n="t_merge_more">➕ Merge More PDFs</strong>
         <span data-i18n="t_merge_more_d">Is PDF ke saath aur files jodein</span>
       </button>
+    </div>
+  </div>
+</div>
+
+<!-- ALL-PAGES LIVE COLOR PREVIEW MODAL (Scrollable, Corner Page Numbers, Direct Tap to Edit!) -->
+<div id="colorAllPrevModal" class="modal-bg hidden" onclick="if(event.target===this) closeColorAllPreview()">
+  <div class="allprev-modal-card">
+    <div class="between" style="padding-bottom:8px; border-bottom:1px solid var(--border-soft);">
+      <div>
+        <strong style="font-size:0.96rem;" data-i18n="ap_title">📚 All Pages Live Cleaned Preview</strong>
+        <div class="muted" style="font-size:0.71rem;" data-i18n="ap_sub">Scroll karein — kisi bhi page mein kami lage to kone ke Edit button ya page par tap karke turant manual fix karein!</div>
+      </div>
+      <div class="row" style="gap:6px;">
+        <button id="btnApBig" type="button" class="btn btn-sm btn-blue" onclick="setColorAllPrevLayout('list')" data-i18n="ap_big">🖼️ Big</button>
+        <button id="btnApGrid" type="button" class="btn btn-sm btn-outline" onclick="setColorAllPrevLayout('grid')" data-i18n="ap_grid">🔲 Grid</button>
+        <button type="button" class="btn btn-sm btn-red" onclick="closeColorAllPreview()">✕</button>
+      </div>
+    </div>
+    <div id="colorAllPrevScroll" class="allprev-scroll">
+      <div id="colorAllPrevContainer" class="allprev-list"></div>
     </div>
   </div>
 </div>
@@ -511,7 +573,7 @@
   <section id="sec-color" class="hidden">
     <div class="card">
       <div class="between" style="margin-bottom:8px;">
-        <h2 style="margin:0;" data-i18n="c_title">3. Genius Color Cleaner &amp; Whiteout Studio v5.1</h2>
+        <h2 style="margin:0;" data-i18n="c_title">3. Genius Color Cleaner &amp; Whiteout Studio v6.0</h2>
         <span id="colorGroupSummary" class="badge b-purple">Scanning Groups...</span>
       </div>
 
@@ -562,25 +624,46 @@
         </div>
       </div>
 
-      <!-- BOX / PILL CLEANUP vs TEXT PROTECTION SLIDER (CURRENT PAGE BY DEFAULT + 1-TAP APPLY ALL / GROUP / CUSTOM!) -->
-      <div style="padding:11px 12px; border-radius:15px; background:var(--card2); border:1.5px solid rgba(125,211,252,0.40); margin-bottom:10px;">
-        <div class="between" style="margin-bottom:5px;">
-          <label style="margin:0;"><span data-i18n="c_pill_lbl">🎛️ Box / BG Cleanup (Text ↔ Box Balance):</span> <strong id="lblPillStr" style="color:#7dd3fc;">5.0</strong></label>
-          <button id="btnResetPillBest" type="button" class="btn btn-sm btn-outline" style="padding:3px 9px; font-size:0.70rem;" onclick="resetPillStrengthToBest()">✨ Auto Best: 5.0</button>
+      <!-- DECOUPLED DUAL ENGINE SLIDERS: 1) CLOSED BOX WHITENER + 2) BIG HEADING TEXT SHIELD -->
+      <div style="padding:11px 12px; border-radius:15px; background:var(--card2); border:1.5px solid rgba(125,211,252,0.42); margin-bottom:10px;">
+        <div class="grid2" style="gap:12px;">
+          <!-- SLIDER 1: CLOSED BOX / PILL BACKGROUND WHITENER -->
+          <div style="padding:8px 10px; border-radius:12px; background:rgba(56,189,248,0.08); border:1px solid rgba(125,211,252,0.28);">
+            <div class="between" style="margin-bottom:4px;">
+              <label style="margin:0;"><span data-i18n="c_box_lbl">📦 Closed Box / Pill Whitener:</span> <strong id="lblBoxClean" style="color:#7dd3fc;">6.5</strong></label>
+              <button id="btnResetBoxBest" type="button" class="btn btn-sm btn-outline" style="padding:2px 8px; font-size:0.68rem;" onclick="resetBoxCleanToBest()">✨ Best: 6.5</button>
+            </div>
+            <input type="range" id="cfgBoxClean" min="0" max="10" step="0.5" value="6.5" oninput="onColorSettingChanged()" />
+            <div class="between" style="font-size:0.66rem; color:var(--muted); margin-top:2px;">
+              <span data-i18n="c_box_lo">0 • Off</span>
+              <span style="color:#86efac; font-weight:800;" id="lblBoxAutoHint">✨ Auto Best: 6.5</span>
+              <span data-i18n="c_box_hi">10 • Max White</span>
+            </div>
+          </div>
+
+          <!-- SLIDER 2: BIG HEADING / BOLD TEXT SHIELD (NEVER HOLLOWS BOLD LETTERS!) -->
+          <div style="padding:8px 10px; border-radius:12px; background:rgba(168,85,247,0.08); border:1px solid rgba(216,180,254,0.30);">
+            <div class="between" style="margin-bottom:4px;">
+              <label style="margin:0;"><span data-i18n="c_tp_lbl">🔤 Big Heading / Bold Text Shield:</span> <strong id="lblTextProt" style="color:#e9d5ff;">6.5</strong></label>
+              <button id="btnResetTpBest" type="button" class="btn btn-sm btn-outline" style="padding:2px 8px; font-size:0.68rem;" onclick="resetTextProtToBest()">✨ Best: 6.5</button>
+            </div>
+            <input type="range" id="cfgTextProt" min="0" max="10" step="0.5" value="6.5" oninput="onColorSettingChanged()" />
+            <div class="between" style="font-size:0.66rem; color:var(--muted); margin-top:2px;">
+              <span data-i18n="c_tp_lo">0 • Low</span>
+              <span style="color:#d8b4fe; font-weight:800;" id="lblTpAutoHint">🛡️ Auto Best: 6.5</span>
+              <span data-i18n="c_tp_hi">10 • Max Solid Text</span>
+            </div>
+          </div>
         </div>
-        <input type="range" id="cfgPillStr" min="0" max="10" step="0.5" value="5" oninput="onColorSettingChanged()" />
-        <div class="between" style="font-size:0.68rem; color:var(--muted); margin-top:2px;">
-          <span data-i18n="c_pill_lo">0 • Safe Text Only</span>
-          <span style="color:#86efac; font-weight:800;" id="lblPillAutoHint">✨ Recommended: 5.0</span>
-          <span data-i18n="c_pill_hi">10 • Max Box Erase</span>
-        </div>
-        <div class="muted" style="font-size:0.71rem; margin:7px 0 6px;" data-i18n="c_scope_tip">
-          💡 Slider ya setting badalne par sirf <strong>Current Page</strong> par apply hota hai — sabhi pages par same lagane ke liye neeche <strong>Apply All Pages</strong> dabayein:
+
+        <div class="muted" style="font-size:0.71rem; margin:8px 0 6px;" data-i18n="c_scope_tip">
+          💡 Dono sliders alag kaam karte hain (Box white karega, Text Shield bade headings ko solid black rakhega). Abhi sirf Current Page par apply hota hai — sabhi pages ke liye neeche Apply All dabayein:
         </div>
         <div class="row" style="gap:6px;">
           <button type="button" class="btn btn-sm btn-green" style="flex:1;" onclick="applyColorSettingsToScope('all')" data-i18n="c_apply_all_pg">✅ Apply to ALL Pages</button>
           <button type="button" class="btn btn-sm btn-purple" onclick="applyColorSettingsToScope('group')" data-i18n="c_apply_grp">📦 This Group</button>
           <button type="button" class="btn btn-sm btn-outline" onclick="applyColorSettingsToCustomPrompt()" data-i18n="c_apply_cust">🎯 Custom Pages</button>
+          <button type="button" class="btn btn-sm btn-amber" onclick="resetBothAutoBest()" data-i18n="c_rst_both">✨ Auto Best All</button>
         </div>
       </div>
 
@@ -612,6 +695,12 @@
           <option value="2">🔍 200%</option>
         </select>
         <span id="maskCountBadge" class="badge b-amber hidden">0 Masks</span>
+      </div>
+
+      <!-- PREVIEW HEADER + 1-TAP ALL-PAGES LIVE SCROLL PREVIEW BUTTON -->
+      <div class="between" style="margin-bottom:6px;">
+        <span class="muted" style="font-weight:800; font-size:0.77rem;" data-i18n="c_cur_prev_lbl">👀 Current Page Live Preview (Manual Touch-Up):</span>
+        <button type="button" class="btn btn-sm btn-blue" onclick="openColorAllPreview()" data-i18n="c_btn_allprev">📚 All Pages Live Preview (Scroll &amp; Fix)</button>
       </div>
 
       <!-- LARGE LIVE INTERACTIVE PREVIEW CANVAS -->
@@ -778,6 +867,10 @@ pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs
 // ==================== 1. 3-LANGUAGE LIVE I18N (HINGLISH / HINDI / ENGLISH) ====================
 const I18N = {
   hinglish: {
+    ap_title: '📚 All Pages Live Cleaned Preview', ap_sub: 'Scroll karein — kisi bhi page mein kami lage to kone ke Edit button ya page par tap karke turant manual fix karein!', ap_big: '🖼️ Big', ap_grid: '🔲 Grid',
+    c_box_lbl: '📦 Closed Box / Pill Whitener:', c_box_lo: '0 • Off', c_box_hi: '10 • Max White',
+    c_tp_lbl: '🔤 Big Heading / Bold Text Shield:', c_tp_lo: '0 • Low', c_tp_hi: '10 • Max Solid Text',
+    c_rst_both: '✨ Auto Best All', c_cur_prev_lbl: '👀 Current Page Live Preview (Manual Touch-Up):', c_btn_allprev: '📚 All Pages Live Preview (Scroll & Fix)',
     hdr_sub: 'Genius Offline Engine • Unlimited Size & Pages • Owner: Shubham Patel',
     btn_dl_now: '⬇️ Download', btn_stop: '⏹️ Cancel', btn_clear: 'Clear', btn_undo_stage: '↩️ Undo Stage',
     fin_ready_t: '🎉 Final Printable PDF Ready!', fin_dl_btn: '⬇️ Download Final Print PDF',
@@ -801,7 +894,7 @@ const I18N = {
     r_btn_range: 'Mark Range', r_keep_all: '✅ Keep All', r_invert: '🔁 Invert',
     r_desc: 'Har page bada-bada dikhega — jo page hatana ho us par red Remove button tick kar dein, aur end mein Apply daba dein (100% lossless).',
     r_apply_btn: '✅ Apply & Remove Selected Pages',
-    c_title: '3. Genius Color Cleaner & Whiteout Studio v5.1',
+    c_title: '3. Genius Color Cleaner & Whiteout Studio v6.0',
     c_grp_lbl: 'Auto-Detected Page Groups (Concept + Question Dono Crystal-Clear):',
     c_rst_pg: '↺ Reset Pg', c_scope_tip: '💡 Slider ya setting badalne par sirf Current Page par apply hota hai — sabhi pages par same lagane ke liye neeche Apply to ALL Pages dabayein:', c_apply_all_pg: '✅ Apply to ALL Pages', c_apply_grp: '📦 This Group',
     c_out_lbl: '🖨️ Output Color Style',
@@ -844,6 +937,10 @@ const I18N = {
     mp_prev_t: '👀 Live A4 Print Sheet Preview', mp_apply_btn: '📄 Build Multi-Page A4 PDF (Next: Side Margin Crop / Download)'
   },
   hi: {
+    ap_title: '📚 सभी पेजों का लाइव क्लीन प्रीव्यू', ap_sub: 'स्क्रॉल करें — जिस पेज में कमी लगे उसके कोने के Edit बटन या पेज पर टैप कर तुरंत ठीक करें!', ap_big: '🖼️ बड़ा', ap_grid: '🔲 ग्रिड',
+    c_box_lbl: '📦 बंद बॉक्स / पिल वाइटनर:', c_box_lo: '0 • बंद', c_box_hi: '10 • अधिकतम सफ़ेद',
+    c_tp_lbl: '🔤 बड़ी हेडिंग / बोल्ड टेक्स्ट शील्ड:', c_tp_lo: '0 • कम', c_tp_hi: '10 • अधिकतम गहरा टेक्स्ट',
+    c_rst_both: '✨ ऑटो बेस्ट', c_cur_prev_lbl: '👀 वर्तमान पेज लाइव प्रीव्यू (मैनुअल टच-अप):', c_btn_allprev: '📚 सभी पेज एक साथ देखें (स्क्रॉल व एडिट)',
     hdr_sub: 'जीनियस ऑफ़लाइन इंजन • असीमित साइज व पेज • ओनर: शुभम पटेल',
     btn_dl_now: '⬇️ डाउनलोड', btn_stop: '⏹️ रोकें', btn_clear: 'साफ़ करें', btn_undo_stage: '↩️ पिछला स्टेप',
     fin_ready_t: '🎉 फाइनल प्रिंट PDF तैयार है!', fin_dl_btn: '⬇️ फाइनल प्रिंट PDF डाउनलोड करें',
@@ -910,6 +1007,10 @@ const I18N = {
     mp_prev_t: '👀 लाइव A4 प्रिंट शीट प्रीव्यू', mp_apply_btn: '📄 मल्टी-पेज A4 PDF बनाएँ (आगे: साइड मार्जिन क्रॉप / डाउनलोड)'
   },
   en: {
+    ap_title: '📚 All Pages Live Cleaned Preview', ap_sub: 'Scroll through every page — tap any page or its corner Edit button to immediately fix it manually!', ap_big: '🖼️ Big', ap_grid: '🔲 Grid',
+    c_box_lbl: '📦 Closed Box / Pill Whitener:', c_box_lo: '0 • Off', c_box_hi: '10 • Max White',
+    c_tp_lbl: '🔤 Big Heading / Bold Text Shield:', c_tp_lo: '0 • Low', c_tp_hi: '10 • Max Solid Text',
+    c_rst_both: '✨ Auto Best All', c_cur_prev_lbl: '👀 Current Page Live Preview (Manual Touch-Up):', c_btn_allprev: '📚 All Pages Live Preview (Scroll & Fix)',
     hdr_sub: 'Genius Offline Engine • Unlimited Size & Pages • Owner: Shubham Patel',
     btn_dl_now: '⬇️ Download', btn_stop: '⏹️ Cancel', btn_clear: 'Clear', btn_undo_stage: '↩️ Undo Stage',
     fin_ready_t: '🎉 Final Printable PDF Ready!', fin_dl_btn: '⬇️ Download Final Print PDF',
@@ -933,7 +1034,7 @@ const I18N = {
     r_btn_range: 'Mark Range', r_keep_all: '✅ Keep All', r_invert: '🔁 Invert',
     r_desc: 'Scroll through large previews, mark unwanted slides to remove, and tap Apply for an instant lossless output PDF.',
     r_apply_btn: '✅ Apply & Remove Selected Pages',
-    c_title: '3. Genius Color Cleaner & Whiteout Studio v5.1',
+    c_title: '3. Genius Color Cleaner & Whiteout Studio v6.0',
     c_grp_lbl: 'Auto-Detected Page Groups (Concept + Question Both Crystal-Clear):',
     c_rst_pg: '↺ Reset Pg', c_scope_tip: '💡 Moving any slider applies to the Current Page ONLY — tap Apply to ALL Pages below to apply the same look across the whole PDF:', c_apply_all_pg: '✅ Apply to ALL Pages', c_apply_grp: '📦 This Group',
     c_out_lbl: '🖨️ Output Color Style',
@@ -1463,11 +1564,11 @@ function defaultSettingsForSlideType(medRgb, darkFrac) {
   const isPureBlack = lum < 18 && darkFrac > 0.85;
   const isDarkBoard = lum < 120 || darkFrac > 0.42;
   const isCream = lum > 195 && (medRgb[0] - medRgb[2] > 10 || medRgb[1] - medRgb[2] > 10);
-  // Auto-calculate optimal Box/BG Cleanup default (`autoBestPill`) per slide design!
-  if (isPureBlack) return { typeName: 'Dark Board (PW)', outStyle: 'bw', mode: 'genius_auto', bgCut: 3, inkDark: 3.5, pillStr: 4.5, autoBestPill: 4.5, stripFrame: true, stripTmpl: true, typedSharp: true };
-  if (isDarkBoard) return { typeName: 'Concept / Dark Slides', outStyle: 'bw', mode: 'genius_auto', bgCut: 3, inkDark: 3.5, pillStr: 5.0, autoBestPill: 5.0, stripFrame: true, stripTmpl: true, typedSharp: true };
-  if (isCream) return { typeName: 'Cream Question Slides', outStyle: 'bw', mode: 'genius_auto', bgCut: 3, inkDark: 3.5, pillStr: 0.0, autoBestPill: 0.0, stripFrame: true, stripTmpl: true, typedSharp: true };
-  return { typeName: 'Light / Mixed Slides', outStyle: 'bw', mode: 'genius_auto', bgCut: 3, inkDark: 3.5, pillStr: 5.0, autoBestPill: 5.0, stripFrame: true, stripTmpl: true, typedSharp: true };
+  // Auto-calculate optimal Box Whitener (`boxClean`) AND Big Heading Shield (`textProtect`) independently!
+  if (isPureBlack) return { typeName: 'Dark Board (PW)', outStyle: 'bw', mode: 'genius_auto', bgCut: 3, inkDark: 3.5, boxClean: 6.0, textProtect: 6.5, autoBestBox: 6.0, autoBestTp: 6.5, stripFrame: true, stripTmpl: true, typedSharp: true };
+  if (isDarkBoard) return { typeName: 'Concept / Dark Slides', outStyle: 'bw', mode: 'genius_auto', bgCut: 3, inkDark: 3.5, boxClean: 6.5, textProtect: 6.5, autoBestBox: 6.5, autoBestTp: 6.5, stripFrame: true, stripTmpl: true, typedSharp: true };
+  if (isCream) return { typeName: 'Cream Question Slides', outStyle: 'bw', mode: 'genius_auto', bgCut: 3, inkDark: 3.5, boxClean: 0.0, textProtect: 6.0, autoBestBox: 0.0, autoBestTp: 6.0, stripFrame: true, stripTmpl: true, typedSharp: true };
+  return { typeName: 'Light / Mixed Slides', outStyle: 'bw', mode: 'genius_auto', bgCut: 3, inkDark: 3.5, boxClean: 6.5, textProtect: 6.5, autoBestBox: 6.5, autoBestTp: 6.5, stripFrame: true, stripTmpl: true, typedSharp: true };
 }
 
 async function initColorStudio() {
@@ -1507,7 +1608,7 @@ async function initColorStudio() {
           const def = defaultSettingsForSlideType(st.medRgb, st.darkFrac);
           const g = {
             id: gid, name: def.typeName, medRgb: st.medRgb, darkFrac: st.darkFrac, pages: [st.p],
-            autoBestPill: def.autoBestPill, settings: { outStyle: def.outStyle, mode: def.mode, bgCut: def.bgCut, inkDark: def.inkDark, pillStr: def.pillStr, stripFrame: def.stripFrame, stripTmpl: def.stripTmpl, typedSharp: def.typedSharp !== false }
+            autoBestBox: def.autoBestBox, autoBestTp: def.autoBestTp, settings: { outStyle: def.outStyle, mode: def.mode, bgCut: def.bgCut, inkDark: def.inkDark, boxClean: def.boxClean, textProtect: def.textProtect, stripFrame: def.stripFrame, stripTmpl: def.stripTmpl, typedSharp: def.typedSharp !== false }
           };
           groups.push(g);
           colorState.pageGroup[st.p] = gid;
@@ -1569,7 +1670,7 @@ function getGroupObj(gid) { return colorState.groups.find(g => g.id === gid) || 
 function getEffectiveSettingsForPage(p) {
   if (colorState.pageCustom[p]) return colorState.pageCustom[p];
   const g = getGroupObj(colorState.pageGroup[p]);
-  return g ? g.settings : { outStyle: 'bw', mode: 'genius_auto', bgCut: 3, inkDark: 3.5, pillStr: 5.0, stripFrame: true, stripTmpl: true, typedSharp: true };
+  return g ? g.settings : { outStyle: 'bw', mode: 'genius_auto', bgCut: 3, inkDark: 3.5, boxClean: 6.5, textProtect: 6.5, stripFrame: true, stripTmpl: true, typedSharp: true };
 }
 
 function renderColorGroupPills() {
@@ -1602,16 +1703,33 @@ function resetCurrentPageToGroup() {
   toast(tl(`↺ Page ${p} group default par reset ho gaya.`, `↺ पेज ${p} ग्रुप डिफ़ॉल्ट पर रीसेट हो गया।`, `↺ Page ${p} reset to group default.`));
 }
 
-function getAutoBestPillForPage(p) {
+function getAutoBestDualForPage(p) {
   const g = getGroupObj(colorState.pageGroup[p]);
-  return (g && typeof g.autoBestPill === 'number') ? g.autoBestPill : 5.0;
+  return {
+    box: (g && typeof g.autoBestBox === 'number') ? g.autoBestBox : 6.5,
+    tp:  (g && typeof g.autoBestTp === 'number') ? g.autoBestTp : 6.5
+  };
 }
-function resetPillStrengthToBest() {
-  const best = getAutoBestPillForPage(colorState.curPage);
-  document.getElementById('cfgPillStr').value = best;
+function resetBoxCleanToBest() {
+  const best = getAutoBestDualForPage(colorState.curPage);
+  document.getElementById('cfgBoxClean').value = best.box;
   onColorSettingChanged();
-  toast(tl(`✨ Page ${colorState.curPage} par Auto Best (${best.toFixed(1)}) set ho gaya!`, `✨ पेज ${colorState.curPage} पर ऑटो बेस्ट (${best.toFixed(1)}) लागू!`, `✨ Auto Best (${best.toFixed(1)}) set on Page ${colorState.curPage}!`));
+  toast(tl(`✨ Box Whitener Auto Best (${best.box.toFixed(1)}) set!`, `✨ बॉक्स वाइटनर ऑटो बेस्ट (${best.box.toFixed(1)}) लागू!`, `✨ Box Whitener set to Auto Best (${best.box.toFixed(1)})!`));
 }
+function resetTextProtToBest() {
+  const best = getAutoBestDualForPage(colorState.curPage);
+  document.getElementById('cfgTextProt').value = best.tp;
+  onColorSettingChanged();
+  toast(tl(`🛡️ Bold Text Shield Auto Best (${best.tp.toFixed(1)}) set!`, `🛡️ बोल्ड टेक्स्ट शील्ड ऑटो बेस्ट (${best.tp.toFixed(1)}) लागू!`, `🛡️ Text Shield set to Auto Best (${best.tp.toFixed(1)})!`));
+}
+function resetBothAutoBest() {
+  const best = getAutoBestDualForPage(colorState.curPage);
+  document.getElementById('cfgBoxClean').value = best.box;
+  document.getElementById('cfgTextProt').value = best.tp;
+  onColorSettingChanged();
+  toast(tl(`✨ Dono Sliders Auto Best (Box: ${best.box.toFixed(1)}, Text: ${best.tp.toFixed(1)}) par set ho gaye!`, `✨ दोनों स्लाइडर ऑटो बेस्ट पर सेट हो गए!`, `✨ Both sliders reset to Auto Best!`));
+}
+
 function updateColorScopeBadgeUI() {
   const p = colorState.curPage;
   const isCustom = !!colorState.pageCustom[p];
@@ -1631,25 +1749,31 @@ function updateColorScopeBadgeUI() {
   }
   if (rstBtn) rstBtn.classList.toggle('hidden', !isCustom);
 }
+
 function syncColorControlsFromCurrentPage() {
   const p = colorState.curPage, s = getEffectiveSettingsForPage(p);
-  const best = getAutoBestPillForPage(p);
-  const pVal = typeof s.pillStr === 'number' ? s.pillStr : best;
+  const best = getAutoBestDualForPage(p);
+  const bVal = typeof s.boxClean === 'number' ? s.boxClean : best.box;
+  const tVal = typeof s.textProtect === 'number' ? s.textProtect : best.tp;
+
   document.getElementById('cfgOutStyle').value = s.outStyle;
   document.getElementById('cfgCleanMode').value = s.mode;
   document.getElementById('cfgBgCut').value = s.bgCut;
   document.getElementById('cfgInkDark').value = s.inkDark;
-  document.getElementById('cfgPillStr').value = pVal;
+  document.getElementById('cfgBoxClean').value = bVal;
+  document.getElementById('cfgTextProt').value = tVal;
   document.getElementById('chkStripFrame').checked = s.stripFrame !== false;
   document.getElementById('chkTypedSharp').checked = s.typedSharp !== false;
   document.getElementById('chkStripTmpl').checked = !!s.stripTmpl;
+
   document.getElementById('lblBgCut').textContent = s.bgCut;
   document.getElementById('lblInkDark').textContent = s.inkDark;
-  document.getElementById('lblPillStr').textContent = pVal.toFixed(1);
-  document.getElementById('btnResetPillBest').textContent = `✨ Auto Best: ${best.toFixed(1)}`;
-  document.getElementById('lblPillAutoHint').textContent = best === 0
-    ? tl('✨ Auto Best: 0.0 (Light Slide)', '✨ ऑटो बेस्ट: 0.0 (हल्की स्लाइड)', '✨ Auto Best: 0.0 (Light Slide)')
-    : tl(`✨ Auto Best: ${best.toFixed(1)} (Balanced)`, `✨ ऑटो बेस्ट: ${best.toFixed(1)} (संतुलित)`, `✨ Auto Best: ${best.toFixed(1)} (Balanced)`);
+  document.getElementById('lblBoxClean').textContent = bVal.toFixed(1);
+  document.getElementById('lblTextProt').textContent = tVal.toFixed(1);
+  document.getElementById('btnResetBoxBest').textContent = `✨ Best: ${best.box.toFixed(1)}`;
+  document.getElementById('btnResetTpBest').textContent = `✨ Best: ${best.tp.toFixed(1)}`;
+  document.getElementById('lblBoxAutoHint').textContent = `✨ Auto Best: ${best.box.toFixed(1)}`;
+  document.getElementById('lblTpAutoHint').textContent = `🛡️ Auto Best: ${best.tp.toFixed(1)}`;
   updateColorScopeBadgeUI();
   updateMaskCountBadge();
 }
@@ -1662,22 +1786,25 @@ function updateMaskCountBadge() {
 }
 
 function onColorSettingChanged() {
-  const rawPill = parseFloat(document.getElementById('cfgPillStr').value);
+  const rawBox = parseFloat(document.getElementById('cfgBoxClean').value);
+  const rawTp = parseFloat(document.getElementById('cfgTextProt').value);
   const s = {
     outStyle: document.getElementById('cfgOutStyle').value,
     mode: document.getElementById('cfgCleanMode').value,
     bgCut: parseFloat(document.getElementById('cfgBgCut').value),
     inkDark: parseFloat(document.getElementById('cfgInkDark').value),
-    pillStr: Number.isFinite(rawPill) ? rawPill : 5.0,
+    boxClean: Number.isFinite(rawBox) ? rawBox : 6.5,
+    textProtect: Number.isFinite(rawTp) ? rawTp : 6.5,
     stripFrame: document.getElementById('chkStripFrame').checked,
     stripTmpl: document.getElementById('chkStripTmpl').checked,
     typedSharp: document.getElementById('chkTypedSharp').checked
   };
   document.getElementById('lblBgCut').textContent = s.bgCut;
   document.getElementById('lblInkDark').textContent = s.inkDark;
-  document.getElementById('lblPillStr').textContent = s.pillStr.toFixed(1);
+  document.getElementById('lblBoxClean').textContent = s.boxClean.toFixed(1);
+  document.getElementById('lblTextProt').textContent = s.textProtect.toFixed(1);
 
-  // ALWAYS apply changes to CURRENT PAGE ONLY first (other pages stay untouched until user taps Apply to ALL / Group / Custom!)
+  // ALWAYS apply changes to CURRENT PAGE ONLY first
   const p = colorState.curPage;
   colorState.pageCustom[p] = s;
   updateColorScopeBadgeUI();
@@ -1693,7 +1820,7 @@ function applyColorSettingsToScope(scope) {
     colorState.appliedAllFlag = true;
     syncColorControlsFromCurrentPage();
     renderColorPreview();
-    toast(tl(`✅ Page ${colorState.curPage} ki settings (Box Cleanup: ${curS.pillStr.toFixed(1)}) sabhi ${ws.numPages} pages par apply ho gayi!`, `✅ पेज ${colorState.curPage} की सेटिंग्स (बॉक्स सफाई: ${curS.pillStr.toFixed(1)}) सभी ${ws.numPages} पेजों पर लागू हो गईं!`, `✅ Applied Page ${colorState.curPage} settings (Box Cleanup: ${curS.pillStr.toFixed(1)}) to ALL ${ws.numPages} pages!`));
+    toast(tl(`✅ Page ${colorState.curPage} ki settings (Box: ${curS.boxClean.toFixed(1)}, Text Shield: ${curS.textProtect.toFixed(1)}) sabhi ${ws.numPages} pages par apply ho gayi!`, `✅ पेज ${colorState.curPage} की सेटिंग्स सभी ${ws.numPages} पेजों पर लागू हो गईं!`, `✅ Applied Page ${colorState.curPage} settings to ALL ${ws.numPages} pages!`));
   } else if (scope === 'group') {
     const curGid = colorState.pageGroup[colorState.curPage];
     const g = getGroupObj(curGid);
@@ -1745,7 +1872,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj) {
     return out;
   }
 
-  // 1) Quick slide luminance profile (sampled every 4th pixel)
+  // 1) Quick slide luminance profile
   let sampCnt = 0, brightCnt = 0, darkCnt = 0;
   for (let i = 0; i < sData.length; i += 16) {
     const lum = 0.299 * sData[i] + 0.587 * sData[i+1] + 0.114 * sData[i+2];
@@ -1786,14 +1913,15 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj) {
     }
   }
 
-  // User-controlled Box / BG Cleanup slider (0..10, default 5.0)
-  const ps = (typeof settings.pillStr === 'number' && Number.isFinite(settings.pillStr))
-    ? Math.max(0, Math.min(10, settings.pillStr)) : 5.0;
+  // DECOUPLED DUAL SLIDERS:
+  //   bc = Closed Box / Pill BG Whitener (0..10)
+  //   tp = Big Heading / Bold Text Shield (0..10)
+  const bc = (typeof settings.boxClean === 'number' && Number.isFinite(settings.boxClean)) ? Math.max(0, Math.min(10, settings.boxClean)) : 6.5;
+  const tp = (typeof settings.textProtect === 'number' && Number.isFinite(settings.textProtect)) ? Math.max(0, Math.min(10, settings.textProtect)) : 6.5;
 
-  // 3) Mixed/Dark Concept Slides: v5.0 BAR-SEEDED CONNECTED-BACKGROUND ENGINE!
-  // ONLY bridges colors that ALREADY form a continuous flat horizontal bar >= minBarW -> ZERO hollow bold letters (NUMBERS, पूर्णांक, सम्मिश्र) EVER!
   let bgMap = null;
-  const seamTol = ps >= 1.0 ? Math.round(ps * 4.0) : 0; // 0 at ps=0, 20 at ps=5, 40 at ps=10
+  const seamTol = bc >= 1.0 ? Math.round(bc * 3.8) : 0;
+
   if (!isPureLightSlide && !isPureDarkSlide) {
     const scale = Math.min(1.0, 360.0 / Math.max(1, w));
     const dw = Math.max(32, Math.round(w * scale));
@@ -1819,67 +1947,83 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj) {
         let gx = 0, gy = 0;
         if (x > 0) { const l3 = (p - 1) * 3; gx = Math.max(Math.abs(r - small[l3]), Math.abs(g - small[l3+1]), Math.abs(b - small[l3+2])); }
         if (y > 0) { const u3 = (p - dw) * 3; gy = Math.max(Math.abs(r - small[u3]), Math.abs(g - small[u3+1]), Math.abs(b - small[u3+2])); }
-        flat[p] = (gx < 26 && gy < 26) ? 1 : 0;
+        flat[p] = (gx < 28 && gy < 28) ? 1 : 0;
       }
     }
 
-    // Slider-controlled bar width & bridge parameters
-    const minBarW = ps >= 1.0 ? Math.max(12, Math.round(32 - ps * 2.0)) : 9999; // 22px at ps=5
-    const bridgeY = ps >= 1.0 ? Math.round(ps * 1.15) : 0;
-    const bridgeX = ps >= 2.0 ? Math.round(ps * 0.90) : 0;
-    const minBgArea = Math.max(28, Math.round(N * Math.max(0.0005, 0.0040 - ps * 0.00034)));
+    // ENGINE A: CLOSED BOX / PILL ENCLOSURE DETECTOR (Controlled by `bc` 0..10)
+    const minBarW = bc >= 1.0 ? Math.max(10, Math.round(30 - bc * 1.9)) : 9999;
+    const maxBoxH = bc >= 1.0 ? Math.round(bc * 3.4) : 0; // Covers multi-line dark/colored pills cleanly!
+    const bridgeX = bc >= 2.0 ? Math.round(bc * 1.0) : 0;
+    const minBgArea = Math.max(24, Math.round(N * Math.max(0.0004, 0.0042 - bc * 0.00036)));
 
-    // STEP A: Mark pixels belonging to a continuous flat horizontal run >= minBarW
     const barSeed = new Uint8Array(N);
     if (minBarW < dw) {
       for (let y = 0; y < dh; y++) {
         const rOff = y * dw;
-        let runStart = -1, sr = 0, sg = 0, sb = 0;
+        let rs = -1, sr = 0, sg = 0, sb = 0;
         for (let x = 0; x < dw; x++) {
           const p = rOff + x;
           if (flat[p]) {
             const i3 = p * 3;
-            if (runStart === -1) {
-              runStart = x; sr = small[i3]; sg = small[i3+1]; sb = small[i3+2];
-            } else if (Math.abs(small[i3]-sr) > 32 || Math.abs(small[i3+1]-sg) > 32 || Math.abs(small[i3+2]-sb) > 32) {
-              if ((x - runStart) >= minBarW) for (let xx = runStart; xx < x; xx++) barSeed[rOff + xx] = 1;
-              runStart = x; sr = small[i3]; sg = small[i3+1]; sb = small[i3+2];
+            if (rs === -1) { rs = x; sr = small[i3]; sg = small[i3+1]; sb = small[i3+2]; }
+            else if (Math.abs(small[i3]-sr) > 32 || Math.abs(small[i3+1]-sg) > 32 || Math.abs(small[i3+2]-sb) > 32) {
+              if ((x - rs) >= minBarW) for (let xx = rs; xx < x; xx++) barSeed[rOff + xx] = 1;
+              rs = x; sr = small[i3]; sg = small[i3+1]; sb = small[i3+2];
             }
           } else {
-            if (runStart !== -1) {
-              if ((x - runStart) >= minBarW) for (let xx = runStart; xx < x; xx++) barSeed[rOff + xx] = 1;
-              runStart = -1;
-            }
+            if (rs !== -1) { if ((x - rs) >= minBarW) for (let xx = rs; xx < x; xx++) barSeed[rOff + xx] = 1; rs = -1; }
           }
         }
-        if (runStart !== -1 && (dw - runStart) >= minBarW) {
-          for (let xx = runStart; xx < dw; xx++) barSeed[rOff + xx] = 1;
-        }
+        if (rs !== -1 && (dw - rs) >= minBarW) for (let xx = rs; xx < dw; xx++) barSeed[rOff + xx] = 1;
       }
     }
 
-    // STEP B: Bar-Seeded Bridging (fills narrow colored pills vertically between top/bottom bar edges — NEVER bridges isolated bold letters!)
+    // Closed-Box Vertical Enclosure Fill: fills interior between matching top barSeed & bottom barSeed (handles 1, 2, & 3-line dark boxes/pills!)
     const bridged = new Uint8Array(small);
     const bflat = new Uint8Array(flat);
-    if (bridgeY > 1) {
+    const boxEnclosed = new Uint8Array(N);
+    const barYs = new Int32Array(dh);
+
+    if (maxBoxH >= 2) {
+      const shortBridge = Math.min(7, maxBoxH);
       for (let x = 0; x < dw; x++) {
-        let lastY = -99, lastBar = 0;
+        let nb = 0;
+        for (let y = 0; y < dh; y++) if (barSeed[y * dw + x]) barYs[nb++] = y;
+        for (let k = 0; k < nb - 1; k++) {
+          const y1 = barYs[k], y2 = barYs[k + 1], gap = y2 - y1;
+          if (gap > 1 && gap <= maxBoxH) {
+            const p1 = (y1 * dw + x) * 3, p2 = (y2 * dw + x) * 3;
+            const d = Math.max(Math.abs(small[p1]-small[p2]), Math.abs(small[p1+1]-small[p2+1]), Math.abs(small[p1+2]-small[p2+2]));
+            if (d <= 38) {
+              const mr = (small[p1] + small[p2]) >> 1, mg = (small[p1+1] + small[p2+1]) >> 1, mb = (small[p1+2] + small[p2+2]) >> 1;
+              boxEnclosed[y1 * dw + x] = 1; boxEnclosed[y2 * dw + x] = 1;
+              for (let yy = y1 + 1; yy < y2; yy++) {
+                const bp = yy * dw + x, b3 = bp * 3;
+                bridged[b3] = mr; bridged[b3+1] = mg; bridged[b3+2] = mb; bflat[bp] = 1; boxEnclosed[bp] = 1;
+              }
+            }
+          }
+        }
+        // Short bridge from barSeed to flat edge
+        let lastY = -99, lastB = 0;
         for (let y = 0; y < dh; y++) {
           const p = y * dw + x;
           if (flat[p]) {
-            const curBar = barSeed[p];
-            if (lastY >= 0 && (lastBar || curBar) && (y - lastY) > 1 && (y - lastY) <= bridgeY) {
+            const cb = barSeed[p];
+            if (lastY >= 0 && (lastB || cb) && (y - lastY) > 1 && (y - lastY) <= shortBridge) {
               const p1 = (lastY * dw + x) * 3, p2 = p * 3;
               const d = Math.max(Math.abs(small[p1]-small[p2]), Math.abs(small[p1+1]-small[p2+1]), Math.abs(small[p1+2]-small[p2+2]));
               if (d <= 36) {
                 const mr = (small[p1] + small[p2]) >> 1, mg = (small[p1+1] + small[p2+1]) >> 1, mb = (small[p1+2] + small[p2+2]) >> 1;
+                boxEnclosed[lastY * dw + x] = 1; boxEnclosed[p] = 1;
                 for (let yy = lastY + 1; yy < y; yy++) {
                   const bp = yy * dw + x, b3 = bp * 3;
-                  bridged[b3] = mr; bridged[b3+1] = mg; bridged[b3+2] = mb; bflat[bp] = 1; barSeed[bp] = 1;
+                  bridged[b3] = mr; bridged[b3+1] = mg; bridged[b3+2] = mb; bflat[bp] = 1; boxEnclosed[bp] = 1;
                 }
               }
             }
-            lastY = y; lastBar = curBar;
+            lastY = y; lastB = cb;
           }
         }
       }
@@ -1890,15 +2034,15 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj) {
         let lastX = -99;
         for (let x = 0; x < dw; x++) {
           const p = rOff + x;
-          if (barSeed[p]) {
+          if (barSeed[p] || boxEnclosed[p]) {
             if (lastX >= 0 && (x - lastX) > 1 && (x - lastX) <= bridgeX) {
               const p1 = (rOff + lastX) * 3, p2 = p * 3;
               const d = Math.max(Math.abs(bridged[p1]-bridged[p2]), Math.abs(bridged[p1+1]-bridged[p2+1]), Math.abs(bridged[p1+2]-bridged[p2+2]));
-              if (d <= 34) {
+              if (d <= 36) {
                 const mr = (bridged[p1] + bridged[p2]) >> 1, mg = (bridged[p1+1] + bridged[p2+1]) >> 1, mb = (bridged[p1+2] + bridged[p2+2]) >> 1;
                 for (let xx = lastX + 1; xx < x; xx++) {
                   const bp = rOff + xx, b3 = bp * 3;
-                  bridged[b3] = mr; bridged[b3+1] = mg; bridged[b3+2] = mb; bflat[bp] = 1;
+                  bridged[b3] = mr; bridged[b3+1] = mg; bridged[b3+2] = mb; bflat[bp] = 1; boxEnclosed[bp] = 1;
                 }
               }
             }
@@ -1908,36 +2052,42 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj) {
       }
     }
 
-    // STEP C: BFS Connected Components
+    // ENGINE B: BIG HEADING / BOLD TEXT SHIELD (Controlled by `tp` 0..10)
     const labels = new Int32Array(N); labels.fill(-1);
     const qBuf = new Int32Array(N);
-    const compIsBg = [], compR = [], compG = [], compB = [];
+    const compIsBg = [], compShield = [], compR = [], compG = [], compB = [];
     let compId = 0;
-    const bigArea = N * 0.0045, whiteCardMin = N * 0.015;
-    const tol = 24, seedTol = 44;
+    const bigArea = N * 0.0045;
+    const maxGlyphArea = N * (0.001 + tp * 0.0012);
+    const minCoreRatio = 0.08 + tp * 0.025;
+    const minBarNeeded = Math.max(10, minBarW);
+    const tol = 24, seedTol = 46;
 
     for (let start = 0; start < N; start++) {
       if (labels[start] !== -1 || !bflat[start]) continue;
       const si = start * 3;
       const sr0 = bridged[si], sg0 = bridged[si+1], sb0 = bridged[si+2];
       let qh = 0, qt = 0; qBuf[qt++] = start; labels[start] = compId;
-      let cnt = 0, sumR = 0, sumG = 0, sumB = 0, hasBar = 0;
+      let cnt = 0, sumR = 0, sumG = 0, sumB = 0, barCnt = 0, enclCnt = 0, edgeCnt = 0;
 
       while (qh < qt) {
         const cur = qBuf[qh++];
         const c3 = cur * 3;
         const pr = bridged[c3], pg = bridged[c3+1], pb = bridged[c3+2];
         cnt++; sumR += pr; sumG += pg; sumB += pb;
-        if (barSeed[cur]) hasBar = 1;
+        if (barSeed[cur]) barCnt++;
+        if (boxEnclosed[cur]) enclCnt++;
         const cx = cur % dw, cy = (cur / dw) | 0;
+        let sameNbs = 0;
 
         const tryNb = nb => {
+          if (labels[nb] === compId) { sameNbs++; return; }
           if (labels[nb] === -1 && bflat[nb]) {
             const n3 = nb * 3;
             const nr = bridged[n3], ng = bridged[n3+1], nbv = bridged[n3+2];
             if (Math.abs(nr-pr)<=tol && Math.abs(ng-pg)<=tol && Math.abs(nbv-pb)<=tol &&
                 Math.abs(nr-sr0)<=seedTol && Math.abs(ng-sg0)<=seedTol && Math.abs(nbv-sb0)<=seedTol) {
-              labels[nb] = compId; qBuf[qt++] = nb;
+              labels[nb] = compId; qBuf[qt++] = nb; sameNbs++;
             }
           }
         };
@@ -1945,29 +2095,46 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj) {
         if (cx + 1 < dw) tryNb(cur + 1);
         if (cy > 0) tryNb(cur - dw);
         if (cy + 1 < dh) tryNb(cur + dw);
+        if (sameNbs < 4) edgeCnt++;
       }
 
       const mr = sumR / cnt, mg = sumG / cnt, mb = sumB / cnt;
       const mLum = 0.299 * mr + 0.587 * mg + 0.114 * mb;
-      let isBg = (cnt >= minBgArea) && (hasBar === 1 || cnt >= bigArea);
-      if (isBg && mLum > 224 && cnt < whiteCardMin && !hasBar) isBg = false;
+      const hasRealBox = (barCnt >= minBarNeeded) || (enclCnt >= 20);
+      const coreRatio = 1.0 - (edgeCnt / Math.max(1, cnt));
+      let isBg = (cnt >= minBgArea) && (hasRealBox || cnt >= bigArea);
+      let shielded = 0;
+
+      // INDEPENDENT BIG HEADING / BOLD TEXT SHIELD: protects bold letters even at boxClean=10!
+      if (tp >= 1.0) {
+        if (cnt < maxGlyphArea) {
+          if (!hasRealBox) { isBg = false; shielded = 1; }
+          else if (coreRatio < minCoreRatio && enclCnt < 18 && cnt < N * 0.012) { isBg = false; shielded = 1; }
+        }
+        if (isBg && mLum > 224 && cnt < N * 0.016 && enclCnt < 25) { isBg = false; shielded = 1; }
+      }
+
       compIsBg.push(isBg ? 1 : 0);
+      compShield.push(shielded);
       compR.push(mr); compG.push(mg); compB.push(mb);
       compId++;
     }
 
-    // Multi-source BFS propagates exact containing box/pill background RGB to every pixel
     const bgMaskS = new Uint8Array(N);
+    const shieldMaskS = new Uint8Array(N);
     const bgRgbS = new Uint8Array(N * 3);
     const filled = new Uint8Array(N);
     let ph = 0, pt = 0;
 
     for (let p = 0; p < N; p++) {
       const cid = labels[p];
-      if (cid >= 0 && compIsBg[cid]) {
-        bgMaskS[p] = 1; filled[p] = 1;
-        const p3 = p * 3;
-        bgRgbS[p3] = Math.round(compR[cid]); bgRgbS[p3+1] = Math.round(compG[cid]); bgRgbS[p3+2] = Math.round(compB[cid]);
+      if (cid >= 0) {
+        if (compShield[cid]) shieldMaskS[p] = 1;
+        if (compIsBg[cid]) {
+          bgMaskS[p] = 1; filled[p] = 1;
+          const p3 = p * 3;
+          bgRgbS[p3] = Math.round(compR[cid]); bgRgbS[p3+1] = Math.round(compG[cid]); bgRgbS[p3+2] = Math.round(compB[cid]);
+        }
       }
     }
     for (let p = 0; p < N; p++) {
@@ -1993,10 +2160,10 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj) {
       if (y > 0) fillNb(cur - dw);
       if (y + 1 < dh) fillNb(cur + dw);
     }
-    bgMap = { dw, dh, bgMaskS, bgRgbS };
+    bgMap = { dw, dh, bgMaskS, shieldMaskS, bgRgbS };
   }
 
-  // 4) Textbook Laser Contrast & Controlled Seam-Killer Loop
+  // 4) Textbook Laser Contrast + Seam-Killer (Strictly Respects Bold Text Shield!)
   const ltWhite = Math.max(145, Math.min(225, 218 - settings.bgCut * 11));
   const ltBlack = Math.max(45, Math.min(ltWhite - 22, 50 + settings.inkDark * 18));
   const invLtSpan = 1.0 / Math.max(1, ltWhite - ltBlack);
@@ -2007,6 +2174,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj) {
   const keepColor = settings.outStyle === 'color_ink';
   const useTmpl = !!(settings.stripTmpl && tmplObj);
   const bgClearTol = Math.max(24, seamTol);
+  const textBoost = 1.0 + tp * 0.04;
 
   for (let y = 0; y < h; y++) {
     const ty = useTmpl ? Math.min(tmplObj.h - 1, Math.floor(y * tmplObj.h / h)) : 0;
@@ -2024,9 +2192,9 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj) {
 
       if (useTmpl) {
         const tx = Math.min(tmplObj.w - 1, Math.floor(x * tmplObj.w / w));
-        const tp = ty * tmplObj.w + tx;
-        if (tmplObj.staticMask[tp]) {
-          const tp3 = tp * 3;
+        const tpIdx = ty * tmplObj.w + tx;
+        if (tmplObj.staticMask[tpIdx]) {
+          const tp3 = tpIdx * 3;
           if (Math.abs(r - tmplObj.medRgbData[tp3]) < 30 && Math.abs(g - tmplObj.medRgbData[tp3+1]) < 30 && Math.abs(b - tmplObj.medRgbData[tp3+2]) < 30) {
             out[idx] = 255; out[idx+1] = 255; out[idx+2] = 255; out[idx+3] = 255;
             continue;
@@ -2038,7 +2206,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj) {
       let isDarkLocal = false;
 
       if (isPureLightSlide) {
-        const hlCut = Math.max(125, 152 - ps * 2.2); // Slider slightly fine-tunes highlight erasure on light slides too
+        const hlCut = Math.max(122, 154 - bc * 2.4);
         const isYellowHl = lum > hlCut && (r > 160 || g > 160) && sat > 38;
         if (!isYellowHl) {
           const effLum = (sat > 55 && lum < 175) ? (sLum - sat * 0.28) : sLum;
@@ -2053,11 +2221,12 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj) {
         const b3 = bp * 3;
         const br = bgMap.bgRgbS[b3], bg = bgMap.bgRgbS[b3 + 1], bb = bgMap.bgRgbS[b3 + 2];
         const bgLum = 0.299 * br + 0.587 * bg + 0.114 * bb;
+        const isShield = bgMap.shieldMaskS[bp] === 1;
         isDarkLocal = bgLum < 148;
         let minDiff = Math.max(Math.abs(r - br), Math.abs(g - bg), Math.abs(b - bb));
 
-        // Controlled Seam-Killer: ONLY triggers where two DIFFERENT background panels meet (never touches text!)
-        if (seamTol > 0 && minDiff >= bgClearTol) {
+        // Seam-Killer ONLY fires OUTSIDE shielded bold text!
+        if (!isShield && seamTol > 0 && minDiff >= bgClearTol) {
           const checkNb = nb => {
             const n3 = nb * 3;
             const nr = bgMap.bgRgbS[n3], ng = bgMap.bgRgbS[n3+1], nbv = bgMap.bgRgbS[n3+2];
@@ -2073,11 +2242,12 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj) {
           if (by + 1 < bgMap.dh) checkNb(bp + bgMap.dw);
         }
 
-        if (minDiff < bgClearTol) {
+        if (!isShield && minDiff < bgClearTol) {
           ink = 0;
         } else {
           const lumContrast = isDarkLocal ? Math.max(0, sLum - bgLum) : Math.max(0, bgLum - sLum);
-          const signal = Math.max(lumContrast, 0.72 * minDiff);
+          let signal = Math.max(lumContrast, 0.75 * minDiff);
+          if (isShield) signal *= textBoost;
           ink = (signal - lowT) * invCCSpan;
         }
       }
@@ -2253,6 +2423,95 @@ function renderColorPreview() {
   ovC.height = prevC.height;
   updateColorZoom();
   updateMaskCountBadge();
+}
+
+// ==================== ALL-PAGES LIVE COLOR PREVIEW (SCROLLABLE + CORNER PAGE NUMBERS + 1-TAP EDIT!) ====================
+let colorAllPrevLayout = 'list';
+let colorAllPrevObserver = null;
+const colorAllPrevRendered = new Set();
+
+function setColorAllPrevLayout(mode) {
+  colorAllPrevLayout = mode;
+  document.getElementById('btnApBig').className = mode === 'list' ? 'btn btn-sm btn-blue' : 'btn btn-sm btn-outline';
+  document.getElementById('btnApGrid').className = mode === 'grid' ? 'btn btn-sm btn-blue' : 'btn btn-sm btn-outline';
+  openColorAllPreview();
+}
+
+function openColorAllPreview() {
+  if (!ws.pdfDoc) return;
+  const modal = document.getElementById('colorAllPrevModal');
+  const cont = document.getElementById('colorAllPrevContainer');
+  const scrollBox = document.getElementById('colorAllPrevScroll');
+  modal.classList.remove('hidden');
+
+  colorAllPrevRendered.clear();
+  if (colorAllPrevObserver) { try { colorAllPrevObserver.disconnect(); } catch {} }
+
+  cont.className = colorAllPrevLayout === 'grid' ? 'allprev-grid' : 'allprev-list';
+  cont.innerHTML = Array.from({ length: ws.numPages }, (_, idx) => {
+    const p = idx + 1;
+    const isCur = (p === colorState.curPage);
+    const isEdited = !!colorState.pageCustom[p];
+    const mCnt = (colorState.masks[p] || []).length;
+    const metaTag = (isEdited || mCnt > 0)
+      ? `<span class="corner-meta-pill">${isEdited ? '✏️ Edited' : ''}${isEdited && mCnt ? ' • ' : ''}${mCnt ? '🖌️ ' + mCnt : ''}</span>`
+      : '';
+    return `
+      <div id="apitem_${p}" class="allprev-item ${isCur ? 'active-pg' : ''}" data-ap-page="${p}" onclick="editFromColorAllPreview(${p})">
+        <div class="allprev-canvas-box" id="apbox_${p}">
+          <span class="corner-pg-badge">Page ${p} / ${ws.numPages}</span>
+          <button type="button" class="corner-edit-btn" onclick="event.stopPropagation(); editFromColorAllPreview(${p})">✏️ ${tl('Edit', 'एडिट', 'Edit')}</button>
+          ${metaTag}
+          <span class="muted">Rendering Page ${p}...</span>
+        </div>
+      </div>`;
+  }).join('');
+
+  const targetW = colorAllPrevLayout === 'grid' ? 380 : Math.min(780, Math.max(460, window.innerWidth - 64));
+  colorAllPrevObserver = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (!en.isIntersecting) return;
+      const p = parseInt(en.target.getAttribute('data-ap-page'), 10);
+      if (!p || colorAllPrevRendered.has(p)) return;
+      colorAllPrevRendered.add(p);
+      colorAllPrevObserver.unobserve(en.target);
+
+      renderPdfPageCanvas(ws.pdfDoc, p, targetW).then(rawC => {
+        const s = getEffectiveSettingsForPage(p);
+        const tmpl = colorState.templates[colorState.pageGroup[p]] || null;
+        const cleanC = processSlideCanvas(rawC, p, s, tmpl, colorState.masks[p] || []);
+        rawC.width = 0; rawC.height = 0;
+
+        const box = document.getElementById('apbox_' + p);
+        if (!box) { cleanC.width = 0; cleanC.height = 0; return; }
+        // Remove placeholder text while keeping corner badges intact!
+        Array.from(box.querySelectorAll('span.muted, canvas')).forEach(el => el.remove());
+        box.appendChild(cleanC);
+      }).catch(() => {});
+    });
+  }, { root: scrollBox, rootMargin: '420px 0px' });
+
+  for (let p = 1; p <= ws.numPages; p++) {
+    const el = document.getElementById('apitem_' + p);
+    if (el) colorAllPrevObserver.observe(el);
+  }
+}
+
+function closeColorAllPreview() {
+  document.getElementById('colorAllPrevModal').classList.add('hidden');
+  if (colorAllPrevObserver) { try { colorAllPrevObserver.disconnect(); } catch {} colorAllPrevObserver = null; }
+  // Free preview canvases from RAM immediately on close!
+  const cont = document.getElementById('colorAllPrevContainer');
+  if (cont) {
+    cont.querySelectorAll('canvas').forEach(c => { c.width = 0; c.height = 0; });
+    cont.innerHTML = '';
+  }
+}
+
+function editFromColorAllPreview(p) {
+  closeColorAllPreview();
+  loadColorPage(p);
+  toast(tl(`✏️ Page ${p} manual editing ke liye khul gaya!`, `✏️ पेज ${p} मैनुअल एडिट के लिए खुल गया!`, `✏️ Opened Page ${p} for manual editing!`));
 }
 
 function updateColorZoom() {
