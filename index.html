@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<!-- Shubham PDF Print Studio Pro v5.0 Bar-Seeded Laser Edition — 100% Offline 5-in-1 Chained PDF Studio | Owner: Shubham Patel -->
+<!-- Shubham PDF Print Studio Pro v5.1 Per-Page + Apply-All Control — 100% Offline 5-in-1 Chained PDF Studio | Owner: Shubham Patel -->
 <html lang="hi">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#040814" />
-  <title>🖨️ Shubham PDF Print Studio Pro v5.0</title>
+  <title>🖨️ Shubham PDF Print Studio Pro v5.1</title>
   <link rel="manifest" href="manifest.json" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
@@ -340,7 +340,7 @@
   <div class="brand">
     <div class="brand-ico">🖨️</div>
     <div>
-      <div class="brand-t">Shubham PDF Print Studio v5.0</div>
+      <div class="brand-t">Shubham PDF Print Studio v5.1.1</div>
       <div class="brand-s" data-i18n="hdr_sub">Genius Offline Engine • Unlimited Size &amp; Pages • Owner: Shubham Patel</div>
     </div>
   </div>
@@ -511,7 +511,7 @@
   <section id="sec-color" class="hidden">
     <div class="card">
       <div class="between" style="margin-bottom:8px;">
-        <h2 style="margin:0;" data-i18n="c_title">3. Genius Color Cleaner &amp; Whiteout Studio v5</h2>
+        <h2 style="margin:0;" data-i18n="c_title">3. Genius Color Cleaner &amp; Whiteout Studio v5.1</h2>
         <span id="colorGroupSummary" class="badge b-purple">Scanning Groups...</span>
       </div>
 
@@ -528,8 +528,9 @@
           <input type="number" id="colorJumpInp" min="1" style="width:68px; padding:4px 7px;" placeholder="Pg#" onchange="jumpColorPage(this.value)" />
         </div>
         <div class="row" style="gap:6px;">
+          <span id="colorScopeBadge" class="badge b-amber">📄 Current Page Only</span>
+          <button id="btnResetCurPage" type="button" class="btn btn-sm btn-outline hidden" style="padding:4px 8px; font-size:0.71rem;" onclick="resetCurrentPageToGroup()" data-i18n="c_rst_pg">↺ Reset Pg</button>
           <select id="selPageGroupAssign" style="width:auto; padding:5px 8px; font-size:0.74rem;" onchange="moveCurrentPageToGroup(this.value)"></select>
-          <label class="chk-row" style="font-size:0.74rem;"><input type="checkbox" id="chkPageCustom" onchange="togglePageCustomOverride()" /> <span data-i18n="c_pg_custom">Only This Page Custom</span></label>
         </div>
       </div>
 
@@ -561,8 +562,8 @@
         </div>
       </div>
 
-      <!-- NEW: BOX / PILL CLEANUP vs TEXT PROTECTION SLIDER WITH AUTO-BEST RECOMMENDATION -->
-      <div style="padding:10px 12px; border-radius:14px; background:var(--card2); border:1px solid rgba(125,211,252,0.34); margin-bottom:10px;">
+      <!-- BOX / PILL CLEANUP vs TEXT PROTECTION SLIDER (CURRENT PAGE BY DEFAULT + 1-TAP APPLY ALL / GROUP / CUSTOM!) -->
+      <div style="padding:11px 12px; border-radius:15px; background:var(--card2); border:1.5px solid rgba(125,211,252,0.40); margin-bottom:10px;">
         <div class="between" style="margin-bottom:5px;">
           <label style="margin:0;"><span data-i18n="c_pill_lbl">🎛️ Box / BG Cleanup (Text ↔ Box Balance):</span> <strong id="lblPillStr" style="color:#7dd3fc;">5.0</strong></label>
           <button id="btnResetPillBest" type="button" class="btn btn-sm btn-outline" style="padding:3px 9px; font-size:0.70rem;" onclick="resetPillStrengthToBest()">✨ Auto Best: 5.0</button>
@@ -573,18 +574,20 @@
           <span style="color:#86efac; font-weight:800;" id="lblPillAutoHint">✨ Recommended: 5.0</span>
           <span data-i18n="c_pill_hi">10 • Max Box Erase</span>
         </div>
-      </div>
-
-      <div class="between" style="margin-bottom:8px;">
-        <div class="row" style="gap:11px;">
-          <label class="chk-row"><input type="checkbox" id="chkStripFrame" checked onchange="onColorSettingChanged()" /> <span data-i18n="c_strip_frame">🔲 Auto-Remove 4-Side Outer Border Lines</span></label>
-          <label class="chk-row"><input type="checkbox" id="chkStripTmpl" checked onchange="onColorSettingChanged()" /> <span data-i18n="c_strip_tmpl">🧹 Auto-Erase Repeating Footer/Logo</span></label>
-          <label class="chk-row"><input type="checkbox" id="chkShowOrig" onchange="renderColorPreview()" /> <span data-i18n="c_show_orig">👁️ Show Original</span></label>
+        <div class="muted" style="font-size:0.71rem; margin:7px 0 6px;" data-i18n="c_scope_tip">
+          💡 Slider ya setting badalne par sirf <strong>Current Page</strong> par apply hota hai — sabhi pages par same lagane ke liye neeche <strong>Apply All Pages</strong> dabayein:
         </div>
         <div class="row" style="gap:6px;">
-          <button type="button" class="btn btn-sm btn-outline" onclick="applyColorSettingsToScope('all')" data-i18n="c_apply_all">Apply Settings to ALL</button>
-          <button type="button" class="btn btn-sm btn-outline" onclick="applyColorSettingsToCustomPrompt()" data-i18n="c_apply_cust">Apply Custom Pages</button>
+          <button type="button" class="btn btn-sm btn-green" style="flex:1;" onclick="applyColorSettingsToScope('all')" data-i18n="c_apply_all_pg">✅ Apply to ALL Pages</button>
+          <button type="button" class="btn btn-sm btn-purple" onclick="applyColorSettingsToScope('group')" data-i18n="c_apply_grp">📦 This Group</button>
+          <button type="button" class="btn btn-sm btn-outline" onclick="applyColorSettingsToCustomPrompt()" data-i18n="c_apply_cust">🎯 Custom Pages</button>
         </div>
+      </div>
+
+      <div class="row" style="gap:11px; margin-bottom:8px;">
+        <label class="chk-row"><input type="checkbox" id="chkStripFrame" checked onchange="onColorSettingChanged()" /> <span data-i18n="c_strip_frame">🔲 Auto-Remove 4-Side Outer Border Lines</span></label>
+        <label class="chk-row"><input type="checkbox" id="chkStripTmpl" checked onchange="onColorSettingChanged()" /> <span data-i18n="c_strip_tmpl">🧹 Auto-Erase Repeating Footer/Logo</span></label>
+        <label class="chk-row"><input type="checkbox" id="chkShowOrig" onchange="renderColorPreview()" /> <span data-i18n="c_show_orig">👁️ Show Original</span></label>
       </div>
 
       <!-- MANUAL WHITEOUT TOUCH-UP TOOLBAR (BRUSH + CLOSED SHAPE LASSO + BOX -> 1-CLICK APPLY ALL!) -->
@@ -798,9 +801,9 @@ const I18N = {
     r_btn_range: 'Mark Range', r_keep_all: '✅ Keep All', r_invert: '🔁 Invert',
     r_desc: 'Har page bada-bada dikhega — jo page hatana ho us par red Remove button tick kar dein, aur end mein Apply daba dein (100% lossless).',
     r_apply_btn: '✅ Apply & Remove Selected Pages',
-    c_title: '3. Genius Color Cleaner & Whiteout Studio v5',
+    c_title: '3. Genius Color Cleaner & Whiteout Studio v5.1',
     c_grp_lbl: 'Auto-Detected Page Groups (Concept + Question Dono Crystal-Clear):',
-    c_pg_custom: 'Only This Page Custom',
+    c_rst_pg: '↺ Reset Pg', c_scope_tip: '💡 Slider ya setting badalne par sirf Current Page par apply hota hai — sabhi pages par same lagane ke liye neeche Apply to ALL Pages dabayein:', c_apply_all_pg: '✅ Apply to ALL Pages', c_apply_grp: '📦 This Group',
     c_out_lbl: '🖨️ Output Color Style',
     c_out_bw: '🖤 Pure Black & White (Laser Print / Ink Saver)',
     c_out_col: '🎨 Pure White BG + Keep Colored Pen & Diagrams',
@@ -866,7 +869,7 @@ const I18N = {
     r_apply_btn: '✅ चुने गए पेज हटाएँ व आगे बढ़ें',
     c_title: '3. जीनियस कलर क्लीनर व वाइटआउट स्टूडियो v2',
     c_grp_lbl: 'स्वतः पहचाने गए पेज ग्रुप (कॉन्सेप्ट व प्रश्न दोनों बिल्कुल साफ़):',
-    c_pg_custom: 'केवल इस पेज के लिए कस्टम',
+    c_rst_pg: '↺ पेज रीसेट', c_scope_tip: '💡 स्लाइडर या सेटिंग बदलने पर केवल वर्तमान पेज पर लागू होता है — सभी पेजों पर एक जैसा लागू करने के लिए नीचे Apply to ALL Pages दबाएँ:', c_apply_all_pg: '✅ सभी पेजों पर लागू करें', c_apply_grp: '📦 यह ग्रुप',
     c_out_lbl: '🖨️ आउटपुट रंग प्रकार',
     c_out_bw: '🖤 शुद्ध ब्लैक एंड व्हाइट (लेज़र प्रिंट / स्याही बचत)',
     c_out_col: '🎨 सफेद बैकग्राउंड + रंगीन पेन व चित्र सुरक्षित',
@@ -930,9 +933,9 @@ const I18N = {
     r_btn_range: 'Mark Range', r_keep_all: '✅ Keep All', r_invert: '🔁 Invert',
     r_desc: 'Scroll through large previews, mark unwanted slides to remove, and tap Apply for an instant lossless output PDF.',
     r_apply_btn: '✅ Apply & Remove Selected Pages',
-    c_title: '3. Genius Color Cleaner & Whiteout Studio v5',
+    c_title: '3. Genius Color Cleaner & Whiteout Studio v5.1',
     c_grp_lbl: 'Auto-Detected Page Groups (Concept + Question Both Crystal-Clear):',
-    c_pg_custom: 'Only This Page Custom',
+    c_rst_pg: '↺ Reset Pg', c_scope_tip: '💡 Moving any slider applies to the Current Page ONLY — tap Apply to ALL Pages below to apply the same look across the whole PDF:', c_apply_all_pg: '✅ Apply to ALL Pages', c_apply_grp: '📦 This Group',
     c_out_lbl: '🖨️ Output Color Style',
     c_out_bw: '🖤 Pure Black & White (Laser Print / Ink Saver)',
     c_out_col: '🎨 Pure White BG + Keep Colored Pen & Diagrams',
@@ -1098,6 +1101,7 @@ function resetToolCachesForNewPdf() {
   colorState.redoMasks = {};
   colorState.templates = {};
   colorState.curPage = 1;
+  colorState.appliedAllFlag = false;
   cropState.loaded = false;
   cropState.curPage = 1;
   cropState.box = { top: 0, bottom: 0, left: 0, right: 0 };
@@ -1590,12 +1594,12 @@ function moveCurrentPageToGroup(newGid) {
   renderColorPreview();
   toast(tl(`Page ${p} group updated!`, `पेज ${p} का ग्रुप बदल गया!`, `Moved Page ${p}!`));
 }
-function togglePageCustomOverride() {
+function resetCurrentPageToGroup() {
   const p = colorState.curPage;
-  if (document.getElementById('chkPageCustom').checked) colorState.pageCustom[p] = { ...getEffectiveSettingsForPage(p) };
-  else delete colorState.pageCustom[p];
+  delete colorState.pageCustom[p];
   syncColorControlsFromCurrentPage();
   renderColorPreview();
+  toast(tl(`↺ Page ${p} group default par reset ho gaya.`, `↺ पेज ${p} ग्रुप डिफ़ॉल्ट पर रीसेट हो गया।`, `↺ Page ${p} reset to group default.`));
 }
 
 function getAutoBestPillForPage(p) {
@@ -1606,13 +1610,31 @@ function resetPillStrengthToBest() {
   const best = getAutoBestPillForPage(colorState.curPage);
   document.getElementById('cfgPillStr').value = best;
   onColorSettingChanged();
-  toast(tl(`✨ Auto Best (${best.toFixed(1)}) set ho gaya!`, `✨ ऑटो बेस्ट (${best.toFixed(1)}) लागू हो गया!`, `✨ Reset to Auto Best (${best.toFixed(1)})!`));
+  toast(tl(`✨ Page ${colorState.curPage} par Auto Best (${best.toFixed(1)}) set ho gaya!`, `✨ पेज ${colorState.curPage} पर ऑटो बेस्ट (${best.toFixed(1)}) लागू!`, `✨ Auto Best (${best.toFixed(1)}) set on Page ${colorState.curPage}!`));
+}
+function updateColorScopeBadgeUI() {
+  const p = colorState.curPage;
+  const isCustom = !!colorState.pageCustom[p];
+  const badge = document.getElementById('colorScopeBadge');
+  const rstBtn = document.getElementById('btnResetCurPage');
+  if (badge) {
+    if (isCustom) {
+      badge.className = 'badge b-amber';
+      badge.textContent = tl(`📄 Only Page ${p} Edited`, `📄 केवल पेज ${p} बदला गया`, `📄 Only Page ${p} Edited`);
+    } else if (colorState.appliedAllFlag) {
+      badge.className = 'badge b-green';
+      badge.textContent = tl('🌐 Applied to ALL Pages', '🌐 सभी पेजों पर लागू', '🌐 Applied to ALL Pages');
+    } else {
+      badge.className = 'badge b-blue';
+      badge.textContent = tl('✨ Auto Group Default', '✨ ऑटो ग्रुप डिफ़ॉल्ट', '✨ Auto Group Default');
+    }
+  }
+  if (rstBtn) rstBtn.classList.toggle('hidden', !isCustom);
 }
 function syncColorControlsFromCurrentPage() {
   const p = colorState.curPage, s = getEffectiveSettingsForPage(p);
   const best = getAutoBestPillForPage(p);
   const pVal = typeof s.pillStr === 'number' ? s.pillStr : best;
-  document.getElementById('chkPageCustom').checked = !!colorState.pageCustom[p];
   document.getElementById('cfgOutStyle').value = s.outStyle;
   document.getElementById('cfgCleanMode').value = s.mode;
   document.getElementById('cfgBgCut').value = s.bgCut;
@@ -1628,6 +1650,7 @@ function syncColorControlsFromCurrentPage() {
   document.getElementById('lblPillAutoHint').textContent = best === 0
     ? tl('✨ Auto Best: 0.0 (Light Slide)', '✨ ऑटो बेस्ट: 0.0 (हल्की स्लाइड)', '✨ Auto Best: 0.0 (Light Slide)')
     : tl(`✨ Auto Best: ${best.toFixed(1)} (Balanced)`, `✨ ऑटो बेस्ट: ${best.toFixed(1)} (संतुलित)`, `✨ Auto Best: ${best.toFixed(1)} (Balanced)`);
+  updateColorScopeBadgeUI();
   updateMaskCountBadge();
 }
 
@@ -1654,9 +1677,10 @@ function onColorSettingChanged() {
   document.getElementById('lblInkDark').textContent = s.inkDark;
   document.getElementById('lblPillStr').textContent = s.pillStr.toFixed(1);
 
+  // ALWAYS apply changes to CURRENT PAGE ONLY first (other pages stay untouched until user taps Apply to ALL / Group / Custom!)
   const p = colorState.curPage;
-  if (colorState.pageCustom[p]) colorState.pageCustom[p] = s;
-  else { const g = getGroupObj(colorState.pageGroup[p]); if (g) g.settings = s; }
+  colorState.pageCustom[p] = s;
+  updateColorScopeBadgeUI();
   clearTimeout(window._colDeb);
   window._colDeb = setTimeout(renderColorPreview, 65);
 }
@@ -1666,9 +1690,24 @@ function applyColorSettingsToScope(scope) {
   if (scope === 'all') {
     colorState.groups.forEach(g => { g.settings = { ...curS }; });
     colorState.pageCustom = {};
+    colorState.appliedAllFlag = true;
     syncColorControlsFromCurrentPage();
     renderColorPreview();
-    toast(tl('✅ Ye settings sabhi pages par apply ho gayi!', '✅ यह सेटिंग्स सभी पेजों पर लागू हो गईं!', '✅ Applied settings to ALL pages!'));
+    toast(tl(`✅ Page ${colorState.curPage} ki settings (Box Cleanup: ${curS.pillStr.toFixed(1)}) sabhi ${ws.numPages} pages par apply ho gayi!`, `✅ पेज ${colorState.curPage} की सेटिंग्स (बॉक्स सफाई: ${curS.pillStr.toFixed(1)}) सभी ${ws.numPages} पेजों पर लागू हो गईं!`, `✅ Applied Page ${colorState.curPage} settings (Box Cleanup: ${curS.pillStr.toFixed(1)}) to ALL ${ws.numPages} pages!`));
+  } else if (scope === 'group') {
+    const curGid = colorState.pageGroup[colorState.curPage];
+    const g = getGroupObj(curGid);
+    if (g) {
+      g.settings = { ...curS };
+      let cnt = 0;
+      for (let i = 1; i <= ws.numPages; i++) {
+        if (colorState.pageGroup[i] === curGid) { delete colorState.pageCustom[i]; cnt++; }
+      }
+      colorState.appliedAllFlag = false;
+      syncColorControlsFromCurrentPage();
+      renderColorPreview();
+      toast(tl(`✅ Is group ke sabhi ${cnt} pages par apply ho gaya!`, `✅ इस ग्रुप के सभी ${cnt} पेजों पर लागू हो गया!`, `✅ Applied to all ${cnt} pages in this group!`));
+    }
   }
 }
 

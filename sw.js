@@ -1,5 +1,5 @@
-// Shubham PDF Print Studio Pro v5.0 — Network-First Offline Service Worker
-const CACHE_NAME = 'shubham-pdf-studio-v5.0';
+// Shubham PDF Print Studio Pro v5.1 — Network-First Offline Service Worker
+const CACHE_NAME = 'shubham-pdf-studio-v5.1';
 const CORE_ASSETS = [
   './',
   './index.html',
