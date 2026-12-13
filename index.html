@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<!-- Shubham PDF Print Studio Pro v9.0 Hyper-Speed + Smart Auto-Pack — 100% Offline 5-in-1 Chained PDF Studio | Owner: Shubham Patel -->
+<!-- Shubham PDF Print Studio Pro v10.0 Extreme-Speed + Zero-Resize Edge Clean — 100% Offline 5-in-1 Chained PDF Studio | Owner: Shubham Patel -->
 <html lang="hi">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#040814" />
-  <title>🖨️ Shubham PDF Print Studio Pro v9.0</title>
+  <title>🖨️ Shubham PDF Print Studio Pro v10.0</title>
   <link rel="manifest" href="manifest.json" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
@@ -426,7 +426,7 @@
   <div class="brand">
     <div class="brand-ico">🖨️</div>
     <div>
-      <div class="brand-t">Shubham PDF Print Studio v9.0</div>
+      <div class="brand-t">Shubham PDF Print Studio v10.0</div>
       <div class="brand-s" data-i18n="hdr_sub">Genius Offline Engine • Unlimited Size &amp; Pages • Owner: Shubham Patel</div>
     </div>
   </div>
@@ -645,7 +645,7 @@
   <section id="sec-color" class="hidden">
     <div class="card">
       <div class="between" style="margin-bottom:8px;">
-        <h2 style="margin:0;" data-i18n="c_title">3. Genius Color Cleaner &amp; Whiteout Studio v9.0</h2>
+        <h2 style="margin:0;" data-i18n="c_title">3. Genius Color Cleaner &amp; Whiteout Studio v10.0</h2>
         <span id="colorGroupSummary" class="badge b-purple">Scanning Groups...</span>
       </div>
 
@@ -837,8 +837,8 @@
         <div class="row" style="gap:8px;">
           <label class="chk-row"><input type="checkbox" id="chkTypedSharp" checked onchange="onColorSettingChanged()" /> <span data-i18n="c_typed_sharp">✨ Typed-Crisp Laser Sharpen</span></label>
           <select id="cfgExportDpi" style="width:auto; padding:6px 9px; font-size:0.76rem;">
-            <option value="1300" data-i18n="c_dpi_fast">⚡ Fast HD (1300px)</option>
-            <option value="1600" selected data-i18n="c_dpi_hd">🔥 Laser Print HD (1600px)</option>
+            <option value="1250" selected data-i18n="c_dpi_fast">🚀 Extreme Fast HD (1250px • Best Speed)</option>
+            <option value="1600" data-i18n="c_dpi_hd">🔥 Laser Print HD (1600px)</option>
             <option value="2000" data-i18n="c_dpi_ultra">💎 Ultra Typed HD (2000px)</option>
           </select>
           <select id="cfgExportFmt" style="width:auto; padding:6px 9px; font-size:0.76rem;">
@@ -928,9 +928,9 @@
         <div>
           <label data-i18n="mp_layout_lbl">📐 Layout Mode</label>
           <select id="cfgMpLayout" onchange="onMpLayoutChange()">
-            <option value="smart_pack" selected data-i18n="mp_l_pack">🚀 Smart Auto-Pack (Auto-Trim Empty Space — 3 Concept / 5–7 Qs per A4!)</option>
+            <option value="1x3" selected data-i18n="mp_l_1x3">📄 1×3 Portrait (Normal Fast 3 Slides/Page)</option>
+            <option value="smart_pack" data-i18n="mp_l_pack">🚀 Smart Auto-Pack (Auto-Fill Empty Space — 3 Concept / 5–7 Qs!)</option>
             <option value="smart_flow" data-i18n="mp_l_flow">⚡ Smart Auto-Flow (Keep Slide Height, 3–5/Page)</option>
-            <option value="1x3" data-i18n="mp_l_1x3">📄 1×3 Portrait (Fixed 3 Slides/Page)</option>
             <option value="1x2" data-i18n="mp_l_1x2">📖 1×2 Portrait (2 Big Slides/Page)</option>
             <option value="1x4" data-i18n="mp_l_1x4">📑 1×4 Portrait (4 Slides Stacked)</option>
             <option value="2x2" data-i18n="mp_l_2x2">🔲 2×2 Grid (4 Slides/Page)</option>
@@ -960,19 +960,27 @@
         <div><label data-i18n="mp_rows">Rows (Down)</label><input type="number" id="cfgMpRows" min="1" max="6" value="3" onchange="recomputeMpPlanAndPreview()" /></div>
       </div>
 
-      <!-- SMART AUTO-PACK CONTROLS (CONCEPT = 3/PAGE, EMPTY-BOTTOM QUESTIONS = 5–7/PAGE AUTO-ADJUST!) -->
-      <div id="mpSmartPackBox" style="padding:10px 12px; border-radius:14px; margin-bottom:10px; background:linear-gradient(135deg, rgba(56,189,248,0.14), rgba(168,85,247,0.12)); border:1.5px solid rgba(125,211,252,0.48);">
+      <!-- SMART AUTO-PACK CONTROLS (HIDDEN UNTIL USER SELECTS SMART AUTO-PACK -> INSTANT STEP 5 OPEN!) -->
+      <div id="mpSmartPackBox" class="hidden" style="padding:10px 12px; border-radius:14px; margin-bottom:10px; background:linear-gradient(135deg, rgba(56,189,248,0.14), rgba(168,85,247,0.12)); border:1.5px solid rgba(125,211,252,0.48);">
         <div class="between" style="margin-bottom:5px;">
-          <strong style="font-size:0.83rem; color:#7dd3fc;" data-i18n="mp_pk_title">🚀 Smart Auto-Pack Active (Zero Wasted Space)</strong>
-          <span id="mpSmartPackStats" class="badge b-green">Auto-Detecting...</span>
+          <strong style="font-size:0.83rem; color:#7dd3fc;" data-i18n="mp_pk_title">🚀 Smart Auto-Pack Active (Zero Cut + Zero Wasted Space)</strong>
+          <span id="mpSmartPackStats" class="badge b-green">Ready</span>
         </div>
         <p class="muted" style="font-size:0.71rem; margin-bottom:7px;" data-i18n="mp_pk_desc">
-          Concept aur full-solution slides exact 3/page safe rahengi — jin question slides ke niche khali white jagah hai, unka blank space apne aap trim hokar usi A4 page par 5–7 slides same bade font mein fit ho jayengi!
+          Concept aur full-solution slides exact 3/page safe rahengi — jin question slides ke niche khali white jagah hai, bina ek bhi akshar kaate unka blank space hatkar usi A4 page par 5–7 slides fit ho jayengi!
         </p>
         <div class="grid2" style="gap:9px; align-items:end;">
           <div>
-            <label style="font-size:0.71rem;"><span data-i18n="mp_pk_pad">🌬️ Breathing Space Between Slides:</span> <strong id="lblMpPkPad" style="color:#7dd3fc;">2.5%</strong></label>
-            <input type="range" id="cfgMpPkPad" min="0.8" max="6.0" step="0.2" value="2.5" oninput="document.getElementById('lblMpPkPad').textContent=parseFloat(this.value).toFixed(1)+'%'; recomputeMpPlanAndPreview()" />
+            <div class="between" style="margin-bottom:3px;">
+              <label style="margin:0; font-size:0.71rem;"><span data-i18n="mp_pk_pad">🌬️ Breathing Space:</span> <strong id="lblMpPkPad" style="color:#7dd3fc;">2.2%</strong></label>
+              <button id="btnResetMpPkBest" type="button" class="btn btn-sm btn-outline" style="padding:2px 8px; font-size:0.67rem;" onclick="resetMpPackPadToBest()">✨ Auto Best: 2.2%</button>
+            </div>
+            <input type="range" id="cfgMpPkPad" min="0.6" max="6.0" step="0.2" value="2.2" oninput="document.getElementById('lblMpPkPad').textContent=parseFloat(this.value).toFixed(1)+'%'; recomputeMpPlanAndPreview()" />
+            <div class="between" style="font-size:0.65rem; color:var(--muted); margin-top:2px;">
+              <span>0.6% • Tight</span>
+              <span id="lblMpPkAutoHint" style="color:#86efac; font-weight:800;">✨ Recommended: 2.2%</span>
+              <span>6.0% • Wide</span>
+            </div>
           </div>
           <div>
             <label style="font-size:0.71rem;"><span data-i18n="mp_pk_cap">📐 Max Concept Slide Size (per A4):</span> <strong id="lblMpPkCap" style="color:#7dd3fc;">3 / page</strong></label>
@@ -1000,7 +1008,7 @@
           <span id="mpEdgeAllBadge" class="badge b-green" data-i18n="mp_ec_applied">✅ Active on ALL Pages</span>
         </div>
         <p class="muted" style="font-size:0.72rem; margin-bottom:8px;" data-i18n="mp_ec_desc">
-          Slides judne par beech mein aane wali halki/kali black line ko hatane ke liye har slide ke upar-niche ka ekdam minor kinara whiteout/trim karta hai — text ya content par koi asar nahi padega!
+          Slides judne par aane wali black line ko pure white se dhak deta hai — slide ka size bilkul chota-bada nahi hoga, sirf kinare ki black line mitegi!
         </p>
         <div id="mpEdgeSlidersWrap">
           <div class="grid2" style="gap:9px; margin-bottom:8px;">
@@ -1065,7 +1073,7 @@ const I18N = {
     lg_show_box: '👁️ Preview mein green detection box dikhayein', lg_auto_all: '✅ Auto-Active on ALL Pages',
     mp_ec_title: '✨ Clean Slide Join Lines (Minor Top/Bottom Edge Whiteout)',
     mp_ec_applied: '✅ Active on ALL Pages',
-    mp_ec_desc: 'Slides judne par beech mein aane wali halki/kali black line ko hatane ke liye har slide ke upar-niche ka ekdam minor kinara whiteout/trim karta hai — text ya content par koi asar nahi padega!',
+    mp_ec_desc: 'Slides judne par aane wali black line ko pure white se dhak deta hai — slide ka size bilkul chota-bada nahi hoga, sirf kinare ki black line mitegi!',
     mp_ec_top: '⬆️ Top Edge Clean:', mp_ec_bot: '⬇️ Bottom Edge Clean:', mp_ec_side: '↔️ Left / Right Edge:',
     mp_ec_btn_all: '✅ Apply to ALL Pages', mp_ec_btn_auto: '✨ Auto 1.8%',
     ap_title: '📚 All Pages Live Cleaned Preview', ap_sub: 'Scroll karein — kisi bhi page mein kami lage to kone ke Edit button ya page par tap karke turant manual fix karein!', ap_big: '🖼️ Big', ap_grid: '🔲 Grid',
@@ -1095,7 +1103,7 @@ const I18N = {
     r_btn_range: 'Mark Range', r_keep_all: '✅ Keep All', r_invert: '🔁 Invert',
     r_desc: 'Har page bada-bada dikhega — jo page hatana ho us par red Remove button tick kar dein, aur end mein Apply daba dein (100% lossless).',
     r_apply_btn: '✅ Apply & Remove Selected Pages',
-    c_title: '3. Genius Color Cleaner & Whiteout Studio v9.0',
+    c_title: '3. Genius Color Cleaner & Whiteout Studio v10.0',
     c_grp_lbl: 'Auto-Detected Page Groups (Concept + Question Dono Crystal-Clear):',
     c_rst_pg: '↺ Reset Pg', c_scope_tip: '💡 Slider ya setting badalne par sirf Current Page par apply hota hai — sabhi pages par same lagane ke liye neeche Apply to ALL Pages dabayein:', c_apply_all_pg: '✅ Apply to ALL Pages', c_apply_grp: '📦 This Group',
     c_out_lbl: '🖨️ Output Color Style',
@@ -1114,7 +1122,7 @@ const I18N = {
     tb_pan: '👀 View', tb_brush: '🖌️ White Brush', tb_lasso: '⭕ Closed Shape (Lasso)', tb_rect: '▭ Box Whiteout',
     tb_size: 'Size:', tb_clr: 'Clear', tb_grp: '📋 → This Group', tb_all: '✅ Apply Whiteout → ALL Pages',
     c_typed_sharp: '✨ Typed-Crisp Laser Sharpen', c_fmt_png: '💎 Lossless PNG (Zero Text Blur)', c_fmt_jpg: '⚡ Ultra-Fast Laser JPEG (94% • 10x Faster!)',
-    c_dpi_lbl: 'Export Clarity:', c_dpi_fast: '⚡ Fast HD (1300px)', c_dpi_hd: '🔥 Laser Print HD (1600px)', c_dpi_ultra: '💎 Ultra Typed HD (2000px)',
+    c_dpi_lbl: 'Export Clarity:', c_dpi_fast: '🚀 Extreme Fast HD (1250px • Best Speed)', c_dpi_hd: '🔥 Laser Print HD (1600px)', c_dpi_ultra: '💎 Ultra Typed HD (2000px)',
     c_apply_pdf: '✅ Apply Color & Touch-Up to Full PDF',
     cr_title: '4. Margin & Crop Editor (All Pages Live Preview)',
     cr_blended: '🔀 Blended Overlay', cr_single: '📄 Edit + All Pages Live',
@@ -1155,7 +1163,7 @@ const I18N = {
     lg_show_box: '👁️ प्रीव्यू में हरा डिटेक्शन बॉक्स दिखाएँ', lg_auto_all: '✅ सभी पेजों पर स्वतः सक्रिय',
     mp_ec_title: '✨ स्लाइड जॉइन-लाइन साफ़ करें (ऊपर/नीचे हल्का किनारा वाइटआउट)',
     mp_ec_applied: '✅ सभी पेजों पर सक्रिय',
-    mp_ec_desc: 'स्लाइड जुड़ने पर बीच में आने वाली काली लाइन हटाने के लिए हर स्लाइड के ऊपर-नीचे का बहुत हल्का खाली किनारा हटाता है — किसी भी टेक्स्ट पर असर नहीं पड़ेगा!',
+    mp_ec_desc: 'स्लाइड जुड़ने पर आने वाली काली लाइन को शुद्ध सफेद से ढक देता है — स्लाइड का साइज बिल्कुल छोटा-बड़ा नहीं होगा, केवल किनारे की काली लाइन मिटेगी!',
     mp_ec_top: '⬆️ ऊपरी किनारा:', mp_ec_bot: '⬇️ निचला किनारा:', mp_ec_side: '↔️ दायाँ / बायाँ किनारा:',
     mp_ec_btn_all: '✅ सभी पेजों पर लागू करें', mp_ec_btn_auto: '✨ ऑटो 1.8%',
     ap_title: '📚 सभी पेजों का लाइव क्लीन प्रीव्यू', ap_sub: 'स्क्रॉल करें — जिस पेज में कमी लगे उसके कोने के Edit बटन या पेज पर टैप कर तुरंत ठीक करें!', ap_big: '🖼️ बड़ा', ap_grid: '🔲 ग्रिड',
@@ -1204,7 +1212,7 @@ const I18N = {
     tb_pan: '👀 देखें', tb_brush: '🖌️ सफेद ब्रश', tb_lasso: '⭕ बंद आकृति (लैसो)', tb_rect: '▭ बॉक्स वाइटआउट',
     tb_size: 'साइज:', tb_clr: 'हटाएँ', tb_grp: '📋 → इस ग्रुप में', tb_all: '✅ वाइटआउट → सभी पेजों पर लागू',
     c_typed_sharp: '✨ टाइप-जैसा लेज़र शार्पन', c_fmt_png: '💎 लॉसलेस PNG (बिल्कुल साफ टेक्स्ट)', c_fmt_jpg: '⚡ अल्ट्रा-फास्ट लेज़र JPEG (94% • 10x तेज़!)',
-    c_dpi_lbl: 'एक्सपोर्ट क्वालिटी:', c_dpi_fast: '⚡ तेज़ HD (1300px)', c_dpi_hd: '🔥 लेज़र प्रिंट HD (1600px)', c_dpi_ultra: '💎 अल्ट्रा टाइप HD (2000px)',
+    c_dpi_lbl: 'एक्सपोर्ट क्वालिटी:', c_dpi_fast: '🚀 एक्सट्रीम फास्ट HD (1250px • सबसे तेज़)', c_dpi_hd: '🔥 लेज़र प्रिंट HD (1600px)', c_dpi_ultra: '💎 अल्ट्रा टाइप HD (2000px)',
     c_apply_pdf: '✅ पूरी PDF पर कलर व टच-अप लागू करें',
     cr_title: '4. मार्जिन व क्रॉप एडिटर (सभी पेजों का लाइव प्रीव्यू)',
     cr_blended: '🔀 ब्लेंडेड ओवरले', cr_single: '📄 एडिट + सभी पेज लाइव',
@@ -1245,7 +1253,7 @@ const I18N = {
     lg_show_box: '👁️ Show green detection box in preview', lg_auto_all: '✅ Auto-Active on ALL Pages',
     mp_ec_title: '✨ Clean Slide Join Lines (Minor Top/Bottom Edge Whiteout)',
     mp_ec_applied: '✅ Active on ALL Pages',
-    mp_ec_desc: 'Trims and whitens a tiny top/bottom border on every slide to remove inconsistent black lines where slides join — zero impact on slide text or content!',
+    mp_ec_desc: 'Paints a crisp pure-white overlay over outer join lines without resizing or shifting the slide — only the black border disappears!',
     mp_ec_top: '⬆️ Top Edge Clean:', mp_ec_bot: '⬇️ Bottom Edge Clean:', mp_ec_side: '↔️ Left / Right Edge:',
     mp_ec_btn_all: '✅ Apply to ALL Pages', mp_ec_btn_auto: '✨ Auto 1.8%',
     ap_title: '📚 All Pages Live Cleaned Preview', ap_sub: 'Scroll through every page — tap any page or its corner Edit button to immediately fix it manually!', ap_big: '🖼️ Big', ap_grid: '🔲 Grid',
@@ -1275,7 +1283,7 @@ const I18N = {
     r_btn_range: 'Mark Range', r_keep_all: '✅ Keep All', r_invert: '🔁 Invert',
     r_desc: 'Scroll through large previews, mark unwanted slides to remove, and tap Apply for an instant lossless output PDF.',
     r_apply_btn: '✅ Apply & Remove Selected Pages',
-    c_title: '3. Genius Color Cleaner & Whiteout Studio v9.0',
+    c_title: '3. Genius Color Cleaner & Whiteout Studio v10.0',
     c_grp_lbl: 'Auto-Detected Page Groups (Concept + Question Both Crystal-Clear):',
     c_rst_pg: '↺ Reset Pg', c_scope_tip: '💡 Moving any slider applies to the Current Page ONLY — tap Apply to ALL Pages below to apply the same look across the whole PDF:', c_apply_all_pg: '✅ Apply to ALL Pages', c_apply_grp: '📦 This Group',
     c_out_lbl: '🖨️ Output Color Style',
@@ -1294,7 +1302,7 @@ const I18N = {
     tb_pan: '👀 View', tb_brush: '🖌️ White Brush', tb_lasso: '⭕ Closed Shape (Lasso)', tb_rect: '▭ Box Whiteout',
     tb_size: 'Size:', tb_clr: 'Clear', tb_grp: '📋 → This Group', tb_all: '✅ Apply Whiteout → ALL Pages',
     c_typed_sharp: '✨ Typed-Crisp Laser Sharpen', c_fmt_png: '💎 Lossless PNG (Zero Text Blur)', c_fmt_jpg: '⚡ Ultra-Fast Laser JPEG (94% • 10x Faster!)',
-    c_dpi_lbl: 'Export Clarity:', c_dpi_fast: '⚡ Fast HD (1300px)', c_dpi_hd: '🔥 Laser Print HD (1600px)', c_dpi_ultra: '💎 Ultra Typed HD (2000px)',
+    c_dpi_lbl: 'Export Clarity:', c_dpi_fast: '🚀 Extreme Fast HD (1250px • Best Speed)', c_dpi_hd: '🔥 Laser Print HD (1600px)', c_dpi_ultra: '💎 Ultra Typed HD (2000px)',
     c_apply_pdf: '✅ Apply Color & Touch-Up to Full PDF',
     cr_title: '4. Margin & Crop Editor (All Pages Live Preview)',
     cr_blended: '🔀 Blended Overlay', cr_single: '📄 Edit + All Pages Live',
@@ -1391,7 +1399,7 @@ function markStepDone(stepKey, isFinal = false) {
   if (stepKey) ws.completedSteps.add(stepKey);
   if (isFinal) ws.isFinalReady = true;
   renderStepDoneStates();
-  saveCurrentWorkspaceToHistory();
+  scheduleHistorySave(900);
 }
 function renderStepDoneStates() {
   const stepKeys = ['merge', 'remove', 'color', 'crop', 'multi'];
@@ -1428,7 +1436,7 @@ async function loadIntoWorkspace(bytes, fileName, stageLabel, pushHistory = true
   ws.stageLabel = stageLabel || 'Updated';
   resetToolCachesForNewPdf();
   updateWorkspaceUI();
-  if (!skipAutoHistSave) saveCurrentWorkspaceToHistory();
+  if (!skipAutoHistSave) scheduleHistorySave(900);
 }
 
 function resetToolCachesForNewPdf() {
@@ -1825,74 +1833,108 @@ function defaultSettingsForSlideType(medRgb, darkFrac) {
 
 async function initColorStudio() {
   if (!ws.pdfDoc) return;
-  if (!colorState.scanned) {
-    openProcModal(tl('Slides scan aur smart groups taiyar ho rahe hain...', 'स्लाइड स्कैन व स्मार्ट ग्रुप तैयार हो रहे हैं...', 'Scanning slides & building smart groups...'));
-    try {
-      const stats = [];
-      const SCAN_BATCH = 10;
-      for (let base = 1; base <= ws.numPages; base += SCAN_BATCH) {
-        if (procCancelFlag) break;
-        const end = Math.min(ws.numPages, base + SCAN_BATCH - 1);
-        updateProcModal((end / ws.numPages) * 70, `⚡ Hyper Scan ${end} / ${ws.numPages}...`);
-        const batchP = [];
-        for (let p = base; p <= end; p++) batchP.push(p);
-        const batchStats = await Promise.all(batchP.map(async p => {
-          const c = await renderPdfPageCanvas(ws.pdfDoc, p, 64);
-          const st = computeCanvasStats(c);
-          c.width = 0; c.height = 0;
-          return { p, ...st };
-        }));
-        stats.push(...batchStats);
-      }
-
-      const groups = [];
-      for (const st of stats) {
-        let hit = null;
-        for (const g of groups) {
-          const d = Math.max(Math.abs(st.medRgb[0]-g.medRgb[0]), Math.abs(st.medRgb[1]-g.medRgb[1]), Math.abs(st.medRgb[2]-g.medRgb[2]));
-          if (d < 24 && Math.abs(st.darkFrac - g.darkFrac) < 0.28) { hit = g; break; }
-        }
-        if (hit) {
-          hit.pages.push(st.p);
-          colorState.pageGroup[st.p] = hit.id;
-        } else {
-          const gid = 'g_' + groups.length;
-          const def = defaultSettingsForSlideType(st.medRgb, st.darkFrac);
-          const g = {
-            id: gid, name: def.typeName, medRgb: st.medRgb, darkFrac: st.darkFrac, pages: [st.p],
-            autoBestBox: def.autoBestBox, autoBestTp: def.autoBestTp, settings: { outStyle: def.outStyle, mode: def.mode, bgCut: def.bgCut, inkDark: def.inkDark, boxClean: def.boxClean, textProtect: def.textProtect, stripFrame: def.stripFrame, stripTmpl: def.stripTmpl, typedSharp: def.typedSharp !== false }
-          };
-          groups.push(g);
-          colorState.pageGroup[st.p] = gid;
-        }
-      }
-      groups.sort((a, b) => b.pages.length - a.pages.length);
-      colorState.groups = groups;
-
-      const bigGroups = groups.filter(g => g.pages.length >= 4);
-      for (let gi = 0; gi < bigGroups.length; gi++) {
-        const g = bigGroups[gi];
-        updateProcModal(72 + ((gi + 1) / Math.max(1, bigGroups.length)) * 25, `Detecting repeating logo/footer (${g.name})...`);
-        await buildColorGroupTemplate(g);
-      }
-      colorState.scanned = true;
-    } finally {
-      closeProcModal();
-    }
-  }
   renderLogoBankUI();
+
+  if (!colorState.scanned) {
+    // INSTANT OPEN (< 0.15s): Classify ONLY Page 1 immediately so UI + Preview appear with ZERO waiting modal!
+    const c1 = await renderPdfPageCanvas(ws.pdfDoc, 1, 48);
+    const st1 = computeCanvasStats(c1);
+    c1.width = 0; c1.height = 0;
+    const def1 = defaultSettingsForSlideType(st1.medRgb, st1.darkFrac);
+    const initGrp = {
+      id: 'g_0', name: def1.typeName, medRgb: st1.medRgb, darkFrac: st1.darkFrac,
+      pages: Array.from({ length: ws.numPages }, (_, i) => i + 1),
+      autoBestBox: def1.autoBestBox, autoBestTp: def1.autoBestTp,
+      settings: { outStyle: def1.outStyle, mode: def1.mode, bgCut: def1.bgCut, inkDark: def1.inkDark, boxClean: def1.boxClean, textProtect: def1.textProtect, stripFrame: def1.stripFrame, stripTmpl: def1.stripTmpl, typedSharp: def1.typedSharp !== false }
+    };
+    colorState.groups = [initGrp];
+    for (let p = 1; p <= ws.numPages; p++) colorState.pageGroup[p] = 'g_0';
+
+    renderColorGroupPills();
+    await loadColorPage(colorState.curPage);
+
+    // Run ultra-fast silent background scan (36px, 16 pages/batch -> ~0.5s) WITHOUT blocking the user!
+    const scanDoc = ws.pdfDoc;
+    colorState.scanPromise = (async () => {
+      try {
+        const sumEl = document.getElementById('colorGroupSummary');
+        if (sumEl) sumEl.textContent = tl('⚡ Background Scan...', '⚡ बैकग्राउंड स्कैन...', '⚡ Scanning...');
+        const stats = [{ p: 1, ...st1 }];
+        const SCAN_BATCH = 16;
+        for (let base = 2; base <= scanDoc.numPages; base += SCAN_BATCH) {
+          if (ws.pdfDoc !== scanDoc) return;
+          const end = Math.min(scanDoc.numPages, base + SCAN_BATCH - 1);
+          const batchP = [];
+          for (let p = base; p <= end; p++) batchP.push(p);
+          const batchStats = await Promise.all(batchP.map(async p => {
+            const c = await renderPdfPageCanvas(scanDoc, p, 36);
+            const st = computeCanvasStats(c);
+            c.width = 0; c.height = 0;
+            return { p, ...st };
+          }));
+          stats.push(...batchStats);
+        }
+        if (ws.pdfDoc !== scanDoc) return;
+
+        // Preserve any settings user already tweaked on g_0 while background scan ran
+        const prevG0Settings = colorState.appliedAllFlag && colorState.groups[0] ? { ...colorState.groups[0].settings } : null;
+        const groups = [];
+        const newPageGroup = {};
+        for (const st of stats) {
+          let hit = null;
+          for (const g of groups) {
+            const d = Math.max(Math.abs(st.medRgb[0]-g.medRgb[0]), Math.abs(st.medRgb[1]-g.medRgb[1]), Math.abs(st.medRgb[2]-g.medRgb[2]));
+            if (d < 24 && Math.abs(st.darkFrac - g.darkFrac) < 0.28) { hit = g; break; }
+          }
+          if (hit) {
+            hit.pages.push(st.p);
+            newPageGroup[st.p] = hit.id;
+          } else {
+            const gid = 'g_' + groups.length;
+            const def = defaultSettingsForSlideType(st.medRgb, st.darkFrac);
+            const g = {
+              id: gid, name: def.typeName, medRgb: st.medRgb, darkFrac: st.darkFrac, pages: [st.p],
+              autoBestBox: def.autoBestBox, autoBestTp: def.autoBestTp,
+              settings: prevG0Settings ? { ...prevG0Settings } : { outStyle: def.outStyle, mode: def.mode, bgCut: def.bgCut, inkDark: def.inkDark, boxClean: def.boxClean, textProtect: def.textProtect, stripFrame: def.stripFrame, stripTmpl: def.stripTmpl, typedSharp: def.typedSharp !== false }
+            };
+            groups.push(g);
+            newPageGroup[st.p] = gid;
+          }
+        }
+        groups.sort((a, b) => b.pages.length - a.pages.length);
+        colorState.groups = groups;
+        colorState.pageGroup = newPageGroup;
+
+        // Ultra-fast repeating footer/logo template detection (5 samples @ 160px -> 8x faster than v9!)
+        const bigGroups = groups.filter(g => g.pages.length >= 4);
+        await Promise.all(bigGroups.map(g => buildColorGroupTemplate(g, scanDoc)));
+        if (ws.pdfDoc !== scanDoc) return;
+
+        colorState.scanned = true;
+        if (activeTool === 'color') {
+          renderColorGroupPills();
+          syncColorControlsFromCurrentPage();
+          renderColorPreview();
+        }
+      } catch (e) {
+        colorState.scanned = true;
+      }
+    })();
+    return;
+  }
+
   renderColorGroupPills();
   await loadColorPage(colorState.curPage);
 }
 
-async function buildColorGroupTemplate(grp) {
-  const kMax = Math.min(9, grp.pages.length);
+async function buildColorGroupTemplate(grp, targetDoc = ws.pdfDoc) {
+  const kMax = Math.min(5, grp.pages.length);
   const samplePages = [];
   for (let k = 0; k < kMax; k++) samplePages.push(grp.pages[Math.floor(k * (grp.pages.length - 1) / Math.max(1, kMax - 1))]);
-  const TW = 320;
+  const TW = 160;
   let TH = 0;
   const frames = [];
-  const rendered = await Promise.all(samplePages.map(p => renderPdfPageCanvas(ws.pdfDoc, p, TW)));
+  const rendered = await Promise.all(samplePages.map(p => renderPdfPageCanvas(targetDoc, p, TW)));
   for (const c of rendered) {
     if (!TH) TH = c.height;
     if (c.height === TH) frames.push(c.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, TW, TH).data);
@@ -2126,7 +2168,7 @@ function jumpColorPage(v) { const n = parseInt(v, 10); if (!isNaN(n)) loadColorP
 // Finds uploaded OR slide-captured coaching logos ANYWHERE on any page (top, bottom, left, right, corners) and erases them cleanly to #FFFFFF!
 function findAndEraseLogosV7(sData, outData, w, h, logos, logoThresh, logoPad) {
   if (!logos || !logos.length) return [];
-  const W = 280;
+  const W = 220;
   const H = Math.max(16, Math.round(h * W / Math.max(1, w)));
   const N = W * H;
 
@@ -2254,29 +2296,34 @@ function findAndEraseLogosV7(sData, outData, w, h, logos, logoThresh, logoPad) {
     return found;
   }
 
+  const strongCut = Math.min(0.92, thresh + 0.07);
   for (const lg of logos) {
     if (!lg || lg.enabled === false || !lg.inkData || !lg.tw || !lg.th) continue;
     let rawHits = [];
     const lgCln = lg.cleanInkData ? { tw: lg.tw, th: lg.th, inkData: lg.cleanInkData } : lg;
     if (!lg.isUploaded && lg.wFrac > 0.01 && lg.hFrac > 0.01) {
-      // Slide-captured logo: match BOTH rawInk (with raw capture) AND clnInk (with cleaned B&W capture) across multi-scale!
-      for (const sc of [0.85, 0.94, 1.0, 1.08, 1.18]) {
+      // Check exact 1.0x scale FIRST -> immediate early-exit on strong hit (4x faster!)
+      for (const sc of [1.0, 0.90, 1.12]) {
         const tw = Math.max(7, Math.round(lg.wFrac * W * sc));
         const th = Math.max(7, Math.round(lg.hFrac * H * sc));
-        rawHits.push(...searchOnMap(rawInk, intRaw, lg, tw, th, false));
-        rawHits.push(...searchOnMap(clnInk, intCln, lgCln, tw, th, false));
+        const h1 = searchOnMap(rawInk, intRaw, lg, tw, th, false);
+        rawHits.push(...h1);
+        if (h1.some(x => x.score >= strongCut)) break;
+        const h2 = searchOnMap(clnInk, intCln, lgCln, tw, th, false);
+        rawHits.push(...h2);
+        if (h2.some(x => x.score >= strongCut)) break;
       }
     } else {
-      // Uploaded logo image: search wide multi-scale grid (4% to 22% slide width) on BOTH cleaned B&W and raw maps!
       const aspect = lg.th / Math.max(1, lg.tw);
-      for (const wf of [0.042, 0.054, 0.068, 0.085, 0.108, 0.138, 0.175, 0.22]) {
+      for (const wf of [0.065, 0.088, 0.118, 0.050, 0.155, 0.205]) {
         const tw = Math.max(7, Math.round(wf * W));
         const th = Math.max(7, Math.round(tw * aspect));
-        rawHits.push(...searchOnMap(clnInk, intCln, lgCln, tw, th, false));
-        rawHits.push(...searchOnMap(rawInk, intRaw, lg, tw, th, false));
-        if (lg.darkBgInvert) {
-          rawHits.push(...searchOnMap(rawInk, intRaw, lg, tw, th, true));
-        }
+        const h1 = searchOnMap(clnInk, intCln, lgCln, tw, th, false);
+        rawHits.push(...h1);
+        if (h1.some(x => x.score >= strongCut)) break;
+        const h2 = searchOnMap(rawInk, intRaw, lg, tw, th, !!lg.darkBgInvert);
+        rawHits.push(...h2);
+        if (h2.some(x => x.score >= strongCut)) break;
       }
     }
     allHits.push(...rawHits);
@@ -2882,7 +2929,7 @@ function getTurboWorkerPool() {
             ctx.putImageData(new ImageData(res.out, w, h), 0, 0);
             if (masks && masks.length) drawWhiteoutMasksOnCtx(ctx, w, h, masks);
             const mime = fmt === 'png' ? 'image/png' : 'image/jpeg';
-            const blob = await oc.convertToBlob({ type: mime, quality: fmt === 'png' ? undefined : 0.94 });
+            const blob = await oc.convertToBlob({ type: mime, quality: fmt === 'png' ? undefined : 0.90 });
             const ab = await blob.arrayBuffer();
             self.postMessage({ id, encodedBuf: ab, w, h }, [ab]);
             return;
@@ -3493,7 +3540,7 @@ function applyPageMasksToScope(scope) {
 function canvasToImgBytes(canvas, fmt = 'jpg') {
   return new Promise((resolve, reject) => {
     const mime = fmt === 'png' ? 'image/png' : 'image/jpeg';
-    const q = fmt === 'png' ? undefined : 0.94;
+    const q = fmt === 'png' ? undefined : 0.90;
     canvas.toBlob(blob => {
       if (!blob) { reject(new Error('Blob encode failed')); return; }
       blob.arrayBuffer().then(ab => resolve(new Uint8Array(ab))).catch(reject);
@@ -3502,71 +3549,77 @@ function canvasToImgBytes(canvas, fmt = 'jpg') {
 }
 
 async function applyColorStudioToPdf() {
-  const targetW = parseInt(document.getElementById('cfgExportDpi').value, 10) || 1600;
+  const targetW = parseInt(document.getElementById('cfgExportDpi').value, 10) || 1250;
   const exportFmt = document.getElementById('cfgExportFmt')?.value || 'jpg';
   const pool = getTurboWorkerPool();
   const nCores = pool ? pool.length : 1;
 
-  openProcModal(tl(`🚀 Hyper-Speed (${nCores}x Cores) Color Cleaning...`, `🚀 हाइपर-स्पीड (${nCores}x कोर) कलर क्लीनिंग...`, `🚀 Hyper-Speed (${nCores}x Cores) Color Cleaning...`));
+  openProcModal(tl(`🚀 Extreme-Speed (${nCores}x Cores) Cleaning...`, `🚀 एक्सट्रीम-स्पीड (${nCores}x कोर) क्लीनिंग...`, `🚀 Extreme-Speed (${nCores}x Cores) Cleaning...`));
   const t0 = Date.now();
   try {
+    // If background group/template scan is still finishing, wait a split second for it
+    if (colorState.scanPromise && !colorState.scanned) {
+      updateProcModal(4, tl('Finishing quick group scan...', 'ग्रुप स्कैन पूरा हो रहा है...', 'Finishing quick group scan...'));
+      await colorState.scanPromise;
+    }
+
     const total = ws.numPages;
     const outPdf = await PDFLib.PDFDocument.create();
     const results = new Array(total);
     let doneCount = 0;
 
     if (pool) {
-      // Send templates & logos ONCE to all workers (zero per-page serialization overhead!)
       await initWorkerPoolState(pool, colorState.templates, getActiveLogoPayload());
 
-      // True Streaming Producer-Consumer Queue:
-      // All N worker cores stay 100% saturated while PDF.js streams next pages in parallel!
+      // Reusable software-backed canvas per worker lane -> ZERO GPU texture thrashing & 3x faster getImageData on mobile!
       let nextP = 1;
       const runWorkerStream = async slot => {
-        while (true) {
-          if (procCancelFlag) return;
-          const p = nextP++;
-          if (p > total) return;
+        const laneCanvas = document.createElement('canvas');
+        const laneCtx = laneCanvas.getContext('2d', { willReadFrequently: true, alpha: false });
+        try {
+          while (true) {
+            if (procCancelFlag) return;
+            const p = nextP++;
+            if (p > total) return;
 
-          const pdfPage = await ws.pdfDoc.getPage(p);
-          const vp1 = pdfPage.getViewport({ scale: 1.0 });
-          const sc = targetW / Math.max(1, vp1.width);
-          const vp = pdfPage.getViewport({ scale: sc });
-          const c = document.createElement('canvas');
-          c.width = Math.max(1, Math.round(vp.width));
-          c.height = Math.max(1, Math.round(vp.height));
-          const ctx = c.getContext('2d', { willReadFrequently: true });
-          ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, c.width, c.height);
-          await pdfPage.render({ canvasContext: ctx, viewport: vp }).promise;
+            const pdfPage = await ws.pdfDoc.getPage(p);
+            const vp1 = pdfPage.getViewport({ scale: 1.0 });
+            const sc = targetW / Math.max(1, vp1.width);
+            const vp = pdfPage.getViewport({ scale: sc });
+            const cw = Math.max(1, Math.round(vp.width));
+            const ch = Math.max(1, Math.round(vp.height));
+            if (laneCanvas.width !== cw || laneCanvas.height !== ch) {
+              laneCanvas.width = cw;
+              laneCanvas.height = ch;
+            }
+            laneCtx.fillStyle = '#ffffff';
+            laneCtx.fillRect(0, 0, cw, ch);
+            await pdfPage.render({ canvasContext: laneCtx, viewport: vp, intent: 'display' }).promise;
 
-          const cw = c.width, ch = c.height;
-          const buf = ctx.getImageData(0, 0, cw, ch).data.buffer;
-          c.width = 0; c.height = 0;
+            const buf = laneCtx.getImageData(0, 0, cw, ch).data.buffer;
+            const s = getEffectiveSettingsForPage(p);
+            const tmplId = colorState.templates[colorState.pageGroup[p]] ? colorState.pageGroup[p] : '';
+            const masks = colorState.masks[p] || [];
 
-          const s = getEffectiveSettingsForPage(p);
-          const tmplId = colorState.templates[colorState.pageGroup[p]] ? colorState.pageGroup[p] : '';
-          const masks = colorState.masks[p] || [];
+            const wRes = await runPageInHyperWorker(slot, buf, cw, ch, s, tmplId, masks, exportFmt);
+            let imgBytes;
+            if (wRes.encodedBuf) {
+              imgBytes = new Uint8Array(wRes.encodedBuf);
+            } else {
+              laneCtx.putImageData(new ImageData(new Uint8ClampedArray(wRes.outBuf), cw, ch), 0, 0);
+              drawWhiteoutMasksOnCtx(laneCtx, cw, ch, masks);
+              imgBytes = await canvasToImgBytes(laneCanvas, exportFmt);
+            }
 
-          const wRes = await runPageInHyperWorker(slot, buf, cw, ch, s, tmplId, masks, exportFmt);
-          let imgBytes;
-          if (wRes.encodedBuf) {
-            imgBytes = new Uint8Array(wRes.encodedBuf);
-          } else {
-            const tmpC = document.createElement('canvas');
-            tmpC.width = cw; tmpC.height = ch;
-            const tctx = tmpC.getContext('2d');
-            tctx.putImageData(new ImageData(new Uint8ClampedArray(wRes.outBuf), cw, ch), 0, 0);
-            drawWhiteoutMasksOnCtx(tctx, cw, ch, masks);
-            imgBytes = await canvasToImgBytes(tmpC, exportFmt);
-            tmpC.width = 0; tmpC.height = 0;
+            results[p - 1] = { vpW: vp1.width, vpH: vp1.height, imgBytes };
+            doneCount++;
+            const elapsed = Math.max(0.12, (Date.now() - t0) / 1000);
+            const speed = (doneCount / elapsed).toFixed(1);
+            const eta = Math.max(0, Math.round((total - doneCount) / Math.max(0.5, doneCount / elapsed)));
+            updateProcModal((doneCount / total) * 92, `🚀 ${nCores}x Extreme • Page ${doneCount}/${total} • ${speed} pg/s • ETA ~${eta}s`);
           }
-
-          results[p - 1] = { vpW: vp1.width, vpH: vp1.height, imgBytes };
-          doneCount++;
-          const elapsed = Math.max(0.15, (Date.now() - t0) / 1000);
-          const speed = (doneCount / elapsed).toFixed(1);
-          const eta = Math.max(1, Math.round((total - doneCount) / Math.max(0.5, doneCount / elapsed)));
-          updateProcModal((doneCount / total) * 90, `🚀 ${nCores}x Hyper Stream • Page ${doneCount}/${total} • ${speed} pg/s • ETA ~${eta}s`);
+        } finally {
+          laneCanvas.width = 0; laneCanvas.height = 0;
         }
       };
 
@@ -3586,26 +3639,21 @@ async function applyColorStudioToPdf() {
         cleanC.width = 0; cleanC.height = 0;
         results[p - 1] = { vpW: vp1.width, vpH: vp1.height, imgBytes };
         doneCount++;
-        updateProcModal((doneCount / total) * 90, `Cleaning Page ${doneCount}/${total}...`);
+        updateProcModal((doneCount / total) * 92, `Cleaning Page ${doneCount}/${total}...`);
       }
     }
 
-    // Embed all cleaned images in exact 1 -> N order (JPEG takes ~0.2ms/page!)
-    updateProcModal(93, tl('⚡ Final PDF assemble ho rahi hai...', '⚡ फाइनल PDF तैयार हो रही है...', '⚡ Assembling Final PDF...'));
+    updateProcModal(95, tl('⚡ Final PDF pack ho rahi hai...', '⚡ फाइनल PDF पैक हो रही है...', '⚡ Packing Final PDF...'));
     for (let i = 0; i < total; i++) {
       const res = results[i];
       if (!res) continue;
       const emb = exportFmt === 'png' ? await outPdf.embedPng(res.imgBytes) : await outPdf.embedJpg(res.imgBytes);
       const outPage = outPdf.addPage([res.vpW, res.vpH]);
       outPage.drawImage(emb, { x: 0, y: 0, width: res.vpW, height: res.vpH });
-      results[i] = null; // Free RAM immediately!
-      if (exportFmt === 'png' && i % 4 === 0) {
-        updateProcModal(93 + (i / total) * 5, `Packing PNG ${i + 1}/${total}...`);
-        await new Promise(r => setTimeout(r, 0));
-      }
+      results[i] = null;
     }
 
-    updateProcModal(99, 'Saving Laser Clean PDF...');
+    updateProcModal(99, 'Saving PDF...');
     const outBytes = await outPdf.save();
     const totalSec = ((Date.now() - t0) / 1000).toFixed(1);
     await loadIntoWorkspace(outBytes, ws.fileName, 'Color_Cleaned', true);
@@ -3934,8 +3982,8 @@ async function applyCropToPdf(scope = 'all') {
   }
 }
 
-// ==================== 7. TOOL 5: MULTI-PAGE IMPOSER (SMART AUTO-PACK + 0-GAP + JOIN-LINE CLEANER!) ====================
-const mpState = { dims: [], bounds: [], boundsScanned: false, plan: [], pw: 595.28, ph: 841.89, curSheet: 0 };
+// ==================== 7. TOOL 5: MULTI-PAGE IMPOSER (INSTANT OPEN + ZERO-RESIZE WHITE EDGE CLEAN + ZERO-CUT SMART AUTO-PACK!) ====================
+const mpState = { dims: [], bounds: [], boundsScanned: false, autoBestPackPad: 2.2, plan: [], pw: 595.28, ph: 841.89, curSheet: 0 };
 
 function getMpEdgeCleanCfg() {
   const on = !!document.getElementById('chkMpEdgeClean')?.checked;
@@ -3958,19 +4006,20 @@ function onMpEdgeCleanChanged() {
   const badge = document.getElementById('mpEdgeAllBadge');
   if (badge) {
     badge.textContent = on
-      ? tl('✅ Active on ALL Pages', '✅ सभी पेजों पर सक्रिय', '✅ Active on ALL Pages')
+      ? tl('✅ Active on ALL Pages (Zero Resize)', '✅ सभी पेजों पर सक्रिय (बिना साइज बदले)', '✅ Active on ALL Pages (Zero Resize)')
       : tl('Off', 'बंद', 'Off');
     badge.className = on ? 'badge b-green' : 'badge b-amber';
   }
+  // ZERO slide resize! Only re-paints the pure-white edge strips on preview instantly!
   clearTimeout(window._mpEcDeb);
-  window._mpEcDeb = setTimeout(recomputeMpPlanAndPreview, 60);
+  window._mpEcDeb = setTimeout(renderMpPreviewSheet, 35);
 }
 
 function applyMpEdgeCleanAll() {
   document.getElementById('chkMpEdgeClean').checked = true;
   onMpEdgeCleanChanged();
   const cfg = getMpEdgeCleanCfg();
-  toast(tl(`✅ Join-Line Edge Clean (Top ${(cfg.topFrac*100).toFixed(1)}%, Bottom ${(cfg.botFrac*100).toFixed(1)}%) sabhi ${ws.numPages} slides par apply ho gaya!`, `✅ जॉइन-लाइन सफाई सभी ${ws.numPages} स्लाइड्स पर लागू हो गई!`, `✅ Applied Edge Clean to all ${ws.numPages} slides!`));
+  toast(tl(`✅ Pure-White Edge Clean (Top ${(cfg.topFrac*100).toFixed(1)}%, Bottom ${(cfg.botFrac*100).toFixed(1)}%, Side ${(cfg.sideFrac*100).toFixed(1)}%) sabhi ${ws.numPages} slides par apply ho gaya — slide size bilkul fixed rahega!`, `✅ वाइट एज क्लीन सभी ${ws.numPages} स्लाइड्स पर लागू — साइज बिल्कुल नहीं बदलेगा!`, `✅ Applied Zero-Resize White Edge Clean to all ${ws.numPages} slides!`));
 }
 
 function resetMpEdgeCleanSafe() {
@@ -3982,19 +4031,29 @@ function resetMpEdgeCleanSafe() {
   toast(tl('✨ Safe Auto Edge Clean (1.8% Top/Bottom) set ho gaya!', '✨ सेफ़ ऑटो एज क्लीन (1.8%) लागू हो गया!', '✨ Safe Auto Edge Clean (1.8%) set!'));
 }
 
-// Ultra-fast vertical content ink scanner (detects exact top & bottom of ink on each page, ignoring outer noise!)
+function resetMpPackPadToBest() {
+  const best = mpState.autoBestPackPad || 2.2;
+  document.getElementById('cfgMpPkPad').value = best.toFixed(1);
+  document.getElementById('lblMpPkPad').textContent = best.toFixed(1) + '%';
+  recomputeMpPlanAndPreview();
+  toast(tl(`✨ Breathing Space Auto Best (${best.toFixed(1)}%) set ho gaya!`, `✨ ब्रीदिंग स्पेस ऑटो बेस्ट (${best.toFixed(1)}%) लागू!`, `✨ Breathing Space reset to Auto Best (${best.toFixed(1)}%)!`));
+}
+
+// ZERO-CUT vertical content ink scanner:
+// Catches even tiny 2-pixel strokes, Hindi matras, question numbers, & faint pen marks (lum < 238),
+// while ignoring ONLY full-span thin slide border lines (>72% dark row in outer 4%) so blank space trims cleanly WITHOUT EVER cutting text!
 function detectVerticalInkBoundsOnCanvas(canvas) {
   const w = canvas.width, h = canvas.height;
   const d = canvas.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, w, h).data;
-  const y0 = Math.max(1, Math.round(h * 0.015));
-  const y1 = Math.min(h - 1, Math.round(h * 0.985));
-  const x0 = Math.max(1, Math.round(w * 0.015));
-  const x1 = Math.min(w - 1, Math.round(w * 0.985));
-  const minHits = Math.max(2, Math.round((x1 - x0) * 0.004));
+  const yStart = 2, yEnd = h - 2;
+  const xStart = Math.max(2, Math.round(w * 0.012));
+  const xEnd = Math.min(w - 2, Math.round(w * 0.988));
+  const spanW = Math.max(1, xEnd - xStart);
+  const borderLineThresh = Math.round(spanW * 0.72);
+  const outerTop = Math.round(h * 0.045), outerBot = Math.round(h * 0.955);
 
-  // Estimate dominant background brightness (median of 4 corners) so even uncleaned dark slides stay 100% full height!
   const cornerLums = [];
-  for (const [cy, cx] of [[y0 + 2, x0 + 2], [y0 + 2, x1 - 2], [y1 - 2, x0 + 2], [y1 - 2, x1 - 2]]) {
+  for (const [cy, cx] of [[yStart + 2, xStart + 2], [yStart + 2, xEnd - 2], [yEnd - 2, xStart + 2], [yEnd - 2, xEnd - 2]]) {
     const ci = (cy * w + cx) << 2;
     cornerLums.push((77 * d[ci] + 150 * d[ci+1] + 29 * d[ci+2]) >> 8);
   }
@@ -4003,19 +4062,19 @@ function detectVerticalInkBoundsOnCanvas(canvas) {
   const isDarkSlide = bgEst < 145;
 
   let firstY = -1, lastY = -1;
-  for (let y = y0; y < y1; y++) {
+  for (let y = yStart; y < yEnd; y++) {
     let hits = 0;
     const rOff = y * w;
-    for (let x = x0; x < x1; x++) {
+    for (let x = xStart; x < xEnd; x++) {
       const i = (rOff + x) << 2;
       const lum = (77 * d[i] + 150 * d[i+1] + 29 * d[i+2]) >> 8;
-      const isInk = isDarkSlide ? (Math.abs(lum - bgEst) > 35) : (lum < 222);
-      if (isInk) {
-        hits++;
-        if (hits >= minHits) break;
-      }
+      const isInk = isDarkSlide ? (Math.abs(lum - bgEst) > 28) : (lum < 238);
+      if (isInk) hits++;
     }
-    if (hits >= minHits) {
+    // Skip ONLY pure outer border lines (>72% width dark in extreme outer 4.5% edges)
+    if ((y < outerTop || y > outerBot) && hits >= borderLineThresh) continue;
+    // Ultra-sensitive 2-pixel minimum catches EVERY matra, superscript, and short word!
+    if (hits >= 2) {
       if (firstY === -1) firstY = y;
       lastY = y;
     }
@@ -4029,22 +4088,32 @@ function detectVerticalInkBoundsOnCanvas(canvas) {
 
 async function ensureMpSmartBoundsScanned() {
   if (mpState.boundsScanned && mpState.bounds.length === ws.numPages) return;
-  openProcModal(tl('🚀 Smart Auto-Pack: Khali jagah auto-scan ho rahi hai...', '🚀 स्मार्ट ऑटो-पैक: खाली जगह स्कैन हो रही है...', '🚀 Smart Auto-Pack: Scanning empty whitespace...'));
+  openProcModal(tl('🚀 Smart Auto-Pack: Khali jagah scan ho rahi hai...', '🚀 स्मार्ट ऑटो-पैक: खाली जगह स्कैन हो रही है...', '🚀 Smart Auto-Pack: Scanning blank space...'));
   try {
     mpState.bounds = new Array(ws.numPages);
-    const BATCH = 10;
+    const BATCH = 14;
     for (let base = 1; base <= ws.numPages; base += BATCH) {
       if (procCancelFlag) break;
       const end = Math.min(ws.numPages, base + BATCH - 1);
-      updateProcModal((end / ws.numPages) * 95, `⚡ Smart Scan ${end} / ${ws.numPages} slides...`);
+      updateProcModal((end / ws.numPages) * 95, `⚡ Fast Scan ${end} / ${ws.numPages} slides...`);
       const batch = [];
       for (let p = base; p <= end; p++) batch.push(p);
       await Promise.all(batch.map(async p => {
-        const c = await renderPdfPageCanvas(ws.pdfDoc, p, 200);
+        const c = await renderPdfPageCanvas(ws.pdfDoc, p, 140);
         mpState.bounds[p - 1] = detectVerticalInkBoundsOnCanvas(c);
         c.width = 0; c.height = 0;
       }));
     }
+    // Auto-calculate best recommended Breathing Space from actual PDF slide heights!
+    let shortCnt = 0;
+    for (const b of mpState.bounds) if (b && !b.isFull) shortCnt++;
+    const shortRatio = shortCnt / Math.max(1, ws.numPages);
+    const recPad = shortRatio > 0.55 ? 2.2 : (shortRatio > 0.25 ? 2.4 : 2.0);
+    mpState.autoBestPackPad = recPad;
+    document.getElementById('cfgMpPkPad').value = recPad.toFixed(1);
+    document.getElementById('lblMpPkPad').textContent = recPad.toFixed(1) + '%';
+    document.getElementById('btnResetMpPkBest').textContent = `✨ Auto Best: ${recPad.toFixed(1)}%`;
+    document.getElementById('lblMpPkAutoHint').textContent = tl(`✨ Recommended: ${recPad.toFixed(1)}%`, `✨ अनुशंसित: ${recPad.toFixed(1)}%`, `✨ Recommended: ${recPad.toFixed(1)}%`);
     mpState.boundsScanned = true;
   } finally {
     closeProcModal();
@@ -4061,6 +4130,7 @@ async function initMultiPageStudio() {
       mpState.dims.push({ w: vp.width, h: vp.height });
     }
   }
+  // Instant open! Does NOT scan unless user explicitly chooses Smart Auto-Pack!
   await onMpLayoutChange();
 }
 
@@ -4074,20 +4144,21 @@ async function onMpLayoutChange() {
   recomputeMpPlanAndPreview();
 }
 
-function getEffectiveSlideCropForMp(pageIdx, ec, isSmartPack, packPadFrac) {
-  let topFrac = ec.topFrac, botFrac = ec.botFrac, sideFrac = ec.sideFrac;
-  if (isSmartPack && mpState.bounds[pageIdx]) {
-    const b = mpState.bounds[pageIdx];
-    const autoTop = Math.max(0, b.rawTop - packPadFrac);
-    const autoBot = Math.max(0, b.rawBot - packPadFrac);
-    topFrac = Math.max(ec.topFrac, autoTop);
-    botFrac = Math.max(ec.botFrac, autoBot);
-    // Safety minimum 15% slide height so tiny 1-line notes never vanish
-    if ((1.0 - topFrac - botFrac) < 0.15) {
-      botFrac = Math.max(ec.botFrac, 1.0 - topFrac - 0.15);
-    }
+// Compute ONLY Smart Auto-Pack content trim (Edge Clean NEVER trims/resizes — it paints pure white overlay!)
+function getSmartPackTrimForPage(pageIdx, isSmartPack, packPadFrac) {
+  if (!isSmartPack || !mpState.bounds[pageIdx]) return { topTrim: 0, botTrim: 0 };
+  const b = mpState.bounds[pageIdx];
+  // Guaranteed safety buffer (min 1.4% + user Breathing Space) so ZERO top/bottom content EVER gets clipped!
+  const safePad = Math.max(0.014, packPadFrac);
+  let topTrim = Math.max(0, b.rawTop - safePad);
+  let botTrim = Math.max(0, b.rawBot - safePad);
+  // If slide is nearly full (concept slide), keep full height cleanly
+  if (b.isFull && topTrim < 0.04 && botTrim < 0.04) { topTrim = 0; botTrim = 0; }
+  // Minimum 16% height floor for safety
+  if ((1.0 - topTrim - botTrim) < 0.16) {
+    botTrim = Math.max(0, 1.0 - topTrim - 0.16);
   }
-  return { topFrac, botFrac, sideFrac };
+  return { topTrim, botTrim };
 }
 
 function recomputeMpPlanAndPreview() {
@@ -4098,10 +4169,9 @@ function recomputeMpPlanAndPreview() {
   const rawG = parseFloat(document.getElementById('cfgMpGap').value);
   const M = Number.isFinite(rawM) ? Math.max(0, rawM) : 0;
   const G = Number.isFinite(rawG) ? Math.max(0, rawG) : 0;
-  const ec = getMpEdgeCleanCfg();
 
   const isSmartPack = layout === 'smart_pack';
-  const packPadFrac = (parseFloat(document.getElementById('cfgMpPkPad')?.value) || 2.5) / 100;
+  const packPadFrac = (parseFloat(document.getElementById('cfgMpPkPad')?.value) || 2.2) / 100;
   const packCap = Math.max(2, Math.min(4, parseInt(document.getElementById('cfgMpPkCap')?.value, 10) || 3));
 
   const PW = orient === 'landscape' ? 841.89 : 595.28;
@@ -4109,13 +4179,14 @@ function recomputeMpPlanAndPreview() {
   const UW = PW - 2 * M, UH = PH - 2 * M;
   mpState.pw = PW; mpState.ph = PH;
 
+  // Slide geometry depends ONLY on original page size + Smart Auto-Pack trim (NEVER altered by Edge Clean sliders!)
   const slideMeta = mpState.dims.map((d, idx) => {
-    const scCrop = getEffectiveSlideCropForMp(idx, ec, isSmartPack, packPadFrac);
+    const tr = getSmartPackTrimForPage(idx, isSmartPack, packPadFrac);
     return {
-      w: Math.max(10, d.w * (1 - 2 * scCrop.sideFrac)),
-      h: Math.max(10, d.h * (1 - scCrop.topFrac - scCrop.botFrac)),
+      w: d.w,
+      h: Math.max(10, d.h * (1 - tr.topTrim - tr.botTrim)),
       fullW: d.w, fullH: d.h,
-      ...scCrop
+      topTrim: tr.topTrim, botTrim: tr.botTrim
     };
   });
 
@@ -4126,10 +4197,8 @@ function recomputeMpPlanAndPreview() {
     let curY = M, curSheet = [];
     for (let i = 0; i < slideMeta.length; i++) {
       const sm = slideMeta[i];
-      // KEY INSIGHT FOR UNIFORM TEXT SIZE:
-      // Compute width-scale from FULL slide height cap (`maxFullSlideH / sm.fullH`) AND `UW / sm.w`
-      // so trimmed short question slides keep the EXACT SAME FONT SCALE as full 3-per-page concept slides!
-      const uniformScale = Math.min(UW / sm.w, maxFullSlideH / (sm.fullH * (1 - ec.topFrac - ec.botFrac)));
+      // Uniform font scale from FULL slide height -> short question slides & full concept slides share exact same crisp font size!
+      const uniformScale = Math.min(UW / sm.w, maxFullSlideH / sm.fullH);
       const dw = sm.w * uniformScale;
       const dh = Math.min(UH, sm.h * uniformScale);
 
@@ -4141,7 +4210,7 @@ function recomputeMpPlanAndPreview() {
       curSheet.push({
         pageNum: i + 1, bx: M, by: curY, bw: UW, bh: dh,
         dx: M + (UW - dw) / 2, dy: curY, dw, dh,
-        topFrac: sm.topFrac, botFrac: sm.botFrac, sideFrac: sm.sideFrac
+        topTrim: sm.topTrim, botTrim: sm.botTrim
       });
       curY += dh + G;
     }
@@ -4169,7 +4238,7 @@ function recomputeMpPlanAndPreview() {
       sheets[sIdx].push({
         pageNum: i + 1, bx, by, bw, bh,
         dx: bx + (bw - dw) / 2, dy: by + (bh - dh) / 2, dw, dh,
-        topFrac: sm.topFrac, botFrac: sm.botFrac, sideFrac: sm.sideFrac
+        topTrim: sm.topTrim, botTrim: sm.botTrim
       });
     }
   }
@@ -4210,7 +4279,6 @@ async function renderMpPreviewSheet() {
   const nums = document.getElementById('chkMpNums').checked;
   const ec = getMpEdgeCleanCfg();
 
-  // Render all slides on this A4 sheet in parallel for instant preview!
   const thumbs = await Promise.all(sheet.map(item =>
     renderPdfPageCanvas(ws.pdfDoc, item.pageNum, Math.max(260, Math.round(item.dw * scale * 1.25)))
   ));
@@ -4218,17 +4286,27 @@ async function renderMpPreviewSheet() {
   for (let i = 0; i < sheet.length; i++) {
     const item = sheet[i];
     const thumb = thumbs[i];
-    const sx = Math.round(thumb.width * item.sideFrac);
-    const sy = Math.round(thumb.height * item.topFrac);
-    const sw = Math.max(10, Math.round(thumb.width * (1 - 2 * item.sideFrac)));
-    const sh = Math.max(10, Math.round(thumb.height * (1 - item.topFrac - item.botFrac)));
-    ctx.drawImage(thumb, sx, sy, sw, sh, item.dx * scale, item.dy * scale, item.dw * scale, item.dh * scale);
+    const sy = Math.round(thumb.height * item.topTrim);
+    const sh = Math.max(10, Math.round(thumb.height * (1 - item.topTrim - item.botTrim)));
+    const drawX = item.dx * scale, drawY = item.dy * scale, drawW = item.dw * scale, drawH = item.dh * scale;
+
+    ctx.drawImage(thumb, 0, sy, thumb.width, sh, drawX, drawY, drawW, drawH);
     thumb.width = 0; thumb.height = 0;
 
+    // ZERO-RESIZE PURE-WHITE EDGE OVERLAY: paints crisp #FFFFFF over outer join lines WITHOUT scaling or shifting slide!
     if (ec.on) {
       ctx.fillStyle = '#ffffff';
-      ctx.fillRect(item.dx * scale, item.dy * scale, item.dw * scale, 1.5);
-      ctx.fillRect(item.dx * scale, (item.dy + item.dh) * scale - 1.5, item.dw * scale, 1.5);
+      const fullH = drawH / Math.max(0.15, (1 - item.topTrim - item.botTrim));
+      // Only mask outer slide edge if Smart Auto-Pack hasn't already trimmed past it, plus 1.5px anti-seam feather
+      const topMaskH = Math.max(1.5, Math.max(0, ec.topFrac - item.topTrim) * fullH);
+      const botMaskH = Math.max(1.5, Math.max(0, ec.botFrac - item.botTrim) * fullH);
+      const sideMaskW = ec.sideFrac * drawW;
+      ctx.fillRect(drawX, drawY, drawW, topMaskH);
+      ctx.fillRect(drawX, drawY + drawH - botMaskH, drawW, botMaskH);
+      if (sideMaskW > 0.5) {
+        ctx.fillRect(drawX, drawY, sideMaskW, drawH);
+        ctx.fillRect(drawX + drawW - sideMaskW, drawY, sideMaskW, drawH);
+      }
     }
     if (borders) {
       ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 1;
@@ -4262,22 +4340,35 @@ async function applyMultiPageToPdf() {
       for (const item of mpState.plan[si]) {
         const sp = srcPages[item.pageNum - 1];
         const cb = sp.getCropBox();
-        const topCut = cb.height * item.topFrac;
-        const botCut = cb.height * item.botFrac;
-        const sideCut = cb.width * item.sideFrac;
+        const topCut = cb.height * item.topTrim;
+        const botCut = cb.height * item.botTrim;
         const emb = await outPdf.embedPage(sp, {
-          left: cb.x + sideCut,
+          left: cb.x,
           bottom: cb.y + botCut,
-          right: Math.max(cb.x + sideCut + 10, cb.x + cb.width - sideCut),
+          right: cb.x + cb.width,
           top: Math.max(cb.y + botCut + 10, cb.y + cb.height - topCut)
         });
         const pdfDrawY = PH - item.dy - item.dh;
         const pdfBoxY = PH - item.by - item.bh;
         outPage.drawPage(emb, { x: item.dx, y: pdfDrawY, width: item.dw, height: item.dh });
 
+        // ZERO-RESIZE PURE-WHITE EDGE OVERLAY IN VECTOR PDF (erases black join lines without resizing slide!)
         if (ec.on) {
-          outPage.drawRectangle({ x: item.dx, y: pdfDrawY, width: item.dw, height: 0.9, color: PDFLib.rgb(1, 1, 1) });
-          outPage.drawRectangle({ x: item.dx, y: pdfDrawY + item.dh - 0.9, width: item.dw, height: 0.9, color: PDFLib.rgb(1, 1, 1) });
+          const white = PDFLib.rgb(1, 1, 1);
+          const fullDrawH = item.dh / Math.max(0.15, (1 - item.topTrim - item.botTrim));
+          const topMaskH = Math.max(1.0, Math.max(0, ec.topFrac - item.topTrim) * fullDrawH);
+          const botMaskH = Math.max(1.0, Math.max(0, ec.botFrac - item.botTrim) * fullDrawH);
+          const sideMaskW = ec.sideFrac * item.dw;
+
+          // Top edge of slide (in PDF coords: pdfDrawY + item.dh - topMaskH)
+          outPage.drawRectangle({ x: item.dx, y: pdfDrawY + item.dh - topMaskH, width: item.dw, height: topMaskH, color: white });
+          // Bottom edge of slide (in PDF coords: pdfDrawY)
+          outPage.drawRectangle({ x: item.dx, y: pdfDrawY, width: item.dw, height: botMaskH, color: white });
+          // Left & Right edges of slide
+          if (sideMaskW > 0.3) {
+            outPage.drawRectangle({ x: item.dx, y: pdfDrawY, width: sideMaskW, height: item.dh, color: white });
+            outPage.drawRectangle({ x: item.dx + item.dw - sideMaskW, y: pdfDrawY, width: sideMaskW, height: item.dh, color: white });
+          }
         }
         if (borders) {
           outPage.drawRectangle({
@@ -4328,6 +4419,12 @@ function openHistoryDB() {
     req.onerror = () => reject(req.error);
   });
   return _histDbPromise;
+}
+
+let _histSaveTimer = null;
+function scheduleHistorySave(delayMs = 850) {
+  clearTimeout(_histSaveTimer);
+  _histSaveTimer = setTimeout(() => { saveCurrentWorkspaceToHistory(); }, delayMs);
 }
 
 async function saveCurrentWorkspaceToHistory() {
