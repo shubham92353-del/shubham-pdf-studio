@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<!-- Shubham PDF Print Studio Pro v6.0 Dual-Engine + All-Pages Live Preview — 100% Offline 5-in-1 Chained PDF Studio | Owner: Shubham Patel -->
+<!-- Shubham PDF Print Studio Pro v7.0 Auto Logo Remover + Join-Line Cleaner — 100% Offline 5-in-1 Chained PDF Studio | Owner: Shubham Patel -->
 <html lang="hi">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#040814" />
-  <title>🖨️ Shubham PDF Print Studio Pro v6.0</title>
+  <title>🖨️ Shubham PDF Print Studio Pro v7.0</title>
   <link rel="manifest" href="manifest.json" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
@@ -371,6 +371,26 @@
       background: rgba(22, 163, 74, 0.88); color: #fff;
       border-radius: 999px; padding: 2px 8px; font-size: 0.66rem; font-weight: 800;
     }
+    .logo-bank-card {
+      padding: 11px 12px; border-radius: 15px; margin: 9px 0;
+      background: linear-gradient(135deg, rgba(245,158,11,0.12), rgba(56,189,248,0.10));
+      border: 1.5px solid rgba(252,211,77,0.44);
+    }
+    .logo-chips { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0; }
+    .logo-chip {
+      display: inline-flex; align-items: center; gap: 7px; padding: 5px 8px;
+      border-radius: 12px; background: var(--card2); border: 1px solid var(--border);
+      font-size: 0.72rem; font-weight: 800;
+    }
+    .logo-chip img {
+      width: 34px; height: 34px; object-fit: contain; border-radius: 6px;
+      background: #ffffff; border: 1px solid rgba(0,0,0,0.15); padding: 2px;
+    }
+    .edge-clean-box {
+      padding: 11px 12px; border-radius: 15px; margin: 10px 0 12px;
+      background: linear-gradient(135deg, rgba(16,185,129,0.12), rgba(56,189,248,0.10));
+      border: 1.5px solid rgba(134,239,172,0.45);
+    }
   </style>
 </head>
 <body>
@@ -382,7 +402,7 @@
   <div class="brand">
     <div class="brand-ico">🖨️</div>
     <div>
-      <div class="brand-t">Shubham PDF Print Studio v6.0</div>
+      <div class="brand-t">Shubham PDF Print Studio v7.0</div>
       <div class="brand-s" data-i18n="hdr_sub">Genius Offline Engine • Unlimited Size &amp; Pages • Owner: Shubham Patel</div>
     </div>
   </div>
@@ -573,7 +593,7 @@
   <section id="sec-color" class="hidden">
     <div class="card">
       <div class="between" style="margin-bottom:8px;">
-        <h2 style="margin:0;" data-i18n="c_title">3. Genius Color Cleaner &amp; Whiteout Studio v6.0</h2>
+        <h2 style="margin:0;" data-i18n="c_title">3. Genius Color Cleaner &amp; Whiteout Studio v7.0</h2>
         <span id="colorGroupSummary" class="badge b-purple">Scanning Groups...</span>
       </div>
 
@@ -673,12 +693,45 @@
         <label class="chk-row"><input type="checkbox" id="chkShowOrig" onchange="renderColorPreview()" /> <span data-i18n="c_show_orig">👁️ Show Original</span></label>
       </div>
 
+      <!-- AUTO LOGO / IMAGE FINDER & REMOVER BOX (REMOVES GIVEN LOGO WHEREVER IT APPEARS ACROSS ENTIRE PDF!) -->
+      <div class="logo-bank-card">
+        <div class="between" style="margin-bottom:6px;">
+          <strong style="font-size:0.84rem; color:#fde68a;" data-i18n="lg_title">🎯 Auto Logo / Image Remover (Puri PDF Mein Jaha Dikhe Hata De)</strong>
+          <span id="logoMatchStatusBadge" class="badge b-green hidden">0 Matched</span>
+        </div>
+        <p class="muted" style="font-size:0.72rem; margin-bottom:8px;" data-i18n="lg_desc">
+          Coaching logo ki image upload karein ya slide par drag karke capture karein — puri PDF mein chahe upar ho, niche ho, ya kone mein, jaha bhi dikhega apne aap pure white ho jayega!
+        </p>
+        <div class="row" style="gap:6px; margin-bottom:8px;">
+          <button type="button" class="btn btn-sm btn-amber" onclick="document.getElementById('logoImgUpload').click()" data-i18n="lg_up_btn">📤 Upload Logo Image</button>
+          <input type="file" id="logoImgUpload" accept="image/*" multiple class="hidden" />
+          <button type="button" class="btn btn-sm btn-purple" onclick="startLogoBoxCapture()" data-i18n="lg_cap_btn">🎯 Slide Se Logo Box Pakdein</button>
+          <button id="btnClearLogos" type="button" class="btn btn-sm btn-red hidden" onclick="clearAllLogoTemplates()" data-i18n="lg_clr_btn">🗑️ Clear Logos</button>
+        </div>
+        <div id="logoBankList" class="logo-chips"></div>
+        <div id="logoControlsRow" class="grid2 hidden" style="margin-top:6px; padding-top:8px; border-top:1px dashed var(--border-soft);">
+          <div>
+            <label style="font-size:0.71rem;"><span data-i18n="lg_acc_lbl">🎯 Match Accuracy:</span> <strong id="lblLogoThresh" style="color:#fde68a;">72%</strong></label>
+            <input type="range" id="cfgLogoThresh" min="52" max="90" step="2" value="72" oninput="onLogoCfgChanged()" />
+          </div>
+          <div>
+            <label style="font-size:0.71rem;"><span data-i18n="lg_pad_lbl">📏 Extra White Padding:</span> <strong id="lblLogoPad" style="color:#fde68a;">8%</strong></label>
+            <input type="range" id="cfgLogoPad" min="0" max="22" step="2" value="8" oninput="onLogoCfgChanged()" />
+          </div>
+          <div class="row" style="grid-column:1 / -1; justify-content:space-between;">
+            <label class="chk-row" style="font-size:0.74rem;"><input type="checkbox" id="chkLogoShowBox" checked onchange="renderColorPreview()" /> <span data-i18n="lg_show_box">👁️ Preview mein green detection box dikhayein</span></label>
+            <span class="badge b-green" style="font-size:0.68rem;" data-i18n="lg_auto_all">✅ Auto-Active on ALL Pages</span>
+          </div>
+        </div>
+      </div>
+
       <!-- MANUAL WHITEOUT TOUCH-UP TOOLBAR (BRUSH + CLOSED SHAPE LASSO + BOX -> 1-CLICK APPLY ALL!) -->
       <div class="touch-toolbar">
         <button id="tbtn_pan" type="button" class="tool-btn active" onclick="setTouchTool('pan')" data-i18n="tb_pan">👀 View</button>
         <button id="tbtn_brush" type="button" class="tool-btn" onclick="setTouchTool('brush')" data-i18n="tb_brush">🖌️ White Brush</button>
         <button id="tbtn_lasso" type="button" class="tool-btn" onclick="setTouchTool('lasso')" data-i18n="tb_lasso">⭕ Closed Shape (Lasso)</button>
         <button id="tbtn_rect" type="button" class="tool-btn" onclick="setTouchTool('rect')" data-i18n="tb_rect">▭ Box Whiteout</button>
+        <button id="tbtn_logo_pick" type="button" class="tool-btn" onclick="setTouchTool('logo_pick')" data-i18n="tb_logo_pick">🎯 Capture Logo</button>
         <div id="brushSizeWrap" class="row hidden" style="gap:5px; min-width:135px;">
           <span class="muted" style="font-size:0.71rem;" data-i18n="tb_size">Size:</span>
           <input type="range" id="cfgBrushSize" min="6" max="140" value="34" style="width:82px;" oninput="document.getElementById('lblBrushSz').textContent=this.value+'px'" />
@@ -843,6 +896,40 @@
         <label class="chk-row"><input type="checkbox" id="chkMpNums" onchange="renderMpPreviewSheet()" /> <span data-i18n="mp_nums">🔢 Slide # Tag (S1, S2...)</span></label>
       </div>
 
+      <!-- SLIDE JOIN-LINE & MINOR EDGE CLEANER (REMOVES BLACK JOIN LINES WITHOUT TOUCHING TEXT!) -->
+      <div class="edge-clean-box">
+        <div class="between" style="margin-bottom:6px;">
+          <label class="chk-row" style="margin:0; font-size:0.83rem; color:#86efac;">
+            <input type="checkbox" id="chkMpEdgeClean" checked onchange="onMpEdgeCleanChanged()" />
+            <span data-i18n="mp_ec_title">✨ Clean Slide Join Lines (Minor Top/Bottom Edge Whiteout)</span>
+          </label>
+          <span id="mpEdgeAllBadge" class="badge b-green" data-i18n="mp_ec_applied">✅ Active on ALL Pages</span>
+        </div>
+        <p class="muted" style="font-size:0.72rem; margin-bottom:8px;" data-i18n="mp_ec_desc">
+          Slides judne par beech mein aane wali halki/kali black line ko hatane ke liye har slide ke upar-niche ka ekdam minor kinara whiteout/trim karta hai — text ya content par koi asar nahi padega!
+        </p>
+        <div id="mpEdgeSlidersWrap">
+          <div class="grid2" style="gap:9px; margin-bottom:8px;">
+            <div>
+              <label style="font-size:0.72rem;"><span data-i18n="mp_ec_top">⬆️ Top Edge Clean:</span> <strong id="lblMpEcTop" style="color:#86efac;">1.8%</strong></label>
+              <input type="range" id="cfgMpEcTop" min="0" max="8" step="0.2" value="1.8" oninput="onMpEdgeCleanChanged()" />
+            </div>
+            <div>
+              <label style="font-size:0.72rem;"><span data-i18n="mp_ec_bot">⬇️ Bottom Edge Clean:</span> <strong id="lblMpEcBot" style="color:#86efac;">1.8%</strong></label>
+              <input type="range" id="cfgMpEcBot" min="0" max="8" step="0.2" value="1.8" oninput="onMpEdgeCleanChanged()" />
+            </div>
+            <div>
+              <label style="font-size:0.72rem;"><span data-i18n="mp_ec_side">↔️ Left / Right Edge:</span> <strong id="lblMpEcSide" style="color:#86efac;">0.4%</strong></label>
+              <input type="range" id="cfgMpEcSide" min="0" max="5" step="0.2" value="0.4" oninput="onMpEdgeCleanChanged()" />
+            </div>
+            <div class="row" style="align-items:flex-end; gap:6px;">
+              <button type="button" class="btn btn-sm btn-green" style="flex:1;" onclick="applyMpEdgeCleanAll()" data-i18n="mp_ec_btn_all">✅ Apply to ALL Pages</button>
+              <button type="button" class="btn btn-sm btn-outline" onclick="resetMpEdgeCleanSafe()" data-i18n="mp_ec_btn_auto">✨ Auto 1.8%</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <!-- LIVE A4 SHEET PREVIEW -->
       <div class="between">
         <strong style="font-size:0.86rem;" data-i18n="mp_prev_t">👀 Live A4 Print Sheet Preview</strong>
@@ -867,6 +954,17 @@ pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs
 // ==================== 1. 3-LANGUAGE LIVE I18N (HINGLISH / HINDI / ENGLISH) ====================
 const I18N = {
   hinglish: {
+    tb_logo_pick: '🎯 Capture Logo',
+    lg_title: '🎯 Auto Logo / Image Remover (Puri PDF Mein Jaha Dikhe Hata De)',
+    lg_desc: 'Coaching logo ki image upload karein ya slide par drag karke capture karein — puri PDF mein chahe upar ho, niche ho, ya kone mein, jaha bhi dikhega apne aap pure white ho jayega!',
+    lg_up_btn: '📤 Upload Logo Image', lg_cap_btn: '🎯 Slide Se Logo Box Pakdein', lg_clr_btn: '🗑️ Clear Logos',
+    lg_acc_lbl: '🎯 Match Accuracy:', lg_pad_lbl: '📏 Extra White Padding:',
+    lg_show_box: '👁️ Preview mein green detection box dikhayein', lg_auto_all: '✅ Auto-Active on ALL Pages',
+    mp_ec_title: '✨ Clean Slide Join Lines (Minor Top/Bottom Edge Whiteout)',
+    mp_ec_applied: '✅ Active on ALL Pages',
+    mp_ec_desc: 'Slides judne par beech mein aane wali halki/kali black line ko hatane ke liye har slide ke upar-niche ka ekdam minor kinara whiteout/trim karta hai — text ya content par koi asar nahi padega!',
+    mp_ec_top: '⬆️ Top Edge Clean:', mp_ec_bot: '⬇️ Bottom Edge Clean:', mp_ec_side: '↔️ Left / Right Edge:',
+    mp_ec_btn_all: '✅ Apply to ALL Pages', mp_ec_btn_auto: '✨ Auto 1.8%',
     ap_title: '📚 All Pages Live Cleaned Preview', ap_sub: 'Scroll karein — kisi bhi page mein kami lage to kone ke Edit button ya page par tap karke turant manual fix karein!', ap_big: '🖼️ Big', ap_grid: '🔲 Grid',
     c_box_lbl: '📦 Closed Box / Pill Whitener:', c_box_lo: '0 • Off', c_box_hi: '10 • Max White',
     c_tp_lbl: '🔤 Big Heading / Bold Text Shield:', c_tp_lo: '0 • Low', c_tp_hi: '10 • Max Solid Text',
@@ -894,7 +992,7 @@ const I18N = {
     r_btn_range: 'Mark Range', r_keep_all: '✅ Keep All', r_invert: '🔁 Invert',
     r_desc: 'Har page bada-bada dikhega — jo page hatana ho us par red Remove button tick kar dein, aur end mein Apply daba dein (100% lossless).',
     r_apply_btn: '✅ Apply & Remove Selected Pages',
-    c_title: '3. Genius Color Cleaner & Whiteout Studio v6.0',
+    c_title: '3. Genius Color Cleaner & Whiteout Studio v7.0',
     c_grp_lbl: 'Auto-Detected Page Groups (Concept + Question Dono Crystal-Clear):',
     c_rst_pg: '↺ Reset Pg', c_scope_tip: '💡 Slider ya setting badalne par sirf Current Page par apply hota hai — sabhi pages par same lagane ke liye neeche Apply to ALL Pages dabayein:', c_apply_all_pg: '✅ Apply to ALL Pages', c_apply_grp: '📦 This Group',
     c_out_lbl: '🖨️ Output Color Style',
@@ -937,6 +1035,17 @@ const I18N = {
     mp_prev_t: '👀 Live A4 Print Sheet Preview', mp_apply_btn: '📄 Build Multi-Page A4 PDF (Next: Side Margin Crop / Download)'
   },
   hi: {
+    tb_logo_pick: '🎯 लोगो कैप्चर',
+    lg_title: '🎯 ऑटो लोगो / इमेज रिमूवर (पूरी PDF में जहाँ दिखे हटा दे)',
+    lg_desc: 'कोचिंग लोगो की इमेज अपलोड करें या स्लाइड पर ड्रैग कर कैप्चर करें — पूरी PDF में चाहे ऊपर हो, नीचे हो या कोने में, जहाँ भी दिखेगा स्वतः शुद्ध सफेद हो जाएगा!',
+    lg_up_btn: '📤 लोगो इमेज अपलोड', lg_cap_btn: '🎯 स्लाइड से लोगो पकड़ें', lg_clr_btn: '🗑️ सभी हटाएँ',
+    lg_acc_lbl: '🎯 मैच सटीकता:', lg_pad_lbl: '📏 अतिरिक्त सफेद मार्जिन:',
+    lg_show_box: '👁️ प्रीव्यू में हरा डिटेक्शन बॉक्स दिखाएँ', lg_auto_all: '✅ सभी पेजों पर स्वतः सक्रिय',
+    mp_ec_title: '✨ स्लाइड जॉइन-लाइन साफ़ करें (ऊपर/नीचे हल्का किनारा वाइटआउट)',
+    mp_ec_applied: '✅ सभी पेजों पर सक्रिय',
+    mp_ec_desc: 'स्लाइड जुड़ने पर बीच में आने वाली काली लाइन हटाने के लिए हर स्लाइड के ऊपर-नीचे का बहुत हल्का खाली किनारा हटाता है — किसी भी टेक्स्ट पर असर नहीं पड़ेगा!',
+    mp_ec_top: '⬆️ ऊपरी किनारा:', mp_ec_bot: '⬇️ निचला किनारा:', mp_ec_side: '↔️ दायाँ / बायाँ किनारा:',
+    mp_ec_btn_all: '✅ सभी पेजों पर लागू करें', mp_ec_btn_auto: '✨ ऑटो 1.8%',
     ap_title: '📚 सभी पेजों का लाइव क्लीन प्रीव्यू', ap_sub: 'स्क्रॉल करें — जिस पेज में कमी लगे उसके कोने के Edit बटन या पेज पर टैप कर तुरंत ठीक करें!', ap_big: '🖼️ बड़ा', ap_grid: '🔲 ग्रिड',
     c_box_lbl: '📦 बंद बॉक्स / पिल वाइटनर:', c_box_lo: '0 • बंद', c_box_hi: '10 • अधिकतम सफ़ेद',
     c_tp_lbl: '🔤 बड़ी हेडिंग / बोल्ड टेक्स्ट शील्ड:', c_tp_lo: '0 • कम', c_tp_hi: '10 • अधिकतम गहरा टेक्स्ट',
@@ -1007,6 +1116,17 @@ const I18N = {
     mp_prev_t: '👀 लाइव A4 प्रिंट शीट प्रीव्यू', mp_apply_btn: '📄 मल्टी-पेज A4 PDF बनाएँ (आगे: साइड मार्जिन क्रॉप / डाउनलोड)'
   },
   en: {
+    tb_logo_pick: '🎯 Capture Logo',
+    lg_title: '🎯 Auto Logo / Image Remover (Erase Anywhere Across Full PDF)',
+    lg_desc: 'Upload a coaching logo image or drag a box directly over the slide — wherever that logo appears across the entire PDF (top, bottom, or corners), it gets cleanly erased to pure white!',
+    lg_up_btn: '📤 Upload Logo Image', lg_cap_btn: '🎯 Capture Logo From Slide', lg_clr_btn: '🗑️ Clear Logos',
+    lg_acc_lbl: '🎯 Match Accuracy:', lg_pad_lbl: '📏 Extra White Padding:',
+    lg_show_box: '👁️ Show green detection box in preview', lg_auto_all: '✅ Auto-Active on ALL Pages',
+    mp_ec_title: '✨ Clean Slide Join Lines (Minor Top/Bottom Edge Whiteout)',
+    mp_ec_applied: '✅ Active on ALL Pages',
+    mp_ec_desc: 'Trims and whitens a tiny top/bottom border on every slide to remove inconsistent black lines where slides join — zero impact on slide text or content!',
+    mp_ec_top: '⬆️ Top Edge Clean:', mp_ec_bot: '⬇️ Bottom Edge Clean:', mp_ec_side: '↔️ Left / Right Edge:',
+    mp_ec_btn_all: '✅ Apply to ALL Pages', mp_ec_btn_auto: '✨ Auto 1.8%',
     ap_title: '📚 All Pages Live Cleaned Preview', ap_sub: 'Scroll through every page — tap any page or its corner Edit button to immediately fix it manually!', ap_big: '🖼️ Big', ap_grid: '🔲 Grid',
     c_box_lbl: '📦 Closed Box / Pill Whitener:', c_box_lo: '0 • Off', c_box_hi: '10 • Max White',
     c_tp_lbl: '🔤 Big Heading / Bold Text Shield:', c_tp_lo: '0 • Low', c_tp_hi: '10 • Max Solid Text',
@@ -1034,7 +1154,7 @@ const I18N = {
     r_btn_range: 'Mark Range', r_keep_all: '✅ Keep All', r_invert: '🔁 Invert',
     r_desc: 'Scroll through large previews, mark unwanted slides to remove, and tap Apply for an instant lossless output PDF.',
     r_apply_btn: '✅ Apply & Remove Selected Pages',
-    c_title: '3. Genius Color Cleaner & Whiteout Studio v6.0',
+    c_title: '3. Genius Color Cleaner & Whiteout Studio v7.0',
     c_grp_lbl: 'Auto-Detected Page Groups (Concept + Question Both Crystal-Clear):',
     c_rst_pg: '↺ Reset Pg', c_scope_tip: '💡 Moving any slider applies to the Current Page ONLY — tap Apply to ALL Pages below to apply the same look across the whole PDF:', c_apply_all_pg: '✅ Apply to ALL Pages', c_apply_grp: '📦 This Group',
     c_out_lbl: '🖨️ Output Color Style',
@@ -1539,6 +1659,10 @@ const colorState = {
   masks: {},
   redoMasks: {},
   templates: {},
+  logos: [],       // { id, name, thumbUrl, wFrac, hFrac, isUploaded, tw, th, inkData (Float32Array) }
+  logoThresh: 0.72,
+  logoPad: 0.08,
+  lastLogoHits: [],
   curPage: 1,
   activeTool: 'pan',
   zoom: 1,
@@ -1628,6 +1752,7 @@ async function initColorStudio() {
       closeProcModal();
     }
   }
+  renderLogoBankUI();
   renderColorGroupPills();
   await loadColorPage(colorState.curPage);
 }
@@ -1865,7 +1990,194 @@ function jumpColorPage(v) { const n = parseInt(v, 10); if (!isNaN(n)) loadColorP
 
 // ==================== v4.0 TURBO LASER ENGINE (STROKE-BRIDGE + SEAM-KILLER + UNSHARP TYPED CRISP + MULTI-CORE WEB WORKERS!) ====================
 // Shared pure-JS core function — runs identically inside Multi-Core Web Workers (fast batch export) AND on Main Thread (instant live preview)!
-function coreCleanPixelsV4(sData, w, h, settings, tmplObj) {
+// ==================== v7.0 FAST MULTI-SCALE VISUAL LOGO FINDER & ERASER (MAIN THREAD + WEB WORKERS) ====================
+// Finds uploaded OR slide-captured coaching logos ANYWHERE on any page (top, bottom, left, right, corners) and erases them cleanly to #FFFFFF!
+function findAndEraseLogosV7(sData, outData, w, h, logos, logoThresh, logoPad) {
+  if (!logos || !logos.length) return [];
+  const W = 280;
+  const H = Math.max(16, Math.round(h * W / Math.max(1, w)));
+  const N = W * H;
+
+  // Build 280px raw grayscale ink map (1 - lum/255) AND cleaned B&W ink map (1 - outLum/255)
+  const rawInk = new Float32Array(N);
+  const clnInk = new Float32Array(N);
+  for (let y = 0; y < H; y++) {
+    const oy = Math.min(h - 1, Math.floor(y * h / H));
+    const oRow = oy * w, sRow = y * W;
+    for (let x = 0; x < W; x++) {
+      const ox = Math.min(w - 1, Math.floor(x * w / W));
+      const i = (oRow + ox) << 2;
+      const rLum = (0.299 * sData[i] + 0.587 * sData[i+1] + 0.114 * sData[i+2]) / 255.0;
+      const cLum = (0.299 * outData[i] + 0.587 * outData[i+1] + 0.114 * outData[i+2]) / 255.0;
+      rawInk[sRow + x] = 1.0 - rLum;
+      clnInk[sRow + x] = 1.0 - cLum;
+    }
+  }
+
+  function buildIntegral(arr) {
+    const W1 = W + 1;
+    const cs1 = new Float64Array((H + 1) * W1);
+    const cs2 = new Float64Array((H + 1) * W1);
+    for (let y = 0; y < H; y++) {
+      let rowS1 = 0, rowS2 = 0;
+      const rOff = y * W, cRow = (y + 1) * W1, pRow = y * W1;
+      for (let x = 0; x < W; x++) {
+        const v = arr[rOff + x];
+        rowS1 += v; rowS2 += v * v;
+        cs1[cRow + x + 1] = cs1[pRow + x + 1] + rowS1;
+        cs2[cRow + x + 1] = cs2[pRow + x + 1] + rowS2;
+      }
+    }
+    return { cs1, cs2, W1 };
+  }
+
+  const intRaw = buildIntegral(rawInk);
+  const intCln = buildIntegral(clnInk);
+  const thresh = Math.max(0.45, Math.min(0.95, Number(logoThresh) || 0.72));
+  const padFrac = Math.max(0, Math.min(0.28, Number(logoPad) || 0.08));
+  const allHits = [];
+
+  function resizeFloatPatch(src, sw, sh, dw, dh) {
+    const dst = new Float32Array(dw * dh);
+    for (let y = 0; y < dh; y++) {
+      const sy = Math.min(sh - 1, (y + 0.5) * sh / dh - 0.5);
+      const y0 = Math.max(0, Math.floor(sy)), y1 = Math.min(sh - 1, y0 + 1), fy = sy - y0;
+      for (let x = 0; x < dw; x++) {
+        const sx = Math.min(sw - 1, (x + 0.5) * sw / dw - 0.5);
+        const x0 = Math.max(0, Math.floor(sx)), x1 = Math.min(sw - 1, x0 + 1), fx = sx - x0;
+        const v00 = src[y0 * sw + x0], v10 = src[y0 * sw + x1];
+        const v01 = src[y1 * sw + x0], v11 = src[y1 * sw + x1];
+        dst[y * dw + x] = (v00 * (1 - fx) + v10 * fx) * (1 - fy) + (v01 * (1 - fx) + v11 * fx) * fy;
+      }
+    }
+    return dst;
+  }
+
+  function searchOnMap(mapArr, intObj, lg, tw, th, allowInvert) {
+    if (tw < 7 || th < 7 || tw >= W - 2 || th >= H - 2) return [];
+    const t = resizeFloatPatch(lg.inkData, lg.tw, lg.th, tw, th);
+    const nPix = tw * th;
+    let tSum = 0;
+    for (let i = 0; i < nPix; i++) tSum += t[i];
+    const tMean = tSum / nPix;
+    const tZm = new Float32Array(nPix);
+    let tNorm2 = 0;
+    for (let i = 0; i < nPix; i++) { const d = t[i] - tMean; tZm[i] = d; tNorm2 += d * d; }
+    const tNorm = Math.sqrt(tNorm2);
+    if (tNorm < 0.25) return [];
+
+    const { cs1, cs2, W1 } = intObj;
+    const cands = [];
+    const maxY = H - th, maxX = W - tw;
+
+    // Coarse pass stride=2 with O(1) variance skip
+    for (let y = 0; y <= maxY; y += 2) {
+      const y0W1 = y * W1, y1W1 = (y + th) * W1;
+      for (let x = 0; x <= maxX; x += 2) {
+        const s1 = cs1[y1W1 + x + tw] - cs1[y0W1 + x + tw] - cs1[y1W1 + x] + cs1[y0W1 + x];
+        const s2 = cs2[y1W1 + x + tw] - cs2[y0W1 + x + tw] - cs2[y1W1 + x] + cs2[y0W1 + x];
+        const variance = s2 - (s1 * s1) / nPix;
+        if (variance < 0.12) continue;
+        const pMean = s1 / nPix;
+        let dot = 0;
+        for (let py = 0; py < th; py++) {
+          const mOff = (y + py) * W + x, tOff = py * tw;
+          for (let px = 0; px < tw; px++) dot += (mapArr[mOff + px] - pMean) * tZm[tOff + px];
+        }
+        let ncc = dot / (Math.sqrt(variance) * tNorm);
+        if (allowInvert) ncc = Math.abs(ncc);
+        if (ncc >= thresh * 0.86) cands.push({ ncc, y, x });
+      }
+    }
+
+    cands.sort((a, b) => b.ncc - a.ncc);
+    const found = [];
+    const topK = Math.min(8, cands.length);
+    for (let k = 0; k < topK; k++) {
+      let bestScore = -1, bx = cands[k].x, by = cands[k].y;
+      for (let dy = -1; dy <= 1; dy++) {
+        const y = Math.max(0, Math.min(maxY, cands[k].y + dy));
+        for (let dx = -1; dx <= 1; dx++) {
+          const x = Math.max(0, Math.min(maxX, cands[k].x + dx));
+          const y0W1 = y * W1, y1W1 = (y + th) * W1;
+          const s1 = cs1[y1W1 + x + tw] - cs1[y0W1 + x + tw] - cs1[y1W1 + x] + cs1[y0W1 + x];
+          const s2 = cs2[y1W1 + x + tw] - cs2[y0W1 + x + tw] - cs2[y1W1 + x] + cs2[y0W1 + x];
+          const variance = s2 - (s1 * s1) / nPix;
+          if (variance < 0.12) continue;
+          const pMean = s1 / nPix;
+          let dot = 0;
+          for (let py = 0; py < th; py++) {
+            const mOff = (y + py) * W + x, tOff = py * tw;
+            for (let px = 0; px < tw; px++) dot += (mapArr[mOff + px] - pMean) * tZm[tOff + px];
+          }
+          let ncc = dot / (Math.sqrt(variance) * tNorm);
+          if (allowInvert) ncc = Math.abs(ncc);
+          if (ncc > bestScore) { bestScore = ncc; bx = x; by = y; }
+        }
+      }
+      if (bestScore >= thresh) {
+        found.push({ score: bestScore, x: bx / W, y: by / H, w: tw / W, h: th / H });
+      }
+    }
+    return found;
+  }
+
+  for (const lg of logos) {
+    if (!lg || !lg.inkData || !lg.tw || !lg.th) continue;
+    let rawHits = [];
+    if (!lg.isUploaded && lg.wFrac > 0.01 && lg.hFrac > 0.01) {
+      // Captured directly from a slide: exact aspect & multi-scale around captured size on raw + cleaned maps!
+      for (const sc of [0.88, 1.0, 1.14]) {
+        const tw = Math.max(8, Math.round(lg.wFrac * W * sc));
+        const th = Math.max(8, Math.round(lg.hFrac * H * sc));
+        rawHits.push(...searchOnMap(rawInk, intRaw, lg, tw, th, false));
+        rawHits.push(...searchOnMap(clnInk, intCln, lg, tw, th, false));
+      }
+    } else {
+      // Uploaded logo image from phone/PC gallery: search multiple realistic logo widths (5% to 15% of slide width) preserving aspect ratio!
+      const aspect = lg.th / Math.max(1, lg.tw);
+      for (const wf of [0.055, 0.072, 0.095, 0.125, 0.16]) {
+        const tw = Math.max(8, Math.round(wf * W));
+        const th = Math.max(8, Math.round(tw * aspect));
+        rawHits.push(...searchOnMap(clnInk, intCln, lg, tw, th, false));
+        rawHits.push(...searchOnMap(rawInk, intRaw, lg, tw, th, true));
+      }
+    }
+    allHits.push(...rawHits);
+  }
+
+  // Non-Maximum Suppression (merge overlapping hits)
+  allHits.sort((a, b) => b.score - a.score);
+  const kept = [];
+  for (const hit of allHits) {
+    let dup = false;
+    for (const k of kept) {
+      if (Math.abs(hit.x - k.x) < Math.max(hit.w, k.w) * 0.70 && Math.abs(hit.y - k.y) < Math.max(hit.h, k.h) * 0.70) {
+        dup = true; break;
+      }
+    }
+    if (!dup) kept.push(hit);
+  }
+
+  // Erase every matched logo cleanly to pure #FFFFFF white (with user padding)!
+  for (const hit of kept) {
+    const px = hit.w * padFrac, py = hit.h * padFrac;
+    const x0 = Math.max(0, Math.floor((hit.x - px) * w));
+    const y0 = Math.max(0, Math.floor((hit.y - py) * h));
+    const x1 = Math.min(w - 1, Math.ceil((hit.x + hit.w + px) * w));
+    const y1 = Math.min(h - 1, Math.ceil((hit.y + hit.h + py) * h));
+    for (let y = y0; y <= y1; y++) {
+      const rOff = y * w;
+      for (let x = x0; x <= x1; x++) {
+        const idx = (rOff + x) << 2;
+        outData[idx] = 255; outData[idx + 1] = 255; outData[idx + 2] = 255; outData[idx + 3] = 255;
+      }
+    }
+  }
+  return kept;
+}
+
+function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload) {
   const out = new Uint8ClampedArray(w * h * 4);
   if (settings.mode === 'original') {
     out.set(sData);
@@ -2305,33 +2617,51 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj) {
     rowsToWipe.forEach(wipeRow);
     colsToWipe.forEach(wipeCol);
   }
-  return out;
+  let logoHits = [];
+  if (logoPayload && logoPayload.logos && logoPayload.logos.length) {
+    logoHits = findAndEraseLogosV7(sData, out, w, h, logoPayload.logos, logoPayload.thresh, logoPayload.pad);
+  }
+  return { out, logoHits };
 }
 
-function processSlideCanvas(srcCanvas, pageNum, settings, tmplObj, masksArr) {
+function getActiveLogoPayload() {
+  if (!colorState.logos || !colorState.logos.length) return null;
+  return {
+    thresh: colorState.logoThresh,
+    pad: colorState.logoPad,
+    logos: colorState.logos.map(l => ({
+      wFrac: l.wFrac, hFrac: l.hFrac, isUploaded: !!l.isUploaded,
+      tw: l.tw, th: l.th, inkData: l.inkData
+    }))
+  };
+}
+
+function processSlideCanvas(srcCanvas, pageNum, settings, tmplObj, masksArr, captureHits = false) {
   const w = srcCanvas.width, h = srcCanvas.height;
   const outC = document.createElement('canvas');
   outC.width = w; outC.height = h;
   const octx = outC.getContext('2d', { willReadFrequently: true });
   const sData = srcCanvas.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, w, h).data;
-  const cleaned = coreCleanPixelsV4(sData, w, h, settings, tmplObj);
-  octx.putImageData(new ImageData(cleaned, w, h), 0, 0);
+  const res = coreCleanPixelsV4(sData, w, h, settings, tmplObj, getActiveLogoPayload());
+  if (captureHits) colorState.lastLogoHits = res.logoHits || [];
+  octx.putImageData(new ImageData(res.out, w, h), 0, 0);
   drawWhiteoutMasksOnCtx(octx, w, h, masksArr);
   return outC;
 }
 
-// MULTI-CORE INLINE BLOB WEB WORKER POOL (3x–5x Faster Full PDF Color Export across all CPU cores!)
+// MULTI-CORE INLINE BLOB WEB WORKER POOL (3x–5x Faster Full PDF Color Export + Auto Logo Removal across all CPU cores!)
 let _turboWorkers = null;
 function getTurboWorkerPool() {
   if (_turboWorkers) return _turboWorkers;
   try {
     const workerSrc = `
+      ${findAndEraseLogosV7.toString()}
       ${coreCleanPixelsV4.toString()}
       self.onmessage = function(e) {
-        const { id, buf, w, h, settings, tmpl } = e.data;
+        const { id, buf, w, h, settings, tmpl, logoPayload } = e.data;
         const sData = new Uint8ClampedArray(buf);
-        const out = coreCleanPixelsV4(sData, w, h, settings, tmpl);
-        self.postMessage({ id, outBuf: out.buffer, w, h }, [out.buffer]);
+        const res = coreCleanPixelsV4(sData, w, h, settings, tmpl, logoPayload);
+        self.postMessage({ id, outBuf: res.out.buffer, w, h }, [res.out.buffer]);
       };
     `;
     const blob = new Blob([workerSrc], { type: 'application/javascript' });
@@ -2353,7 +2683,7 @@ function getTurboWorkerPool() {
   }
 }
 
-function runInTurboWorker(workerSlot, srcCanvas, settings, tmplObj) {
+function runInTurboWorker(workerSlot, srcCanvas, settings, tmplObj, logoPayload) {
   return new Promise((resolve, reject) => {
     const w = srcCanvas.width, h = srcCanvas.height;
     const imgData = srcCanvas.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, w, h);
@@ -2361,7 +2691,7 @@ function runInTurboWorker(workerSlot, srcCanvas, settings, tmplObj) {
     const id = ++workerSlot.seq;
     workerSlot.pending.set(id, ({ outBuf }) => resolve(new Uint8ClampedArray(outBuf)));
     try {
-      workerSlot.wk.postMessage({ id, buf, w, h, settings, tmpl: tmplObj || null }, [buf]);
+      workerSlot.wk.postMessage({ id, buf, w, h, settings, tmpl: tmplObj || null, logoPayload: logoPayload || null }, [buf]);
     } catch (err) {
       workerSlot.pending.delete(id);
       reject(err);
@@ -2406,6 +2736,7 @@ function renderColorPreview() {
   const prevC = document.getElementById('colorPreviewCanvas');
   const ovC = document.getElementById('colorDrawOverlay');
 
+  colorState.lastLogoHits = [];
   if (showOrig) {
     prevC.width = colorState.rawCanvas.width;
     prevC.height = colorState.rawCanvas.height;
@@ -2413,7 +2744,7 @@ function renderColorPreview() {
   } else {
     const s = getEffectiveSettingsForPage(p);
     const tmpl = colorState.templates[colorState.pageGroup[p]] || null;
-    const processed = processSlideCanvas(colorState.rawCanvas, p, s, tmpl, colorState.masks[p] || []);
+    const processed = processSlideCanvas(colorState.rawCanvas, p, s, tmpl, colorState.masks[p] || [], true);
     prevC.width = processed.width;
     prevC.height = processed.height;
     prevC.getContext('2d').drawImage(processed, 0, 0);
@@ -2421,6 +2752,7 @@ function renderColorPreview() {
   }
   ovC.width = prevC.width;
   ovC.height = prevC.height;
+  drawLogoHitIndicatorsOnOverlay();
   updateColorZoom();
   updateMaskCountBadge();
 }
@@ -2525,12 +2857,160 @@ function updateColorZoom() {
 
 function setTouchTool(tool) {
   colorState.activeTool = tool;
-  ['pan', 'brush', 'lasso', 'rect'].forEach(k => document.getElementById('tbtn_' + k).classList.toggle('active', k === tool));
+  ['pan', 'brush', 'lasso', 'rect', 'logo_pick'].forEach(k => {
+    const b = document.getElementById('tbtn_' + k);
+    if (b) b.classList.toggle('active', k === tool);
+  });
   document.getElementById('brushSizeWrap').classList.toggle('hidden', tool !== 'brush');
   const ov = document.getElementById('colorDrawOverlay');
   ov.style.pointerEvents = tool === 'pan' ? 'none' : 'auto';
   ov.style.cursor = tool === 'pan' ? 'default' : 'crosshair';
 }
+
+function startLogoBoxCapture() {
+  setTouchTool('logo_pick');
+  toast(tl('🎯 Ab neeche preview par kisi bhi logo ke chaaro taraf box drag karein — poori PDF se hat jayega!', '🎯 अब नीचे प्रीव्यू पर लोगो के चारों तरफ बॉक्स खींचें — पूरी PDF से हट जाएगा!', '🎯 Drag a box around any logo on the preview below to auto-remove it across the entire PDF!'));
+  document.getElementById('colorPreviewCanvas').scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function onLogoCfgChanged() {
+  const th = parseInt(document.getElementById('cfgLogoThresh').value, 10) || 72;
+  const pd = parseInt(document.getElementById('cfgLogoPad').value, 10) || 8;
+  colorState.logoThresh = th / 100;
+  colorState.logoPad = pd / 100;
+  document.getElementById('lblLogoThresh').textContent = th + '%';
+  document.getElementById('lblLogoPad').textContent = pd + '%';
+  clearTimeout(window._lgDeb);
+  window._lgDeb = setTimeout(renderColorPreview, 80);
+}
+
+function drawLogoHitIndicatorsOnOverlay() {
+  const badge = document.getElementById('logoMatchStatusBadge');
+  const hits = colorState.lastLogoHits || [];
+  if (badge) {
+    badge.classList.toggle('hidden', colorState.logos.length === 0);
+    badge.textContent = hits.length
+      ? tl(`✅ ${hits.length} Logo Erased (Pg ${colorState.curPage})`, `✅ ${hits.length} लोगो हटाए (पेज ${colorState.curPage})`, `✅ ${hits.length} Logo Erased (Pg ${colorState.curPage})`)
+      : tl(`0 Logos on Pg ${colorState.curPage}`, `पेज ${colorState.curPage} पर 0 लोगो`, `0 Logos on Pg ${colorState.curPage}`);
+    badge.className = hits.length ? 'badge b-green' : 'badge b-amber';
+  }
+  const ov = document.getElementById('colorDrawOverlay');
+  if (!ov || isDrawingMask) return;
+  const ctx = ov.getContext('2d');
+  ctx.clearRect(0, 0, ov.width, ov.height);
+  if (!hits.length || !document.getElementById('chkLogoShowBox')?.checked) return;
+  ctx.save();
+  ctx.strokeStyle = '#22c55e';
+  ctx.fillStyle = 'rgba(34, 197, 94, 0.14)';
+  ctx.lineWidth = 2;
+  ctx.setLineDash([5, 4]);
+  for (const h of hits) {
+    const x = h.x * ov.width, y = h.y * ov.height, rw = h.w * ov.width, rh = h.h * ov.height;
+    ctx.fillRect(x, y, rw, rh);
+    ctx.strokeRect(x, y, rw, rh);
+  }
+  ctx.restore();
+}
+
+function extractLogoTemplateFromCanvas(cropCanvas, name, wFrac, hFrac, isUploaded) {
+  const maxDim = 44;
+  const sw = cropCanvas.width, sh = cropCanvas.height;
+  const sc = Math.min(1.0, maxDim / Math.max(sw, sh));
+  const tw = Math.max(10, Math.round(sw * sc));
+  const th = Math.max(10, Math.round(sh * sc));
+
+  const c = document.createElement('canvas');
+  c.width = tw; c.height = th;
+  const ctx = c.getContext('2d', { willReadFrequently: true });
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0, 0, tw, th);
+  ctx.drawImage(cropCanvas, 0, 0, tw, th);
+  const d = ctx.getImageData(0, 0, tw, th).data;
+  const inkData = new Float32Array(tw * th);
+  for (let i = 0; i < tw * th; i++) {
+    const p4 = i << 2;
+    const lum = (0.299 * d[p4] + 0.587 * d[p4 + 1] + 0.114 * d[p4 + 2]) / 255.0;
+    inkData[i] = 1.0 - lum;
+  }
+  const thumbUrl = cropCanvas.toDataURL('image/png');
+  return {
+    id: 'lg_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+    name, thumbUrl, wFrac, hFrac, isUploaded, tw, th, inkData
+  };
+}
+
+function renderLogoBankUI() {
+  const list = document.getElementById('logoBankList');
+  const has = colorState.logos.length > 0;
+  document.getElementById('btnClearLogos').classList.toggle('hidden', !has);
+  document.getElementById('logoControlsRow').classList.toggle('hidden', !has);
+  if (!has) {
+    list.innerHTML = '';
+    document.getElementById('logoMatchStatusBadge').classList.add('hidden');
+    return;
+  }
+  list.innerHTML = colorState.logos.map((l, idx) => `
+    <div class="logo-chip">
+      <img src="${l.thumbUrl}" alt="Logo ${idx + 1}" />
+      <div>
+        <div>${esc(l.name)}</div>
+        <div class="muted" style="font-size:0.65rem;">${l.isUploaded ? 'Uploaded • Auto Multi-Size' : `Captured (${Math.round(l.wFrac*100)}%×${Math.round(l.hFrac*100)}%)`}</div>
+      </div>
+      <button type="button" class="btn btn-sm btn-red" style="padding:2px 6px;" onclick="removeLogoTemplate('${l.id}')">✕</button>
+    </div>
+  `).join('');
+}
+
+function removeLogoTemplate(id) {
+  colorState.logos = colorState.logos.filter(l => l.id !== id);
+  renderLogoBankUI();
+  renderColorPreview();
+}
+function clearAllLogoTemplates() {
+  colorState.logos = [];
+  renderLogoBankUI();
+  renderColorPreview();
+  toast(tl('Sabhi logo templates hata diye gaye.', 'सभी लोगो टेम्पलेट हटा दिए गए।', 'Cleared all logo templates.'));
+}
+
+// Handle Upload Logo Image from phone/PC gallery (auto-trims solid white outer margin!)
+document.getElementById('logoImgUpload').addEventListener('change', async e => {
+  const files = Array.from(e.target.files || []).filter(f => f.type.startsWith('image/'));
+  if (!files.length) return;
+  for (const f of files) {
+    const imgUrl = URL.createObjectURL(f);
+    await new Promise(resolve => {
+      const im = new Image();
+      im.onload = () => {
+        const c = document.createElement('canvas');
+        c.width = im.naturalWidth; c.height = im.naturalHeight;
+        const ctx = c.getContext('2d', { willReadFrequently: true });
+        ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, c.width, c.height);
+        ctx.drawImage(im, 0, 0);
+        // Auto-trim pure white outer padding from uploaded logo screenshot!
+        const b = detectTightContentBoundsOnCanvas(c);
+        const x0 = Math.floor((b.left / 100) * c.width);
+        const y0 = Math.floor((b.top / 100) * c.height);
+        const cw = Math.max(10, Math.ceil((1 - (b.left + b.right) / 100) * c.width));
+        const ch = Math.max(10, Math.ceil((1 - (b.top + b.bottom) / 100) * c.height));
+        const tc = document.createElement('canvas');
+        tc.width = cw; tc.height = ch;
+        tc.getContext('2d').drawImage(c, x0, y0, cw, ch, 0, 0, cw, ch);
+        const tmpl = extractLogoTemplateFromCanvas(tc, f.name.replace(/\.[^.]+$/, '').slice(0, 18), 0, 0, true);
+        colorState.logos.push(tmpl);
+        c.width = 0; c.height = 0; tc.width = 0; tc.height = 0;
+        URL.revokeObjectURL(imgUrl);
+        resolve();
+      };
+      im.onerror = () => { URL.revokeObjectURL(imgUrl); resolve(); };
+      im.src = imgUrl;
+    });
+  }
+  renderLogoBankUI();
+  renderColorPreview();
+  toast(tl(`🎯 ${files.length} Logo image add ho gayi! Ab poori PDF mein jaha dikhegi auto-remove hogi.`, `🎯 ${files.length} लोगो इमेज जुड़ गई! अब पूरी PDF से स्वतः हटेगी।`, `🎯 Added ${files.length} logo image(s) for full-PDF auto-removal!`));
+  e.target.value = '';
+});
 
 let isDrawingMask = false, activeMaskStroke = null;
 (function bindTouchUpEvents() {
@@ -2552,26 +3032,52 @@ let isDrawingMask = false, activeMaskStroke = null;
     const sizeFrac = szPx / Math.max(200, ov.getBoundingClientRect().width);
     if (colorState.activeTool === 'brush') activeMaskStroke = { type: 'brush', sizeFrac, pts: [pt] };
     else if (colorState.activeTool === 'lasso') activeMaskStroke = { type: 'lasso', pts: [pt] };
-    else if (colorState.activeTool === 'rect') activeMaskStroke = { type: 'rect', pts: [pt, pt] };
+    else if (colorState.activeTool === 'rect' || colorState.activeTool === 'logo_pick') activeMaskStroke = { type: colorState.activeTool, pts: [pt, pt] };
     drawLiveMaskDraft();
   });
   ov.addEventListener('pointermove', e => {
     if (!isDrawingMask || !activeMaskStroke) return;
     e.preventDefault();
     const pt = getNormPt(e);
-    if (activeMaskStroke.type === 'rect') activeMaskStroke.pts[1] = pt;
+    if (activeMaskStroke.type === 'rect' || activeMaskStroke.type === 'logo_pick') activeMaskStroke.pts[1] = pt;
     else activeMaskStroke.pts.push(pt);
     drawLiveMaskDraft();
   });
   const finishStroke = () => {
     if (!isDrawingMask || !activeMaskStroke) return;
     isDrawingMask = false;
-    const p = colorState.curPage;
-    if (!colorState.masks[p]) colorState.masks[p] = [];
-    colorState.masks[p].push(activeMaskStroke);
-    colorState.redoMasks[p] = [];
+    const finished = activeMaskStroke;
     activeMaskStroke = null;
     ov.getContext('2d').clearRect(0, 0, ov.width, ov.height);
+
+    if (finished.type === 'logo_pick' && colorState.rawCanvas) {
+      const x0 = Math.min(finished.pts[0].x, finished.pts[1].x);
+      const y0 = Math.min(finished.pts[0].y, finished.pts[1].y);
+      const wf = Math.abs(finished.pts[1].x - finished.pts[0].x);
+      const hf = Math.abs(finished.pts[1].y - finished.pts[0].y);
+      if (wf > 0.015 && hf > 0.015) {
+        const rc = colorState.rawCanvas;
+        const cc = document.createElement('canvas');
+        cc.width = Math.max(8, Math.round(wf * rc.width));
+        cc.height = Math.max(8, Math.round(hf * rc.height));
+        cc.getContext('2d').drawImage(rc, Math.round(x0 * rc.width), Math.round(y0 * rc.height), cc.width, cc.height, 0, 0, cc.width, cc.height);
+        const lg = extractLogoTemplateFromCanvas(cc, `Logo ${colorState.logos.length + 1} (Pg ${colorState.curPage})`, wf, hf, false);
+        cc.width = 0; cc.height = 0;
+        colorState.logos.push(lg);
+        setTouchTool('pan');
+        renderLogoBankUI();
+        renderColorPreview();
+        toast(tl(`🎯 Logo capture ho gaya! Ab poori PDF mein jaha bhi dikhega auto-remove hoga.`, `🎯 लोगो कैप्चर हो गया! अब पूरी PDF से स्वतः हट जाएगा।`, `🎯 Logo captured! It will auto-remove wherever it appears in the PDF.`));
+      } else {
+        toast(tl('Thoda bada box drag karein logo ke upar.', 'लोगो के ऊपर थोड़ा बड़ा बॉक्स खींचें।', 'Drag a slightly larger box over the logo.'));
+      }
+      return;
+    }
+
+    const p = colorState.curPage;
+    if (!colorState.masks[p]) colorState.masks[p] = [];
+    colorState.masks[p].push(finished);
+    colorState.redoMasks[p] = [];
     renderColorPreview();
   };
   ov.addEventListener('pointerup', finishStroke);
@@ -2596,12 +3102,13 @@ let isDrawingMask = false, activeMaskStroke = null;
       ctx.moveTo(activeMaskStroke.pts[0].x * w, activeMaskStroke.pts[0].y * h);
       for (let i = 1; i < activeMaskStroke.pts.length; i++) ctx.lineTo(activeMaskStroke.pts[i].x * w, activeMaskStroke.pts[i].y * h);
       ctx.closePath(); ctx.fill(); ctx.stroke();
-    } else if (activeMaskStroke.type === 'rect') {
+    } else if (activeMaskStroke.type === 'rect' || activeMaskStroke.type === 'logo_pick') {
       const x0 = Math.min(activeMaskStroke.pts[0].x, activeMaskStroke.pts[1].x) * w;
       const y0 = Math.min(activeMaskStroke.pts[0].y, activeMaskStroke.pts[1].y) * h;
       const rw = Math.abs(activeMaskStroke.pts[1].x - activeMaskStroke.pts[0].x) * w;
       const rh = Math.abs(activeMaskStroke.pts[1].y - activeMaskStroke.pts[0].y) * h;
-      ctx.fillStyle = 'rgba(255,255,255,0.72)'; ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2;
+      const isLg = activeMaskStroke.type === 'logo_pick';
+      ctx.fillStyle = isLg ? 'rgba(251,191,36,0.28)' : 'rgba(255,255,255,0.72)'; ctx.strokeStyle = isLg ? '#f59e0b' : '#38bdf8'; ctx.lineWidth = 2.5;
       ctx.fillRect(x0, y0, rw, rh); ctx.strokeRect(x0, y0, rw, rh);
     }
     ctx.restore();
@@ -2697,7 +3204,7 @@ async function applyColorStudioToPdf() {
         let cleanC;
         if (pool) {
           const w = item.canvas.width, h = item.canvas.height;
-          const outU8 = await runInTurboWorker(pool[idx % pool.length], item.canvas, s, tmpl);
+          const outU8 = await runInTurboWorker(pool[idx % pool.length], item.canvas, s, tmpl, getActiveLogoPayload());
           item.canvas.width = 0; item.canvas.height = 0;
           cleanC = document.createElement('canvas');
           cleanC.width = w; cleanC.height = h;
@@ -3056,8 +3563,53 @@ async function applyCropToPdf(scope = 'all') {
   }
 }
 
-// ==================== 7. TOOL 5: MULTI-PAGE IMPOSER (0-MARGIN & 0-GAP SUPPORT!) ====================
+// ==================== 7. TOOL 5: MULTI-PAGE IMPOSER (0-GAP + SLIDE JOIN-LINE & MINOR EDGE CLEANER!) ====================
 const mpState = { dims: [], plan: [], pw: 595.28, ph: 841.89, curSheet: 0 };
+
+function getMpEdgeCleanCfg() {
+  const on = !!document.getElementById('chkMpEdgeClean')?.checked;
+  if (!on) return { on: false, topFrac: 0, botFrac: 0, sideFrac: 0 };
+  const t = Math.max(0, Math.min(8, parseFloat(document.getElementById('cfgMpEcTop')?.value) || 0));
+  const b = Math.max(0, Math.min(8, parseFloat(document.getElementById('cfgMpEcBot')?.value) || 0));
+  const s = Math.max(0, Math.min(5, parseFloat(document.getElementById('cfgMpEcSide')?.value) || 0));
+  return { on: true, topFrac: t / 100, botFrac: b / 100, sideFrac: s / 100 };
+}
+
+function onMpEdgeCleanChanged() {
+  const on = !!document.getElementById('chkMpEdgeClean')?.checked;
+  document.getElementById('mpEdgeSlidersWrap').classList.toggle('hidden', !on);
+  const tVal = parseFloat(document.getElementById('cfgMpEcTop').value) || 0;
+  const bVal = parseFloat(document.getElementById('cfgMpEcBot').value) || 0;
+  const sVal = parseFloat(document.getElementById('cfgMpEcSide').value) || 0;
+  document.getElementById('lblMpEcTop').textContent = tVal.toFixed(1) + '%';
+  document.getElementById('lblMpEcBot').textContent = bVal.toFixed(1) + '%';
+  document.getElementById('lblMpEcSide').textContent = sVal.toFixed(1) + '%';
+  const badge = document.getElementById('mpEdgeAllBadge');
+  if (badge) {
+    badge.textContent = on
+      ? tl('✅ Active on ALL Pages', '✅ सभी पेजों पर सक्रिय', '✅ Active on ALL Pages')
+      : tl('Off', 'बंद', 'Off');
+    badge.className = on ? 'badge b-green' : 'badge b-amber';
+  }
+  clearTimeout(window._mpEcDeb);
+  window._mpEcDeb = setTimeout(recomputeMpPlanAndPreview, 60);
+}
+
+function applyMpEdgeCleanAll() {
+  document.getElementById('chkMpEdgeClean').checked = true;
+  onMpEdgeCleanChanged();
+  const cfg = getMpEdgeCleanCfg();
+  toast(tl(`✅ Join-Line Edge Clean (Top ${(cfg.topFrac*100).toFixed(1)}%, Bottom ${(cfg.botFrac*100).toFixed(1)}%) sabhi ${ws.numPages} slides par apply ho gaya!`, `✅ जॉइन-लाइन सफाई सभी ${ws.numPages} स्लाइड्स पर लागू हो गई!`, `✅ Applied Edge Clean to all ${ws.numPages} slides!`));
+}
+
+function resetMpEdgeCleanSafe() {
+  document.getElementById('chkMpEdgeClean').checked = true;
+  document.getElementById('cfgMpEcTop').value = 1.8;
+  document.getElementById('cfgMpEcBot').value = 1.8;
+  document.getElementById('cfgMpEcSide').value = 0.4;
+  onMpEdgeCleanChanged();
+  toast(tl('✨ Safe Auto Edge Clean (1.8% Top/Bottom) set ho gaya!', '✨ सेफ़ ऑटो एज क्लीन (1.8%) लागू हो गया!', '✨ Safe Auto Edge Clean (1.8%) set!'));
+}
 
 async function initMultiPageStudio() {
   if (!ws.pdfDoc) return;
@@ -3081,23 +3633,28 @@ function recomputeMpPlanAndPreview() {
   if (!mpState.dims.length) return;
   const layout = document.getElementById('cfgMpLayout').value;
   const orient = document.getElementById('cfgMpOrient').value;
-  // IMPORTANT: Allow exact 0 pt margin & exact 0 pt gap! (Never use `|| 14` which breaks 0!)
   const rawM = parseFloat(document.getElementById('cfgMpMargin').value);
   const rawG = parseFloat(document.getElementById('cfgMpGap').value);
   const M = Number.isFinite(rawM) ? Math.max(0, rawM) : 0;
   const G = Number.isFinite(rawG) ? Math.max(0, rawG) : 0;
+  const ec = getMpEdgeCleanCfg();
 
   const PW = orient === 'landscape' ? 841.89 : 595.28;
   const PH = orient === 'landscape' ? 595.28 : 841.89;
   const UW = PW - 2 * M, UH = PH - 2 * M;
   mpState.pw = PW; mpState.ph = PH;
 
+  const effDims = mpState.dims.map(d => ({
+    w: Math.max(10, d.w * (1 - 2 * ec.sideFrac)),
+    h: Math.max(10, d.h * (1 - ec.topFrac - ec.botFrac))
+  }));
+
   const sheets = [];
   if (layout === 'smart_flow') {
     const maxSlideH = (UH - 2 * G) / 3.0;
     let curY = M, curSheet = [];
-    for (let i = 0; i < mpState.dims.length; i++) {
-      const { w: iw, h: ih } = mpState.dims[i];
+    for (let i = 0; i < effDims.length; i++) {
+      const { w: iw, h: ih } = effDims[i];
       const sc = Math.min(UW / iw, maxSlideH / ih);
       const dw = iw * sc, dh = ih * sc;
       if (curY + dh > PH - M + 1 && curSheet.length > 0) {
@@ -3120,13 +3677,13 @@ function recomputeMpPlanAndPreview() {
     const per = cols * rows;
     const bw = (UW - (cols - 1) * G) / cols;
     const bh = (UH - (rows - 1) * G) / rows;
-    for (let i = 0; i < mpState.dims.length; i++) {
+    for (let i = 0; i < effDims.length; i++) {
       const sIdx = Math.floor(i / per);
       if (!sheets[sIdx]) sheets[sIdx] = [];
       const pos = i % per;
       const col = pos % cols, row = Math.floor(pos / cols);
       const bx = M + col * (bw + G), by = M + row * (bh + G);
-      const { w: iw, h: ih } = mpState.dims[i];
+      const { w: iw, h: ih } = effDims[i];
       const sc = Math.min(bw / iw, bh / ih);
       const dw = iw * sc, dh = ih * sc;
       sheets[sIdx].push({ pageNum: i + 1, bx, by, bw, bh, dx: bx + (bw - dw) / 2, dy: by + (bh - dh) / 2, dw, dh });
@@ -3159,11 +3716,23 @@ async function renderMpPreviewSheet() {
 
   const borders = document.getElementById('chkMpBorders').checked;
   const nums = document.getElementById('chkMpNums').checked;
+  const ec = getMpEdgeCleanCfg();
 
   for (const item of sheet) {
-    const thumb = await renderPdfPageCanvas(ws.pdfDoc, item.pageNum, Math.max(240, Math.round(item.dw * scale * 1.2)));
-    ctx.drawImage(thumb, item.dx * scale, item.dy * scale, item.dw * scale, item.dh * scale);
+    const thumb = await renderPdfPageCanvas(ws.pdfDoc, item.pageNum, Math.max(260, Math.round(item.dw * scale * 1.25)));
+    const sx = Math.round(thumb.width * ec.sideFrac);
+    const sy = Math.round(thumb.height * ec.topFrac);
+    const sw = Math.max(10, Math.round(thumb.width * (1 - 2 * ec.sideFrac)));
+    const sh = Math.max(10, Math.round(thumb.height * (1 - ec.topFrac - ec.botFrac)));
+    ctx.drawImage(thumb, sx, sy, sw, sh, item.dx * scale, item.dy * scale, item.dw * scale, item.dh * scale);
     thumb.width = 0; thumb.height = 0;
+
+    // Micro pure-white anti-seam feather along top & bottom edges when Edge Clean is ON!
+    if (ec.on) {
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(item.dx * scale, item.dy * scale, item.dw * scale, 1.5);
+      ctx.fillRect(item.dx * scale, (item.dy + item.dh) * scale - 1.5, item.dw * scale, 1.5);
+    }
     if (borders) {
       ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 1;
       ctx.strokeRect(item.bx * scale, item.by * scale, item.bw * scale, item.bh * scale);
@@ -3185,6 +3754,7 @@ async function applyMultiPageToPdf() {
     const font = await outPdf.embedFont(PDFLib.StandardFonts.Helvetica);
     const borders = document.getElementById('chkMpBorders').checked;
     const nums = document.getElementById('chkMpNums').checked;
+    const ec = getMpEdgeCleanCfg();
     const PW = mpState.pw, PH = mpState.ph;
 
     for (let si = 0; si < mpState.plan.length; si++) {
@@ -3195,11 +3765,24 @@ async function applyMultiPageToPdf() {
       for (const item of mpState.plan[si]) {
         const sp = srcPages[item.pageNum - 1];
         const cb = sp.getCropBox();
-        const emb = await outPdf.embedPage(sp, { left: cb.x, bottom: cb.y, right: cb.x + cb.width, top: cb.y + cb.height });
+        const topCut = cb.height * ec.topFrac;
+        const botCut = cb.height * ec.botFrac;
+        const sideCut = cb.width * ec.sideFrac;
+        const emb = await outPdf.embedPage(sp, {
+          left: cb.x + sideCut,
+          bottom: cb.y + botCut,
+          right: Math.max(cb.x + sideCut + 10, cb.x + cb.width - sideCut),
+          top: Math.max(cb.y + botCut + 10, cb.y + cb.height - topCut)
+        });
         const pdfDrawY = PH - item.dy - item.dh;
         const pdfBoxY = PH - item.by - item.bh;
         outPage.drawPage(emb, { x: item.dx, y: pdfDrawY, width: item.dw, height: item.dh });
 
+        // Crisp 0.9pt pure-white micro-seam mask at join edges -> ZERO inconsistent hairline in PDF viewers/printers!
+        if (ec.on) {
+          outPage.drawRectangle({ x: item.dx, y: pdfDrawY, width: item.dw, height: 0.9, color: PDFLib.rgb(1, 1, 1) });
+          outPage.drawRectangle({ x: item.dx, y: pdfDrawY + item.dh - 0.9, width: item.dw, height: 0.9, color: PDFLib.rgb(1, 1, 1) });
+        }
         if (borders) {
           outPage.drawRectangle({
             x: item.bx, y: pdfBoxY, width: item.bw, height: item.bh,
@@ -3222,7 +3805,6 @@ async function applyMultiPageToPdf() {
     await loadIntoWorkspace(outBytes, ws.fileName, `Print_${layoutTag}_A4`, true);
     markStepDone('multi', true);
     closeProcModal();
-    // Highlight Margin Editor right after Multi-Page so user can trim side whitespace in 1 tap!
     openHandoffModal(tl(`Multi-Page Ready (${ws.numPages} A4 Pages)! Side Margins Cut Karein ya Download Karein`, `मल्टी-पेज तैयार (${ws.numPages} A4 पेज)! साइड मार्जिन काटें या डाउनलोड करें`, `Multi-Page Ready (${ws.numPages} A4 Sheets)! Trim Side Margins or Download`), true);
   } catch (err) {
     closeProcModal();
