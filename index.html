@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<!-- Shubham PDF Print Studio Pro v7.0 Auto Logo Remover + Join-Line Cleaner — 100% Offline 5-in-1 Chained PDF Studio | Owner: Shubham Patel -->
+<!-- Shubham PDF Print Studio Pro v8.0 Multi-Logo + Quick Nav + Offline History — 100% Offline 5-in-1 Chained PDF Studio | Owner: Shubham Patel -->
 <html lang="hi">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#040814" />
-  <title>🖨️ Shubham PDF Print Studio Pro v7.0</title>
+  <title>🖨️ Shubham PDF Print Studio Pro v8.0</title>
   <link rel="manifest" href="manifest.json" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
@@ -391,6 +391,30 @@
       background: linear-gradient(135deg, rgba(16,185,129,0.12), rgba(56,189,248,0.10));
       border: 1.5px solid rgba(134,239,172,0.45);
     }
+    .prev-nav-bar {
+      display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap;
+      padding: 7px 10px; border-radius: 13px; margin: 7px 0;
+      background: var(--card2); border: 1.5px solid rgba(125,211,252,0.40);
+    }
+    .hist-list { display: flex; flex-direction: column; gap: 9px; margin-top: 8px; }
+    .hist-item {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+      padding: 10px 12px; border-radius: 15px; cursor: pointer;
+      background: var(--card2); border: 1.5px solid var(--border);
+      transition: border-color .15s, transform .12s;
+    }
+    .hist-item:hover { border-color: #38bdf8; }
+    .hist-item.hist-active { border-color: #22c55e; box-shadow: 0 0 0 2px rgba(34,197,94,0.25); }
+    .hist-info { flex: 1; min-width: 180px; }
+    .hist-title { font-size: 0.86rem; font-weight: 900; color: var(--heading); word-break: break-word; }
+    .hist-meta { font-size: 0.71rem; color: var(--muted); margin-top: 2px; }
+    .hist-steps { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 5px; }
+    .hist-step-pill {
+      font-size: 0.64rem; font-weight: 800; padding: 2px 6px; border-radius: 999px;
+      background: rgba(34,197,94,0.22); color: #86efac; border: 1px solid rgba(134,239,172,0.52);
+    }
+    body[data-theme="light"] .hist-step-pill { color: #15803d; background: rgba(34,197,94,0.14); }
+    .logo-chip.logo-off { opacity: 0.45; filter: grayscale(0.8); }
   </style>
 </head>
 <body>
@@ -402,7 +426,7 @@
   <div class="brand">
     <div class="brand-ico">🖨️</div>
     <div>
-      <div class="brand-t">Shubham PDF Print Studio v7.0</div>
+      <div class="brand-t">Shubham PDF Print Studio v8.0</div>
       <div class="brand-s" data-i18n="hdr_sub">Genius Offline Engine • Unlimited Size &amp; Pages • Owner: Shubham Patel</div>
     </div>
   </div>
@@ -412,6 +436,7 @@
       <option value="hi">🌐 हिंदी</option>
       <option value="en">🌐 English</option>
     </select>
+    <button id="btnHdrHistory" type="button" class="btn btn-sm btn-purple" onclick="openHistoryModal()">🕘 <span data-i18n="btn_hist">History</span> <span id="hdrHistCnt" class="badge b-blue" style="padding:1px 6px;font-size:0.66rem;">0</span></button>
     <button id="btnTheme" type="button" class="btn btn-sm btn-outline" onclick="toggleTheme()" title="Switch Theme">🌙</button>
     <button id="btnHdrDownload" type="button" class="btn btn-sm btn-green hidden" onclick="downloadCurrentWorkspace()" data-i18n="btn_dl_now">⬇️ Download</button>
   </div>
@@ -491,6 +516,23 @@
   </div>
 </div>
 
+<!-- OFFLINE SAVED PDF HISTORY MODAL -->
+<div id="historyModal" class="modal-bg hidden" onclick="if(event.target===this) closeHistoryModal()">
+  <div class="modal-card" style="max-width:620px;">
+    <div class="between" style="margin-bottom:8px; padding-bottom:8px; border-bottom:1px solid var(--border-soft);">
+      <div>
+        <strong style="font-size:1.0rem;" data-i18n="hist_title">🕘 Saved PDF History (Offline)</strong>
+        <div class="muted" style="font-size:0.72rem;" data-i18n="hist_sub">Kisi bhi file par tap karein — turant khul kar sabhi 5 steps ready ho jayenge! Side ke 🗑️ se sirf wahi file hatayein.</div>
+      </div>
+      <div class="row" style="gap:6px;">
+        <button id="btnHistClearAll" type="button" class="btn btn-sm btn-red hidden" onclick="clearAllHistoryItems()" data-i18n="hist_clr_all">Clear All</button>
+        <button type="button" class="btn btn-sm btn-outline" onclick="closeHistoryModal()">✕</button>
+      </div>
+    </div>
+    <div id="historyModalList" class="hist-list"></div>
+  </div>
+</div>
+
 <div class="wrap">
   <!-- ACTIVE WORKSPACE STATUS BAR -->
   <div id="wsBanner" class="ws-bar hidden">
@@ -552,6 +594,16 @@
       </div>
     </div>
 
+    <!-- INLINE SAVED HISTORY CARD ON HOME SCREEN -->
+    <div id="homeHistoryCard" class="card hidden" style="border-color: rgba(192,132,252,0.48);">
+      <div class="between" style="margin-bottom:6px;">
+        <h2 style="margin:0;" data-i18n="hist_title">🕘 Saved PDF History (Offline)</h2>
+        <span id="homeHistBadge" class="badge b-purple">0 Saved</span>
+      </div>
+      <p class="muted" style="font-size:0.74rem; margin-bottom:6px;" data-i18n="hist_sub">Kisi bhi file par tap karein — turant khul kar sabhi 5 steps ready ho jayenge! Side ke 🗑️ se sirf wahi file hatayein.</p>
+      <div id="homeHistoryList" class="hist-list"></div>
+    </div>
+
     <div class="card">
       <h2 data-i18n="rec_flow_t">⚡ Recommended Fast Print Order (Zero Black Boxes + Zero Wasted Space)</h2>
       <p class="muted" data-i18n="rec_flow_d">1) Merge → 2) Remove Pages → 3) Genius Color &amp; Whiteout (Exam tags &amp; Concept boxes dono crystal-clear + Logo par Box Whiteout banakar Apply to ALL) → 4) Multi-Page (0 Margin, 0 Gap) → 5) Margin Crop dobara kholkar final A4 ke side margins trim kar lein!</p>
@@ -593,7 +645,7 @@
   <section id="sec-color" class="hidden">
     <div class="card">
       <div class="between" style="margin-bottom:8px;">
-        <h2 style="margin:0;" data-i18n="c_title">3. Genius Color Cleaner &amp; Whiteout Studio v7.0</h2>
+        <h2 style="margin:0;" data-i18n="c_title">3. Genius Color Cleaner &amp; Whiteout Studio v8.0</h2>
         <span id="colorGroupSummary" class="badge b-purple">Scanning Groups...</span>
       </div>
 
@@ -703,10 +755,11 @@
           Coaching logo ki image upload karein ya slide par drag karke capture karein — puri PDF mein chahe upar ho, niche ho, ya kone mein, jaha bhi dikhega apne aap pure white ho jayega!
         </p>
         <div class="row" style="gap:6px; margin-bottom:8px;">
-          <button type="button" class="btn btn-sm btn-amber" onclick="document.getElementById('logoImgUpload').click()" data-i18n="lg_up_btn">📤 Upload Logo Image</button>
-          <input type="file" id="logoImgUpload" accept="image/*" multiple class="hidden" />
-          <button type="button" class="btn btn-sm btn-purple" onclick="startLogoBoxCapture()" data-i18n="lg_cap_btn">🎯 Slide Se Logo Box Pakdein</button>
-          <button id="btnClearLogos" type="button" class="btn btn-sm btn-red hidden" onclick="clearAllLogoTemplates()" data-i18n="lg_clr_btn">🗑️ Clear Logos</button>
+          <button type="button" class="btn btn-sm btn-amber" onclick="document.getElementById('logoImgUpload').click()" data-i18n="lg_up_btn">📤 + Add Logo Image(s)</button>
+          <input type="file" id="logoImgUpload" accept="image/*,.png,.jpg,.jpeg,.webp" multiple class="hidden" />
+          <button type="button" class="btn btn-sm btn-purple" onclick="startLogoBoxCapture()" data-i18n="lg_cap_btn">🎯 + Slide Se Logo Pakdein</button>
+          <span id="logoBankCountBadge" class="badge b-blue">0 Logos</span>
+          <button id="btnClearLogos" type="button" class="btn btn-sm btn-red hidden" onclick="clearAllLogoTemplates()" data-i18n="lg_clr_btn">🗑️ Clear All</button>
         </div>
         <div id="logoBankList" class="logo-chips"></div>
         <div id="logoControlsRow" class="grid2 hidden" style="margin-top:6px; padding-top:8px; border-top:1px dashed var(--border-soft);">
@@ -750,10 +803,18 @@
         <span id="maskCountBadge" class="badge b-amber hidden">0 Masks</span>
       </div>
 
-      <!-- PREVIEW HEADER + 1-TAP ALL-PAGES LIVE SCROLL PREVIEW BUTTON -->
-      <div class="between" style="margin-bottom:6px;">
-        <span class="muted" style="font-weight:800; font-size:0.77rem;" data-i18n="c_cur_prev_lbl">👀 Current Page Live Preview (Manual Touch-Up):</span>
-        <button type="button" class="btn btn-sm btn-blue" onclick="openColorAllPreview()" data-i18n="c_btn_allprev">📚 All Pages Live Preview (Scroll &amp; Fix)</button>
+      <!-- DIRECT QUICK PAGE NAVIGATOR RIGHT ABOVE PREVIEW (NO SCROLLING UP/DOWN NEEDED!) -->
+      <div class="prev-nav-bar">
+        <div class="row" style="gap:6px;">
+          <button type="button" class="btn btn-sm btn-blue" onclick="stepColorPage(-1)">← Prev</button>
+          <span id="colorPageLbl2" class="badge b-blue">Page 1 / 1</span>
+          <button type="button" class="btn btn-sm btn-blue" onclick="stepColorPage(1)">Next →</button>
+          <input type="number" id="colorJumpInp2" min="1" style="width:60px; padding:4px 6px; font-size:0.78rem;" placeholder="Pg#" onchange="jumpColorPage(this.value)" />
+        </div>
+        <div class="row" style="gap:6px;">
+          <span id="logoMatchInlineBadge" class="badge b-green hidden">0 Logos</span>
+          <button type="button" class="btn btn-sm btn-purple" onclick="openColorAllPreview()" data-i18n="c_btn_allprev">📚 All Pages Preview</button>
+        </div>
       </div>
 
       <!-- LARGE LIVE INTERACTIVE PREVIEW CANVAS -->
@@ -762,6 +823,13 @@
           <canvas id="colorPreviewCanvas"></canvas>
           <canvas id="colorDrawOverlay" class="canvas-overlay"></canvas>
         </div>
+      </div>
+
+      <!-- BOTTOM QUICK PREV / NEXT BAR RIGHT UNDER PREVIEW FOR ONE-HAND THUMB FLIPPING! -->
+      <div class="prev-nav-bar" style="margin-top:8px;">
+        <button type="button" class="btn btn-sm btn-outline" style="flex:1;" onclick="stepColorPage(-1)" data-i18n="c_prev_pg">⬅️ Previous Page</button>
+        <span id="colorPageLbl3" class="badge b-blue">1 / 1</span>
+        <button type="button" class="btn btn-sm btn-blue" style="flex:1;" onclick="stepColorPage(1)" data-i18n="c_next_pg">Next Page ➡️</button>
       </div>
 
       <!-- APPLY COLOR CLEANING TO FULL PDF (MULTI-CORE TURBO + LASER CRISP PNG/JPEG) -->
@@ -954,10 +1022,15 @@ pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs
 // ==================== 1. 3-LANGUAGE LIVE I18N (HINGLISH / HINDI / ENGLISH) ====================
 const I18N = {
   hinglish: {
+    btn_hist: 'History',
+    hist_title: '🕘 Saved PDF History (Offline)',
+    hist_sub: 'Kisi bhi file par tap karein — turant khul kar sabhi 5 steps ready ho jayenge! Side ke 🗑️ se sirf wahi file hatayein.',
+    hist_clr_all: 'Clear All',
+    c_prev_pg: '⬅️ Previous Page', c_next_pg: 'Next Page ➡️',
     tb_logo_pick: '🎯 Capture Logo',
     lg_title: '🎯 Auto Logo / Image Remover (Puri PDF Mein Jaha Dikhe Hata De)',
     lg_desc: 'Coaching logo ki image upload karein ya slide par drag karke capture karein — puri PDF mein chahe upar ho, niche ho, ya kone mein, jaha bhi dikhega apne aap pure white ho jayega!',
-    lg_up_btn: '📤 Upload Logo Image', lg_cap_btn: '🎯 Slide Se Logo Box Pakdein', lg_clr_btn: '🗑️ Clear Logos',
+    lg_up_btn: '📤 + Add Logo Image(s)', lg_cap_btn: '🎯 + Slide Se Logo Pakdein', lg_clr_btn: '🗑️ Clear Logos',
     lg_acc_lbl: '🎯 Match Accuracy:', lg_pad_lbl: '📏 Extra White Padding:',
     lg_show_box: '👁️ Preview mein green detection box dikhayein', lg_auto_all: '✅ Auto-Active on ALL Pages',
     mp_ec_title: '✨ Clean Slide Join Lines (Minor Top/Bottom Edge Whiteout)',
@@ -992,7 +1065,7 @@ const I18N = {
     r_btn_range: 'Mark Range', r_keep_all: '✅ Keep All', r_invert: '🔁 Invert',
     r_desc: 'Har page bada-bada dikhega — jo page hatana ho us par red Remove button tick kar dein, aur end mein Apply daba dein (100% lossless).',
     r_apply_btn: '✅ Apply & Remove Selected Pages',
-    c_title: '3. Genius Color Cleaner & Whiteout Studio v7.0',
+    c_title: '3. Genius Color Cleaner & Whiteout Studio v8.0',
     c_grp_lbl: 'Auto-Detected Page Groups (Concept + Question Dono Crystal-Clear):',
     c_rst_pg: '↺ Reset Pg', c_scope_tip: '💡 Slider ya setting badalne par sirf Current Page par apply hota hai — sabhi pages par same lagane ke liye neeche Apply to ALL Pages dabayein:', c_apply_all_pg: '✅ Apply to ALL Pages', c_apply_grp: '📦 This Group',
     c_out_lbl: '🖨️ Output Color Style',
@@ -1035,10 +1108,15 @@ const I18N = {
     mp_prev_t: '👀 Live A4 Print Sheet Preview', mp_apply_btn: '📄 Build Multi-Page A4 PDF (Next: Side Margin Crop / Download)'
   },
   hi: {
+    btn_hist: 'इतिहास',
+    hist_title: '🕘 सेव की गई PDF इतिहास (ऑफ़लाइन)',
+    hist_sub: 'किसी भी फ़ाइल पर टैप करें — तुरंत खुलकर सभी 5 स्टेप तैयार हो जाएँगे! साइड के 🗑️ से केवल वही फ़ाइल हटाएँ।',
+    hist_clr_all: 'सभी हटाएँ',
+    c_prev_pg: '⬅️ पिछला पेज', c_next_pg: 'अगला पेज ➡️',
     tb_logo_pick: '🎯 लोगो कैप्चर',
     lg_title: '🎯 ऑटो लोगो / इमेज रिमूवर (पूरी PDF में जहाँ दिखे हटा दे)',
     lg_desc: 'कोचिंग लोगो की इमेज अपलोड करें या स्लाइड पर ड्रैग कर कैप्चर करें — पूरी PDF में चाहे ऊपर हो, नीचे हो या कोने में, जहाँ भी दिखेगा स्वतः शुद्ध सफेद हो जाएगा!',
-    lg_up_btn: '📤 लोगो इमेज अपलोड', lg_cap_btn: '🎯 स्लाइड से लोगो पकड़ें', lg_clr_btn: '🗑️ सभी हटाएँ',
+    lg_up_btn: '📤 + लोगो इमेज जोड़ें', lg_cap_btn: '🎯 + स्लाइड से लोगो पकड़ें', lg_clr_btn: '🗑️ सभी हटाएँ',
     lg_acc_lbl: '🎯 मैच सटीकता:', lg_pad_lbl: '📏 अतिरिक्त सफेद मार्जिन:',
     lg_show_box: '👁️ प्रीव्यू में हरा डिटेक्शन बॉक्स दिखाएँ', lg_auto_all: '✅ सभी पेजों पर स्वतः सक्रिय',
     mp_ec_title: '✨ स्लाइड जॉइन-लाइन साफ़ करें (ऊपर/नीचे हल्का किनारा वाइटआउट)',
@@ -1116,10 +1194,15 @@ const I18N = {
     mp_prev_t: '👀 लाइव A4 प्रिंट शीट प्रीव्यू', mp_apply_btn: '📄 मल्टी-पेज A4 PDF बनाएँ (आगे: साइड मार्जिन क्रॉप / डाउनलोड)'
   },
   en: {
+    btn_hist: 'History',
+    hist_title: '🕘 Saved PDF History (Offline)',
+    hist_sub: 'Tap any saved PDF to open it immediately with all 5 steps ready! Use the 🗑️ button beside any file to remove only that file.',
+    hist_clr_all: 'Clear All',
+    c_prev_pg: '⬅️ Previous Page', c_next_pg: 'Next Page ➡️',
     tb_logo_pick: '🎯 Capture Logo',
     lg_title: '🎯 Auto Logo / Image Remover (Erase Anywhere Across Full PDF)',
     lg_desc: 'Upload a coaching logo image or drag a box directly over the slide — wherever that logo appears across the entire PDF (top, bottom, or corners), it gets cleanly erased to pure white!',
-    lg_up_btn: '📤 Upload Logo Image', lg_cap_btn: '🎯 Capture Logo From Slide', lg_clr_btn: '🗑️ Clear Logos',
+    lg_up_btn: '📤 + Add Logo Image(s)', lg_cap_btn: '🎯 + Capture From Slide', lg_clr_btn: '🗑️ Clear Logos',
     lg_acc_lbl: '🎯 Match Accuracy:', lg_pad_lbl: '📏 Extra White Padding:',
     lg_show_box: '👁️ Show green detection box in preview', lg_auto_all: '✅ Auto-Active on ALL Pages',
     mp_ec_title: '✨ Clean Slide Join Lines (Minor Top/Bottom Edge Whiteout)',
@@ -1154,7 +1237,7 @@ const I18N = {
     r_btn_range: 'Mark Range', r_keep_all: '✅ Keep All', r_invert: '🔁 Invert',
     r_desc: 'Scroll through large previews, mark unwanted slides to remove, and tap Apply for an instant lossless output PDF.',
     r_apply_btn: '✅ Apply & Remove Selected Pages',
-    c_title: '3. Genius Color Cleaner & Whiteout Studio v7.0',
+    c_title: '3. Genius Color Cleaner & Whiteout Studio v8.0',
     c_grp_lbl: 'Auto-Detected Page Groups (Concept + Question Both Crystal-Clear):',
     c_rst_pg: '↺ Reset Pg', c_scope_tip: '💡 Moving any slider applies to the Current Page ONLY — tap Apply to ALL Pages below to apply the same look across the whole PDF:', c_apply_all_pg: '✅ Apply to ALL Pages', c_apply_grp: '📦 This Group',
     c_out_lbl: '🖨️ Output Color Style',
@@ -1245,7 +1328,7 @@ function parsePageRangeStr(str, maxP) {
 }
 
 // ==================== 2. CENTRAL CHAINED PIPELINE WORKSPACE ====================
-const ws = { bytes: null, pdfDoc: null, numPages: 0, fileName: 'Notes', stageLabel: 'Original', history: [], completedSteps: new Set(), isFinalReady: false };
+const ws = { projectId: null, bytes: null, pdfDoc: null, numPages: 0, fileName: 'Notes', stageLabel: 'Original', history: [], completedSteps: new Set(), isFinalReady: false };
 let activeTool = 'merge';
 let procCancelFlag = false;
 
@@ -1270,6 +1353,7 @@ function markStepDone(stepKey, isFinal = false) {
   if (stepKey) ws.completedSteps.add(stepKey);
   if (isFinal) ws.isFinalReady = true;
   renderStepDoneStates();
+  saveCurrentWorkspaceToHistory();
 }
 function renderStepDoneStates() {
   const stepKeys = ['merge', 'remove', 'color', 'crop', 'multi'];
@@ -1291,7 +1375,7 @@ function renderStepDoneStates() {
   }
 }
 
-async function loadIntoWorkspace(bytes, fileName, stageLabel, pushHistory = true, preloadedDoc = null) {
+async function loadIntoWorkspace(bytes, fileName, stageLabel, pushHistory = true, preloadedDoc = null, skipAutoHistSave = false) {
   if (pushHistory && ws.bytes) {
     ws.history.push({
       bytes: ws.bytes, fileName: ws.fileName, stageLabel: ws.stageLabel, numPages: ws.numPages,
@@ -1306,6 +1390,7 @@ async function loadIntoWorkspace(bytes, fileName, stageLabel, pushHistory = true
   ws.stageLabel = stageLabel || 'Updated';
   resetToolCachesForNewPdf();
   updateWorkspaceUI();
+  if (!skipAutoHistSave) saveCurrentWorkspaceToHistory();
 }
 
 function resetToolCachesForNewPdf() {
@@ -1459,6 +1544,8 @@ async function addMergeFiles(fileList) {
     // Single PDF on fresh workspace -> reuse loaded pdfDoc directly (0ms double-parse!)
     if (mergeQueue.length === 0 && loadedArr.length === 1 && !ws.bytes) {
       const only = loadedArr[0];
+      ws.projectId = 'pdf_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+      ws.completedSteps = new Set(); ws.isFinalReady = false;
       await loadIntoWorkspace(only.bytes, only.name.replace(/\.pdf$/i, ''), 'Original', false, only.doc);
       markStepDone('merge', false);
       closeProcModal();
@@ -1519,6 +1606,7 @@ async function runMergeTool() {
     }
     updateProcModal(96, 'Saving merged PDF...');
     const outBytes = await outPdf.save();
+    if (!incCur) { ws.projectId = 'pdf_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6); ws.completedSteps = new Set(); ws.isFinalReady = false; }
     await loadIntoWorkspace(outBytes, sources[0].name.replace(/\.pdf$/i, ''), `Merged_${sources.length}_PDFs`, true);
     markStepDone('merge', false);
     mergeQueue = [];
@@ -1977,8 +2065,12 @@ function applyColorSettingsToCustomPrompt() {
 
 async function loadColorPage(p) {
   colorState.curPage = Math.max(1, Math.min(ws.numPages, p));
-  document.getElementById('colorPageLbl').textContent = `Page ${colorState.curPage} / ${ws.numPages}`;
+  const pgTxt = `Page ${colorState.curPage} / ${ws.numPages}`;
+  document.getElementById('colorPageLbl').textContent = pgTxt;
+  document.getElementById('colorPageLbl2').textContent = pgTxt;
+  document.getElementById('colorPageLbl3').textContent = `${colorState.curPage} / ${ws.numPages}`;
   document.getElementById('colorJumpInp').value = colorState.curPage;
+  document.getElementById('colorJumpInp2').value = colorState.curPage;
   renderColorGroupPills();
   syncColorControlsFromCurrentPage();
   const prevW = Math.min(920, Math.max(520, window.innerWidth - 40));
@@ -2123,24 +2215,28 @@ function findAndEraseLogosV7(sData, outData, w, h, logos, logoThresh, logoPad) {
   }
 
   for (const lg of logos) {
-    if (!lg || !lg.inkData || !lg.tw || !lg.th) continue;
+    if (!lg || lg.enabled === false || !lg.inkData || !lg.tw || !lg.th) continue;
     let rawHits = [];
+    const lgCln = lg.cleanInkData ? { tw: lg.tw, th: lg.th, inkData: lg.cleanInkData } : lg;
     if (!lg.isUploaded && lg.wFrac > 0.01 && lg.hFrac > 0.01) {
-      // Captured directly from a slide: exact aspect & multi-scale around captured size on raw + cleaned maps!
-      for (const sc of [0.88, 1.0, 1.14]) {
-        const tw = Math.max(8, Math.round(lg.wFrac * W * sc));
-        const th = Math.max(8, Math.round(lg.hFrac * H * sc));
+      // Slide-captured logo: match BOTH rawInk (with raw capture) AND clnInk (with cleaned B&W capture) across multi-scale!
+      for (const sc of [0.85, 0.94, 1.0, 1.08, 1.18]) {
+        const tw = Math.max(7, Math.round(lg.wFrac * W * sc));
+        const th = Math.max(7, Math.round(lg.hFrac * H * sc));
         rawHits.push(...searchOnMap(rawInk, intRaw, lg, tw, th, false));
-        rawHits.push(...searchOnMap(clnInk, intCln, lg, tw, th, false));
+        rawHits.push(...searchOnMap(clnInk, intCln, lgCln, tw, th, false));
       }
     } else {
-      // Uploaded logo image from phone/PC gallery: search multiple realistic logo widths (5% to 15% of slide width) preserving aspect ratio!
+      // Uploaded logo image: search wide multi-scale grid (4% to 22% slide width) on BOTH cleaned B&W and raw maps!
       const aspect = lg.th / Math.max(1, lg.tw);
-      for (const wf of [0.055, 0.072, 0.095, 0.125, 0.16]) {
-        const tw = Math.max(8, Math.round(wf * W));
-        const th = Math.max(8, Math.round(tw * aspect));
-        rawHits.push(...searchOnMap(clnInk, intCln, lg, tw, th, false));
-        rawHits.push(...searchOnMap(rawInk, intRaw, lg, tw, th, true));
+      for (const wf of [0.042, 0.054, 0.068, 0.085, 0.108, 0.138, 0.175, 0.22]) {
+        const tw = Math.max(7, Math.round(wf * W));
+        const th = Math.max(7, Math.round(tw * aspect));
+        rawHits.push(...searchOnMap(clnInk, intCln, lgCln, tw, th, false));
+        rawHits.push(...searchOnMap(rawInk, intRaw, lg, tw, th, false));
+        if (lg.darkBgInvert) {
+          rawHits.push(...searchOnMap(rawInk, intRaw, lg, tw, th, true));
+        }
       }
     }
     allHits.push(...rawHits);
@@ -2625,13 +2721,15 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload) {
 }
 
 function getActiveLogoPayload() {
-  if (!colorState.logos || !colorState.logos.length) return null;
+  const active = (colorState.logos || []).filter(l => l && l.enabled !== false);
+  if (!active.length) return null;
   return {
     thresh: colorState.logoThresh,
     pad: colorState.logoPad,
-    logos: colorState.logos.map(l => ({
+    logos: active.map(l => ({
       wFrac: l.wFrac, hFrac: l.hFrac, isUploaded: !!l.isUploaded,
-      tw: l.tw, th: l.th, inkData: l.inkData
+      darkBgInvert: !!l.darkBgInvert, enabled: true,
+      tw: l.tw, th: l.th, inkData: l.inkData, cleanInkData: l.cleanInkData || null
     }))
   };
 }
@@ -2886,14 +2984,20 @@ function onLogoCfgChanged() {
 
 function drawLogoHitIndicatorsOnOverlay() {
   const badge = document.getElementById('logoMatchStatusBadge');
+  const inBadge = document.getElementById('logoMatchInlineBadge');
   const hits = colorState.lastLogoHits || [];
-  if (badge) {
-    badge.classList.toggle('hidden', colorState.logos.length === 0);
-    badge.textContent = hits.length
-      ? tl(`✅ ${hits.length} Logo Erased (Pg ${colorState.curPage})`, `✅ ${hits.length} लोगो हटाए (पेज ${colorState.curPage})`, `✅ ${hits.length} Logo Erased (Pg ${colorState.curPage})`)
-      : tl(`0 Logos on Pg ${colorState.curPage}`, `पेज ${colorState.curPage} पर 0 लोगो`, `0 Logos on Pg ${colorState.curPage}`);
-    badge.className = hits.length ? 'badge b-green' : 'badge b-amber';
-  }
+  const activeCnt = colorState.logos.filter(l => l.enabled !== false).length;
+  const txt = hits.length
+    ? tl(`✅ ${hits.length} Logo Erased (Pg ${colorState.curPage})`, `✅ ${hits.length} लोगो हटाए (पेज ${colorState.curPage})`, `✅ ${hits.length} Logo Erased (Pg ${colorState.curPage})`)
+    : tl(`0 Logos on Pg ${colorState.curPage}`, `पेज ${colorState.curPage} पर 0 लोगो`, `0 Logos on Pg ${colorState.curPage}`);
+
+  [badge, inBadge].forEach(b => {
+    if (!b) return;
+    b.classList.toggle('hidden', activeCnt === 0);
+    b.textContent = txt;
+    b.className = hits.length ? 'badge b-green' : 'badge b-amber';
+  });
+
   const ov = document.getElementById('colorDrawOverlay');
   if (!ov || isDrawingMask) return;
   const ctx = ov.getContext('2d');
@@ -2912,71 +3016,153 @@ function drawLogoHitIndicatorsOnOverlay() {
   ctx.restore();
 }
 
-function extractLogoTemplateFromCanvas(cropCanvas, name, wFrac, hFrac, isUploaded) {
-  const maxDim = 44;
-  const sw = cropCanvas.width, sh = cropCanvas.height;
-  const sc = Math.min(1.0, maxDim / Math.max(sw, sh));
-  const tw = Math.max(10, Math.round(sw * sc));
-  const th = Math.max(10, Math.round(sh * sc));
-
+function canvasToNormalizedInk(srcCanvas, tw, th) {
   const c = document.createElement('canvas');
   c.width = tw; c.height = th;
   const ctx = c.getContext('2d', { willReadFrequently: true });
   ctx.fillStyle = '#ffffff';
   ctx.fillRect(0, 0, tw, th);
-  ctx.drawImage(cropCanvas, 0, 0, tw, th);
+  ctx.drawImage(srcCanvas, 0, 0, tw, th);
   const d = ctx.getImageData(0, 0, tw, th).data;
-  const inkData = new Float32Array(tw * th);
+  const arr = new Float32Array(tw * th);
+  let sumLum = 0;
   for (let i = 0; i < tw * th; i++) {
     const p4 = i << 2;
     const lum = (0.299 * d[p4] + 0.587 * d[p4 + 1] + 0.114 * d[p4 + 2]) / 255.0;
-    inkData[i] = 1.0 - lum;
+    sumLum += lum;
+    arr[i] = 1.0 - lum;
   }
-  const thumbUrl = cropCanvas.toDataURL('image/png');
+  const avgLum = sumLum / Math.max(1, tw * th);
+  // If uploaded image has a dark background (white logo on dark bg), flip to standard dark-ink-on-white so it matches cleaned B&W pages!
+  const darkBg = avgLum < 0.42;
+  if (darkBg) {
+    for (let i = 0; i < arr.length; i++) arr[i] = 1.0 - arr[i];
+  }
+  // Percentile contrast stretch for crisp universal matching
+  const sorted = Array.from(arr).sort((a, b) => a - b);
+  const lo = sorted[Math.floor(sorted.length * 0.05)] || 0;
+  const hi = sorted[Math.min(sorted.length - 1, Math.floor(sorted.length * 0.95))] || 1;
+  if (hi - lo > 0.06) {
+    const inv = 1.0 / (hi - lo);
+    for (let i = 0; i < arr.length; i++) arr[i] = Math.min(1, Math.max(0, (arr[i] - lo) * inv));
+  }
+  c.width = 0; c.height = 0;
+  return { arr, darkBg };
+}
+
+function extractLogoTemplateFromCanvas(rawCropCanvas, cleanCropCanvas, name, wFrac, hFrac, isUploaded) {
+  const maxDim = 44;
+  const sw = rawCropCanvas.width, sh = rawCropCanvas.height;
+  const sc = Math.min(1.0, maxDim / Math.max(1, sw, sh));
+  const tw = Math.max(10, Math.round(sw * sc));
+  const th = Math.max(10, Math.round(sh * sc));
+
+  const rawRes = canvasToNormalizedInk(rawCropCanvas, tw, th);
+  const cleanRes = cleanCropCanvas ? canvasToNormalizedInk(cleanCropCanvas, tw, th) : null;
+
+  // Compact thumbnail (max 72px) for fast UI & persistent storage
+  const thC = document.createElement('canvas');
+  const tSc = Math.min(1.0, 72 / Math.max(1, sw, sh));
+  thC.width = Math.max(16, Math.round(sw * tSc));
+  thC.height = Math.max(16, Math.round(sh * tSc));
+  thC.getContext('2d').drawImage(cleanCropCanvas || rawCropCanvas, 0, 0, thC.width, thC.height);
+  const thumbUrl = thC.toDataURL('image/png');
+  thC.width = 0; thC.height = 0;
+
   return {
-    id: 'lg_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
-    name, thumbUrl, wFrac, hFrac, isUploaded, tw, th, inkData
+    id: 'lg_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+    name, thumbUrl, wFrac, hFrac, isUploaded, enabled: true,
+    darkBgInvert: rawRes.darkBg,
+    tw, th, inkData: rawRes.arr, cleanInkData: cleanRes ? cleanRes.arr : rawRes.arr
   };
+}
+
+function persistLogosToStorage() {
+  try {
+    const packed = colorState.logos.slice(0, 12).map(l => ({
+      id: l.id, name: l.name, thumbUrl: l.thumbUrl, wFrac: l.wFrac, hFrac: l.hFrac,
+      isUploaded: !!l.isUploaded, enabled: l.enabled !== false, darkBgInvert: !!l.darkBgInvert,
+      tw: l.tw, th: l.th,
+      ink: Array.from(l.inkData, v => Math.round(v * 255)),
+      cln: l.cleanInkData ? Array.from(l.cleanInkData, v => Math.round(v * 255)) : null
+    }));
+    localStorage.setItem('pdf_studio_saved_logos_v8', JSON.stringify(packed));
+  } catch {}
+}
+
+function restoreLogosFromStorage() {
+  try {
+    const raw = localStorage.getItem('pdf_studio_saved_logos_v8');
+    if (!raw) return;
+    const arr = JSON.parse(raw);
+    if (!Array.isArray(arr)) return;
+    colorState.logos = arr.filter(x => x && x.tw && x.th && Array.isArray(x.ink)).map(x => ({
+      id: x.id, name: x.name, thumbUrl: x.thumbUrl, wFrac: x.wFrac || 0, hFrac: x.hFrac || 0,
+      isUploaded: !!x.isUploaded, enabled: x.enabled !== false, darkBgInvert: !!x.darkBgInvert,
+      tw: x.tw, th: x.th,
+      inkData: Float32Array.from(x.ink, v => v / 255),
+      cleanInkData: Array.isArray(x.cln) ? Float32Array.from(x.cln, v => v / 255) : Float32Array.from(x.ink, v => v / 255)
+    }));
+  } catch {}
 }
 
 function renderLogoBankUI() {
   const list = document.getElementById('logoBankList');
   const has = colorState.logos.length > 0;
+  const activeCnt = colorState.logos.filter(l => l.enabled !== false).length;
   document.getElementById('btnClearLogos').classList.toggle('hidden', !has);
   document.getElementById('logoControlsRow').classList.toggle('hidden', !has);
+  const cntBadge = document.getElementById('logoBankCountBadge');
+  if (cntBadge) cntBadge.textContent = `${activeCnt} / ${colorState.logos.length} Logos ON`;
   if (!has) {
     list.innerHTML = '';
     document.getElementById('logoMatchStatusBadge').classList.add('hidden');
+    const inb = document.getElementById('logoMatchInlineBadge');
+    if (inb) inb.classList.add('hidden');
     return;
   }
   list.innerHTML = colorState.logos.map((l, idx) => `
-    <div class="logo-chip">
+    <div class="logo-chip ${l.enabled === false ? 'logo-off' : ''}">
+      <input type="checkbox" ${l.enabled !== false ? 'checked' : ''} onchange="toggleLogoTemplate('${l.id}')" style="width:15px;height:15px;accent-color:#22c55e;cursor:pointer;" title="ON/OFF" />
       <img src="${l.thumbUrl}" alt="Logo ${idx + 1}" />
       <div>
         <div>${esc(l.name)}</div>
-        <div class="muted" style="font-size:0.65rem;">${l.isUploaded ? 'Uploaded • Auto Multi-Size' : `Captured (${Math.round(l.wFrac*100)}%×${Math.round(l.hFrac*100)}%)`}</div>
+        <div class="muted" style="font-size:0.64rem;">${l.isUploaded ? 'Uploaded • All Sizes' : `Slide (${Math.round(l.wFrac*100)}%×${Math.round(l.hFrac*100)}%)`}</div>
       </div>
       <button type="button" class="btn btn-sm btn-red" style="padding:2px 6px;" onclick="removeLogoTemplate('${l.id}')">✕</button>
     </div>
   `).join('');
 }
 
+function toggleLogoTemplate(id) {
+  const it = colorState.logos.find(l => l.id === id);
+  if (it) it.enabled = it.enabled === false ? true : false;
+  persistLogosToStorage();
+  renderLogoBankUI();
+  renderColorPreview();
+}
+
 function removeLogoTemplate(id) {
   colorState.logos = colorState.logos.filter(l => l.id !== id);
+  persistLogosToStorage();
   renderLogoBankUI();
   renderColorPreview();
 }
 function clearAllLogoTemplates() {
   colorState.logos = [];
+  persistLogosToStorage();
   renderLogoBankUI();
   renderColorPreview();
   toast(tl('Sabhi logo templates hata diye gaye.', 'सभी लोगो टेम्पलेट हटा दिए गए।', 'Cleared all logo templates.'));
 }
 
-// Handle Upload Logo Image from phone/PC gallery (auto-trims solid white outer margin!)
+// Handle Upload MULTIPLE Logo Images (Works seamlessly alongside Slide Capture — NEVER overwrites existing logos!)
 document.getElementById('logoImgUpload').addEventListener('change', async e => {
-  const files = Array.from(e.target.files || []).filter(f => f.type.startsWith('image/'));
+  const files = Array.from(e.target.files || []).filter(f =>
+    (f.type && f.type.startsWith('image/')) || /\.(png|jpe?g|webp|bmp|gif|avif)$/i.test(f.name)
+  );
   if (!files.length) return;
+  let added = 0;
   for (const f of files) {
     const imgUrl = URL.createObjectURL(f);
     await new Promise(resolve => {
@@ -2987,17 +3173,18 @@ document.getElementById('logoImgUpload').addEventListener('change', async e => {
         const ctx = c.getContext('2d', { willReadFrequently: true });
         ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, c.width, c.height);
         ctx.drawImage(im, 0, 0);
-        // Auto-trim pure white outer padding from uploaded logo screenshot!
+        // Auto-trim solid white outer padding ONLY if it leaves a real image (>= 15px)
         const b = detectTightContentBoundsOnCanvas(c);
         const x0 = Math.floor((b.left / 100) * c.width);
         const y0 = Math.floor((b.top / 100) * c.height);
-        const cw = Math.max(10, Math.ceil((1 - (b.left + b.right) / 100) * c.width));
-        const ch = Math.max(10, Math.ceil((1 - (b.top + b.bottom) / 100) * c.height));
+        const cw = Math.max(12, Math.ceil((1 - (b.left + b.right) / 100) * c.width));
+        const ch = Math.max(12, Math.ceil((1 - (b.top + b.bottom) / 100) * c.height));
         const tc = document.createElement('canvas');
         tc.width = cw; tc.height = ch;
         tc.getContext('2d').drawImage(c, x0, y0, cw, ch, 0, 0, cw, ch);
-        const tmpl = extractLogoTemplateFromCanvas(tc, f.name.replace(/\.[^.]+$/, '').slice(0, 18), 0, 0, true);
+        const tmpl = extractLogoTemplateFromCanvas(tc, f.name.replace(/\.[^.]+$/, '').slice(0, 16) || `Img ${colorState.logos.length + 1}`, null, 0, 0, true);
         colorState.logos.push(tmpl);
+        added++;
         c.width = 0; c.height = 0; tc.width = 0; tc.height = 0;
         URL.revokeObjectURL(imgUrl);
         resolve();
@@ -3006,9 +3193,10 @@ document.getElementById('logoImgUpload').addEventListener('change', async e => {
       im.src = imgUrl;
     });
   }
+  persistLogosToStorage();
   renderLogoBankUI();
   renderColorPreview();
-  toast(tl(`🎯 ${files.length} Logo image add ho gayi! Ab poori PDF mein jaha dikhegi auto-remove hogi.`, `🎯 ${files.length} लोगो इमेज जुड़ गई! अब पूरी PDF से स्वतः हटेगी।`, `🎯 Added ${files.length} logo image(s) for full-PDF auto-removal!`));
+  toast(tl(`🎯 ${added} Logo image add ho gayi (Total: ${colorState.logos.length} Logos Active)!`, `🎯 ${added} लोगो इमेज जुड़ गईं (कुल: ${colorState.logos.length} लोगो सक्रिय)!`, `🎯 Added ${added} logo(s) — ${colorState.logos.length} active logos!`));
   e.target.value = '';
 });
 
@@ -3057,13 +3245,24 @@ let isDrawingMask = false, activeMaskStroke = null;
       const hf = Math.abs(finished.pts[1].y - finished.pts[0].y);
       if (wf > 0.015 && hf > 0.015) {
         const rc = colorState.rawCanvas;
-        const cc = document.createElement('canvas');
-        cc.width = Math.max(8, Math.round(wf * rc.width));
-        cc.height = Math.max(8, Math.round(hf * rc.height));
-        cc.getContext('2d').drawImage(rc, Math.round(x0 * rc.width), Math.round(y0 * rc.height), cc.width, cc.height, 0, 0, cc.width, cc.height);
-        const lg = extractLogoTemplateFromCanvas(cc, `Logo ${colorState.logos.length + 1} (Pg ${colorState.curPage})`, wf, hf, false);
-        cc.width = 0; cc.height = 0;
+        const pc = document.getElementById('colorPreviewCanvas');
+        const ccRaw = document.createElement('canvas');
+        ccRaw.width = Math.max(8, Math.round(wf * rc.width));
+        ccRaw.height = Math.max(8, Math.round(hf * rc.height));
+        ccRaw.getContext('2d').drawImage(rc, Math.round(x0 * rc.width), Math.round(y0 * rc.height), ccRaw.width, ccRaw.height, 0, 0, ccRaw.width, ccRaw.height);
+
+        let ccCln = null;
+        if (pc && pc.width > 20 && pc.height > 20 && !document.getElementById('chkShowOrig').checked) {
+          ccCln = document.createElement('canvas');
+          ccCln.width = Math.max(8, Math.round(wf * pc.width));
+          ccCln.height = Math.max(8, Math.round(hf * pc.height));
+          ccCln.getContext('2d').drawImage(pc, Math.round(x0 * pc.width), Math.round(y0 * pc.height), ccCln.width, ccCln.height, 0, 0, ccCln.width, ccCln.height);
+        }
+        const lg = extractLogoTemplateFromCanvas(ccRaw, ccCln, `Logo ${colorState.logos.length + 1} (Pg ${colorState.curPage})`, wf, hf, false);
+        ccRaw.width = 0; ccRaw.height = 0;
+        if (ccCln) { ccCln.width = 0; ccCln.height = 0; }
         colorState.logos.push(lg);
+        persistLogosToStorage();
         setTouchTool('pan');
         renderLogoBankUI();
         renderColorPreview();
@@ -3812,9 +4011,222 @@ async function applyMultiPageToPdf() {
   }
 }
 
+// ==================== 8. PERSISTENT OFFLINE PDF HISTORY (INDEXEDDB — UNLIMITED SIZE, PER-FILE REMOVE, 1-TAP RESUME!) ====================
+const HIST_DB_NAME = 'ShubhamPDFStudioDB';
+const HIST_STORE = 'pdf_history_v1';
+let _histDbPromise = null;
+
+function openHistoryDB() {
+  if (_histDbPromise) return _histDbPromise;
+  _histDbPromise = new Promise((resolve, reject) => {
+    if (!window.indexedDB) { reject(new Error('IndexedDB unavailable')); return; }
+    const req = indexedDB.open(HIST_DB_NAME, 1);
+    req.onupgradeneeded = e => {
+      const db = e.target.result;
+      if (!db.objectStoreNames.contains(HIST_STORE)) {
+        db.createObjectStore(HIST_STORE, { keyPath: 'id' });
+      }
+    };
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+  return _histDbPromise;
+}
+
+async function saveCurrentWorkspaceToHistory() {
+  if (!ws.bytes || !ws.numPages) return;
+  try {
+    const db = await openHistoryDB();
+    if (!ws.projectId) ws.projectId = 'pdf_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+    const rec = {
+      id: ws.projectId,
+      fileName: ws.fileName || 'Notes',
+      stageLabel: ws.stageLabel || 'Original',
+      numPages: ws.numPages,
+      size: ws.bytes.byteLength,
+      completedSteps: Array.from(ws.completedSteps || []),
+      isFinalReady: !!ws.isFinalReady,
+      updatedAt: Date.now(),
+      bytes: ws.bytes.slice(0) // Store clean copy in IndexedDB
+    };
+    await new Promise((resolve, reject) => {
+      const tx = db.transaction(HIST_STORE, 'readwrite');
+      tx.objectStore(HIST_STORE).put(rec);
+      tx.oncomplete = resolve;
+      tx.onerror = () => reject(tx.error);
+    });
+    await refreshHistoryUI();
+  } catch (err) {
+    console.warn('History save skipped:', err);
+  }
+}
+
+async function getAllHistoryMeta() {
+  try {
+    const db = await openHistoryDB();
+    return await new Promise((resolve, reject) => {
+      const tx = db.transaction(HIST_STORE, 'readonly');
+      const req = tx.objectStore(HIST_STORE).getAll();
+      req.onsuccess = () => {
+        const list = (req.result || []).map(r => ({
+          id: r.id, fileName: r.fileName, stageLabel: r.stageLabel, numPages: r.numPages,
+          size: r.size || (r.bytes ? r.bytes.byteLength : 0),
+          completedSteps: Array.isArray(r.completedSteps) ? r.completedSteps : [],
+          isFinalReady: !!r.isFinalReady, updatedAt: r.updatedAt || 0
+        })).sort((a, b) => b.updatedAt - a.updatedAt);
+        resolve(list);
+      };
+      req.onerror = () => reject(req.error);
+    });
+  } catch {
+    return [];
+  }
+}
+
+async function getHistoryRecordById(id) {
+  const db = await openHistoryDB();
+  return await new Promise((resolve, reject) => {
+    const tx = db.transaction(HIST_STORE, 'readonly');
+    const req = tx.objectStore(HIST_STORE).get(id);
+    req.onsuccess = () => resolve(req.result || null);
+    req.onerror = () => reject(req.error);
+  });
+}
+
+async function removeHistoryItem(id, ev) {
+  if (ev) ev.stopPropagation();
+  try {
+    const db = await openHistoryDB();
+    await new Promise((resolve, reject) => {
+      const tx = db.transaction(HIST_STORE, 'readwrite');
+      tx.objectStore(HIST_STORE).delete(id);
+      tx.oncomplete = resolve;
+      tx.onerror = () => reject(tx.error);
+    });
+    if (ws.projectId === id) ws.projectId = null;
+    await refreshHistoryUI();
+    toast(tl('🗑️ File history se remove ho gayi (baaki sab safe hain).', '🗑️ फ़ाइल इतिहास से हटा दी गई (बाकी सब सुरक्षित हैं)।', '🗑️ Removed from history (other files untouched).'));
+  } catch (err) {
+    toast('Delete error: ' + err.message);
+  }
+}
+
+async function clearAllHistoryItems() {
+  if (!confirm(tl('Kya sabhi saved history PDFs delete karni hain?', 'क्या सभी सेव की गई इतिहास PDF हटाएँ?', 'Clear all saved PDFs from history?'))) return;
+  try {
+    const db = await openHistoryDB();
+    await new Promise((resolve, reject) => {
+      const tx = db.transaction(HIST_STORE, 'readwrite');
+      tx.objectStore(HIST_STORE).clear();
+      tx.oncomplete = resolve;
+      tx.onerror = () => reject(tx.error);
+    });
+    ws.projectId = null;
+    await refreshHistoryUI();
+    toast(tl('🗑️ Poori history saaf ho gayi.', '🗑️ पूरा इतिहास साफ़ हो गया।', '🗑️ History cleared.'));
+  } catch {}
+}
+
+async function downloadHistoryItem(id, ev) {
+  if (ev) ev.stopPropagation();
+  try {
+    const rec = await getHistoryRecordById(id);
+    if (!rec || !rec.bytes) { toast('File not found.'); return; }
+    const blob = new Blob([rec.bytes], { type: 'application/pdf' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    const tag = String(rec.stageLabel || 'Saved').replace(/[^a-zA-Z0-9_-]+/g, '_').slice(0, 26);
+    a.href = url;
+    a.download = `${String(rec.fileName || 'Notes').replace(/\.pdf$/i, '')}_${tag}.pdf`;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => { a.remove(); URL.revokeObjectURL(url); }, 1500);
+    toast(tl('⬇️ History PDF download shuru!', '⬇️ इतिहास PDF डाउनलोड शुरू!', '⬇️ Downloading from history!'));
+  } catch (err) {
+    toast('Error: ' + err.message);
+  }
+}
+
+async function openHistoryItem(id) {
+  openProcModal(tl('📂 History se PDF open ho rahi hai...', '📂 इतिहास से PDF खुल रही है...', '📂 Opening PDF from History...'));
+  try {
+    const rec = await getHistoryRecordById(id);
+    if (!rec || !rec.bytes) { closeProcModal(); toast('File not found.'); return; }
+    closeHistoryModal();
+    ws.projectId = rec.id;
+    ws.history = [];
+    ws.completedSteps = new Set(rec.completedSteps || []);
+    ws.isFinalReady = !!rec.isFinalReady;
+    await loadIntoWorkspace(rec.bytes, rec.fileName, rec.stageLabel, false, null, true);
+    closeProcModal();
+    openHandoffModal(tl(`📂 "${rec.fileName}.pdf" Khul Gayi — Koi Bhi Step Chunein!`, `📂 "${rec.fileName}.pdf" खुल गई — कोई भी स्टेप चुनें!`, `📂 Opened "${rec.fileName}.pdf" — Pick Any Step!`));
+  } catch (err) {
+    closeProcModal();
+    alert('History Open Error: ' + err.message);
+  }
+}
+
+function fmtHistTime(ts) {
+  try {
+    return new Date(ts).toLocaleString('en-IN', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
+  } catch { return ''; }
+}
+
+function buildHistoryListHTML(items) {
+  if (!items.length) {
+    return `<div class="muted" style="text-align:center; padding:18px 8px;">${tl('Abhi koi PDF history mein saved nahi hai. Koi bhi PDF upload karein — apne aap yahan save ho jayegi!', 'अभी इतिहास में कोई PDF सेव नहीं है। कोई भी PDF अपलोड करें — स्वतः यहाँ सेव हो जाएगी!', 'No PDFs saved in history yet. Upload any PDF and it will auto-save here!')}</div>`;
+  }
+  const stepNames = { merge: 'Merge', remove: 'Remove', color: 'Color', crop: 'Crop', multi: 'Multi-Page' };
+  return items.map(it => {
+    const isAct = ws.projectId === it.id;
+    const pills = (it.completedSteps || []).map(s => `<span class="hist-step-pill">✅ ${stepNames[s] || s}</span>`).join('');
+    return `
+      <div class="hist-item ${isAct ? 'hist-active' : ''}" onclick="openHistoryItem('${it.id}')">
+        <div class="hist-info">
+          <div class="hist-title">📄 ${esc(it.fileName)}.pdf ${isAct ? '<span class="badge b-green" style="font-size:0.64rem;padding:1px 6px;">Active</span>' : ''}</div>
+          <div class="hist-meta">${it.numPages} Pages • ${fmtSize(it.size)} • ${esc(it.stageLabel)} • ${fmtHistTime(it.updatedAt)}</div>
+          ${pills ? `<div class="hist-steps">${pills}</div>` : ''}
+        </div>
+        <div class="row" style="gap:5px; flex-shrink:0;">
+          <button type="button" class="btn btn-sm btn-blue" onclick="event.stopPropagation(); openHistoryItem('${it.id}')">📂 ${tl('Open', 'खोलें', 'Open')}</button>
+          <button type="button" class="btn btn-sm btn-green" onclick="downloadHistoryItem('${it.id}', event)" title="Download">⬇️</button>
+          <button type="button" class="btn btn-sm btn-red" onclick="removeHistoryItem('${it.id}', event)" title="Remove from History">🗑️</button>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+async function refreshHistoryUI() {
+  const items = await getAllHistoryMeta();
+  const cntEl = document.getElementById('hdrHistCnt');
+  if (cntEl) cntEl.textContent = String(items.length);
+  const homeCard = document.getElementById('homeHistoryCard');
+  const homeList = document.getElementById('homeHistoryList');
+  const homeBadge = document.getElementById('homeHistBadge');
+  const modList = document.getElementById('historyModalList');
+  const clrAllBtn = document.getElementById('btnHistClearAll');
+
+  const htmlStr = buildHistoryListHTML(items);
+  if (homeCard && homeList) {
+    homeCard.classList.toggle('hidden', items.length === 0);
+    homeList.innerHTML = htmlStr;
+    if (homeBadge) homeBadge.textContent = `${items.length} Saved`;
+  }
+  if (modList) modList.innerHTML = htmlStr;
+  if (clrAllBtn) clrAllBtn.classList.toggle('hidden', items.length === 0);
+}
+
+async function openHistoryModal() {
+  await refreshHistoryUI();
+  document.getElementById('historyModal').classList.remove('hidden');
+}
+function closeHistoryModal() { document.getElementById('historyModal').classList.add('hidden'); }
+
 // ==================== INIT & OFFLINE PWA SW ====================
 applyTheme(localStorage.getItem('pdf_studio_theme') || 'dark');
 applyUILang();
+restoreLogosFromStorage();
+refreshHistoryUI();
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   navigator.serviceWorker.register('./sw.js').catch(() => {});
 }
