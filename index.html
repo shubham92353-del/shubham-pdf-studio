@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<!-- Shubham PDF Print Studio Pro v16.0 Nested-Box Perfect + Fused Single-Pass Engine — 100% Offline 5-in-1 Chained PDF Studio | Owner: Shubham Patel -->
+<!-- Shubham PDF Print Studio Pro v17.0 True 100% Offline PWA + Corner Undo Action + Clean Undo Stage — 100% Offline 5-in-1 Chained PDF Studio | Owner: Shubham Patel -->
 <html lang="hi">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#040814" />
-  <title>🖨️ Shubham PDF Print Studio Pro v16.0</title>
+  <title>🖨️ Shubham PDF Print Studio Pro v17.0</title>
   <link rel="manifest" href="manifest.json" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
@@ -426,7 +426,7 @@
   <div class="brand">
     <div class="brand-ico">🖨️</div>
     <div>
-      <div class="brand-t">Shubham PDF Print Studio v16.0</div>
+      <div class="brand-t">Shubham PDF Print Studio v17.0</div>
       <div class="brand-s" data-i18n="hdr_sub">Genius Offline Engine • Unlimited Size &amp; Pages • Owner: Shubham Patel</div>
     </div>
   </div>
@@ -436,6 +436,7 @@
       <option value="hi">🌐 हिंदी</option>
       <option value="en">🌐 English</option>
     </select>
+    <span id="hdrOfflineBadge" class="badge b-green hidden" title="Data OFF karke bhi chalega">📴 Offline Ready</span>
     <button id="btnHdrHistory" type="button" class="btn btn-sm btn-purple" onclick="openHistoryModal()">🕘 <span data-i18n="btn_hist">History</span> <span id="hdrHistCnt" class="badge b-blue" style="padding:1px 6px;font-size:0.66rem;">0</span></button>
     <button id="btnTheme" type="button" class="btn btn-sm btn-outline" onclick="toggleTheme()" title="Switch Theme">🌙</button>
     <button id="btnHdrDownload" type="button" class="btn btn-sm btn-green hidden" onclick="downloadCurrentWorkspace()" data-i18n="btn_dl_now">⬇️ Download</button>
@@ -572,6 +573,7 @@
         <div class="row" style="gap:6px;">
           <span id="mergeCountBadge" class="badge b-blue">0 PDFs</span>
           <button id="btnMergeClear" type="button" class="btn btn-sm btn-red hidden" onclick="clearMergeQueue()" data-i18n="btn_clear">Clear</button>
+          <button id="btnUndoAct_merge" type="button" class="btn btn-sm btn-amber" onclick="undoToolAction('merge')" disabled>↩️ <span data-i18n="btn_undo_act">Undo Action</span></button>
         </div>
       </div>
       <p class="muted" style="margin-bottom:10px;" data-i18n="m_desc">Ek chapter ki sabhi class PDFs yahan upload karein — order set karke 1 second mein bina quality loss ke merge ho jayengi. Single PDF ho to seedha agle step par ja sakte hain.</p>
@@ -618,6 +620,7 @@
         <div class="row" style="gap:6px;">
           <button id="btnRmBig" type="button" class="btn btn-sm btn-blue" onclick="setRemoveView('big')" data-i18n="r_view_big">🖼️ Big Preview</button>
           <button id="btnRmGrid" type="button" class="btn btn-sm btn-outline" onclick="setRemoveView('grid')" data-i18n="r_view_grid">🔲 Grid View</button>
+          <button id="btnUndoAct_remove" type="button" class="btn btn-sm btn-amber" onclick="undoToolAction('remove')" disabled>↩️ <span data-i18n="btn_undo_act">Undo Action</span></button>
         </div>
       </div>
 
@@ -645,8 +648,11 @@
   <section id="sec-color" class="hidden">
     <div class="card">
       <div class="between" style="margin-bottom:8px;">
-        <h2 style="margin:0;" data-i18n="c_title">3. Genius Color Cleaner &amp; Whiteout Studio v16.0</h2>
-        <span id="colorGroupSummary" class="badge b-purple">Scanning Groups...</span>
+        <h2 style="margin:0;" data-i18n="c_title">3. Genius Color Cleaner &amp; Whiteout Studio v17.0</h2>
+        <div class="row" style="gap:6px;">
+          <span id="colorGroupSummary" class="badge b-purple">Scanning Groups...</span>
+          <button id="btnUndoAct_color" type="button" class="btn btn-sm btn-amber" onclick="undoToolAction('color')" disabled>↩️ <span data-i18n="btn_undo_act">Undo Action</span></button>
+        </div>
       </div>
 
       <!-- AUTO-DETECTED SLIDE GROUPS -->
@@ -875,6 +881,7 @@
         <div class="row" style="gap:6px;">
           <button id="btnCropSingle" type="button" class="btn btn-sm btn-purple" onclick="setCropPreviewMode('single')" data-i18n="cr_single">📄 Edit + All Pages Live</button>
           <button id="btnCropBlend" type="button" class="btn btn-sm btn-outline" onclick="setCropPreviewMode('blended')" data-i18n="cr_blended">🔀 Blended Overlay</button>
+          <button id="btnUndoAct_crop" type="button" class="btn btn-sm btn-amber" onclick="undoToolAction('crop')" disabled>↩️ <span data-i18n="btn_undo_act">Undo Action</span></button>
         </div>
       </div>
       <p class="muted" style="margin-bottom:10px;" data-i18n="cr_desc">Upar kisi bhi page par 4 blue lines drag karke margin set karein — neeche poori PDF ke sabhi pages par live crop box ek saath dikhega! Fir 1 click mein Apply to ALL Pages daba dein.</p>
@@ -936,7 +943,10 @@
     <div class="card">
       <div class="between" style="margin-bottom:8px;">
         <h2 style="margin:0;" data-i18n="mp_title">5. Multi-Page Layout (0-Gap • 1×3 • Smart Flow A4)</h2>
-        <span id="mpOutSheetsBadge" class="badge b-green">0 A4 Sheets</span>
+        <div class="row" style="gap:6px;">
+          <span id="mpOutSheetsBadge" class="badge b-green">0 A4 Sheets</span>
+          <button id="btnUndoAct_multi" type="button" class="btn btn-sm btn-amber" onclick="undoToolAction('multi')" disabled>↩️ <span data-i18n="btn_undo_act">Undo Action</span></button>
+        </div>
       </div>
       <p class="muted" style="margin-bottom:10px;" data-i18n="mp_desc">Margin aur Slide Gap ko 0 pt tak le ja sakte hain! Multi-Page banne ke baad turant Margin Crop kholkar side ki bachi hui khali jagah bhi cut kar sakte hain.</p>
 
@@ -956,24 +966,24 @@
         </div>
         <div>
           <label data-i18n="mp_orient_lbl">📄 Paper Orientation (A4)</label>
-          <select id="cfgMpOrient" onchange="recomputeMpPlanAndPreview()">
+          <select id="cfgMpOrient" onchange="pushMpActionUndo(true); recomputeMpPlanAndPreview()">
             <option value="portrait" selected data-i18n="mp_port">Portrait (Vertical A4)</option>
             <option value="landscape" data-i18n="mp_land">Landscape (Horizontal A4)</option>
           </select>
         </div>
         <div>
           <label><span data-i18n="mp_margin">Page Margin (0–36):</span> <strong id="lblMpMar">0 pt</strong></label>
-          <input type="range" id="cfgMpMargin" min="0" max="36" step="1" value="0" oninput="document.getElementById('lblMpMar').textContent=this.value+' pt'; recomputeMpPlanAndPreview()" />
+          <input type="range" id="cfgMpMargin" min="0" max="36" step="1" value="0" oninput="pushMpActionUndo(false); document.getElementById('lblMpMar').textContent=this.value+' pt'; recomputeMpPlanAndPreview()" />
         </div>
         <div>
           <label><span data-i18n="mp_gap">Slide Gap (0–20):</span> <strong id="lblMpGap">0 pt</strong></label>
-          <input type="range" id="cfgMpGap" min="0" max="20" step="1" value="0" oninput="document.getElementById('lblMpGap').textContent=this.value+' pt'; recomputeMpPlanAndPreview()" />
+          <input type="range" id="cfgMpGap" min="0" max="20" step="1" value="0" oninput="pushMpActionUndo(false); document.getElementById('lblMpGap').textContent=this.value+' pt'; recomputeMpPlanAndPreview()" />
         </div>
       </div>
 
       <div id="mpCustomGridWrap" class="grid2 hidden" style="margin-bottom:10px;">
-        <div><label data-i18n="mp_cols">Columns (Across)</label><input type="number" id="cfgMpCols" min="1" max="4" value="1" onchange="recomputeMpPlanAndPreview()" /></div>
-        <div><label data-i18n="mp_rows">Rows (Down)</label><input type="number" id="cfgMpRows" min="1" max="6" value="3" onchange="recomputeMpPlanAndPreview()" /></div>
+        <div><label data-i18n="mp_cols">Columns (Across)</label><input type="number" id="cfgMpCols" min="1" max="4" value="1" onchange="pushMpActionUndo(true); recomputeMpPlanAndPreview()" /></div>
+        <div><label data-i18n="mp_rows">Rows (Down)</label><input type="number" id="cfgMpRows" min="1" max="6" value="3" onchange="pushMpActionUndo(true); recomputeMpPlanAndPreview()" /></div>
       </div>
 
       <!-- SMART AUTO-PACK CONTROLS (HIDDEN UNTIL USER SELECTS SMART AUTO-PACK -> INSTANT STEP 5 OPEN!) -->
@@ -991,7 +1001,7 @@
               <label style="margin:0; font-size:0.71rem;"><span data-i18n="mp_pk_pad">🌬️ Breathing Space:</span> <strong id="lblMpPkPad" style="color:#7dd3fc;">2.2%</strong></label>
               <button id="btnResetMpPkBest" type="button" class="btn btn-sm btn-outline" style="padding:2px 8px; font-size:0.67rem;" onclick="resetMpPackPadToBest()">✨ Auto Best: 2.2%</button>
             </div>
-            <input type="range" id="cfgMpPkPad" min="0.6" max="6.0" step="0.2" value="2.2" oninput="document.getElementById('lblMpPkPad').textContent=parseFloat(this.value).toFixed(1)+'%'; recomputeMpPlanAndPreview()" />
+            <input type="range" id="cfgMpPkPad" min="0.6" max="6.0" step="0.2" value="2.2" oninput="pushMpActionUndo(false); document.getElementById('lblMpPkPad').textContent=parseFloat(this.value).toFixed(1)+'%'; recomputeMpPlanAndPreview()" />
             <div class="between" style="font-size:0.65rem; color:var(--muted); margin-top:2px;">
               <span>0.6% • Tight</span>
               <span id="lblMpPkAutoHint" style="color:#86efac; font-weight:800;">✨ Recommended: 2.2%</span>
@@ -1000,7 +1010,7 @@
           </div>
           <div>
             <label style="font-size:0.71rem;"><span data-i18n="mp_pk_cap">📐 Max Concept Slide Size (per A4):</span> <strong id="lblMpPkCap" style="color:#7dd3fc;">3 / page</strong></label>
-            <select id="cfgMpPkCap" onchange="document.getElementById('lblMpPkCap').textContent=this.value+' / page'; recomputeMpPlanAndPreview()">
+            <select id="cfgMpPkCap" onchange="pushMpActionUndo(true); document.getElementById('lblMpPkCap').textContent=this.value+' / page'; recomputeMpPlanAndPreview()">
               <option value="2">2 Concept Slides / A4 (Extra Large Font)</option>
               <option value="3" selected>3 Concept Slides / A4 (Classic 1×3 — Best!)</option>
               <option value="4">4 Concept Slides / A4 (Ultra Compact)</option>
@@ -1010,8 +1020,8 @@
       </div>
 
       <div class="row" style="gap:14px; margin-bottom:10px;">
-        <label class="chk-row"><input type="checkbox" id="chkMpBorders" onchange="renderMpPreviewSheet()" /> <span data-i18n="mp_borders">▭ Thin Divider Border (Optional)</span></label>
-        <label class="chk-row"><input type="checkbox" id="chkMpNums" onchange="renderMpPreviewSheet()" /> <span data-i18n="mp_nums">🔢 Slide # Tag (S1, S2...)</span></label>
+        <label class="chk-row"><input type="checkbox" id="chkMpBorders" onchange="pushMpActionUndo(true); renderMpPreviewSheet()" /> <span data-i18n="mp_borders">▭ Thin Divider Border (Optional)</span></label>
+        <label class="chk-row"><input type="checkbox" id="chkMpNums" onchange="pushMpActionUndo(true); renderMpPreviewSheet()" /> <span data-i18n="mp_nums">🔢 Slide # Tag (S1, S2...)</span></label>
       </div>
 
       <!-- SLIDE JOIN-LINE & MINOR EDGE CLEANER (REMOVES BLACK JOIN LINES WITHOUT TOUCHING TEXT!) -->
@@ -1072,6 +1082,7 @@ pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs
 // ==================== 1. 3-LANGUAGE LIVE I18N (HINGLISH / HINDI / ENGLISH) ====================
 const I18N = {
   hinglish: {
+    btn_undo_act: 'Undo Action',
     c_dpi_turbo: '⚡ Max 400p/Min Turbo (1000px • Fastest)',
     c_pb_lbl: '✍️ Solution / Pen Boldness (Fika Pen → Solid Black):', c_pb_lo: '0 • Original Thin', c_pb_hi: '5 • Extra Heavy Bold',
     c_keep_box_bdr: '🖼️ Keep Concept Box Outlines (Clean Frames)',
@@ -1122,7 +1133,7 @@ const I18N = {
     r_btn_range: 'Mark Range', r_keep_all: '✅ Keep All', r_invert: '🔁 Invert',
     r_desc: 'Har page bada-bada dikhega — jo page hatana ho us par red Remove button tick kar dein, aur end mein Apply daba dein (100% lossless).',
     r_apply_btn: '✅ Apply & Remove Selected Pages',
-    c_title: '3. Genius Color Cleaner & Whiteout Studio v16.0',
+    c_title: '3. Genius Color Cleaner & Whiteout Studio v17.0',
     c_grp_lbl: 'Auto-Detected Page Groups (Concept + Question Dono Crystal-Clear):',
     c_rst_pg: '↺ Reset Pg', c_scope_tip: '💡 Slider ya setting badalne par sirf Current Page par apply hota hai — sabhi pages par same lagane ke liye neeche Apply to ALL Pages dabayein:', c_apply_all_pg: '✅ Apply to ALL Pages', c_apply_grp: '📦 This Group',
     c_out_lbl: '🖨️ Output Color Style',
@@ -1165,6 +1176,7 @@ const I18N = {
     mp_prev_t: '👀 Live A4 Print Sheet Preview', mp_apply_btn: '📄 Build Multi-Page A4 PDF (Next: Side Margin Crop / Download)'
   },
   hi: {
+    btn_undo_act: 'एक्शन अनडू',
     c_dpi_turbo: '⚡ अधिकतम 400 पेज/मिनट टर्बो (1000px • सबसे तेज़)',
     c_pb_lbl: '✍️ सॉल्यूशन / पेन बोल्डनेस (फीका पेन → गहरा काला):', c_pb_lo: '0 • सामान्य पतला', c_pb_hi: '5 • अधिक गहरा मोटा',
     c_keep_box_bdr: '🖼️ कॉन्सेप्ट बॉक्स की हल्की आउटलाइन सुरक्षित रखें',
@@ -1258,6 +1270,7 @@ const I18N = {
     mp_prev_t: '👀 लाइव A4 प्रिंट शीट प्रीव्यू', mp_apply_btn: '📄 मल्टी-पेज A4 PDF बनाएँ (आगे: साइड मार्जिन क्रॉप / डाउनलोड)'
   },
   en: {
+    btn_undo_act: 'Undo Action',
     c_dpi_turbo: '⚡ Max 400p/Min Turbo (1000px • Fastest)',
     c_pb_lbl: '✍️ Solution / Pen Boldness (Faint Pen → Bold Black):', c_pb_lo: '0 • Original Thin', c_pb_hi: '5 • Extra Heavy Bold',
     c_keep_box_bdr: '🖼️ Keep Concept Box Outlines (Clean Frames)',
@@ -1308,7 +1321,7 @@ const I18N = {
     r_btn_range: 'Mark Range', r_keep_all: '✅ Keep All', r_invert: '🔁 Invert',
     r_desc: 'Scroll through large previews, mark unwanted slides to remove, and tap Apply for an instant lossless output PDF.',
     r_apply_btn: '✅ Apply & Remove Selected Pages',
-    c_title: '3. Genius Color Cleaner & Whiteout Studio v16.0',
+    c_title: '3. Genius Color Cleaner & Whiteout Studio v17.0',
     c_grp_lbl: 'Auto-Detected Page Groups (Concept + Question Both Crystal-Clear):',
     c_rst_pg: '↺ Reset Pg', c_scope_tip: '💡 Moving any slider applies to the Current Page ONLY — tap Apply to ALL Pages below to apply the same look across the whole PDF:', c_apply_all_pg: '✅ Apply to ALL Pages', c_apply_grp: '📦 This Group',
     c_out_lbl: '🖨️ Output Color Style',
@@ -1467,28 +1480,74 @@ async function loadIntoWorkspace(bytes, fileName, stageLabel, pushHistory = true
 }
 
 function resetToolCachesForNewPdf() {
+  // 1) Clear ALL per-tool action undo stacks so undone-stage actions never leak
+  if (typeof clearAllToolUndoStacks === 'function') clearAllToolUndoStacks();
+
+  // 2) Reset Merge Queue UI (no stale queued items from previous/undone stage)
+  if (typeof mergeQueue !== 'undefined') { mergeQueue = []; if (typeof renderMergeQueue === 'function') renderMergeQueue(); }
+  const incWs = document.getElementById('chkIncludeCurrentWs');
+  if (incWs) incWs.checked = false;
+
+  // 3) Reset Remove Pages marks & input
   rmRemovedSet.clear();
   rmRenderedPages.clear();
+  const rmInp = document.getElementById('rmRangeInp');
+  if (rmInp) rmInp.value = '';
   if (rmObserver) { try { rmObserver.disconnect(); } catch {} rmObserver = null; }
-  if (cropAllObserver) { try { cropAllObserver.disconnect(); } catch {} cropAllObserver = null; }
-  cropRenderedMini.clear();
+
+  // 4) Reset Color Studio state, whiteout masks, custom overrides & toggles
   colorState.scanned = false;
+  colorState.scanPromise = null;
   colorState.groups = [];
   colorState.pageGroup = {};
   colorState.pageCustom = {};
   colorState.masks = {};
   colorState.redoMasks = {};
   colorState.templates = {};
+  colorState.lastLogoHits = [];
+  colorState.rawCanvas = null;
   colorState.curPage = 1;
   colorState.appliedAllFlag = false;
+  colorState._lastSnap = null;
+  const chkOrig = document.getElementById('chkShowOrig');
+  if (chkOrig) chkOrig.checked = false;
+  if (typeof setTouchTool === 'function') setTouchTool('pan');
+  if (typeof closeColorAllPreview === 'function') closeColorAllPreview();
+
+  // 5) Reset Margin & Crop state & inputs
+  if (cropAllObserver) { try { cropAllObserver.disconnect(); } catch {} cropAllObserver = null; }
+  cropRenderedMini.clear();
   cropState.loaded = false;
   cropState.curPage = 1;
   cropState.box = { top: 0, bottom: 0, left: 0, right: 0 };
+  cropState._lastSnap = { top: 0, bottom: 0, left: 0, right: 0 };
+  const crCust = document.getElementById('crCustomPages');
+  if (crCust) crCust.value = '';
+  if (typeof syncInputsFromCrop === 'function') syncInputsFromCrop();
+
+  // 6) Reset Multi-Page state & controls cleanly back to defaults
   mpState.dims = [];
   mpState.bounds = [];
   mpState.boundsScanned = false;
   mpState.plan = [];
   mpState.curSheet = 0;
+  mpState._lastSnap = null;
+  const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
+  const setChk = (id, v) => { const el = document.getElementById(id); if (el) el.checked = v; };
+  const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+  setVal('cfgMpLayout', '1x3'); setVal('cfgMpOrient', 'portrait');
+  setVal('cfgMpMargin', 0); setTxt('lblMpMar', '0 pt');
+  setVal('cfgMpGap', 0); setTxt('lblMpGap', '0 pt');
+  setVal('cfgMpCols', 1); setVal('cfgMpRows', 3);
+  setVal('cfgMpPkPad', 2.2); setTxt('lblMpPkPad', '2.2%');
+  setVal('cfgMpPkCap', 3); setTxt('lblMpPkCap', '3 / page');
+  setChk('chkMpBorders', false); setChk('chkMpNums', false);
+  setChk('chkMpEdgeClean', true);
+  setVal('cfgMpEcTop', 1.8); setTxt('lblMpEcTop', '1.8%');
+  setVal('cfgMpEcBot', 1.8); setTxt('lblMpEcBot', '1.8%');
+  setVal('cfgMpEcSide', 0.4); setTxt('lblMpEcSide', '0.4%');
+  const mpEcWrap = document.getElementById('mpEdgeSlidersWrap');
+  if (mpEcWrap) mpEcWrap.classList.remove('hidden');
 }
 
 function updateWorkspaceUI() {
@@ -1506,12 +1565,16 @@ function updateWorkspaceUI() {
 
 async function undoLastStage() {
   if (!ws.history.length) return;
+  const undoneStage = ws.stageLabel || 'Current Stage';
   const prev = ws.history.pop();
+  closeHandoffModal();
+  closeColorAllPreview();
   ws.completedSteps = prev.completedSteps ? new Set(prev.completedSteps) : new Set();
   ws.isFinalReady = !!prev.isFinalReady;
   await loadIntoWorkspace(prev.bytes, prev.fileName, prev.stageLabel, false, null, false, prev.fastJpgPages || null);
-  toast(tl('↩️ Pichla stage restore ho gaya!', '↩️ पिछला स्टेप वापस आ गया!', '↩️ Reverted to previous stage!'));
-  switchTool(activeTool, true);
+  scheduleHistorySave(200);
+  await switchTool(activeTool, true);
+  toast(tl(`↩️ "${undoneStage}" poori tarah undo ho gaya — wapas "${prev.stageLabel}" par!`, `↩️ "${undoneStage}" पूरी तरह अनडू हो गया — वापस "${prev.stageLabel}" पर!`, `↩️ Undid "${undoneStage}" cleanly — restored "${prev.stageLabel}"!`));
 }
 
 function downloadCurrentWorkspace() {
@@ -1629,6 +1692,7 @@ async function addMergeFiles(fileList) {
       return;
     }
 
+    if (loadedArr.length) pushToolActionUndo('merge');
     for (const item of loadedArr) {
       try { item.doc.destroy(); } catch {}
       mergeQueue.push({ id: item.id, name: item.name, bytes: item.bytes, numPages: item.numPages, size: item.size });
@@ -1658,9 +1722,9 @@ function renderMergeQueue() {
     </div>
   `).join('');
 }
-function moveMergeItem(idx, d) { const n = idx + d; if (n < 0 || n >= mergeQueue.length) return; const t = mergeQueue[idx]; mergeQueue[idx] = mergeQueue[n]; mergeQueue[n] = t; renderMergeQueue(); }
-function removeMergeItem(idx) { mergeQueue.splice(idx, 1); renderMergeQueue(); }
-function clearMergeQueue() { mergeQueue = []; renderMergeQueue(); }
+function moveMergeItem(idx, d) { pushToolActionUndo('merge'); const n = idx + d; if (n < 0 || n >= mergeQueue.length) return; const t = mergeQueue[idx]; mergeQueue[idx] = mergeQueue[n]; mergeQueue[n] = t; renderMergeQueue(); }
+function removeMergeItem(idx) { pushToolActionUndo('merge'); mergeQueue.splice(idx, 1); renderMergeQueue(); }
+function clearMergeQueue() { if (mergeQueue.length) pushToolActionUndo('merge'); mergeQueue = []; renderMergeQueue(); }
 
 async function runMergeTool() {
   const incCur = ws.bytes && document.getElementById('chkIncludeCurrentWs').checked;
@@ -1765,7 +1829,7 @@ function initRemoveTool() {
   }
 }
 
-function toggleRemovePage(p) { if (rmRemovedSet.has(p)) rmRemovedSet.delete(p); else rmRemovedSet.add(p); syncRemoveCardUI(p); updateRemoveBadges(); }
+function toggleRemovePage(p) { pushToolActionUndo('remove'); if (rmRemovedSet.has(p)) rmRemovedSet.delete(p); else rmRemovedSet.add(p); syncRemoveCardUI(p); updateRemoveBadges(); }
 function syncRemoveCardUI(p) {
   const marked = rmRemovedSet.has(p), card = document.getElementById('rmcard_' + p), btn = document.getElementById('rmbtn_' + p);
   if (card) card.classList.toggle('marked', marked);
@@ -1783,11 +1847,12 @@ function updateRemoveBadges() {
 function markRemoveByRange() {
   const pages = parsePageRangeStr(document.getElementById('rmRangeInp').value, ws.numPages);
   if (!pages.length) { toast(tl('Sahi page numbers dalein.', 'सही पेज संख्या डालें।', 'Enter valid page numbers.')); return; }
+  pushToolActionUndo('remove');
   pages.forEach(p => { rmRemovedSet.add(p); syncRemoveCardUI(p); });
   updateRemoveBadges();
 }
-function clearRemoveMarks() { Array.from(rmRemovedSet).forEach(p => { rmRemovedSet.delete(p); syncRemoveCardUI(p); }); updateRemoveBadges(); }
-function invertRemoveMarks() { for (let p = 1; p <= ws.numPages; p++) { if (rmRemovedSet.has(p)) rmRemovedSet.delete(p); else rmRemovedSet.add(p); syncRemoveCardUI(p); } updateRemoveBadges(); }
+function clearRemoveMarks() { if (rmRemovedSet.size) pushToolActionUndo('remove'); Array.from(rmRemovedSet).forEach(p => { rmRemovedSet.delete(p); syncRemoveCardUI(p); }); updateRemoveBadges(); }
+function invertRemoveMarks() { pushToolActionUndo('remove'); for (let p = 1; p <= ws.numPages; p++) { if (rmRemovedSet.has(p)) rmRemovedSet.delete(p); else rmRemovedSet.add(p); syncRemoveCardUI(p); } updateRemoveBadges(); }
 
 async function applyRemovePages() {
   const keepIndices = [];
@@ -2032,6 +2097,7 @@ function renderColorGroupPills() {
 
 function jumpToColorGroup(gid) { for (let p = 1; p <= ws.numPages; p++) if (colorState.pageGroup[p] === gid) { loadColorPage(p); return; } }
 function moveCurrentPageToGroup(newGid) {
+  pushColorActionUndo(true);
   const p = colorState.curPage;
   colorState.pageGroup[p] = newGid;
   delete colorState.pageCustom[p];
@@ -2041,6 +2107,7 @@ function moveCurrentPageToGroup(newGid) {
   toast(tl(`Page ${p} group updated!`, `पेज ${p} का ग्रुप बदल गया!`, `Moved Page ${p}!`));
 }
 function resetCurrentPageToGroup() {
+  pushColorActionUndo(true);
   const p = colorState.curPage;
   delete colorState.pageCustom[p];
   syncColorControlsFromCurrentPage();
@@ -2145,6 +2212,7 @@ function updateMaskCountBadge() {
 }
 
 function onColorSettingChanged() {
+  pushColorActionUndo(false);
   const rawBox = parseFloat(document.getElementById('cfgBoxClean').value);
   const rawTp = parseFloat(document.getElementById('cfgTextProt').value);
   const rawPb = parseFloat(document.getElementById('cfgPenBold').value);
@@ -2176,6 +2244,7 @@ function onColorSettingChanged() {
 }
 
 function applyColorSettingsToScope(scope) {
+  pushColorActionUndo(true);
   const curS = { ...getEffectiveSettingsForPage(colorState.curPage) };
   if (scope === 'all') {
     colorState.groups.forEach(g => { g.settings = { ...curS }; });
@@ -2206,6 +2275,7 @@ function applyColorSettingsToCustomPrompt() {
   if (!raw) return;
   const pages = parsePageRangeStr(raw, ws.numPages);
   if (!pages.length) { toast(tl('Sahi page range dalein.', 'सही पेज रेंज डालें।', 'Invalid range.')); return; }
+  pushColorActionUndo(true);
   const curS = { ...getEffectiveSettingsForPage(colorState.curPage) };
   pages.forEach(p => { colorState.pageCustom[p] = { ...curS }; });
   syncColorControlsFromCurrentPage();
@@ -2225,6 +2295,7 @@ async function loadColorPage(p) {
   syncColorControlsFromCurrentPage();
   const prevW = Math.min(920, Math.max(520, window.innerWidth - 40));
   colorState.rawCanvas = await renderPdfPageCanvas(ws.pdfDoc, colorState.curPage, prevW);
+  colorState._lastSnap = captureColorSnap();
   renderColorPreview();
 }
 function stepColorPage(d) { loadColorPage(((colorState.curPage - 1 + d + ws.numPages) % ws.numPages) + 1); }
@@ -4205,6 +4276,7 @@ function startLogoBoxCapture() {
 }
 
 function onLogoCfgChanged() {
+  pushColorActionUndo(false);
   const th = parseInt(document.getElementById('cfgLogoThresh').value, 10) || 72;
   const pd = parseInt(document.getElementById('cfgLogoPad').value, 10) || 8;
   colorState.logoThresh = th / 100;
@@ -4368,6 +4440,7 @@ function renderLogoBankUI() {
 }
 
 function toggleLogoTemplate(id) {
+  pushColorActionUndo(true);
   const it = colorState.logos.find(l => l.id === id);
   if (it) it.enabled = it.enabled === false ? true : false;
   persistLogosToStorage();
@@ -4376,12 +4449,14 @@ function toggleLogoTemplate(id) {
 }
 
 function removeLogoTemplate(id) {
+  pushColorActionUndo(true);
   colorState.logos = colorState.logos.filter(l => l.id !== id);
   persistLogosToStorage();
   renderLogoBankUI();
   renderColorPreview();
 }
 function clearAllLogoTemplates() {
+  if (colorState.logos.length) pushColorActionUndo(true);
   colorState.logos = [];
   persistLogosToStorage();
   renderLogoBankUI();
@@ -4395,6 +4470,7 @@ document.getElementById('logoImgUpload').addEventListener('change', async e => {
     (f.type && f.type.startsWith('image/')) || /\.(png|jpe?g|webp|bmp|gif|avif)$/i.test(f.name)
   );
   if (!files.length) return;
+  pushColorActionUndo(true);
   let added = 0;
   for (const f of files) {
     const imgUrl = URL.createObjectURL(f);
@@ -4494,6 +4570,7 @@ let isDrawingMask = false, activeMaskStroke = null;
         const lg = extractLogoTemplateFromCanvas(ccRaw, ccCln, `Logo ${colorState.logos.length + 1} (Pg ${colorState.curPage})`, wf, hf, false);
         ccRaw.width = 0; ccRaw.height = 0;
         if (ccCln) { ccCln.width = 0; ccCln.height = 0; }
+        pushColorActionUndo(true);
         colorState.logos.push(lg);
         persistLogosToStorage();
         setTouchTool('pan');
@@ -4506,6 +4583,7 @@ let isDrawingMask = false, activeMaskStroke = null;
       return;
     }
 
+    pushColorActionUndo(true);
     const p = colorState.curPage;
     if (!colorState.masks[p]) colorState.masks[p] = [];
     colorState.masks[p].push(finished);
@@ -4563,6 +4641,7 @@ function redoPageMask() {
 }
 function clearCurrentPageMasks() {
   const p = colorState.curPage;
+  if (colorState.masks[p]?.length) pushColorActionUndo(true);
   colorState.masks[p] = [];
   colorState.redoMasks[p] = [];
   renderColorPreview();
@@ -4571,6 +4650,7 @@ function applyPageMasksToScope(scope) {
   const p = colorState.curPage;
   const srcMasks = colorState.masks[p] || [];
   if (!srcMasks.length) { toast(tl('Pehle is page par Brush / Lasso / Box se koi whiteout banayein!', 'पहले इस पेज पर ब्रश / लैसो / बॉक्स से वाइटआउट बनाएँ!', 'Draw at least one whiteout mask first!')); return; }
+  pushColorActionUndo(true);
   const clone = () => JSON.parse(JSON.stringify(srcMasks));
   let cnt = 0;
   const curGid = colorState.pageGroup[p];
@@ -4975,13 +5055,15 @@ function syncInputsFromCrop() {
   document.getElementById('crRight').value = cropState.box.right.toFixed(1);
 }
 function syncCropFromInputs() {
+  pushToolActionUndo('crop');
   cropState.box.top = Math.max(0, Math.min(45, parseFloat(document.getElementById('crTop').value) || 0));
   cropState.box.bottom = Math.max(0, Math.min(75, parseFloat(document.getElementById('crBot').value) || 0));
   cropState.box.left = Math.max(0, Math.min(40, parseFloat(document.getElementById('crLeft').value) || 0));
   cropState.box.right = Math.max(0, Math.min(40, parseFloat(document.getElementById('crRight').value) || 0));
   drawCropOverlay();
 }
-function resetCropBox() { cropState.box = { top: 0, bottom: 0, left: 0, right: 0 }; syncInputsFromCrop(); drawCropOverlay(); }
+function resetCropBox() {
+  if (cropState.box.top || cropState.box.bottom || cropState.box.left || cropState.box.right) pushToolActionUndo('crop'); cropState.box = { top: 0, bottom: 0, left: 0, right: 0 }; syncInputsFromCrop(); drawCropOverlay(); }
 
 (function bindCropDrag() {
   const ov = document.getElementById('cropOverlayCanvas');
@@ -4999,6 +5081,7 @@ function resetCropBox() { cropState.box = { top: 0, bottom: 0, left: 0, right: 0
     else if (minD === dBot) dragEdge = 'bottom';
     else if (minD === dLeft) dragEdge = 'left';
     else dragEdge = 'right';
+    pushToolActionUndo('crop');
     ov.setPointerCapture(e.pointerId);
   });
   ov.addEventListener('pointermove', e => {
@@ -5049,6 +5132,7 @@ function detectTightContentBoundsOnCanvas(canvas) {
 }
 
 function autoDetectCropBoxOnPreview() {
+  pushToolActionUndo('crop');
   cropState.box = detectTightContentBoundsOnCanvas(document.getElementById('cropBaseCanvas'));
   syncInputsFromCrop();
   drawCropOverlay();
@@ -5133,6 +5217,7 @@ function getMpEdgeCleanCfg() {
 }
 
 function onMpEdgeCleanChanged() {
+  pushMpActionUndo(false);
   const on = !!document.getElementById('chkMpEdgeClean')?.checked;
   document.getElementById('mpEdgeSlidersWrap').classList.toggle('hidden', !on);
   const tVal = parseFloat(document.getElementById('cfgMpEcTop').value) || 0;
@@ -5161,6 +5246,7 @@ function applyMpEdgeCleanAll() {
 }
 
 function resetMpEdgeCleanSafe() {
+  pushMpActionUndo(true);
   document.getElementById('chkMpEdgeClean').checked = true;
   document.getElementById('cfgMpEcTop').value = 1.8;
   document.getElementById('cfgMpEcBot').value = 1.8;
@@ -5170,6 +5256,7 @@ function resetMpEdgeCleanSafe() {
 }
 
 function resetMpPackPadToBest() {
+  pushMpActionUndo(true);
   const best = mpState.autoBestPackPad || 2.2;
   document.getElementById('cfgMpPkPad').value = best.toFixed(1);
   document.getElementById('lblMpPkPad').textContent = best.toFixed(1) + '%';
@@ -5308,10 +5395,12 @@ async function initMultiPageStudio() {
       }
     }
   }
-  await onMpLayoutChange();
+  mpState._lastSnap = captureMpSnap();
+  await onMpLayoutChange(true);
 }
 
-async function onMpLayoutChange() {
+async function onMpLayoutChange(fromInit = false) {
+  if (!fromInit) pushMpActionUndo(true);
   const layout = document.getElementById('cfgMpLayout').value;
   document.getElementById('mpCustomGridWrap').classList.toggle('hidden', layout !== 'custom');
   document.getElementById('mpSmartPackBox').classList.toggle('hidden', layout !== 'smart_pack');
@@ -5821,13 +5910,203 @@ async function openHistoryModal() {
 }
 function closeHistoryModal() { document.getElementById('historyModal').classList.add('hidden'); }
 
-// ==================== INIT & OFFLINE PWA SW ====================
+// ==================== 9. PER-TOOL CORNER `↩️ UNDO ACTION` ENGINE (ALL 5 TOOLS!) ====================
+const actionUndoStacks = { merge: [], remove: [], color: [], crop: [], multi: [] };
+let _isRestoringToolUndo = false;
+let _lastColorBurstTs = 0, _colorSnapTimer = null;
+let _lastMpBurstTs = 0, _mpSnapTimer = null;
+
+function updateToolUndoBtnUI(tool) {
+  const btn = document.getElementById('btnUndoAct_' + tool);
+  if (!btn) return;
+  const n = (actionUndoStacks[tool] || []).length;
+  btn.disabled = (n === 0);
+  btn.innerHTML = n > 0
+    ? `↩️ <span data-i18n="btn_undo_act">${t('btn_undo_act')}</span> (${n})`
+    : `↩️ <span data-i18n="btn_undo_act">${t('btn_undo_act')}</span>`;
+}
+function clearAllToolUndoStacks() {
+  ['merge', 'remove', 'color', 'crop', 'multi'].forEach(k => {
+    actionUndoStacks[k] = [];
+    updateToolUndoBtnUI(k);
+  });
+}
+
+function captureColorSnap() {
+  return {
+    groupsSettings: colorState.groups.map(g => ({ id: g.id, settings: { ...g.settings } })),
+    pageGroup: { ...colorState.pageGroup },
+    pageCustom: JSON.parse(JSON.stringify(colorState.pageCustom || {})),
+    masks: JSON.parse(JSON.stringify(colorState.masks || {})),
+    appliedAllFlag: !!colorState.appliedAllFlag,
+    logosRef: colorState.logos.map(l => ({ ...l })),
+    logoThresh: colorState.logoThresh,
+    logoPad: colorState.logoPad
+  };
+}
+function captureMpSnap() {
+  const gv = (id, fb) => { const el = document.getElementById(id); return el ? el.value : fb; };
+  const gc = (id, fb) => { const el = document.getElementById(id); return el ? !!el.checked : fb; };
+  return {
+    layout: gv('cfgMpLayout', '1x3'), orient: gv('cfgMpOrient', 'portrait'),
+    margin: gv('cfgMpMargin', 0), gap: gv('cfgMpGap', 0),
+    cols: gv('cfgMpCols', 1), rows: gv('cfgMpRows', 3),
+    pkPad: gv('cfgMpPkPad', 2.2), pkCap: gv('cfgMpPkCap', 3),
+    borders: gc('chkMpBorders', false), nums: gc('chkMpNums', false),
+    ecOn: gc('chkMpEdgeClean', true),
+    ecTop: gv('cfgMpEcTop', 1.8), ecBot: gv('cfgMpEcBot', 1.8), ecSide: gv('cfgMpEcSide', 0.4)
+  };
+}
+
+function pushColorActionUndo(isDiscrete = true) {
+  if (_isRestoringToolUndo) return;
+  const now = Date.now();
+  if (!isDiscrete && (now - _lastColorBurstTs) < 480) {
+    _lastColorBurstTs = now;
+    clearTimeout(_colorSnapTimer);
+    _colorSnapTimer = setTimeout(() => { colorState._lastSnap = captureColorSnap(); }, 500);
+    return;
+  }
+  const snap = (!isDiscrete && colorState._lastSnap) ? colorState._lastSnap : captureColorSnap();
+  actionUndoStacks.color.push(snap);
+  if (actionUndoStacks.color.length > 25) actionUndoStacks.color.shift();
+  updateToolUndoBtnUI('color');
+  _lastColorBurstTs = isDiscrete ? 0 : now;
+  clearTimeout(_colorSnapTimer);
+  _colorSnapTimer = setTimeout(() => { colorState._lastSnap = captureColorSnap(); }, isDiscrete ? 60 : 500);
+}
+
+function pushMpActionUndo(isDiscrete = true) {
+  if (_isRestoringToolUndo) return;
+  const now = Date.now();
+  if (!isDiscrete && (now - _lastMpBurstTs) < 480) {
+    _lastMpBurstTs = now;
+    clearTimeout(_mpSnapTimer);
+    _mpSnapTimer = setTimeout(() => { mpState._lastSnap = captureMpSnap(); }, 500);
+    return;
+  }
+  const snap = mpState._lastSnap ? { ...mpState._lastSnap } : captureMpSnap();
+  actionUndoStacks.multi.push(snap);
+  if (actionUndoStacks.multi.length > 25) actionUndoStacks.multi.shift();
+  updateToolUndoBtnUI('multi');
+  _lastMpBurstTs = isDiscrete ? 0 : now;
+  clearTimeout(_mpSnapTimer);
+  _mpSnapTimer = setTimeout(() => { mpState._lastSnap = captureMpSnap(); }, isDiscrete ? 60 : 500);
+}
+
+function pushToolActionUndo(tool) {
+  if (_isRestoringToolUndo) return;
+  if (tool === 'color') { pushColorActionUndo(true); return; }
+  if (tool === 'multi') { pushMpActionUndo(true); return; }
+  let snap = null;
+  if (tool === 'merge') {
+    snap = { queue: mergeQueue.slice(), incCur: !!document.getElementById('chkIncludeCurrentWs')?.checked };
+  } else if (tool === 'remove') {
+    snap = Array.from(rmRemovedSet);
+  } else if (tool === 'crop') {
+    snap = { ...cropState.box };
+  }
+  if (!snap) return;
+  actionUndoStacks[tool].push(snap);
+  if (actionUndoStacks[tool].length > 25) actionUndoStacks[tool].shift();
+  updateToolUndoBtnUI(tool);
+}
+
+async function undoToolAction(tool) {
+  const stack = actionUndoStacks[tool];
+  if (!stack || !stack.length) return;
+  const snap = stack.pop();
+  updateToolUndoBtnUI(tool);
+  _isRestoringToolUndo = true;
+  try {
+    if (tool === 'merge') {
+      mergeQueue = snap.queue || [];
+      const incEl = document.getElementById('chkIncludeCurrentWs');
+      if (incEl) incEl.checked = !!snap.incCur;
+      renderMergeQueue();
+    } else if (tool === 'remove') {
+      rmRemovedSet.clear();
+      (snap || []).forEach(p => rmRemovedSet.add(p));
+      for (let p = 1; p <= ws.numPages; p++) syncRemoveCardUI(p);
+      updateRemoveBadges();
+    } else if (tool === 'color') {
+      (snap.groupsSettings || []).forEach(gs => {
+        const g = colorState.groups.find(x => x.id === gs.id);
+        if (g) g.settings = { ...gs.settings };
+      });
+      colorState.pageGroup = { ...(snap.pageGroup || {}) };
+      colorState.pageCustom = JSON.parse(JSON.stringify(snap.pageCustom || {}));
+      colorState.masks = JSON.parse(JSON.stringify(snap.masks || {}));
+      colorState.redoMasks = {};
+      colorState.appliedAllFlag = !!snap.appliedAllFlag;
+      if (Array.isArray(snap.logosRef)) {
+        colorState.logos = snap.logosRef.map(l => ({ ...l }));
+        persistLogosToStorage();
+      }
+      colorState.logoThresh = snap.logoThresh || 0.72;
+      colorState.logoPad = snap.logoPad || 0.08;
+      const thEl = document.getElementById('cfgLogoThresh'), pdEl = document.getElementById('cfgLogoPad');
+      if (thEl) { thEl.value = Math.round(colorState.logoThresh * 100); document.getElementById('lblLogoThresh').textContent = thEl.value + '%'; }
+      if (pdEl) { pdEl.value = Math.round(colorState.logoPad * 100); document.getElementById('lblLogoPad').textContent = pdEl.value + '%'; }
+      renderLogoBankUI();
+      renderColorGroupPills();
+      syncColorControlsFromCurrentPage();
+      colorState._lastSnap = captureColorSnap();
+      renderColorPreview();
+    } else if (tool === 'crop') {
+      cropState.box = { ...snap };
+      syncInputsFromCrop();
+      drawCropOverlay();
+    } else if (tool === 'multi') {
+      const sv = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
+      const sc = (id, v) => { const el = document.getElementById(id); if (el) el.checked = !!v; };
+      sv('cfgMpLayout', snap.layout); sv('cfgMpOrient', snap.orient);
+      sv('cfgMpMargin', snap.margin); document.getElementById('lblMpMar').textContent = snap.margin + ' pt';
+      sv('cfgMpGap', snap.gap); document.getElementById('lblMpGap').textContent = snap.gap + ' pt';
+      sv('cfgMpCols', snap.cols); sv('cfgMpRows', snap.rows);
+      sv('cfgMpPkPad', snap.pkPad); document.getElementById('lblMpPkPad').textContent = parseFloat(snap.pkPad).toFixed(1) + '%';
+      sv('cfgMpPkCap', snap.pkCap); document.getElementById('lblMpPkCap').textContent = snap.pkCap + ' / page';
+      sc('chkMpBorders', snap.borders); sc('chkMpNums', snap.nums);
+      sc('chkMpEdgeClean', snap.ecOn);
+      sv('cfgMpEcTop', snap.ecTop); document.getElementById('lblMpEcTop').textContent = parseFloat(snap.ecTop).toFixed(1) + '%';
+      sv('cfgMpEcBot', snap.ecBot); document.getElementById('lblMpEcBot').textContent = parseFloat(snap.ecBot).toFixed(1) + '%';
+      sv('cfgMpEcSide', snap.ecSide); document.getElementById('lblMpEcSide').textContent = parseFloat(snap.ecSide).toFixed(1) + '%';
+      document.getElementById('mpEdgeSlidersWrap').classList.toggle('hidden', !snap.ecOn);
+      document.getElementById('mpCustomGridWrap').classList.toggle('hidden', snap.layout !== 'custom');
+      document.getElementById('mpSmartPackBox').classList.toggle('hidden', snap.layout !== 'smart_pack');
+      mpState._lastSnap = captureMpSnap();
+      if (snap.layout === 'smart_pack' && !mpState.boundsScanned) await ensureMpSmartBoundsScanned();
+      recomputeMpPlanAndPreview();
+    }
+    toast(tl('↩️ Latest action undo ho gaya!', '↩️ पिछला एक्शन अनडू हो गया!', '↩️ Undid latest action!'));
+  } finally {
+    _isRestoringToolUndo = false;
+  }
+}
+
+// ==================== INIT & TRUE 100% DATA-OFF OFFLINE PWA SW ====================
 applyTheme(localStorage.getItem('pdf_studio_theme') || 'dark');
 applyUILang();
 restoreLogosFromStorage();
 refreshHistoryUI();
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-  navigator.serviceWorker.register('./sw.js').catch(() => {});
+  const showOffReady = () => {
+    const b = document.getElementById('hdrOfflineBadge');
+    if (b) b.classList.remove('hidden');
+  };
+  navigator.serviceWorker.addEventListener('message', ev => {
+    if (ev.data && ev.data.type === 'OFFLINE_READY') {
+      showOffReady();
+      toast(tl('📴 Offline Cache Ready! Ab Data OFF karke bhi poori site chalegi.', '📴 ऑफ़लाइन कैश तैयार! अब डेटा बंद करके भी पूरी साइट चलेगी।', '📴 Offline Ready! Works 100% with Mobile Data OFF.'));
+    }
+  });
+  navigator.serviceWorker.register('./sw.js').then(reg => {
+    if (navigator.serviceWorker.controller) showOffReady();
+    reg.addEventListener('updatefound', () => {
+      const nw = reg.installing;
+      if (nw) nw.addEventListener('statechange', () => { if (nw.state === 'activated') showOffReady(); });
+    });
+  }).catch(() => {});
 }
 </script>
 </body>
