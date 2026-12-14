@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<!-- Shubham PDF Print Studio Pro v10.0 Extreme-Speed + Zero-Resize Edge Clean — 100% Offline 5-in-1 Chained PDF Studio | Owner: Shubham Patel -->
+<!-- Shubham PDF Print Studio Pro v11.0 Global-Palette + Anti-Leak Box Engine — 100% Offline 5-in-1 Chained PDF Studio | Owner: Shubham Patel -->
 <html lang="hi">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#040814" />
-  <title>🖨️ Shubham PDF Print Studio Pro v10.0</title>
+  <title>🖨️ Shubham PDF Print Studio Pro v11.0</title>
   <link rel="manifest" href="manifest.json" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
@@ -426,7 +426,7 @@
   <div class="brand">
     <div class="brand-ico">🖨️</div>
     <div>
-      <div class="brand-t">Shubham PDF Print Studio v10.0</div>
+      <div class="brand-t">Shubham PDF Print Studio v11.0</div>
       <div class="brand-s" data-i18n="hdr_sub">Genius Offline Engine • Unlimited Size &amp; Pages • Owner: Shubham Patel</div>
     </div>
   </div>
@@ -645,7 +645,7 @@
   <section id="sec-color" class="hidden">
     <div class="card">
       <div class="between" style="margin-bottom:8px;">
-        <h2 style="margin:0;" data-i18n="c_title">3. Genius Color Cleaner &amp; Whiteout Studio v10.0</h2>
+        <h2 style="margin:0;" data-i18n="c_title">3. Genius Color Cleaner &amp; Whiteout Studio v11.0</h2>
         <span id="colorGroupSummary" class="badge b-purple">Scanning Groups...</span>
       </div>
 
@@ -1103,7 +1103,7 @@ const I18N = {
     r_btn_range: 'Mark Range', r_keep_all: '✅ Keep All', r_invert: '🔁 Invert',
     r_desc: 'Har page bada-bada dikhega — jo page hatana ho us par red Remove button tick kar dein, aur end mein Apply daba dein (100% lossless).',
     r_apply_btn: '✅ Apply & Remove Selected Pages',
-    c_title: '3. Genius Color Cleaner & Whiteout Studio v10.0',
+    c_title: '3. Genius Color Cleaner & Whiteout Studio v11.0',
     c_grp_lbl: 'Auto-Detected Page Groups (Concept + Question Dono Crystal-Clear):',
     c_rst_pg: '↺ Reset Pg', c_scope_tip: '💡 Slider ya setting badalne par sirf Current Page par apply hota hai — sabhi pages par same lagane ke liye neeche Apply to ALL Pages dabayein:', c_apply_all_pg: '✅ Apply to ALL Pages', c_apply_grp: '📦 This Group',
     c_out_lbl: '🖨️ Output Color Style',
@@ -1283,7 +1283,7 @@ const I18N = {
     r_btn_range: 'Mark Range', r_keep_all: '✅ Keep All', r_invert: '🔁 Invert',
     r_desc: 'Scroll through large previews, mark unwanted slides to remove, and tap Apply for an instant lossless output PDF.',
     r_apply_btn: '✅ Apply & Remove Selected Pages',
-    c_title: '3. Genius Color Cleaner & Whiteout Studio v10.0',
+    c_title: '3. Genius Color Cleaner & Whiteout Studio v11.0',
     c_grp_lbl: 'Auto-Detected Page Groups (Concept + Question Both Crystal-Clear):',
     c_rst_pg: '↺ Reset Pg', c_scope_tip: '💡 Moving any slider applies to the Current Page ONLY — tap Apply to ALL Pages below to apply the same look across the whole PDF:', c_apply_all_pg: '✅ Apply to ALL Pages', c_apply_grp: '📦 This Group',
     c_out_lbl: '🖨️ Output Color Style',
@@ -2514,8 +2514,8 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload) {
       }
     }
   } else {
-    // ==================== MIXED / DARK CONCEPT SLIDE: DUAL-ENGINE (CLOSED-BOX WHITENER + BIG HEADING SHIELD) ====================
-    const seamTol = bc >= 1.0 ? Math.round(bc * 3.8) : 0;
+    // ==================== v11.0 MIXED / DARK SLIDE: GLOBAL-PALETTE + ANTI-LEAK + DROP-SHADOW + SEAM-KILLER ====================
+    const seamTol = bc >= 1.0 ? Math.round(16 + bc * 3.6) : 0;
     const scale = Math.min(1.0, 360.0 / Math.max(1, w));
     const dw = Math.max(32, Math.round(w * scale));
     const dh = Math.max(32, Math.round(h * scale));
@@ -2540,14 +2540,14 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload) {
         let gx = 0, gy = 0;
         if (x > 0) { const l3 = (p - 1) * 3; gx = Math.max(Math.abs(r - small[l3]), Math.abs(g - small[l3+1]), Math.abs(b - small[l3+2])); }
         if (y > 0) { const u3 = (p - dw) * 3; gy = Math.max(Math.abs(r - small[u3]), Math.abs(g - small[u3+1]), Math.abs(b - small[u3+2])); }
-        flat[p] = (gx < 28 && gy < 28) ? 1 : 0;
+        flat[p] = (gx < 30 && gy < 30) ? 1 : 0;
       }
     }
 
-    const minBarW = bc >= 1.0 ? Math.max(10, Math.round(30 - bc * 1.9)) : 9999;
-    const maxBoxH = bc >= 1.0 ? Math.round(bc * 3.4) : 0;
-    const bridgeX = bc >= 2.0 ? Math.round(bc * 1.0) : 0;
-    const minBgArea = Math.max(24, Math.round(N * Math.max(0.0004, 0.0042 - bc * 0.00036)));
+    const minBarW = bc >= 1.0 ? Math.max(12, Math.round(28 - bc * 1.5)) : 9999;
+    const maxBoxH = bc >= 1.0 ? Math.round(bc * 3.8) : 0;
+    const bridgeX = bc >= 1.0 ? Math.round(bc * 1.5) : 0;
+    const minBgArea = Math.max(18, Math.round(N * Math.max(0.0003, 0.0036 - bc * 0.00032)));
 
     const barSeed = new Uint8Array(N);
     if (minBarW < dw) {
@@ -2559,7 +2559,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload) {
           if (flat[p]) {
             const i3 = p * 3;
             if (rs === -1) { rs = x; sr = small[i3]; sg = small[i3+1]; sb = small[i3+2]; }
-            else if (Math.abs(small[i3]-sr) > 32 || Math.abs(small[i3+1]-sg) > 32 || Math.abs(small[i3+2]-sb) > 32) {
+            else if (Math.abs(small[i3]-sr) > 34 || Math.abs(small[i3+1]-sg) > 34 || Math.abs(small[i3+2]-sb) > 34) {
               if ((x - rs) >= minBarW) for (let xx = rs; xx < x; xx++) barSeed[rOff + xx] = 1;
               rs = x; sr = small[i3]; sg = small[i3+1]; sb = small[i3+2];
             }
@@ -2577,7 +2577,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload) {
     const barYs = new Int32Array(dh);
 
     if (maxBoxH >= 2) {
-      const shortBridge = Math.min(7, maxBoxH);
+      const shortBridge = Math.min(8, maxBoxH);
       for (let x = 0; x < dw; x++) {
         let nb = 0;
         for (let y = 0; y < dh; y++) if (barSeed[y * dw + x]) barYs[nb++] = y;
@@ -2586,7 +2586,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload) {
           if (gap > 1 && gap <= maxBoxH) {
             const p1 = (y1 * dw + x) * 3, p2 = (y2 * dw + x) * 3;
             const d = Math.max(Math.abs(small[p1]-small[p2]), Math.abs(small[p1+1]-small[p2+1]), Math.abs(small[p1+2]-small[p2+2]));
-            if (d <= 38) {
+            if (d <= 40) {
               const mr = (small[p1] + small[p2]) >> 1, mg = (small[p1+1] + small[p2+1]) >> 1, mb = (small[p1+2] + small[p2+2]) >> 1;
               boxEnclosed[y1 * dw + x] = 1; boxEnclosed[y2 * dw + x] = 1;
               for (let yy = y1 + 1; yy < y2; yy++) {
@@ -2604,7 +2604,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload) {
             if (lastY >= 0 && (lastB || cb) && (y - lastY) > 1 && (y - lastY) <= shortBridge) {
               const p1 = (lastY * dw + x) * 3, p2 = p * 3;
               const d = Math.max(Math.abs(small[p1]-small[p2]), Math.abs(small[p1+1]-small[p2+1]), Math.abs(small[p1+2]-small[p2+2]));
-              if (d <= 36) {
+              if (d <= 38) {
                 const mr = (small[p1] + small[p2]) >> 1, mg = (small[p1+1] + small[p2+1]) >> 1, mb = (small[p1+2] + small[p2+2]) >> 1;
                 boxEnclosed[lastY * dw + x] = 1; boxEnclosed[p] = 1;
                 for (let yy = lastY + 1; yy < y; yy++) {
@@ -2624,15 +2624,18 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload) {
         let lastX = -99;
         for (let x = 0; x < dw; x++) {
           const p = rOff + x;
-          if (barSeed[p] || boxEnclosed[p]) {
+          if (bflat[p]) {
             if (lastX >= 0 && (x - lastX) > 1 && (x - lastX) <= bridgeX) {
-              const p1 = (rOff + lastX) * 3, p2 = p * 3;
-              const d = Math.max(Math.abs(bridged[p1]-bridged[p2]), Math.abs(bridged[p1+1]-bridged[p2+1]), Math.abs(bridged[p1+2]-bridged[p2+2]));
-              if (d <= 36) {
-                const mr = (bridged[p1] + bridged[p2]) >> 1, mg = (bridged[p1+1] + bridged[p2+1]) >> 1, mb = (bridged[p1+2] + bridged[p2+2]) >> 1;
-                for (let xx = lastX + 1; xx < x; xx++) {
-                  const bp = rOff + xx, b3 = bp * 3;
-                  bridged[b3] = mr; bridged[b3+1] = mg; bridged[b3+2] = mb; bflat[bp] = 1; boxEnclosed[bp] = 1;
+              const lp = rOff + lastX;
+              if (barSeed[lp] || barSeed[p] || boxEnclosed[lp] || boxEnclosed[p]) {
+                const p1 = lp * 3, p2 = p * 3;
+                const d = Math.max(Math.abs(bridged[p1]-bridged[p2]), Math.abs(bridged[p1+1]-bridged[p2+1]), Math.abs(bridged[p1+2]-bridged[p2+2]));
+                if (d <= 36) {
+                  const mr = (bridged[p1] + bridged[p2]) >> 1, mg = (bridged[p1+1] + bridged[p2+1]) >> 1, mb = (bridged[p1+2] + bridged[p2+2]) >> 1;
+                  for (let xx = lastX + 1; xx < x; xx++) {
+                    const bp = rOff + xx, b3 = bp * 3;
+                    bridged[b3] = mr; bridged[b3+1] = mg; bridged[b3+2] = mb; bflat[bp] = 1; boxEnclosed[bp] = 1;
+                  }
                 }
               }
             }
@@ -2642,15 +2645,16 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload) {
       }
     }
 
+    // STEP 2: BFS Connected Components + Shirorekha-Safe Text Shield (bh >= 7 && bw >= 14)
     const labels = new Int32Array(N); labels.fill(-1);
     const qBuf = new Int32Array(N);
-    const compIsBg = [], compShield = [], compR = [], compG = [], compB = [];
+    const compIsBg = [], compShield = [], compR = [], compG = [], compB = [], compCnt = [], compBW = [], compBH = [];
     let compId = 0;
-    const bigArea = N * 0.0045;
-    const maxGlyphArea = N * (0.001 + tp * 0.0012);
-    const minCoreRatio = 0.08 + tp * 0.025;
+    const bigArea = N * 0.0042;
+    const maxGlyphArea = N * (0.001 + tp * 0.0011);
+    const minCoreRatio = 0.08 + tp * 0.024;
     const minBarNeeded = Math.max(10, minBarW);
-    const tol = 24, seedTol = 46;
+    const tol = 26, seedTol = 48;
 
     for (let start = 0; start < N; start++) {
       if (labels[start] !== -1 || !bflat[start]) continue;
@@ -2658,6 +2662,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload) {
       const sr0 = bridged[si], sg0 = bridged[si+1], sb0 = bridged[si+2];
       let qh = 0, qt = 0; qBuf[qt++] = start; labels[start] = compId;
       let cnt = 0, sumR = 0, sumG = 0, sumB = 0, barCnt = 0, enclCnt = 0, edgeCnt = 0;
+      let minX = start % dw, maxX = minX, minY = (start / dw) | 0, maxY = minY;
 
       while (qh < qt) {
         const cur = qBuf[qh++];
@@ -2667,6 +2672,8 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload) {
         if (barSeed[cur]) barCnt++;
         if (boxEnclosed[cur]) enclCnt++;
         const cx = cur % dw, cy = (cur / dw) | 0;
+        if (cx < minX) minX = cx; if (cx > maxX) maxX = cx;
+        if (cy < minY) minY = cy; if (cy > maxY) maxY = cy;
         let sameNbs = 0;
 
         const tryNb = nb => {
@@ -2689,7 +2696,8 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload) {
 
       const mr = sumR / cnt, mg = sumG / cnt, mb = sumB / cnt;
       const mLum = 0.299 * mr + 0.587 * mg + 0.114 * mb;
-      const hasRealBox = (barCnt >= minBarNeeded) || (enclCnt >= 20);
+      const bwC = maxX - minX + 1, bhC = maxY - minY + 1;
+      const hasRealBox = (bhC >= 7 && bwC >= 14) && ((barCnt >= minBarNeeded) || (enclCnt >= 18));
       const coreRatio = 1.0 - (edgeCnt / Math.max(1, cnt));
       let isBg = (cnt >= minBgArea) && (hasRealBox || cnt >= bigArea);
       let shielded = 0;
@@ -2699,51 +2707,161 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload) {
           if (!hasRealBox) { isBg = false; shielded = 1; }
           else if (coreRatio < minCoreRatio && enclCnt < 18 && cnt < N * 0.012) { isBg = false; shielded = 1; }
         }
-        if (isBg && mLum > 224 && cnt < N * 0.016 && enclCnt < 25) { isBg = false; shielded = 1; }
+        if (isBg && mLum > 224 && cnt < N * 0.014 && enclCnt < 24) { isBg = false; shielded = 1; }
       }
 
-      compIsBg.push(isBg ? 1 : 0);
-      compShield.push(shielded);
+      compIsBg.push(isBg ? 1 : 0); compShield.push(shielded);
       compR.push(mr); compG.push(mg); compB.push(mb);
+      compCnt.push(cnt); compBW.push(bwC); compBH.push(bhC);
       compId++;
     }
 
-    const bgMaskS = new Uint8Array(N);
+    // STEP 3: GLOBAL SLIDE PANEL PALETTE & CHOPPED-ISLAND UNIFIER (Reclaims slash-chopped pill caps!)
+    const panelPalette = [];
+    if (bc >= 1.0 && compId > 0) {
+      const minPalCnt = Math.max(45, (N * 0.0012) | 0);
+      for (let cid = 0; cid < compId; cid++) {
+        if (!compIsBg[cid]) continue;
+        if (compCnt[cid] >= minPalCnt && compBW[cid] >= 16 && compBH[cid] >= 7) {
+          const mr = compR[cid], mg = compG[cid], mb = compB[cid];
+          const mlum = 0.299 * mr + 0.587 * mg + 0.114 * mb;
+          let merged = false;
+          for (let pi = 0; pi < panelPalette.length; pi++) {
+            const pc = panelPalette[pi];
+            if (Math.abs(mr - pc.r) < 22 && Math.abs(mg - pc.g) < 22 && Math.abs(mb - pc.b) < 22) {
+              if (compCnt[cid] > pc.cnt) { pc.r = mr; pc.g = mg; pc.b = mb; pc.lum = mlum; pc.cnt = compCnt[cid]; }
+              merged = true; break;
+            }
+          }
+          if (!merged) panelPalette.push({ r: mr, g: mg, b: mb, lum: mlum, cnt: compCnt[cid] });
+        }
+      }
+
+      const palTol = Math.round(26 + bc * 1.4);
+      for (let cid = 0; cid < compId; cid++) {
+        if (compIsBg[cid] || compCnt[cid] < 3) continue;
+        const mr = compR[cid], mg = compG[cid], mb = compB[cid];
+        const mlum = 0.299 * mr + 0.587 * mg + 0.114 * mb;
+        const msat = Math.max(mr, mg, mb) - Math.min(mr, mg, mb);
+        // Protect tiny neutral white dots inside thick white digits (like '6', '8' on Orange/Green boxes)
+        if (mlum > 218 && msat < 22 && compCnt[cid] < 24) continue;
+        for (let pi = 0; pi < panelPalette.length; pi++) {
+          const pc = panelPalette[pi];
+          if (pc.lum < 65 && pc.cnt < N * 0.08) continue;
+          if (Math.abs(mr - pc.r) <= palTol && Math.abs(mg - pc.g) <= palTol && Math.abs(mb - pc.b) <= palTol) {
+            if (mlum > 215 && pc.cnt < N * 0.006) continue;
+            compIsBg[cid] = 1; compShield[cid] = 0; break;
+          }
+        }
+      }
+    }
+
     const shieldMaskS = new Uint8Array(N);
     const bgRgbS = new Uint8Array(N * 3);
     const bgLumS = new Uint8Array(N);
+    const bgSatS = new Uint8Array(N);
     const filled = new Uint8Array(N);
-    let ph = 0, pt = 0;
+    const isBoxPix = new Uint8Array(N);
+
+    let mainBg = null;
+    for (let pi = 0; pi < panelPalette.length; pi++) {
+      if (!mainBg || panelPalette[pi].cnt > mainBg.cnt) mainBg = panelPalette[pi];
+    }
 
     for (let p = 0; p < N; p++) {
       const cid = labels[p];
       if (cid >= 0) {
         if (compShield[cid]) shieldMaskS[p] = 1;
         if (compIsBg[cid]) {
-          bgMaskS[p] = 1; filled[p] = 1;
+          filled[p] = 1;
           const p3 = p * 3;
           const cr = Math.round(compR[cid]), cg = Math.round(compG[cid]), cb = Math.round(compB[cid]);
           bgRgbS[p3] = cr; bgRgbS[p3+1] = cg; bgRgbS[p3+2] = cb;
           bgLumS[p] = (77 * cr + 150 * cg + 29 * cb) >> 8;
+          bgSatS[p] = Math.max(cr, cg, cb) - Math.min(cr, cg, cb);
+          if (!mainBg || Math.max(Math.abs(cr - mainBg.r), Math.abs(cg - mainBg.g), Math.abs(cb - mainBg.b)) > 26) {
+            isBoxPix[p] = 1;
+          }
         }
       }
     }
+
+    // STEP 3B: ANTI-LEAK BOX CLOSURE (Vertical first, then Horizontal — seals boxes BEFORE Navy can leak in!)
+    if (bc >= 1.0) {
+      const closeY = Math.round(10 + bc * 2.2);
+      const closeX = Math.round(16 + bc * 3.6);
+      const isMainCanvas = p => {
+        if (!filled[p] || !mainBg) return false;
+        const p3 = p * 3;
+        return Math.abs(bgRgbS[p3] - mainBg.r) <= 26 && Math.abs(bgRgbS[p3+1] - mainBg.g) <= 26 && Math.abs(bgRgbS[p3+2] - mainBg.b) <= 26;
+      };
+      for (let x = 0; x < dw; x++) {
+        let lastY = -1;
+        for (let y = 0; y < dh; y++) {
+          const p = y * dw + x;
+          if (isBoxPix[p]) {
+            if (lastY >= 0 && (y - lastY) > 1 && (y - lastY) <= closeY) {
+              const p1 = (lastY * dw + x) * 3, p2 = p * 3;
+              if (Math.abs(bgRgbS[p1]-bgRgbS[p2]) <= 32 && Math.abs(bgRgbS[p1+1]-bgRgbS[p2+1]) <= 32 && Math.abs(bgRgbS[p1+2]-bgRgbS[p2+2]) <= 32) {
+                let hasGap = false;
+                for (let yy = lastY + 1; yy < y; yy++) if (isMainCanvas(yy * dw + x)) { hasGap = true; break; }
+                if (!hasGap) {
+                  const mr = (bgRgbS[p1]+bgRgbS[p2])>>1, mg = (bgRgbS[p1+1]+bgRgbS[p2+1])>>1, mb = (bgRgbS[p1+2]+bgRgbS[p2+2])>>1;
+                  const ml = (77*mr+150*mg+29*mb)>>8, ms = Math.max(mr,mg,mb)-Math.min(mr,mg,mb);
+                  for (let yy = lastY + 1; yy < y; yy++) {
+                    const bp = yy * dw + x;
+                    if (!filled[bp]) { const b3 = bp * 3; bgRgbS[b3]=mr; bgRgbS[b3+1]=mg; bgRgbS[b3+2]=mb; bgLumS[bp]=ml; bgSatS[bp]=ms; filled[bp]=1; isBoxPix[bp]=1; }
+                  }
+                }
+              }
+            }
+            lastY = y;
+          }
+        }
+      }
+      for (let y = 0; y < dh; y++) {
+        const rOff = y * dw;
+        let lastX = -1;
+        for (let x = 0; x < dw; x++) {
+          const p = rOff + x;
+          if (isBoxPix[p]) {
+            if (lastX >= 0 && (x - lastX) > 1 && (x - lastX) <= closeX) {
+              const p1 = (rOff + lastX) * 3, p2 = p * 3;
+              if (Math.abs(bgRgbS[p1]-bgRgbS[p2]) <= 32 && Math.abs(bgRgbS[p1+1]-bgRgbS[p2+1]) <= 32 && Math.abs(bgRgbS[p1+2]-bgRgbS[p2+2]) <= 32) {
+                let hasGap = false;
+                for (let xx = lastX + 1; xx < x; xx++) if (isMainCanvas(rOff + xx)) { hasGap = true; break; }
+                if (!hasGap) {
+                  const mr = (bgRgbS[p1]+bgRgbS[p2])>>1, mg = (bgRgbS[p1+1]+bgRgbS[p2+1])>>1, mb = (bgRgbS[p1+2]+bgRgbS[p2+2])>>1;
+                  const ml = (77*mr+150*mg+29*mb)>>8, ms = Math.max(mr,mg,mb)-Math.min(mr,mg,mb);
+                  for (let xx = lastX + 1; xx < x; xx++) {
+                    const bp = rOff + xx;
+                    if (!filled[bp]) { const b3 = bp * 3; bgRgbS[b3]=mr; bgRgbS[b3+1]=mg; bgRgbS[b3+2]=mb; bgLumS[bp]=ml; bgSatS[bp]=ms; filled[bp]=1; isBoxPix[bp]=1; }
+                  }
+                }
+              }
+            }
+            lastX = x;
+          }
+        }
+      }
+    }
+
+    // Multi-source BFS for remaining pixels
+    let ph = 0, pt = 0;
     for (let p = 0; p < N; p++) {
       if (!filled[p]) continue;
       const x = p % dw, y = (p / dw) | 0;
-      if ((x > 0 && !filled[p-1]) || (x+1 < dw && !filled[p+1]) || (y > 0 && !filled[p-dw]) || (y+1 < dh && !filled[p+dw])) {
-        qBuf[pt++] = p;
-      }
+      if ((x > 0 && !filled[p-1]) || (x+1 < dw && !filled[p+1]) || (y > 0 && !filled[p-dw]) || (y+1 < dh && !filled[p+dw])) qBuf[pt++] = p;
     }
     while (ph < pt) {
       const cur = qBuf[ph++];
       const c3 = cur * 3;
-      const cr = bgRgbS[c3], cg = bgRgbS[c3+1], cb = bgRgbS[c3+2], cl = bgLumS[cur];
+      const cr = bgRgbS[c3], cg = bgRgbS[c3+1], cb = bgRgbS[c3+2], cl = bgLumS[cur], cs = bgSatS[cur];
       const x = cur % dw, y = (cur / dw) | 0;
       const fillNb = nb => {
         if (!filled[nb]) {
           const n3 = nb * 3;
-          filled[nb] = 1; bgRgbS[n3] = cr; bgRgbS[n3+1] = cg; bgRgbS[n3+2] = cb; bgLumS[nb] = cl; qBuf[pt++] = nb;
+          filled[nb] = 1; bgRgbS[n3] = cr; bgRgbS[n3+1] = cg; bgRgbS[n3+2] = cb; bgLumS[nb] = cl; bgSatS[nb] = cs; qBuf[pt++] = nb;
         }
       };
       if (x > 0) fillNb(cur - 1);
@@ -2752,15 +2870,18 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload) {
       if (y + 1 < dh) fillNb(cur + dw);
     }
 
+    // STEP 4: LINEAR RGB-SEGMENT SEAM-KILLER + 3D RAY DROP-SHADOW SUPPRESSOR
     const bgClearTol = Math.max(24, seamTol);
     const textBoost = 1.0 + tp * 0.04;
     const tW = useTmpl ? tmplObj.w : 0, tH = useTmpl ? tmplObj.h : 0;
     const tMask = useTmpl ? tmplObj.staticMask : null;
     const tRgb = useTmpl ? tmplObj.medRgbData : null;
+    const seamOffs = [[-1,0],[1,0],[0,-1],[0,1],[-2,0],[2,0],[0,-2],[0,2],[-1,-1],[1,1],[-1,1],[1,-1]];
 
     for (let y = 0; y < h; y++) {
       const tyRow = useTmpl ? (Math.min(tH - 1, (y * tH / h) | 0) * tW) : 0;
-      const byRow = Math.min(dh - 1, (y * dh / h) | 0) * dw;
+      const by = Math.min(dh - 1, (y * dh / h) | 0);
+      const byRow = by * dw;
       const rOff = y * w;
       for (let x = 0; x < w; x++) {
         const pIdx = rOff + x;
@@ -2772,8 +2893,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload) {
           if (tMask[tpIdx]) {
             const tp3 = tpIdx * 3;
             if (Math.abs(r - tRgb[tp3]) < 30 && Math.abs(g - tRgb[tp3+1]) < 30 && Math.abs(b - tRgb[tp3+2]) < 30) {
-              out32[pIdx] = 0xFFFFFFFF;
-              continue;
+              out32[pIdx] = 0xFFFFFFFF; continue;
             }
           }
         }
@@ -2782,30 +2902,38 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload) {
         const bp = byRow + bx;
         const b3 = bp * 3;
         const br = bgRgbS[b3], bg = bgRgbS[b3 + 1], bb = bgRgbS[b3 + 2];
-        const bgLum = bgLumS[bp];
+        const bgLum = bgLumS[bp], bgSat = bgSatS[bp];
         const isShield = shieldMaskS[bp] === 1;
-        const isDarkLocal = bgLum < 148;
+        const isSatMidBox = bgSat > 55 && bgLum < 162 && bgLum > 75;
+        const isDarkLocal = bgLum < 148 || isSatMidBox;
         let minDiff = Math.max(Math.abs(r - br), Math.abs(g - bg), Math.abs(b - bb));
 
         if (!isShield && seamTol > 0 && minDiff >= bgClearTol) {
-          const checkNb = nb => {
-            const n3 = nb * 3;
+          for (let oi = 0; oi < 12; oi++) {
+            const nx = bx + seamOffs[oi][1], ny = by + seamOffs[oi][0];
+            if (nx < 0 || nx >= dw || ny < 0 || ny >= dh) continue;
+            const n3 = (ny * dw + nx) * 3;
             const nr = bgRgbS[n3], ng = bgRgbS[n3+1], nbv = bgRgbS[n3+2];
-            if (Math.max(Math.abs(br - nr), Math.abs(bg - ng), Math.abs(bb - nbv)) <= 28) return;
-            const d1 = Math.max(Math.abs(r - nr), Math.abs(g - ng), Math.abs(b - nbv));
-            if (d1 < minDiff) minDiff = d1;
-            const d2 = Math.max(Math.abs(r - ((br+nr)>>1)), Math.abs(g - ((bg+ng)>>1)), Math.abs(b - ((bb+nbv)>>1)));
-            if (d2 < minDiff) minDiff = d2;
-          };
-          if (bx > 0) checkNb(bp - 1);
-          if (bx + 1 < dw) checkNb(bp + 1);
-          if (bp >= dw) checkNb(bp - dw);
-          if (bp + dw < N) checkNb(bp + dw);
+            const vr = nr - br, vg = ng - bg, vb = nbv - bb;
+            if (Math.max(Math.abs(vr), Math.abs(vg), Math.abs(vb)) <= 28) continue;
+            const v2 = vr * vr + vg * vg + vb * vb + 0.001;
+            let tt = ((r - br) * vr + (g - bg) * vg + (b - bb) * vb) / v2;
+            if (tt < 0) tt = 0; else if (tt > 1) tt = 1;
+            const dSeg = Math.max(Math.abs(r - (br + tt * vr)), Math.abs(g - (bg + tt * vg)), Math.abs(b - (bb + tt * vb)));
+            if (dSeg < minDiff) { minDiff = dSeg; if (minDiff < bgClearTol) break; }
+          }
         }
 
-        if (!isShield && minDiff < bgClearTol) {
-          out32[pIdx] = 0xFFFFFFFF;
-          continue;
+        if (!isShield && minDiff < bgClearTol) { out32[pIdx] = 0xFFFFFFFF; continue; }
+
+        // 3D Ray Drop-Shadow Suppressor on Orange/Green/Colored boxes (removes brown/dark drop-shadow, keeps colored pen!)
+        const lum = lumArr[pIdx];
+        if (isSatMidBox && bc >= 2.0 && lum < bgLum - 10) {
+          const bLen2 = br * br + bg * bg + bb * bb + 0.001;
+          let kr = (r * br + g * bg + b * bb) / bLen2;
+          if (kr < 0) kr = 0; else if (kr > 1) kr = 1;
+          const dRay = Math.max(Math.abs(r - kr * br), Math.abs(g - kr * bg), Math.abs(b - kr * bb));
+          if (dRay < 42) { out32[pIdx] = 0xFFFFFFFF; continue; }
         }
 
         const sLum = sharpLum[pIdx];
@@ -2813,10 +2941,8 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload) {
         let signal = lumContrast > 0.75 * minDiff ? lumContrast : 0.75 * minDiff;
         if (isShield) signal *= textBoost;
         const rawIdx = (signal - lowT) * invCC255;
-        if (rawIdx <= 0) {
-          out32[pIdx] = 0xFFFFFFFF;
-          continue;
-        }
+        if (rawIdx <= 0) { out32[pIdx] = 0xFFFFFFFF; continue; }
+
         const kIdx = rawIdx >= 255 ? 255 : (rawIdx | 0);
         if (!keepColor) {
           out32[pIdx] = abgrGrayLUT[kIdx];
@@ -2826,7 +2952,6 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload) {
           if (maxC - minC <= 38) {
             out32[pIdx] = abgrGrayLUT[kIdx];
           } else {
-            const lum = lumArr[pIdx];
             let cr = r, cg = g, cb = b;
             if (isDarkLocal && lum > 145) { const sc = 140 / lum; cr = Math.min(255, (r * sc) | 0); cg = Math.min(255, (g * sc) | 0); cb = Math.min(255, (b * sc) | 0); }
             const ink = inkLUT[kIdx], w1 = 1 - ink;
