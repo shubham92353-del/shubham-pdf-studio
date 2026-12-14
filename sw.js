@@ -1,5 +1,5 @@
-// Shubham PDF Print Studio Pro v17.0 — Bulletproof 100% Data-OFF Offline Service Worker
-const CACHE_NAME = 'shubham-pdf-studio-v17.0';
+// Shubham PDF Print Studio Pro v18.0 — Bulletproof 100% Data-OFF Offline Service Worker
+const CACHE_NAME = 'shubham-pdf-studio-v18.0';
 const LOCAL_ASSETS = [
   './',
   './index.html',
@@ -40,7 +40,7 @@ self.addEventListener('activate', event => {
       .then(() => self.clients.claim())
       .then(async () => {
         const clients = await self.clients.matchAll({ includeUncontrolled: true });
-        clients.forEach(c => c.postMessage({ type: 'OFFLINE_READY', version: 'v17.0' }));
+        clients.forEach(c => c.postMessage({ type: 'OFFLINE_READY', version: 'v18.0' }));
       })
   );
 });

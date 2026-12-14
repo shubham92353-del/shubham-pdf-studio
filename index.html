@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<!-- Shubham PDF Print Studio Pro v17.0 True 100% Offline PWA + Corner Undo Action + Clean Undo Stage — 100% Offline 5-in-1 Chained PDF Studio | Owner: Shubham Patel -->
+<!-- Shubham PDF Print Studio Pro v18.0 Laser-Type 300-DPI Anti-Aliased Engine (Zero Pixelation + Zero Bloat) — 100% Offline 5-in-1 Chained PDF Studio | Owner: Shubham Patel -->
 <html lang="hi">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#040814" />
-  <title>🖨️ Shubham PDF Print Studio Pro v17.0</title>
+  <title>🖨️ Shubham PDF Print Studio Pro v18.0</title>
   <link rel="manifest" href="manifest.json" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
@@ -426,7 +426,7 @@
   <div class="brand">
     <div class="brand-ico">🖨️</div>
     <div>
-      <div class="brand-t">Shubham PDF Print Studio v17.0</div>
+      <div class="brand-t">Shubham PDF Print Studio v18.0</div>
       <div class="brand-s" data-i18n="hdr_sub">Genius Offline Engine • Unlimited Size &amp; Pages • Owner: Shubham Patel</div>
     </div>
   </div>
@@ -648,7 +648,7 @@
   <section id="sec-color" class="hidden">
     <div class="card">
       <div class="between" style="margin-bottom:8px;">
-        <h2 style="margin:0;" data-i18n="c_title">3. Genius Color Cleaner &amp; Whiteout Studio v17.0</h2>
+        <h2 style="margin:0;" data-i18n="c_title">3. Genius Color Cleaner &amp; Whiteout Studio v18.0</h2>
         <div class="row" style="gap:6px;">
           <span id="colorGroupSummary" class="badge b-purple">Scanning Groups...</span>
           <button id="btnUndoAct_color" type="button" class="btn btn-sm btn-amber" onclick="undoToolAction('color')" disabled>↩️ <span data-i18n="btn_undo_act">Undo Action</span></button>
@@ -737,13 +737,13 @@
         <!-- SLIDER 3: SOLUTION / HANDWRITTEN PEN BOLDNESS (DARKENS & BOLDENS FAINT SOLUTIONS WITHOUT CLOGGING TYPED TEXT!) -->
         <div style="padding:8px 10px; border-radius:12px; background:rgba(34,197,94,0.09); border:1px solid rgba(134,239,172,0.35); margin-top:10px;">
           <div class="between" style="margin-bottom:4px;">
-            <label style="margin:0;"><span data-i18n="c_pb_lbl">✍️ Solution / Pen Boldness (Fika Pen → Solid Black):</span> <strong id="lblPenBold" style="color:#86efac;">1.5</strong></label>
-            <button id="btnResetPbBest" type="button" class="btn btn-sm btn-outline" style="padding:2px 8px; font-size:0.68rem;" onclick="resetPenBoldToBest()">✨ Best: 1.5</button>
+            <label style="margin:0;"><span data-i18n="c_pb_lbl">✍️ Solution / Pen Boldness (Fika Pen → Solid Black):</span> <strong id="lblPenBold" style="color:#86efac;">0.00</strong></label>
+            <button id="btnResetPbBest" type="button" class="btn btn-sm btn-outline" style="padding:2px 8px; font-size:0.68rem;" onclick="resetPenBoldToBest()">✨ Best: 0.00</button>
           </div>
-          <input type="range" id="cfgPenBold" min="0" max="5" step="0.25" value="1.5" oninput="onColorSettingChanged()" />
+          <input type="range" id="cfgPenBold" min="0" max="5" step="0.25" value="0" oninput="onColorSettingChanged()" />
           <div class="between" style="font-size:0.66rem; color:var(--muted); margin-top:2px;">
-            <span data-i18n="c_pb_lo">0 • Original Thin</span>
-            <span style="color:#86efac; font-weight:800;" id="lblPbAutoHint">✍️ Auto Best: 1.5 (Crisp Bold)</span>
+            <span data-i18n="c_pb_lo">0 • Crisp Typed (Zero Bloat)</span>
+            <span style="color:#86efac; font-weight:800;" id="lblPbAutoHint">✨ Auto Best: 0.00 (Crisp Typed)</span>
             <span data-i18n="c_pb_hi">5 • Extra Heavy Bold</span>
           </div>
         </div>
@@ -858,14 +858,14 @@
         <div class="row" style="gap:8px;">
           <label class="chk-row"><input type="checkbox" id="chkTypedSharp" checked onchange="onColorSettingChanged()" /> <span data-i18n="c_typed_sharp">✨ Typed-Crisp Laser Sharpen</span></label>
           <select id="cfgExportDpi" style="width:auto; padding:6px 9px; font-size:0.76rem;">
-            <option value="1000" data-i18n="c_dpi_turbo">⚡ Max 400p/Min Turbo (1000px • Fastest)</option>
-            <option value="1150" selected data-i18n="c_dpi_fast">🚀 Laser Fast HD (1150px • Top Quality + Speed)</option>
-            <option value="1600" data-i18n="c_dpi_hd">🔥 Laser Print HD (1600px)</option>
-            <option value="2000" data-i18n="c_dpi_ultra">💎 Ultra Typed HD (2000px)</option>
+            <option value="1400" data-i18n="c_dpi_turbo">⚡ Fast HD (1400px • Max Speed)</option>
+            <option value="2200" selected data-i18n="c_dpi_fast">🔥 Laser-Type HD (2200px • Crisp Zoom — Best!)</option>
+            <option value="2800" data-i18n="c_dpi_hd">💎 300-DPI Book Print (2800px • Zero Pixelation)</option>
+            <option value="3400" data-i18n="c_dpi_ultra">👑 Ultra Vector-Like (3400px • Max Detail)</option>
           </select>
           <select id="cfgExportFmt" style="width:auto; padding:6px 9px; font-size:0.76rem;">
-            <option value="jpg" selected data-i18n="c_fmt_jpg">⚡ Ultra-Fast Laser JPEG (94% • 10x Faster!)</option>
-            <option value="png" data-i18n="c_fmt_png">💎 Lossless PNG (Slower, Max Size)</option>
+            <option value="jpg" selected data-i18n="c_fmt_jpg">🔥 Crisp Laser JPEG (95% • Fast + Sharp)</option>
+            <option value="png" data-i18n="c_fmt_png">💎 Lossless PNG (Zero Compression • 100% Typed)</option>
           </select>
         </div>
         <button type="button" class="btn btn-green" onclick="applyColorStudioToPdf()" data-i18n="c_apply_pdf">⚡ Apply Color &amp; Touch-Up (Multi-Core Turbo)</button>
@@ -1083,8 +1083,8 @@ pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs
 const I18N = {
   hinglish: {
     btn_undo_act: 'Undo Action',
-    c_dpi_turbo: '⚡ Max 400p/Min Turbo (1000px • Fastest)',
-    c_pb_lbl: '✍️ Solution / Pen Boldness (Fika Pen → Solid Black):', c_pb_lo: '0 • Original Thin', c_pb_hi: '5 • Extra Heavy Bold',
+    c_dpi_turbo: '⚡ Fast HD (1400px • Max Speed)',
+    c_pb_lbl: '✍️ Solution / Pen Boldness (Fika Pen → Solid Black):', c_pb_lo: '0 • Crisp Typed (Zero Bloat)', c_pb_hi: '5 • Extra Heavy Bold',
     c_keep_box_bdr: '🖼️ Keep Concept Box Outlines (Clean Frames)',
     mp_l_pack: '🚀 Smart Auto-Pack (Auto-Trim Empty Space — 3 Concept / 5–7 Qs per A4!)',
     mp_pk_title: '🚀 Smart Auto-Pack Active (Zero Wasted Space)',
@@ -1133,7 +1133,7 @@ const I18N = {
     r_btn_range: 'Mark Range', r_keep_all: '✅ Keep All', r_invert: '🔁 Invert',
     r_desc: 'Har page bada-bada dikhega — jo page hatana ho us par red Remove button tick kar dein, aur end mein Apply daba dein (100% lossless).',
     r_apply_btn: '✅ Apply & Remove Selected Pages',
-    c_title: '3. Genius Color Cleaner & Whiteout Studio v17.0',
+    c_title: '3. Genius Color Cleaner & Whiteout Studio v18.0',
     c_grp_lbl: 'Auto-Detected Page Groups (Concept + Question Dono Crystal-Clear):',
     c_rst_pg: '↺ Reset Pg', c_scope_tip: '💡 Slider ya setting badalne par sirf Current Page par apply hota hai — sabhi pages par same lagane ke liye neeche Apply to ALL Pages dabayein:', c_apply_all_pg: '✅ Apply to ALL Pages', c_apply_grp: '📦 This Group',
     c_out_lbl: '🖨️ Output Color Style',
@@ -1151,8 +1151,8 @@ const I18N = {
     c_apply_all: 'Apply Settings to ALL', c_apply_cust: 'Apply Custom Pages',
     tb_pan: '👀 View', tb_brush: '🖌️ White Brush', tb_lasso: '⭕ Closed Shape (Lasso)', tb_rect: '▭ Box Whiteout',
     tb_size: 'Size:', tb_clr: 'Clear', tb_grp: '📋 → This Group', tb_all: '✅ Apply Whiteout → ALL Pages',
-    c_typed_sharp: '✨ Typed-Crisp Laser Sharpen', c_fmt_png: '💎 Lossless PNG (Zero Text Blur)', c_fmt_jpg: '⚡ Ultra-Fast Laser JPEG (94% • 10x Faster!)',
-    c_dpi_lbl: 'Export Clarity:', c_dpi_fast: '🚀 Laser Fast HD (1150px • Top Quality + Speed)', c_dpi_hd: '🔥 Laser Print HD (1600px)', c_dpi_ultra: '💎 Ultra Typed HD (2000px)',
+    c_typed_sharp: '✨ Typed-Crisp Laser Sharpen', c_fmt_png: '💎 Lossless PNG (Zero Text Blur)', c_fmt_jpg: '🔥 Crisp Laser JPEG (95% • Fast + Sharp)',
+    c_dpi_lbl: 'Export Clarity:', c_dpi_fast: '🔥 Laser-Type HD (2200px • Crisp Zoom — Best!)', c_dpi_hd: '💎 300-DPI Book Print (2800px • Zero Pixelation)', c_dpi_ultra: '👑 Ultra Vector-Like (3400px • Max Detail)',
     c_apply_pdf: '✅ Apply Color & Touch-Up to Full PDF',
     cr_title: '4. Margin & Crop Editor (All Pages Live Preview)',
     cr_blended: '🔀 Blended Overlay', cr_single: '📄 Edit + All Pages Live',
@@ -1177,8 +1177,8 @@ const I18N = {
   },
   hi: {
     btn_undo_act: 'एक्शन अनडू',
-    c_dpi_turbo: '⚡ अधिकतम 400 पेज/मिनट टर्बो (1000px • सबसे तेज़)',
-    c_pb_lbl: '✍️ सॉल्यूशन / पेन बोल्डनेस (फीका पेन → गहरा काला):', c_pb_lo: '0 • सामान्य पतला', c_pb_hi: '5 • अधिक गहरा मोटा',
+    c_dpi_turbo: '⚡ फास्ट HD (1400px • सबसे तेज़)',
+    c_pb_lbl: '✍️ सॉल्यूशन / पेन बोल्डनेस (फीका पेन → गहरा काला):', c_pb_lo: '0 • टाइप-जैसा शार्प (बिना मोटा किए)', c_pb_hi: '5 • अधिक गहरा मोटा',
     c_keep_box_bdr: '🖼️ कॉन्सेप्ट बॉक्स की हल्की आउटलाइन सुरक्षित रखें',
     mp_l_pack: '🚀 स्मार्ट ऑटो-पैक (खाली जगह ऑटो-ट्रिम — 3 कॉन्सेप्ट / 5–7 प्रश्न प्रति A4!)',
     mp_pk_title: '🚀 स्मार्ट ऑटो-पैक सक्रिय (शून्य बर्बाद जगह)',
@@ -1245,8 +1245,8 @@ const I18N = {
     c_apply_all: 'सभी पेजों पर लागू करें', c_apply_cust: 'कस्टम पेजों पर लागू करें',
     tb_pan: '👀 देखें', tb_brush: '🖌️ सफेद ब्रश', tb_lasso: '⭕ बंद आकृति (लैसो)', tb_rect: '▭ बॉक्स वाइटआउट',
     tb_size: 'साइज:', tb_clr: 'हटाएँ', tb_grp: '📋 → इस ग्रुप में', tb_all: '✅ वाइटआउट → सभी पेजों पर लागू',
-    c_typed_sharp: '✨ टाइप-जैसा लेज़र शार्पन', c_fmt_png: '💎 लॉसलेस PNG (बिल्कुल साफ टेक्स्ट)', c_fmt_jpg: '⚡ अल्ट्रा-फास्ट लेज़र JPEG (94% • 10x तेज़!)',
-    c_dpi_lbl: 'एक्सपोर्ट क्वालिटी:', c_dpi_fast: '🚀 लेज़र फास्ट HD (1150px • बेस्ट क्वालिटी + स्पीड)', c_dpi_hd: '🔥 लेज़र प्रिंट HD (1600px)', c_dpi_ultra: '💎 अल्ट्रा टाइप HD (2000px)',
+    c_typed_sharp: '✨ टाइप-जैसा लेज़र शार्पन', c_fmt_png: '💎 लॉसलेस PNG (बिल्कुल साफ टेक्स्ट)', c_fmt_jpg: '🔥 क्रिस्प लेज़र JPEG (95% • तेज़ + शार्प)',
+    c_dpi_lbl: 'एक्सपोर्ट क्वालिटी:', c_dpi_fast: '🔥 लेज़र-टाइप HD (2200px • ज़ूम-प्रूफ़ शार्प — बेस्ट!)', c_dpi_hd: '💎 300-DPI बुक प्रिंट (2800px • बिल्कुल नहीं फटेगा)', c_dpi_ultra: '👑 अल्ट्रा वेक्टर-जैसा (3400px • अधिकतम डिटेल)',
     c_apply_pdf: '✅ पूरी PDF पर कलर व टच-अप लागू करें',
     cr_title: '4. मार्जिन व क्रॉप एडिटर (सभी पेजों का लाइव प्रीव्यू)',
     cr_blended: '🔀 ब्लेंडेड ओवरले', cr_single: '📄 एडिट + सभी पेज लाइव',
@@ -1271,8 +1271,8 @@ const I18N = {
   },
   en: {
     btn_undo_act: 'Undo Action',
-    c_dpi_turbo: '⚡ Max 400p/Min Turbo (1000px • Fastest)',
-    c_pb_lbl: '✍️ Solution / Pen Boldness (Faint Pen → Bold Black):', c_pb_lo: '0 • Original Thin', c_pb_hi: '5 • Extra Heavy Bold',
+    c_dpi_turbo: '⚡ Fast HD (1400px • Max Speed)',
+    c_pb_lbl: '✍️ Solution / Pen Boldness (Faint Pen → Bold Black):', c_pb_lo: '0 • Crisp Typed (Zero Bloat)', c_pb_hi: '5 • Extra Heavy Bold',
     c_keep_box_bdr: '🖼️ Keep Concept Box Outlines (Clean Frames)',
     mp_l_pack: '🚀 Smart Auto-Pack (Auto-Trim Blank Space — 3 Concept / 5–7 Qs per A4!)',
     mp_pk_title: '🚀 Smart Auto-Pack Active (Zero Wasted Space)',
@@ -1321,7 +1321,7 @@ const I18N = {
     r_btn_range: 'Mark Range', r_keep_all: '✅ Keep All', r_invert: '🔁 Invert',
     r_desc: 'Scroll through large previews, mark unwanted slides to remove, and tap Apply for an instant lossless output PDF.',
     r_apply_btn: '✅ Apply & Remove Selected Pages',
-    c_title: '3. Genius Color Cleaner & Whiteout Studio v17.0',
+    c_title: '3. Genius Color Cleaner & Whiteout Studio v18.0',
     c_grp_lbl: 'Auto-Detected Page Groups (Concept + Question Both Crystal-Clear):',
     c_rst_pg: '↺ Reset Pg', c_scope_tip: '💡 Moving any slider applies to the Current Page ONLY — tap Apply to ALL Pages below to apply the same look across the whole PDF:', c_apply_all_pg: '✅ Apply to ALL Pages', c_apply_grp: '📦 This Group',
     c_out_lbl: '🖨️ Output Color Style',
@@ -1339,8 +1339,8 @@ const I18N = {
     c_apply_all: 'Apply Settings to ALL', c_apply_cust: 'Apply Custom Pages',
     tb_pan: '👀 View', tb_brush: '🖌️ White Brush', tb_lasso: '⭕ Closed Shape (Lasso)', tb_rect: '▭ Box Whiteout',
     tb_size: 'Size:', tb_clr: 'Clear', tb_grp: '📋 → This Group', tb_all: '✅ Apply Whiteout → ALL Pages',
-    c_typed_sharp: '✨ Typed-Crisp Laser Sharpen', c_fmt_png: '💎 Lossless PNG (Zero Text Blur)', c_fmt_jpg: '⚡ Ultra-Fast Laser JPEG (94% • 10x Faster!)',
-    c_dpi_lbl: 'Export Clarity:', c_dpi_fast: '🚀 Laser Fast HD (1150px • Top Quality + Speed)', c_dpi_hd: '🔥 Laser Print HD (1600px)', c_dpi_ultra: '💎 Ultra Typed HD (2000px)',
+    c_typed_sharp: '✨ Typed-Crisp Laser Sharpen', c_fmt_png: '💎 Lossless PNG (Zero Text Blur)', c_fmt_jpg: '🔥 Crisp Laser JPEG (95% • Fast + Sharp)',
+    c_dpi_lbl: 'Export Clarity:', c_dpi_fast: '🔥 Laser-Type HD (2200px • Crisp Zoom — Best!)', c_dpi_hd: '💎 300-DPI Book Print (2800px • Zero Pixelation)', c_dpi_ultra: '👑 Ultra Vector-Like (3400px • Max Detail)',
     c_apply_pdf: '✅ Apply Color & Touch-Up to Full PDF',
     cr_title: '4. Margin & Crop Editor (All Pages Live Preview)',
     cr_blended: '🔀 Blended Overlay', cr_single: '📄 Edit + All Pages Live',
@@ -1921,10 +1921,10 @@ function defaultSettingsForSlideType(medRgb, darkFrac) {
   const isDarkBoard = lum < 120 || darkFrac > 0.42;
   const isCream = lum > 195 && (medRgb[0] - medRgb[2] > 10 || medRgb[1] - medRgb[2] > 10);
   // Independent Auto-Best defaults for Box Whitener (`boxClean`), Big Heading Shield (`textProtect`), and Solution Pen Boldness (`penBold`)!
-  if (isPureBlack) return { typeName: 'Dark Board (PW)', outStyle: 'bw', mode: 'genius_auto', bgCut: 3, inkDark: 3.5, boxClean: 6.0, textProtect: 6.5, penBold: 1.25, autoBestBox: 6.0, autoBestTp: 6.5, autoBestPb: 1.25, stripFrame: true, stripTmpl: true, typedSharp: true, keepBoxBorders: true };
-  if (isDarkBoard) return { typeName: 'Concept / Dark Slides', outStyle: 'bw', mode: 'genius_auto', bgCut: 3, inkDark: 3.5, boxClean: 6.5, textProtect: 6.5, penBold: 1.0, autoBestBox: 6.5, autoBestTp: 6.5, autoBestPb: 1.0, stripFrame: true, stripTmpl: true, typedSharp: true, keepBoxBorders: true };
-  if (isCream) return { typeName: 'Cream Question Slides', outStyle: 'bw', mode: 'genius_auto', bgCut: 3, inkDark: 3.5, boxClean: 0.0, textProtect: 6.0, penBold: 1.75, autoBestBox: 0.0, autoBestTp: 6.0, autoBestPb: 1.75, stripFrame: true, stripTmpl: true, typedSharp: true, keepBoxBorders: true };
-  return { typeName: 'Light / Mixed Slides', outStyle: 'bw', mode: 'genius_auto', bgCut: 3, inkDark: 3.5, boxClean: 6.5, textProtect: 6.5, penBold: 1.5, autoBestBox: 6.5, autoBestTp: 6.5, autoBestPb: 1.5, stripFrame: true, stripTmpl: true, typedSharp: true, keepBoxBorders: true };
+  if (isPureBlack) return { typeName: 'Dark Board (PW)', outStyle: 'bw', mode: 'genius_auto', bgCut: 3, inkDark: 3.5, boxClean: 6.0, textProtect: 6.5, penBold: 0.0, autoBestBox: 6.0, autoBestTp: 6.5, autoBestPb: 0.0, stripFrame: true, stripTmpl: true, typedSharp: true, keepBoxBorders: true };
+  if (isDarkBoard) return { typeName: 'Concept / Dark Slides', outStyle: 'bw', mode: 'genius_auto', bgCut: 3, inkDark: 3.5, boxClean: 6.5, textProtect: 6.5, penBold: 0.0, autoBestBox: 6.5, autoBestTp: 6.5, autoBestPb: 0.0, stripFrame: true, stripTmpl: true, typedSharp: true, keepBoxBorders: true };
+  if (isCream) return { typeName: 'Cream Question Slides', outStyle: 'bw', mode: 'genius_auto', bgCut: 3, inkDark: 3.5, boxClean: 0.0, textProtect: 6.0, penBold: 0.0, autoBestBox: 0.0, autoBestTp: 6.0, autoBestPb: 0.0, stripFrame: true, stripTmpl: true, typedSharp: true, keepBoxBorders: true };
+  return { typeName: 'Light / Mixed Slides', outStyle: 'bw', mode: 'genius_auto', bgCut: 3, inkDark: 3.5, boxClean: 6.5, textProtect: 6.5, penBold: 0.0, autoBestBox: 6.5, autoBestTp: 6.5, autoBestPb: 0.0, stripFrame: true, stripTmpl: true, typedSharp: true, keepBoxBorders: true };
 }
 
 async function initColorStudio() {
@@ -2080,7 +2080,7 @@ function getGroupObj(gid) { return colorState.groups.find(g => g.id === gid) || 
 function getEffectiveSettingsForPage(p) {
   if (colorState.pageCustom[p]) return colorState.pageCustom[p];
   const g = getGroupObj(colorState.pageGroup[p]);
-  return g ? g.settings : { outStyle: 'bw', mode: 'genius_auto', bgCut: 3, inkDark: 3.5, boxClean: 6.5, textProtect: 6.5, penBold: 1.5, stripFrame: true, stripTmpl: true, typedSharp: true, keepBoxBorders: true };
+  return g ? g.settings : { outStyle: 'bw', mode: 'genius_auto', bgCut: 3, inkDark: 3.5, boxClean: 6.5, textProtect: 6.5, penBold: 0.0, stripFrame: true, stripTmpl: true, typedSharp: true, keepBoxBorders: true };
 }
 
 function renderColorGroupPills() {
@@ -2120,7 +2120,7 @@ function getAutoBestDualForPage(p) {
   return {
     box: (g && typeof g.autoBestBox === 'number') ? g.autoBestBox : 6.5,
     tp:  (g && typeof g.autoBestTp === 'number') ? g.autoBestTp : 6.5,
-    pb:  (g && typeof g.autoBestPb === 'number') ? g.autoBestPb : 1.5
+    pb:  (g && typeof g.autoBestPb === 'number') ? g.autoBestPb : 0.0
   };
 }
 function resetBoxCleanToBest() {
@@ -2223,7 +2223,7 @@ function onColorSettingChanged() {
     inkDark: parseFloat(document.getElementById('cfgInkDark').value),
     boxClean: Number.isFinite(rawBox) ? rawBox : 6.5,
     textProtect: Number.isFinite(rawTp) ? rawTp : 6.5,
-    penBold: Number.isFinite(rawPb) ? rawPb : 1.5,
+    penBold: Number.isFinite(rawPb) ? rawPb : 0.0,
     keepBoxBorders: document.getElementById('chkKeepBoxBorders').checked,
     stripFrame: document.getElementById('chkStripFrame').checked,
     stripTmpl: document.getElementById('chkStripTmpl').checked,
@@ -2293,7 +2293,7 @@ async function loadColorPage(p) {
   document.getElementById('colorJumpInp2').value = colorState.curPage;
   renderColorGroupPills();
   syncColorControlsFromCurrentPage();
-  const prevW = Math.min(920, Math.max(520, window.innerWidth - 40));
+  const prevW = Math.min(1360, Math.max(760, Math.round((window.innerWidth - 32) * Math.min(2.2, window.devicePixelRatio || 1.5))));
   colorState.rawCanvas = await renderPdfPageCanvas(ws.pdfDoc, colorState.curPage, prevW);
   colorState._lastSnap = captureColorSnap();
   renderColorPreview();
@@ -2569,31 +2569,32 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
     return { out, logoHits: [] };
   }
 
-  // 1) Ultra-fast integer slide luminance profile (sampled every 6th pixel)
-  let sampCnt = 0, brightCnt = 0, darkCnt = 0;
+  // 1) Ultra-fast integer slide luminance profile (auto-detects Light, Pure-Black Board, and Dark-Navy Concept Slides!)
+  let sampCnt = 0, brightCnt = 0, darkCnt = 0, veryDarkCnt = 0;
   for (let i = 0; i < sData.length; i += 24) {
     const lum = (77 * sData[i] + 150 * sData[i+1] + 29 * sData[i+2]) >> 8;
     sampCnt++;
     if (lum > 185) brightCnt++;
-    else if (lum < 95) darkCnt++;
+    else if (lum < 95) { darkCnt++; if (lum < 30) veryDarkCnt++; }
   }
   const brightFrac = brightCnt / Math.max(1, sampCnt);
   const darkFrac = darkCnt / Math.max(1, sampCnt);
+  const veryDarkFrac = veryDarkCnt / Math.max(1, sampCnt);
   const isPureLightSlide = (settings.mode === 'light_clean') || (settings.mode === 'genius_auto' && brightFrac > 0.62 && darkFrac < 0.20);
-  const isPureDarkSlide = (settings.mode === 'pw_invert');
+  const isPureDarkSlide = (settings.mode === 'pw_invert') || (settings.mode === 'genius_auto' && !isPureLightSlide && veryDarkFrac > 0.72);
 
-  // 2) Precompute FUSED Gamma + PenBold LUTs ONCE per page (eliminates 1.5M Math.pow + entire Step 4.5 LUT pass!)
-  const gamma = Math.max(0.52, 1.15 - settings.inkDark * 0.105);
+  // 2) Precompute ANTI-ALIASING-SAFE FUSED Gamma + Faint-Pen LUTs (preserves silky-smooth typed curves!)
+  const gamma = Math.max(0.76, 1.18 - settings.inkDark * 0.065);
   const pb = (typeof settings.penBold === 'number' && Number.isFinite(settings.penBold)) ? Math.max(0, Math.min(5, settings.penBold)) : 0;
   const pbActive = pb >= 0.05;
-  const pbBoost = 1.0 + pb * 0.58;
-  const pbPow = Math.max(0.35, 0.92 - pb * 0.11);
+  const pbBoost = 1.0 + pb * 0.34;
+  const pbPow = Math.max(0.48, 0.96 - pb * 0.085);
 
   const pbGrayLUT = new Uint8Array(256);
   for (let v = 0; v < 256; v++) {
-    if (!pbActive || v >= 244) { pbGrayLUT[v] = v >= 244 && pbActive ? 255 : v; continue; }
-    const ink0 = (246.0 - v) / 246.0;
-    const ink1 = ink0 > 0.04 ? Math.min(1.0, Math.pow(ink0, pbPow) * pbBoost) : 0.0;
+    if (!pbActive || v >= 246) { pbGrayLUT[v] = v >= 246 && pbActive ? 255 : v; continue; }
+    const ink0 = (248.0 - v) / 248.0;
+    const ink1 = ink0 > 0.03 ? Math.min(1.0, Math.pow(ink0, pbPow) * pbBoost) : 0.0;
     pbGrayLUT[v] = Math.round(255 * (1.0 - ink1));
   }
 
@@ -2612,15 +2613,19 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
   const bc = (typeof settings.boxClean === 'number' && Number.isFinite(settings.boxClean)) ? Math.max(0, Math.min(10, settings.boxClean)) : 6.5;
   const tp = (typeof settings.textProtect === 'number' && Number.isFinite(settings.textProtect)) ? Math.max(0, Math.min(10, settings.textProtect)) : 6.5;
 
-  const ltWhite = Math.max(145, Math.min(225, 218 - settings.bgCut * 11));
-  const ltBlack = Math.max(45, Math.min(ltWhite - 22, 50 + settings.inkDark * 18));
+  // Wide Anti-Aliasing-Safe Tonal Ramps (wipes light grey watermarks 100% while keeping 130-150 smooth curve shades!)
+  const ltWhite = Math.max(165, Math.min(238, 232 - settings.bgCut * 7.5));
+  const ltBlack = Math.max(20, Math.min(ltWhite - 60, 24 + settings.inkDark * 10));
   const invLt255 = 255.0 / Math.max(1, ltWhite - ltBlack);
-  const lowT = 18 + settings.bgCut * 5.5;
-  const highT = Math.max(lowT + 18, 120 - settings.inkDark * 12);
+  const lowT = 14 + settings.bgCut * 4.5;
+  const highT = isPureDarkSlide
+    ? Math.max(lowT + 70, 204 - settings.inkDark * 14)
+    : Math.max(lowT + 65, 196 - settings.inkDark * 12.5);
   const invCC255 = 255.0 / (highT - lowT);
   const keepColor = settings.outStyle === 'color_ink';
   const useTmpl = !!(settings.stripTmpl && tmplObj);
-  const doPenDilate = (!keepColor && pb >= 0.5);
+  // Only run thin-stroke pixel dilation when user explicitly cranks Pen Boldness > 2.0 (NEVER bloats crisp typed text!)
+  const doPenDilate = (!keepColor && pb > 2.0);
 
   // Shared 4x4 tile density buffers (populated inline during Step 4 when doPenDilate is true -> saves a full-image pass!)
   const dw4 = (w + 3) >> 2, dh4 = (h + 3) >> 2, n4 = dw4 * dh4;
@@ -2690,11 +2695,11 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
           const lU = (77*sData[idx-rowStride4] + 150*sData[idx-rowStride4+1] + 29*sData[idx-rowStride4+2]) >> 8;
           const lD = (77*sData[idx+rowStride4] + 150*sData[idx+rowStride4+1] + 29*sData[idx+rowStride4+2]) >> 8;
           const blur = (lL + lR + lU + lD + (lum << 2)) >> 3;
-          sLum = lum + (((lum - blur) * 184) >> 8);
+          sLum = lum + (((lum - blur) * 72) >> 8);
           if (sLum < 0) sLum = 0; else if (sLum > 255) sLum = 255;
         }
 
-        const effLum = (sat > 55 && lum < 175) ? (sLum - sat * 0.28) : sLum;
+        const effLum = (sat > 35 && lum < 210) ? (sLum - sat * 0.38) : sLum;
         const rawIdx = (ltWhite - effLum) * invLt255;
         if (rawIdx <= 0) {
           out32[pIdx] = 0xFFFFFFFF;
@@ -2749,7 +2754,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
           const blur = (lumArr[uOff + x - 1] + (lumArr[uOff + x] << 1) + lumArr[uOff + x + 1] +
                         (lumArr[rOff + x - 1] << 1) + (c << 2) + (lumArr[rOff + x + 1] << 1) +
                         lumArr[dOff + x - 1] + (lumArr[dOff + x] << 1) + lumArr[dOff + x + 1]) >> 4;
-          let v = c + (((c - blur) * 184) >> 8);
+          let v = c + (((c - blur) * 72) >> 8);
           sharpLum[rOff + x] = v < 0 ? 0 : (v > 255 ? 255 : v);
         }
       }
@@ -2761,7 +2766,12 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
         const rOff = y * w, row4 = (y >> 2) * dw4;
         for (let x = 0; x < w; x++) {
           const pIdx = rOff + x;
-          const rawIdx = (sharpLum[pIdx] - lowT) * invCC255;
+          const idx = pIdx << 2;
+          const r = sData[idx], g = sData[idx+1], b = sData[idx+2];
+          const maxC = r > g ? (r > b ? r : b) : (g > b ? g : b);
+          const sL = sharpLum[pIdx];
+          const sig = sL > maxC * 0.82 ? sL : maxC * 0.82;
+          const rawIdx = (sig - lowT) * invCC255;
           if (rawIdx <= 0) {
             out32[pIdx] = 0xFFFFFFFF;
             if (doPenDilate) gCur[pIdx] = 255;
@@ -2772,9 +2782,6 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
             out32[pIdx] = abgrGrayLUT[kIdx];
             if (doPenDilate) { const gv = grayLUT[kIdx]; gCur[pIdx] = gv; if (gv < 180) cnt4[row4 + (x >> 2)]++; }
           } else {
-            const idx = pIdx << 2;
-            const r = sData[idx], g = sData[idx+1], b = sData[idx+2];
-            const maxC = r > g ? (r > b ? r : b) : (g > b ? g : b);
             const minC = r < g ? (r < b ? r : b) : (g < b ? g : b);
             if (maxC - minC <= 38) { out32[pIdx] = abgrGrayLUT[kIdx]; continue; }
             const lum = lumArr[pIdx];
@@ -3480,8 +3487,8 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
       }
     }
 
-    const str1Base = Math.min(1.0, pb / 2.0);
-    const doPass2 = pb > 2.2;
+    const str1Base = Math.min(0.48, (pb - 2.0) * 0.22);
+    const doPass2 = pb > 3.8;
     const gNext = doPass2 ? ((scratch && scratch.gNext && scratch.gNext.length === Npix) ? scratch.gNext : new Uint8Array(Npix)) : null;
     if (doPass2 && scratch) scratch.gNext = gNext;
     if (doPass2) gNext.set(gCur);
@@ -3520,7 +3527,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
     }
 
     if (doPass2) {
-      const str2Base = Math.min(1.0, (pb - 2.2) / 2.2);
+      const str2Base = Math.min(0.38, (pb - 3.8) * 0.28);
       for (let gy = 0; gy < dh4; gy++) {
         const row4 = gy * dw4;
         const py0 = gy === 0 ? 1 : (gy << 2);
@@ -3734,24 +3741,21 @@ function getTurboWorkerPool() {
             }
             const cr = msg.crop || { l: 0, r: 0, t: 0, b: 0 };
             const hasCrop = (cr.l > 0.001 || cr.r > 0.001 || cr.t > 0.001 || cr.b > 0.001);
-            const cw = Math.max(1, msg.cw), ch = Math.max(1, msg.ch);
             const jpgBlob = new Blob([jpgBuf], { type: 'image/jpeg' });
+            const bmp = await createImageBitmap(jpgBlob);
+            const sx = hasCrop ? Math.round(cr.l * bmp.width) : 0;
+            const sy = hasCrop ? Math.round(cr.t * bmp.height) : 0;
+            const sw = hasCrop ? Math.max(4, Math.round((1 - cr.l - cr.r) * bmp.width)) : bmp.width;
+            const sh = hasCrop ? Math.max(4, Math.round((1 - cr.t - cr.b) * bmp.height)) : bmp.height;
+            // 1:1 NATIVE PIXEL LOCK: never upscale raster board images (zero blur!), downscale ONLY if > targetW with high-quality Lanczos/bicubic!
+            const cw = sw <= msg.cw ? sw : Math.max(1, msg.cw);
+            const ch = sw <= msg.cw ? sh : Math.max(1, Math.round(cw * sh / Math.max(1, sw)));
             const { oc, ctx } = getWkCanvas(cw, ch);
+            ctx.imageSmoothingEnabled = true;
+            ctx.imageSmoothingQuality = 'high';
             ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, cw, ch);
-            if (!hasCrop) {
-              let bmp;
-              try { bmp = await createImageBitmap(jpgBlob, { resizeWidth: cw, resizeHeight: ch, resizeQuality: 'low' }); }
-              catch { bmp = await createImageBitmap(jpgBlob); }
-              ctx.drawImage(bmp, 0, 0, cw, ch);
-              bmp.close();
-            } else {
-              const bmp = await createImageBitmap(jpgBlob);
-              const sx = Math.round(cr.l * bmp.width), sy = Math.round(cr.t * bmp.height);
-              const sw = Math.max(4, Math.round((1 - cr.l - cr.r) * bmp.width));
-              const sh = Math.max(4, Math.round((1 - cr.t - cr.b) * bmp.height));
-              ctx.drawImage(bmp, sx, sy, sw, sh, 0, 0, cw, ch);
-              bmp.close();
-            }
+            ctx.drawImage(bmp, sx, sy, sw, sh, 0, 0, cw, ch);
+            bmp.close();
 
             const sData = ctx.getImageData(0, 0, cw, ch).data;
             const tB = performance.now();
@@ -3761,7 +3765,7 @@ function getTurboWorkerPool() {
             ctx.putImageData(new ImageData(res.out, cw, ch), 0, 0);
             if (msg.masks && msg.masks.length) drawWhiteoutMasksOnCtx(ctx, cw, ch, msg.masks);
             const mime = msg.fmt === 'png' ? 'image/png' : 'image/jpeg';
-            const outBlob = await oc.convertToBlob({ type: mime, quality: msg.fmt === 'png' ? undefined : 0.85 });
+            const outBlob = await oc.convertToBlob({ type: mime, quality: msg.fmt === 'png' ? undefined : 0.95 });
             const ab = await outBlob.arrayBuffer();
             const tD = performance.now();
             self.postMessage({ id: msg.id, encodedBuf: ab, w: cw, h: ch, tDec: (tB-tA)|0, tCln: (tC-tB)|0, tEnc: (tD-tC)|0 }, [ab]);
@@ -3783,7 +3787,7 @@ function getTurboWorkerPool() {
             ctx.putImageData(new ImageData(res.out, w, h), 0, 0);
             if (masks && masks.length) drawWhiteoutMasksOnCtx(ctx, w, h, masks);
             const mime = fmt === 'png' ? 'image/png' : 'image/jpeg';
-            const blob = await oc.convertToBlob({ type: mime, quality: fmt === 'png' ? undefined : 0.88 });
+            const blob = await oc.convertToBlob({ type: mime, quality: fmt === 'png' ? undefined : 0.95 });
             const ab = await blob.arrayBuffer();
             self.postMessage({ id, encodedBuf: ab, w, h }, [ab]);
             return;
@@ -4667,7 +4671,7 @@ function applyPageMasksToScope(scope) {
 function canvasToImgBytes(canvas, fmt = 'jpg') {
   return new Promise((resolve, reject) => {
     const mime = fmt === 'png' ? 'image/png' : 'image/jpeg';
-    const q = fmt === 'png' ? undefined : 0.90;
+    const q = fmt === 'png' ? undefined : 0.95;
     canvas.toBlob(blob => {
       if (!blob) { reject(new Error('Blob encode failed')); return; }
       blob.arrayBuffer().then(ab => resolve(new Uint8Array(ab))).catch(reject);
@@ -4676,7 +4680,7 @@ function canvasToImgBytes(canvas, fmt = 'jpg') {
 }
 
 async function applyColorStudioToPdf() {
-  const targetW = parseInt(document.getElementById('cfgExportDpi').value, 10) || 1150;
+  const targetW = parseInt(document.getElementById('cfgExportDpi').value, 10) || 2200;
   const exportFmt = document.getElementById('cfgExportFmt')?.value || 'jpg';
   const pool = getTurboWorkerPool();
   const nCores = pool ? pool.length : 1;
@@ -4730,7 +4734,7 @@ async function applyColorStudioToPdf() {
         const ch = Math.max(1, Math.round(vp.height));
         if (laneCanvas.width !== cw || laneCanvas.height !== ch) { laneCanvas.width = cw; laneCanvas.height = ch; }
         laneCtx.fillStyle = '#ffffff'; laneCtx.fillRect(0, 0, cw, ch);
-        await pdfPage.render({ canvasContext: laneCtx, viewport: vp, intent: 'display' }).promise;
+        await pdfPage.render({ canvasContext: laneCtx, viewport: vp, intent: 'print' }).promise;
         const buf = laneCtx.getImageData(0, 0, cw, ch).data.buffer;
         try { pdfPage.cleanup(); } catch {}
         return { buf, cw, ch, vpW: vp1.width, vpH: vp1.height };
