@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<!-- Shubham PDF Print Studio Pro v12.0 Canvas-Guarded Box + Crisp Card Borders — 100% Offline 5-in-1 Chained PDF Studio | Owner: Shubham Patel -->
+<!-- Shubham PDF Print Studio Pro v13.0 Solid-Digit Box + Solution Pen Boldness — 100% Offline 5-in-1 Chained PDF Studio | Owner: Shubham Patel -->
 <html lang="hi">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#040814" />
-  <title>🖨️ Shubham PDF Print Studio Pro v12.0</title>
+  <title>🖨️ Shubham PDF Print Studio Pro v13.0</title>
   <link rel="manifest" href="manifest.json" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
@@ -426,7 +426,7 @@
   <div class="brand">
     <div class="brand-ico">🖨️</div>
     <div>
-      <div class="brand-t">Shubham PDF Print Studio v12.0</div>
+      <div class="brand-t">Shubham PDF Print Studio v13.0</div>
       <div class="brand-s" data-i18n="hdr_sub">Genius Offline Engine • Unlimited Size &amp; Pages • Owner: Shubham Patel</div>
     </div>
   </div>
@@ -645,7 +645,7 @@
   <section id="sec-color" class="hidden">
     <div class="card">
       <div class="between" style="margin-bottom:8px;">
-        <h2 style="margin:0;" data-i18n="c_title">3. Genius Color Cleaner &amp; Whiteout Studio v12.0</h2>
+        <h2 style="margin:0;" data-i18n="c_title">3. Genius Color Cleaner &amp; Whiteout Studio v13.0</h2>
         <span id="colorGroupSummary" class="badge b-purple">Scanning Groups...</span>
       </div>
 
@@ -725,6 +725,20 @@
               <span style="color:#d8b4fe; font-weight:800;" id="lblTpAutoHint">🛡️ Auto Best: 6.5</span>
               <span data-i18n="c_tp_hi">10 • Max Solid Text</span>
             </div>
+          </div>
+        </div>
+
+        <!-- SLIDER 3: SOLUTION / HANDWRITTEN PEN BOLDNESS (DARKENS & BOLDENS FAINT SOLUTIONS WITHOUT CLOGGING TYPED TEXT!) -->
+        <div style="padding:8px 10px; border-radius:12px; background:rgba(34,197,94,0.09); border:1px solid rgba(134,239,172,0.35); margin-top:10px;">
+          <div class="between" style="margin-bottom:4px;">
+            <label style="margin:0;"><span data-i18n="c_pb_lbl">✍️ Solution / Pen Boldness (Fika Pen → Solid Black):</span> <strong id="lblPenBold" style="color:#86efac;">1.5</strong></label>
+            <button id="btnResetPbBest" type="button" class="btn btn-sm btn-outline" style="padding:2px 8px; font-size:0.68rem;" onclick="resetPenBoldToBest()">✨ Best: 1.5</button>
+          </div>
+          <input type="range" id="cfgPenBold" min="0" max="5" step="0.25" value="1.5" oninput="onColorSettingChanged()" />
+          <div class="between" style="font-size:0.66rem; color:var(--muted); margin-top:2px;">
+            <span data-i18n="c_pb_lo">0 • Original Thin</span>
+            <span style="color:#86efac; font-weight:800;" id="lblPbAutoHint">✍️ Auto Best: 1.5 (Crisp Bold)</span>
+            <span data-i18n="c_pb_hi">5 • Extra Heavy Bold</span>
           </div>
         </div>
 
@@ -1057,6 +1071,7 @@ pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs
 // ==================== 1. 3-LANGUAGE LIVE I18N (HINGLISH / HINDI / ENGLISH) ====================
 const I18N = {
   hinglish: {
+    c_pb_lbl: '✍️ Solution / Pen Boldness (Fika Pen → Solid Black):', c_pb_lo: '0 • Original Thin', c_pb_hi: '5 • Extra Heavy Bold',
     c_keep_box_bdr: '🖼️ Keep Concept Box Outlines (Clean Frames)',
     mp_l_pack: '🚀 Smart Auto-Pack (Auto-Trim Empty Space — 3 Concept / 5–7 Qs per A4!)',
     mp_pk_title: '🚀 Smart Auto-Pack Active (Zero Wasted Space)',
@@ -1105,7 +1120,7 @@ const I18N = {
     r_btn_range: 'Mark Range', r_keep_all: '✅ Keep All', r_invert: '🔁 Invert',
     r_desc: 'Har page bada-bada dikhega — jo page hatana ho us par red Remove button tick kar dein, aur end mein Apply daba dein (100% lossless).',
     r_apply_btn: '✅ Apply & Remove Selected Pages',
-    c_title: '3. Genius Color Cleaner & Whiteout Studio v12.0',
+    c_title: '3. Genius Color Cleaner & Whiteout Studio v13.0',
     c_grp_lbl: 'Auto-Detected Page Groups (Concept + Question Dono Crystal-Clear):',
     c_rst_pg: '↺ Reset Pg', c_scope_tip: '💡 Slider ya setting badalne par sirf Current Page par apply hota hai — sabhi pages par same lagane ke liye neeche Apply to ALL Pages dabayein:', c_apply_all_pg: '✅ Apply to ALL Pages', c_apply_grp: '📦 This Group',
     c_out_lbl: '🖨️ Output Color Style',
@@ -1148,6 +1163,7 @@ const I18N = {
     mp_prev_t: '👀 Live A4 Print Sheet Preview', mp_apply_btn: '📄 Build Multi-Page A4 PDF (Next: Side Margin Crop / Download)'
   },
   hi: {
+    c_pb_lbl: '✍️ सॉल्यूशन / पेन बोल्डनेस (फीका पेन → गहरा काला):', c_pb_lo: '0 • सामान्य पतला', c_pb_hi: '5 • अधिक गहरा मोटा',
     c_keep_box_bdr: '🖼️ कॉन्सेप्ट बॉक्स की हल्की आउटलाइन सुरक्षित रखें',
     mp_l_pack: '🚀 स्मार्ट ऑटो-पैक (खाली जगह ऑटो-ट्रिम — 3 कॉन्सेप्ट / 5–7 प्रश्न प्रति A4!)',
     mp_pk_title: '🚀 स्मार्ट ऑटो-पैक सक्रिय (शून्य बर्बाद जगह)',
@@ -1239,6 +1255,7 @@ const I18N = {
     mp_prev_t: '👀 लाइव A4 प्रिंट शीट प्रीव्यू', mp_apply_btn: '📄 मल्टी-पेज A4 PDF बनाएँ (आगे: साइड मार्जिन क्रॉप / डाउनलोड)'
   },
   en: {
+    c_pb_lbl: '✍️ Solution / Pen Boldness (Faint Pen → Bold Black):', c_pb_lo: '0 • Original Thin', c_pb_hi: '5 • Extra Heavy Bold',
     c_keep_box_bdr: '🖼️ Keep Concept Box Outlines (Clean Frames)',
     mp_l_pack: '🚀 Smart Auto-Pack (Auto-Trim Blank Space — 3 Concept / 5–7 Qs per A4!)',
     mp_pk_title: '🚀 Smart Auto-Pack Active (Zero Wasted Space)',
@@ -1287,7 +1304,7 @@ const I18N = {
     r_btn_range: 'Mark Range', r_keep_all: '✅ Keep All', r_invert: '🔁 Invert',
     r_desc: 'Scroll through large previews, mark unwanted slides to remove, and tap Apply for an instant lossless output PDF.',
     r_apply_btn: '✅ Apply & Remove Selected Pages',
-    c_title: '3. Genius Color Cleaner & Whiteout Studio v12.0',
+    c_title: '3. Genius Color Cleaner & Whiteout Studio v13.0',
     c_grp_lbl: 'Auto-Detected Page Groups (Concept + Question Both Crystal-Clear):',
     c_rst_pg: '↺ Reset Pg', c_scope_tip: '💡 Moving any slider applies to the Current Page ONLY — tap Apply to ALL Pages below to apply the same look across the whole PDF:', c_apply_all_pg: '✅ Apply to ALL Pages', c_apply_grp: '📦 This Group',
     c_out_lbl: '🖨️ Output Color Style',
@@ -1828,11 +1845,11 @@ function defaultSettingsForSlideType(medRgb, darkFrac) {
   const isPureBlack = lum < 18 && darkFrac > 0.85;
   const isDarkBoard = lum < 120 || darkFrac > 0.42;
   const isCream = lum > 195 && (medRgb[0] - medRgb[2] > 10 || medRgb[1] - medRgb[2] > 10);
-  // Auto-calculate optimal Box Whitener (`boxClean`) AND Big Heading Shield (`textProtect`) independently!
-  if (isPureBlack) return { typeName: 'Dark Board (PW)', outStyle: 'bw', mode: 'genius_auto', bgCut: 3, inkDark: 3.5, boxClean: 6.0, textProtect: 6.5, autoBestBox: 6.0, autoBestTp: 6.5, stripFrame: true, stripTmpl: true, typedSharp: true, keepBoxBorders: true };
-  if (isDarkBoard) return { typeName: 'Concept / Dark Slides', outStyle: 'bw', mode: 'genius_auto', bgCut: 3, inkDark: 3.5, boxClean: 6.5, textProtect: 6.5, autoBestBox: 6.5, autoBestTp: 6.5, stripFrame: true, stripTmpl: true, typedSharp: true, keepBoxBorders: true };
-  if (isCream) return { typeName: 'Cream Question Slides', outStyle: 'bw', mode: 'genius_auto', bgCut: 3, inkDark: 3.5, boxClean: 0.0, textProtect: 6.0, autoBestBox: 0.0, autoBestTp: 6.0, stripFrame: true, stripTmpl: true, typedSharp: true, keepBoxBorders: true };
-  return { typeName: 'Light / Mixed Slides', outStyle: 'bw', mode: 'genius_auto', bgCut: 3, inkDark: 3.5, boxClean: 6.5, textProtect: 6.5, autoBestBox: 6.5, autoBestTp: 6.5, stripFrame: true, stripTmpl: true, typedSharp: true, keepBoxBorders: true };
+  // Independent Auto-Best defaults for Box Whitener (`boxClean`), Big Heading Shield (`textProtect`), and Solution Pen Boldness (`penBold`)!
+  if (isPureBlack) return { typeName: 'Dark Board (PW)', outStyle: 'bw', mode: 'genius_auto', bgCut: 3, inkDark: 3.5, boxClean: 6.0, textProtect: 6.5, penBold: 1.25, autoBestBox: 6.0, autoBestTp: 6.5, autoBestPb: 1.25, stripFrame: true, stripTmpl: true, typedSharp: true, keepBoxBorders: true };
+  if (isDarkBoard) return { typeName: 'Concept / Dark Slides', outStyle: 'bw', mode: 'genius_auto', bgCut: 3, inkDark: 3.5, boxClean: 6.5, textProtect: 6.5, penBold: 1.0, autoBestBox: 6.5, autoBestTp: 6.5, autoBestPb: 1.0, stripFrame: true, stripTmpl: true, typedSharp: true, keepBoxBorders: true };
+  if (isCream) return { typeName: 'Cream Question Slides', outStyle: 'bw', mode: 'genius_auto', bgCut: 3, inkDark: 3.5, boxClean: 0.0, textProtect: 6.0, penBold: 1.75, autoBestBox: 0.0, autoBestTp: 6.0, autoBestPb: 1.75, stripFrame: true, stripTmpl: true, typedSharp: true, keepBoxBorders: true };
+  return { typeName: 'Light / Mixed Slides', outStyle: 'bw', mode: 'genius_auto', bgCut: 3, inkDark: 3.5, boxClean: 6.5, textProtect: 6.5, penBold: 1.5, autoBestBox: 6.5, autoBestTp: 6.5, autoBestPb: 1.5, stripFrame: true, stripTmpl: true, typedSharp: true, keepBoxBorders: true };
 }
 
 async function initColorStudio() {
@@ -1848,8 +1865,8 @@ async function initColorStudio() {
     const initGrp = {
       id: 'g_0', name: def1.typeName, medRgb: st1.medRgb, darkFrac: st1.darkFrac,
       pages: Array.from({ length: ws.numPages }, (_, i) => i + 1),
-      autoBestBox: def1.autoBestBox, autoBestTp: def1.autoBestTp,
-      settings: { outStyle: def1.outStyle, mode: def1.mode, bgCut: def1.bgCut, inkDark: def1.inkDark, boxClean: def1.boxClean, textProtect: def1.textProtect, stripFrame: def1.stripFrame, stripTmpl: def1.stripTmpl, typedSharp: def1.typedSharp !== false, keepBoxBorders: def1.keepBoxBorders !== false }
+      autoBestBox: def1.autoBestBox, autoBestTp: def1.autoBestTp, autoBestPb: def1.autoBestPb,
+      settings: { outStyle: def1.outStyle, mode: def1.mode, bgCut: def1.bgCut, inkDark: def1.inkDark, boxClean: def1.boxClean, textProtect: def1.textProtect, penBold: def1.penBold, stripFrame: def1.stripFrame, stripTmpl: def1.stripTmpl, typedSharp: def1.typedSharp !== false, keepBoxBorders: def1.keepBoxBorders !== false }
     };
     colorState.groups = [initGrp];
     for (let p = 1; p <= ws.numPages; p++) colorState.pageGroup[p] = 'g_0';
@@ -1898,8 +1915,8 @@ async function initColorStudio() {
             const def = defaultSettingsForSlideType(st.medRgb, st.darkFrac);
             const g = {
               id: gid, name: def.typeName, medRgb: st.medRgb, darkFrac: st.darkFrac, pages: [st.p],
-              autoBestBox: def.autoBestBox, autoBestTp: def.autoBestTp,
-              settings: prevG0Settings ? { ...prevG0Settings } : { outStyle: def.outStyle, mode: def.mode, bgCut: def.bgCut, inkDark: def.inkDark, boxClean: def.boxClean, textProtect: def.textProtect, stripFrame: def.stripFrame, stripTmpl: def.stripTmpl, typedSharp: def.typedSharp !== false, keepBoxBorders: def.keepBoxBorders !== false }
+              autoBestBox: def.autoBestBox, autoBestTp: def.autoBestTp, autoBestPb: def.autoBestPb,
+              settings: prevG0Settings ? { ...prevG0Settings } : { outStyle: def.outStyle, mode: def.mode, bgCut: def.bgCut, inkDark: def.inkDark, boxClean: def.boxClean, textProtect: def.textProtect, penBold: def.penBold, stripFrame: def.stripFrame, stripTmpl: def.stripTmpl, typedSharp: def.typedSharp !== false, keepBoxBorders: def.keepBoxBorders !== false }
             };
             groups.push(g);
             newPageGroup[st.p] = gid;
@@ -1969,7 +1986,7 @@ function getGroupObj(gid) { return colorState.groups.find(g => g.id === gid) || 
 function getEffectiveSettingsForPage(p) {
   if (colorState.pageCustom[p]) return colorState.pageCustom[p];
   const g = getGroupObj(colorState.pageGroup[p]);
-  return g ? g.settings : { outStyle: 'bw', mode: 'genius_auto', bgCut: 3, inkDark: 3.5, boxClean: 6.5, textProtect: 6.5, stripFrame: true, stripTmpl: true, typedSharp: true, keepBoxBorders: true };
+  return g ? g.settings : { outStyle: 'bw', mode: 'genius_auto', bgCut: 3, inkDark: 3.5, boxClean: 6.5, textProtect: 6.5, penBold: 1.5, stripFrame: true, stripTmpl: true, typedSharp: true, keepBoxBorders: true };
 }
 
 function renderColorGroupPills() {
@@ -2006,7 +2023,8 @@ function getAutoBestDualForPage(p) {
   const g = getGroupObj(colorState.pageGroup[p]);
   return {
     box: (g && typeof g.autoBestBox === 'number') ? g.autoBestBox : 6.5,
-    tp:  (g && typeof g.autoBestTp === 'number') ? g.autoBestTp : 6.5
+    tp:  (g && typeof g.autoBestTp === 'number') ? g.autoBestTp : 6.5,
+    pb:  (g && typeof g.autoBestPb === 'number') ? g.autoBestPb : 1.5
   };
 }
 function resetBoxCleanToBest() {
@@ -2021,12 +2039,19 @@ function resetTextProtToBest() {
   onColorSettingChanged();
   toast(tl(`🛡️ Bold Text Shield Auto Best (${best.tp.toFixed(1)}) set!`, `🛡️ बोल्ड टेक्स्ट शील्ड ऑटो बेस्ट (${best.tp.toFixed(1)}) लागू!`, `🛡️ Text Shield set to Auto Best (${best.tp.toFixed(1)})!`));
 }
+function resetPenBoldToBest() {
+  const best = getAutoBestDualForPage(colorState.curPage);
+  document.getElementById('cfgPenBold').value = best.pb;
+  onColorSettingChanged();
+  toast(tl(`✍️ Solution Pen Boldness Auto Best (${best.pb.toFixed(2)}) set!`, `✍️ सॉल्यूशन पेन बोल्डनेस ऑटो बेस्ट (${best.pb.toFixed(2)}) लागू!`, `✍️ Solution Pen Boldness set to Auto Best (${best.pb.toFixed(2)})!`));
+}
 function resetBothAutoBest() {
   const best = getAutoBestDualForPage(colorState.curPage);
   document.getElementById('cfgBoxClean').value = best.box;
   document.getElementById('cfgTextProt').value = best.tp;
+  document.getElementById('cfgPenBold').value = best.pb;
   onColorSettingChanged();
-  toast(tl(`✨ Dono Sliders Auto Best (Box: ${best.box.toFixed(1)}, Text: ${best.tp.toFixed(1)}) par set ho gaye!`, `✨ दोनों स्लाइडर ऑटो बेस्ट पर सेट हो गए!`, `✨ Both sliders reset to Auto Best!`));
+  toast(tl(`✨ Teeno Sliders Auto Best (Box: ${best.box.toFixed(1)}, Text: ${best.tp.toFixed(1)}, Pen: ${best.pb.toFixed(2)}) par set ho gaye!`, `✨ तीनों स्लाइडर ऑटो बेस्ट पर सेट हो गए!`, `✨ All 3 sliders reset to Auto Best!`));
 }
 
 function updateColorScopeBadgeUI() {
@@ -2054,6 +2079,7 @@ function syncColorControlsFromCurrentPage() {
   const best = getAutoBestDualForPage(p);
   const bVal = typeof s.boxClean === 'number' ? s.boxClean : best.box;
   const tVal = typeof s.textProtect === 'number' ? s.textProtect : best.tp;
+  const pbVal = typeof s.penBold === 'number' ? s.penBold : best.pb;
 
   document.getElementById('cfgOutStyle').value = s.outStyle;
   document.getElementById('cfgCleanMode').value = s.mode;
@@ -2061,6 +2087,7 @@ function syncColorControlsFromCurrentPage() {
   document.getElementById('cfgInkDark').value = s.inkDark;
   document.getElementById('cfgBoxClean').value = bVal;
   document.getElementById('cfgTextProt').value = tVal;
+  document.getElementById('cfgPenBold').value = pbVal;
   document.getElementById('chkKeepBoxBorders').checked = s.keepBoxBorders !== false;
   document.getElementById('chkStripFrame').checked = s.stripFrame !== false;
   document.getElementById('chkTypedSharp').checked = s.typedSharp !== false;
@@ -2070,10 +2097,13 @@ function syncColorControlsFromCurrentPage() {
   document.getElementById('lblInkDark').textContent = s.inkDark;
   document.getElementById('lblBoxClean').textContent = bVal.toFixed(1);
   document.getElementById('lblTextProt').textContent = tVal.toFixed(1);
+  document.getElementById('lblPenBold').textContent = pbVal.toFixed(2);
   document.getElementById('btnResetBoxBest').textContent = `✨ Best: ${best.box.toFixed(1)}`;
   document.getElementById('btnResetTpBest').textContent = `✨ Best: ${best.tp.toFixed(1)}`;
+  document.getElementById('btnResetPbBest').textContent = `✨ Best: ${best.pb.toFixed(2)}`;
   document.getElementById('lblBoxAutoHint').textContent = `✨ Auto Best: ${best.box.toFixed(1)}`;
   document.getElementById('lblTpAutoHint').textContent = `🛡️ Auto Best: ${best.tp.toFixed(1)}`;
+  document.getElementById('lblPbAutoHint').textContent = `✍️ Auto Best: ${best.pb.toFixed(2)}`;
   updateColorScopeBadgeUI();
   updateMaskCountBadge();
 }
@@ -2088,6 +2118,7 @@ function updateMaskCountBadge() {
 function onColorSettingChanged() {
   const rawBox = parseFloat(document.getElementById('cfgBoxClean').value);
   const rawTp = parseFloat(document.getElementById('cfgTextProt').value);
+  const rawPb = parseFloat(document.getElementById('cfgPenBold').value);
   const s = {
     outStyle: document.getElementById('cfgOutStyle').value,
     mode: document.getElementById('cfgCleanMode').value,
@@ -2095,6 +2126,7 @@ function onColorSettingChanged() {
     inkDark: parseFloat(document.getElementById('cfgInkDark').value),
     boxClean: Number.isFinite(rawBox) ? rawBox : 6.5,
     textProtect: Number.isFinite(rawTp) ? rawTp : 6.5,
+    penBold: Number.isFinite(rawPb) ? rawPb : 1.5,
     keepBoxBorders: document.getElementById('chkKeepBoxBorders').checked,
     stripFrame: document.getElementById('chkStripFrame').checked,
     stripTmpl: document.getElementById('chkStripTmpl').checked,
@@ -2104,6 +2136,7 @@ function onColorSettingChanged() {
   document.getElementById('lblInkDark').textContent = s.inkDark;
   document.getElementById('lblBoxClean').textContent = s.boxClean.toFixed(1);
   document.getElementById('lblTextProt').textContent = s.textProtect.toFixed(1);
+  document.getElementById('lblPenBold').textContent = s.penBold.toFixed(2);
 
   // ALWAYS apply changes to CURRENT PAGE ONLY first
   const p = colorState.curPage;
@@ -2770,46 +2803,108 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload) {
       compId++;
     }
 
-    // STEP 3: GLOBAL SLIDE PANEL PALETTE & CHOPPED-ISLAND UNIFIER
-    const panelPalette = [];
+    // STEP 3 (v13.0 GENIUS FIX!): PROXIMITY-VERIFIED CHOPPED-ISLAND UNIFIER + ENCLOSED WHITE-DIGIT PROTECTION!
+    // Fixes 100% of hollow white digits on Orange/Green/Purple boxes (e.g. 50769, 7105104, 356468792, 5326081)
+    // while reclaiming ALL slash-chopped Peach/Pink/Cream pill caps seamlessly!
     if (bc >= 1.0 && compId > 0) {
-      const minPalCnt = Math.max(45, (N * 0.0012) | 0);
-      for (let cid = 0; cid < compId; cid++) {
-        if (!compIsBg[cid]) continue;
-        if (compCnt[cid] >= minPalCnt && compBW[cid] >= 16 && compBH[cid] >= 7) {
-          const mr = compR[cid], mg = compG[cid], mb = compB[cid];
-          const mlum = 0.299 * mr + 0.587 * mg + 0.114 * mb;
-          let merged = false;
-          for (let pi = 0; pi < panelPalette.length; pi++) {
-            const pc = panelPalette[pi];
-            if (Math.abs(mr - pc.r) < 22 && Math.abs(mg - pc.g) < 22 && Math.abs(mb - pc.b) < 22) {
-              if (compCnt[cid] > pc.cnt) { pc.r = mr; pc.g = mg; pc.b = mb; pc.lum = mlum; pc.cnt = compCnt[cid]; }
-              merged = true; break;
-            }
+      const palTol = Math.round(26 + bc * 1.4);
+      // Track bounding box of each component cleanly from labels
+      const cMinX = new Int32Array(compId); cMinX.fill(dw);
+      const cMaxX = new Int32Array(compId); cMaxX.fill(-1);
+      const cMinY = new Int32Array(compId); cMinY.fill(dh);
+      const cMaxY = new Int32Array(compId); cMaxY.fill(-1);
+      for (let y = 0; y < dh; y++) {
+        const rOff = y * dw;
+        for (let x = 0; x < dw; x++) {
+          const cid = labels[rOff + x];
+          if (cid >= 0) {
+            if (x < cMinX[cid]) cMinX[cid] = x;
+            if (x > cMaxX[cid]) cMaxX[cid] = x;
+            if (y < cMinY[cid]) cMinY[cid] = y;
+            if (y > cMaxY[cid]) cMaxY[cid] = y;
           }
-          if (!merged) panelPalette.push({ r: mr, g: mg, b: mb, lum: mlum, cnt: compCnt[cid] });
         }
       }
 
-      const palTol = Math.round(26 + bc * 1.4);
-      let hasBigLightPanel = false;
-      for (let pi = 0; pi < panelPalette.length; pi++) {
-        if (panelPalette[pi].lum > 215 && panelPalette[pi].cnt >= N * 0.025) { hasBigLightPanel = true; break; }
-      }
-      for (let cid = 0; cid < compId; cid++) {
-        if (compIsBg[cid] || compCnt[cid] < 2) continue;
-        const mr = compR[cid], mg = compG[cid], mb = compB[cid];
-        const mlum = 0.299 * mr + 0.587 * mg + 0.114 * mb;
-        const msat = Math.max(mr, mg, mb) - Math.min(mr, mg, mb);
-        if (!hasBigLightPanel && mlum > 218 && msat < 22 && compCnt[cid] < 24) continue;
-        for (let pi = 0; pi < panelPalette.length; pi++) {
-          const pc = panelPalette[pi];
-          if (pc.lum < 65 && pc.cnt < N * 0.08) continue;
-          if (Math.abs(mr - pc.r) <= palTol && Math.abs(mg - pc.g) <= palTol && Math.abs(mb - pc.b) <= palTol) {
-            if (mlum > 215 && pc.cnt < N * 0.006) continue;
-            compIsBg[cid] = 1; compShield[cid] = 0; break;
+      for (let pass = 0; pass < 2; pass++) {
+        let changed = false;
+        for (let cid = 0; cid < compId; cid++) {
+          if (compIsBg[cid] || compCnt[cid] < 2) continue;
+          const mr = compR[cid], mg = compG[cid], mb = compB[cid];
+          const mlum = 0.299 * mr + 0.587 * mg + 0.114 * mb;
+          if (mlum < 65) continue; // Never reclaim dark ink/text strokes!
+
+          const x0 = cMinX[cid], x1 = cMaxX[cid], y0 = cMinY[cid], y1 = cMaxY[cid];
+          if (x1 < x0) continue;
+
+          // Check 3px immediate neighborhood around `cid`
+          const sy0 = Math.max(0, y0 - 3), sy1 = Math.min(dh - 1, y1 + 3);
+          const sx0 = Math.max(0, x0 - 3), sx1 = Math.min(dw - 1, x1 + 3);
+          let otherBoxHits = 0, sameBgNear = 0;
+          for (let yy = sy0; yy <= sy1; yy++) {
+            const rOff = yy * dw;
+            for (let xx = sx0; xx <= sx1; xx++) {
+              const nbCid = labels[rOff + xx];
+              if (nbCid < 0 || nbCid === cid || !compIsBg[nbCid]) continue;
+              const nr = compR[nbCid], ng = compG[nbCid], nb = compB[nbCid];
+              if (Math.abs(nr - mr) <= palTol && Math.abs(ng - mg) <= palTol && Math.abs(nb - mb) <= palTol) {
+                sameBgNear++;
+              } else if (Math.abs(nr - canR) > 28 || Math.abs(ng - canG) > 28 || Math.abs(nb - canB) > 28) {
+                otherBoxHits++;
+              }
+            }
+          }
+
+          // ENCLOSED-TEXT GUARD: If surrounded by a different colored box (Orange/Green/Purple) with NO same-color panel adjacent -> 100% SOLID TEXT!
+          if (otherBoxHits >= 4 && sameBgNear === 0) {
+            compShield[cid] = 1;
+            continue;
+          }
+
+          // PROXIMITY RECLAMATION: scan horizontally +-18px on same rows for a confirmed same-color panel (connects slash-chopped pills!)
+          let foundSame = sameBgNear >= 2;
+          if (!foundSame) {
+            const midY = (y0 + y1) >> 1;
+            const scanYs = [y0, midY, y1];
+            for (let si = 0; si < 3 && !foundSame; si++) {
+              const yy = scanYs[si];
+              if (si > 0 && yy === scanYs[si - 1]) continue;
+              const rOff = yy * dw;
+              // Scan right up to 18px
+              for (let xx = x1 + 1, lim = Math.min(dw, x1 + 19); xx < lim; xx++) {
+                const nbCid = labels[rOff + xx];
+                if (nbCid >= 0 && compIsBg[nbCid]) {
+                  const nr = compR[nbCid], ng = compG[nbCid], nb = compB[nbCid];
+                  if (Math.abs(nr - mr) <= palTol && Math.abs(ng - mg) <= palTol && Math.abs(nb - mb) <= palTol) {
+                    foundSame = true; break;
+                  } else if (Math.abs(nr - canR) > 28 || Math.abs(ng - canG) > 28 || Math.abs(nb - canB) > 28) {
+                    break;
+                  }
+                }
+              }
+              if (foundSame) break;
+              // Scan left up to 18px
+              for (let xx = x0 - 1, lim = Math.max(-1, x0 - 19); xx > lim; xx--) {
+                const nbCid = labels[rOff + xx];
+                if (nbCid >= 0 && compIsBg[nbCid]) {
+                  const nr = compR[nbCid], ng = compG[nbCid], nb = compB[nbCid];
+                  if (Math.abs(nr - mr) <= palTol && Math.abs(ng - mg) <= palTol && Math.abs(nb - mb) <= palTol) {
+                    foundSame = true; break;
+                  } else if (Math.abs(nr - canR) > 28 || Math.abs(ng - canG) > 28 || Math.abs(nb - canB) > 28) {
+                    break;
+                  }
+                }
+              }
+            }
+          }
+
+          if (foundSame) {
+            compIsBg[cid] = 1;
+            compShield[cid] = 0;
+            changed = true;
           }
         }
+        if (!changed) break;
       }
     }
 
@@ -3035,6 +3130,117 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload) {
             const ink = inkLUT[kIdx], w1 = 1 - ink;
             out[idx] = (255 * w1 + cr * ink) | 0; out[idx+1] = (255 * w1 + cg * ink) | 0; out[idx+2] = (255 * w1 + cb * ink) | 0; out[idx+3] = 255;
           }
+        }
+      }
+    }
+  }
+
+  // 4.5) v13.0 DENSITY-AWARE SOLUTION / PEN BOLDNESS ENGINE (Faint/Fika Handwritten Solutions -> Crisp Jet-Black Bold!)
+  const pb = (typeof settings.penBold === 'number' && Number.isFinite(settings.penBold)) ? Math.max(0, Math.min(5, settings.penBold)) : 0;
+  if (pb >= 0.05) {
+    // Pass A: Precomputed 256-entry Faint-Ink Boost LUT (turns faint grey 110..235 teacher pen into solid jet-black!)
+    const pbBoost = 1.0 + pb * 0.58;
+    const pbPow = Math.max(0.35, 0.92 - pb * 0.11);
+    const pbGrayLUT = new Uint8Array(256);
+    const pbAbgrLUT = new Uint32Array(256);
+    for (let v = 0; v < 256; v++) {
+      if (v >= 244) { pbGrayLUT[v] = 255; pbAbgrLUT[v] = 0xFFFFFFFF; continue; }
+      const ink0 = (246.0 - v) / 246.0;
+      const ink1 = ink0 > 0.04 ? Math.min(1.0, Math.pow(ink0, pbPow) * pbBoost) : 0.0;
+      const nv = Math.round(255 * (1.0 - ink1));
+      pbGrayLUT[v] = nv;
+      pbAbgrLUT[v] = (255 << 24) | (nv << 16) | (nv << 8) | nv;
+    }
+
+    if (!keepColor) {
+      const gCur = new Uint8Array(Npix);
+      for (let p = 0; p < Npix; p++) {
+        const nv = pbGrayLUT[out[p << 2]];
+        gCur[p] = nv;
+        out32[p] = pbAbgrLUT[out[p << 2]];
+      }
+
+      // Pass B: Density-Aware Selective Thin-Stroke Boldening (thickens sparse handwritten solutions, protects dense typed bold text!)
+      if (pb >= 0.5) {
+        const W1 = w + 1;
+        const cs = new Int32Array((h + 1) * W1);
+        for (let y = 0; y < h; y++) {
+          let rowSum = 0;
+          const rOff = y * w, cRow = (y + 1) * W1, pRow = y * W1;
+          for (let x = 0; x < w; x++) {
+            if (gCur[rOff + x] < 180) rowSum++;
+            cs[cRow + x + 1] = cs[pRow + x + 1] + rowSum;
+          }
+        }
+
+        const str1Base = Math.min(1.0, pb / 2.0);
+        const gNext = new Uint8Array(gCur);
+        for (let y = 1; y < h - 1; y++) {
+          const rOff = y * w, uOff = rOff - w, dOff = rOff + w;
+          const y0 = y > 4 ? y - 4 : 0, y1 = y + 5 < h ? y + 5 : h;
+          const y0W1 = y0 * W1, y1W1 = y1 * W1;
+          for (let x = 1; x < w - 1; x++) {
+            const c = gCur[rOff + x];
+            if (c <= 25) continue;
+            const m4 = Math.min(Math.min(gCur[uOff + x], gCur[dOff + x]), Math.min(gCur[rOff + x - 1], gCur[rOff + x + 1]));
+            if (m4 >= 160 || m4 >= c) continue;
+            const x0 = x > 4 ? x - 4 : 0, x1 = x + 5 < w ? x + 5 : w;
+            const cnt = cs[y1W1 + x1] - cs[y0W1 + x1] - cs[y1W1 + x0] + cs[y0W1 + x0];
+            const dens = cnt / Math.max(1, (y1 - y0) * (x1 - x0));
+            let thinW = (0.44 - dens) * 5.0;
+            if (thinW < 0.12) thinW = 0.12; else if (thinW > 1.0) thinW = 1.0;
+            const s1 = str1Base * thinW;
+            const nv = (c * (1.0 - s1) + m4 * s1) | 0;
+            if (nv < c) gNext[rOff + x] = nv;
+          }
+        }
+
+        // Optional Pass 2 (8-neighbor extra bold for pb > 2.2)
+        let gFinal = gNext;
+        if (pb > 2.2) {
+          const str2Base = Math.min(1.0, (pb - 2.2) / 2.2);
+          gFinal = new Uint8Array(gNext);
+          for (let y = 1; y < h - 1; y++) {
+            const rOff = y * w, uOff = rOff - w, dOff = rOff + w;
+            const y0 = y > 4 ? y - 4 : 0, y1 = y + 5 < h ? y + 5 : h;
+            const y0W1 = y0 * W1, y1W1 = y1 * W1;
+            for (let x = 1; x < w - 1; x++) {
+              const c = gNext[rOff + x];
+              if (c <= 25) continue;
+              const m8 = Math.min(
+                Math.min(Math.min(gNext[uOff + x], gNext[dOff + x]), Math.min(gNext[rOff + x - 1], gNext[rOff + x + 1])),
+                Math.min(Math.min(gNext[uOff + x - 1], gNext[uOff + x + 1]), Math.min(gNext[dOff + x - 1], gNext[dOff + x + 1]))
+              );
+              if (m8 >= 140 || m8 >= c) continue;
+              const x0 = x > 4 ? x - 4 : 0, x1 = x + 5 < w ? x + 5 : w;
+              const cnt = cs[y1W1 + x1] - cs[y0W1 + x1] - cs[y1W1 + x0] + cs[y0W1 + x0];
+              const dens = cnt / Math.max(1, (y1 - y0) * (x1 - x0));
+              let thinW = (0.36 - dens) * 5.5;
+              if (thinW <= 0) continue;
+              if (thinW > 1.0) thinW = 1.0;
+              const s2 = str2Base * thinW;
+              const nv = (c * (1.0 - s2) + m8 * s2) | 0;
+              if (nv < c) gFinal[rOff + x] = nv;
+            }
+          }
+        }
+
+        for (let p = 0; p < Npix; p++) {
+          const gr = gFinal[p];
+          out32[p] = (255 << 24) | (gr << 16) | (gr << 8) | gr;
+        }
+      }
+    } else {
+      // Colored-ink mode: boost faint colored pen strokes while keeping exact hue!
+      for (let p = 0; p < Npix; p++) {
+        const i = p << 2;
+        const r0 = out[i], g0 = out[i+1], b0 = out[i+2];
+        const l0 = (77 * r0 + 150 * g0 + 29 * b0) >> 8;
+        if (l0 >= 244) continue;
+        const l1 = pbGrayLUT[l0];
+        if (l1 < l0) {
+          const sc = l1 / Math.max(1, l0);
+          out[i] = (r0 * sc) | 0; out[i+1] = (g0 * sc) | 0; out[i+2] = (b0 * sc) | 0;
         }
       }
     }
