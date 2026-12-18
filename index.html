@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<!-- Shubham PDF Print Studio Pro v18.2 Laser-Type 300-DPI Anti-Aliased Engine (Zero Pixelation + Zero Bloat) — 100% Offline 5-in-1 Chained PDF Studio | Owner: Shubham Patel -->
+<!-- Shubham PDF Print Studio Pro v18.3 Laser-Type 300-DPI Anti-Aliased Engine (Zero Pixelation + Zero Bloat) — 100% Offline 5-in-1 Chained PDF Studio | Owner: Shubham Patel -->
 <html lang="hi">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#040814" />
-  <title>🖨️ Shubham PDF Print Studio Pro v18.2</title>
+  <title>🖨️ Shubham PDF Print Studio Pro v18.3</title>
   <link rel="manifest" href="manifest.json" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
@@ -426,7 +426,7 @@
   <div class="brand">
     <div class="brand-ico">🖨️</div>
     <div>
-      <div class="brand-t">Shubham PDF Print Studio v18.2</div>
+      <div class="brand-t">Shubham PDF Print Studio v18.3</div>
       <div class="brand-s" data-i18n="hdr_sub">Genius Offline Engine • Unlimited Size &amp; Pages • Owner: Shubham Patel</div>
     </div>
   </div>
@@ -648,7 +648,7 @@
   <section id="sec-color" class="hidden">
     <div class="card">
       <div class="between" style="margin-bottom:8px;">
-        <h2 style="margin:0;" data-i18n="c_title">3. Genius Color Cleaner &amp; Whiteout Studio v18.2</h2>
+        <h2 style="margin:0;" data-i18n="c_title">3. Genius Color Cleaner &amp; Whiteout Studio v18.3</h2>
         <div class="row" style="gap:6px;">
           <span id="colorGroupSummary" class="badge b-purple">Scanning Groups...</span>
           <button id="btnUndoAct_color" type="button" class="btn btn-sm btn-amber" onclick="undoToolAction('color')" disabled>↩️ <span data-i18n="btn_undo_act">Undo Action</span></button>
@@ -1148,7 +1148,7 @@ const I18N = {
     r_btn_range: 'Mark Range', r_keep_all: '✅ Keep All', r_invert: '🔁 Invert',
     r_desc: 'Har page bada-bada dikhega — jo page hatana ho us par red Remove button tick kar dein, aur end mein Apply daba dein (100% lossless).',
     r_apply_btn: '✅ Apply & Remove Selected Pages',
-    c_title: '3. Genius Color Cleaner & Whiteout Studio v18.2',
+    c_title: '3. Genius Color Cleaner & Whiteout Studio v18.3',
     c_grp_lbl: 'Auto-Detected Page Groups (Concept + Question Dono Crystal-Clear):',
     c_rst_pg: '↺ Reset Pg', c_scope_tip: '💡 Slider ya setting badalne par sirf Current Page par apply hota hai — sabhi pages par same lagane ke liye neeche Apply to ALL Pages dabayein:', c_apply_all_pg: '✅ Apply to ALL Pages', c_apply_grp: '📦 This Group',
     c_out_lbl: '🖨️ Output Color Style',
@@ -1338,7 +1338,7 @@ const I18N = {
     r_btn_range: 'Mark Range', r_keep_all: '✅ Keep All', r_invert: '🔁 Invert',
     r_desc: 'Scroll through large previews, mark unwanted slides to remove, and tap Apply for an instant lossless output PDF.',
     r_apply_btn: '✅ Apply & Remove Selected Pages',
-    c_title: '3. Genius Color Cleaner & Whiteout Studio v18.2',
+    c_title: '3. Genius Color Cleaner & Whiteout Studio v18.3',
     c_grp_lbl: 'Auto-Detected Page Groups (Concept + Question Both Crystal-Clear):',
     c_rst_pg: '↺ Reset Pg', c_scope_tip: '💡 Moving any slider applies to the Current Page ONLY — tap Apply to ALL Pages below to apply the same look across the whole PDF:', c_apply_all_pg: '✅ Apply to ALL Pages', c_apply_grp: '📦 This Group',
     c_out_lbl: '🖨️ Output Color Style',
@@ -2616,11 +2616,11 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
   const isPureLightSlide = (settings.mode === 'light_clean') || (settings.mode === 'genius_auto' && brightFrac > 0.62 && darkFrac < 0.20);
   const isPureDarkSlide = (settings.mode === 'pw_invert') || (settings.mode === 'genius_auto' && !isPureLightSlide && veryDarkFrac > 0.72);
 
-  // ==================== v18.2 UNIVERSAL PRE-ENGINE HIGHLIGHTER UN-BLENDER ====================
-  // Runs BEFORE BOTH `isPureLightSlide` AND `Mixed BFS` whenever slide has light/cream paper (brightFrac > 0.25)!
-  // Physics: Digital highlighters (pink/purple/lavender/green/yellow/cyan) are semi-transparent alpha-over layers on light paper.
-  // Un-blending them directly onto the slide's own paper RGB restores faded ink inside circles to crisp dark ink (identical to '72' outside!)
-  // and eliminates the dw=280 grey/blocky BFS artifact permanently — while leaving dark maroon/navy banners with white text untouched!
+  // ==================== v18.3 SEED-LOCKED UNIVERSAL HIGHLIGHTER UN-BLENDER ====================
+  // Fixes BOTH:
+  //   (A) Bright yellow/green handwritten pen on dark maroon/mauve (`30x40x6`, `31x40x6=7440`) & white text on dark green pill (`Sum of Factors`)
+  //       can NEVER be dilated into fake highlighter blobs -> ZERO grey blocks & ZERO hollow text even at slider = 10!
+  //   (B) Real pastel highlighter circles on light/cream paper (pink, purple/lavender, green, yellow, cyan) STILL un-blend to 100% pure paper + crisp dark text!
   const hlPre = (typeof settings.hlClean === 'number' && Number.isFinite(settings.hlClean)) ? Math.max(0, Math.min(10, settings.hlClean)) : 7.0;
   let workData = sData;
   if (hlPre >= 0.5 && !isPureDarkSlide && brightFrac > 0.25) {
@@ -2630,10 +2630,10 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
       const l0 = (77 * r0 + 150 * g0 + 29 * b0) >> 8;
       if (l0 > 220) {
         pSumR += r0; pSumG += g0; pSumB += b0; pCnt++;
-      } else if (l0 >= 112 && l0 <= 236) {
+      } else if (l0 >= 118 && l0 <= 236) {
         const mx = r0 > g0 ? (r0 > b0 ? r0 : b0) : (g0 > b0 ? g0 : b0);
         const mn = r0 < g0 ? (r0 < b0 ? r0 : b0) : (g0 < b0 ? g0 : b0);
-        if (mx - mn >= 22) hlSamp++;
+        if (mx - mn >= 28) hlSamp++;
       }
     }
     if (hlSamp >= 8) {
@@ -2655,129 +2655,192 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
           sL[sRow + sx] = (77 * r0 + 150 * g0 + 29 * b0) >> 8;
         }
       }
-      // Stroke-safe FIXED radius (does NOT explode at hl=10, so cream paper NEVER floods small circles!)
+
       const rad = wHl < 600
         ? Math.max(5, Math.min(8, Math.round(wHl / 70)))
         : Math.max(4, Math.min(7, Math.round(wHl / 155)));
-      const tmpM = new Uint8Array(nHl), dilM = new Uint8Array(nHl);
-      const dqM = new Int32Array(Math.max(wHl, hHl) + rad + 2);
-      const max1 = (arr, n, r, dst, st, off) => {
-        let hd = 0, tl = 0;
-        for (let i = 0; i < n + r; i++) {
-          if (i < n) { const v = arr[off + i * st]; while (tl > hd && arr[off + dqM[tl - 1] * st] <= v) tl--; dqM[tl++] = i; }
-          const wi = i - r;
-          if (wi >= 0) { const lf = wi - r; while (hd < tl && dqM[hd] < lf) hd++; dst[off + wi * st] = arr[off + dqM[hd] * st]; }
-        }
-      };
-      const min1 = (arr, n, r, dst, st, off) => {
-        let hd = 0, tl = 0;
-        for (let i = 0; i < n + r; i++) {
-          if (i < n) { const v = arr[off + i * st]; while (tl > hd && arr[off + dqM[tl - 1] * st] >= v) tl--; dqM[tl++] = i; }
-          const wi = i - r;
-          if (wi >= 0) { const lf = wi - r; while (hd < tl && dqM[hd] < lf) hd++; dst[off + wi * st] = arr[off + dqM[hd] * st]; }
-        }
-      };
-      const close2D = plane => {
-        const ero = new Uint8Array(nHl);
-        for (let y = 0; y < hHl; y++) max1(plane, wHl, rad, tmpM, 1, y * wHl);
-        for (let x = 0; x < wHl; x++) max1(tmpM, hHl, rad, dilM, wHl, x);
-        for (let y = 0; y < hHl; y++) min1(dilM, wHl, rad, tmpM, 1, y * wHl);
-        for (let x = 0; x < wHl; x++) min1(tmpM, hHl, rad, ero, wHl, x);
-        return ero;
-      };
-      const bgLs = close2D(sL), bgRs = close2D(sR), bgGs = close2D(sG), bgBs = close2D(sB);
 
-      const minHlLum = Math.max(112, Math.round(134 - hlPre * 2.0));
-      const minHlSat = Math.max(16, Math.round(30 - hlPre * 1.2));
-      const isHlS = new Uint8Array(nHl);
-      let hlCellCnt = 0;
-      for (let p = 0; p < nHl; p++) {
-        const br = bgRs[p], bg = bgGs[p], bb = bgBs[p], bl = bgLs[p];
-        if (br > 228 && bg > 220 && bb > 185) continue; // normal white/cream paper
-        const mx = br > bg ? (br > bb ? br : bb) : (bg > bb ? bg : bb);
-        const mn = br < bg ? (br < bb ? br : bb) : (bg < bb ? bg : bb);
-        if (bl >= minHlLum && bl <= 238 && (mx - mn) >= minHlSat) { isHlS[p] = 1; hlCellCnt++; }
+      // 1) Fast O(N) separable box-mean of dark pixels (sL < 112) over radius R = rad + 5
+      //    Kills ANY bright pen stroke sitting on dark maroon / mauve / dark green pills!
+      const darkR = rad + 5;
+      const darkTmp = new Float32Array(nHl);
+      const darkFrac = new Float32Array(nHl);
+      const rowCs = new Int32Array(wHl + 1);
+      for (let y = 0; y < hHl; y++) {
+        const rOff = y * wHl;
+        rowCs[0] = 0;
+        for (let x = 0; x < wHl; x++) rowCs[x + 1] = rowCs[x] + (sL[rOff + x] < 112 ? 1 : 0);
+        for (let x = 0; x < wHl; x++) {
+          const x0 = x > darkR ? x - darkR : 0;
+          const x1 = x + darkR + 1 < wHl ? x + darkR + 1 : wHl;
+          darkTmp[rOff + x] = (rowCs[x1] - rowCs[x0]) / (x1 - x0);
+        }
+      }
+      const colCs = new Float32Array(hHl + 1);
+      for (let x = 0; x < wHl; x++) {
+        colCs[0] = 0;
+        for (let y = 0; y < hHl; y++) colCs[y + 1] = colCs[y] + darkTmp[y * wHl + x];
+        for (let y = 0; y < hHl; y++) {
+          const y0 = y > darkR ? y - darkR : 0;
+          const y1 = y + darkR + 1 < hHl ? y + darkR + 1 : hHl;
+          darkFrac[y * wHl + x] = (colCs[y1] - colCs[y0]) / (y1 - y0);
+        }
       }
 
-      if (hlCellCnt >= 12) {
-        const isHlNearS = new Uint8Array(nHl);
-        for (let sy = 0; sy < hHl; sy++) {
-          const sRow = sy * wHl;
-          for (let sx = 0; sx < wHl; sx++) {
-            if (!isHlS[sRow + sx]) continue;
-            const y0 = sy > 2 ? sy - 2 : 0, y1 = sy + 2 < hHl ? sy + 2 : hHl - 1;
-            const x0 = sx > 2 ? sx - 2 : 0, x1 = sx + 2 < wHl ? sx + 2 : wHl - 1;
-            for (let yy = y0; yy <= y1; yy++) {
-              const r0 = yy * wHl;
-              for (let xx = x0; xx <= x1; xx++) isHlNearS[r0 + xx] = 1;
+      // 2) Strict 4-neighbor RAW FLAT pastel highlighter seed (kills thin pen strokes & grey card shadows!)
+      const minHlLum = Math.max(118, Math.round(138 - hlPre * 1.8));
+      const minHlSat = Math.max(28, Math.round(42 - hlPre * 1.2));
+      const rawSeed = new Uint8Array(nHl);
+      let rawSeedCnt = 0;
+      for (let y = 1; y < hHl - 1; y++) {
+        const rOff = y * wHl;
+        for (let x = 1; x < wHl - 1; x++) {
+          const p = rOff + x;
+          if (darkFrac[p] >= 0.40) continue;
+          const r0 = sR[p], g0 = sG[p], b0 = sB[p], l0 = sL[p];
+          if (l0 < minHlLum || l0 > 236) continue;
+          if (r0 > 226 && g0 > 218 && b0 > 184) continue; // normal white/cream paper
+          const mx = r0 > g0 ? (r0 > b0 ? r0 : b0) : (g0 > b0 ? g0 : b0);
+          const mn = r0 < g0 ? (r0 < b0 ? r0 : b0) : (g0 < b0 ? g0 : b0);
+          if (mx - mn < minHlSat) continue;
+          // Must be flat against all 4 immediate neighbors (<20 max channel diff -> never a thin 2-4px pen stroke!)
+          const pL = p - 1, pR = p + 1, pU = p - wHl, pD = p + wHl;
+          if (Math.abs(r0 - sR[pL]) >= 20 || Math.abs(g0 - sG[pL]) >= 20 || Math.abs(b0 - sB[pL]) >= 20) continue;
+          if (Math.abs(r0 - sR[pR]) >= 20 || Math.abs(g0 - sG[pR]) >= 20 || Math.abs(b0 - sB[pR]) >= 20) continue;
+          if (Math.abs(r0 - sR[pU]) >= 20 || Math.abs(g0 - sG[pU]) >= 20 || Math.abs(b0 - sB[pU]) >= 20) continue;
+          if (Math.abs(r0 - sR[pD]) >= 20 || Math.abs(g0 - sG[pD]) >= 20 || Math.abs(b0 - sB[pD]) >= 20) continue;
+          rawSeed[p] = 1;
+          rawSeedCnt++;
+        }
+      }
+
+      if (rawSeedCnt >= 20) {
+        const tmpM = new Uint8Array(nHl), dilM = new Uint8Array(nHl);
+        const dqM = new Int32Array(Math.max(wHl, hHl) + rad + 6);
+        const max1 = (arr, n, r, dst, st, off) => {
+          let hd = 0, tl = 0;
+          for (let i = 0; i < n + r; i++) {
+            if (i < n) { const v = arr[off + i * st]; while (tl > hd && arr[off + dqM[tl - 1] * st] <= v) tl--; dqM[tl++] = i; }
+            const wi = i - r;
+            if (wi >= 0) { const lf = wi - r; while (hd < tl && dqM[hd] < lf) hd++; dst[off + wi * st] = arr[off + dqM[hd] * st]; }
+          }
+        };
+        const min1 = (arr, n, r, dst, st, off) => {
+          let hd = 0, tl = 0;
+          for (let i = 0; i < n + r; i++) {
+            if (i < n) { const v = arr[off + i * st]; while (tl > hd && arr[off + dqM[tl - 1] * st] >= v) tl--; dqM[tl++] = i; }
+            const wi = i - r;
+            if (wi >= 0) { const lf = wi - r; while (hd < tl && dqM[hd] < lf) hd++; dst[off + wi * st] = arr[off + dqM[hd] * st]; }
+          }
+        };
+        const erode2D = (plane, r) => {
+          const outE = new Uint8Array(nHl);
+          for (let y = 0; y < hHl; y++) min1(plane, wHl, r, tmpM, 1, y * wHl);
+          for (let x = 0; x < wHl; x++) min1(tmpM, hHl, r, outE, wHl, x);
+          return outE;
+        };
+        const dilate2D = (plane, r) => {
+          const outD = new Uint8Array(nHl);
+          for (let y = 0; y < hHl; y++) max1(plane, wHl, r, tmpM, 1, y * wHl);
+          for (let x = 0; x < wHl; x++) max1(tmpM, hHl, r, outD, wHl, x);
+          return outD;
+        };
+        const close2D = plane => {
+          const ero = new Uint8Array(nHl);
+          for (let y = 0; y < hHl; y++) max1(plane, wHl, rad, tmpM, 1, y * wHl);
+          for (let x = 0; x < wHl; x++) max1(tmpM, hHl, rad, dilM, wHl, x);
+          for (let y = 0; y < hHl; y++) min1(dilM, wHl, rad, tmpM, 1, y * wHl);
+          for (let x = 0; x < wHl; x++) min1(tmpM, hHl, rad, ero, wHl, x);
+          return ero;
+        };
+
+        // 3) Binary Erosion (r=2 -> requires >= 5x5 solid flat pastel interior!) kills thin card shadows & pen strokes 100%!
+        const coreSeed = erode2D(rawSeed, 2);
+        let coreCnt = 0;
+        for (let p = 0; p < nHl; p++) if (coreSeed[p]) coreCnt++;
+
+        if (coreCnt >= 10) {
+          // Valid highlighter support zone: only pixels within rad+3 of a verified solid flat highlighter interior!
+          const hlZone = dilate2D(coreSeed, rad + 3);
+          const bgLs = close2D(sL), bgRs = close2D(sR), bgGs = close2D(sG), bgBs = close2D(sB);
+
+          const isHlS = new Uint8Array(nHl);
+          let hlCellCnt = 0;
+          for (let p = 0; p < nHl; p++) {
+            if (!hlZone[p] || darkFrac[p] >= 0.48) continue;
+            const br = bgRs[p], bg = bgGs[p], bb = bgBs[p], bl = bgLs[p];
+            if (br > 226 && bg > 218 && bb > 184) continue;
+            const mx = br > bg ? (br > bb ? br : bb) : (bg > bb ? bg : bb);
+            const mn = br < bg ? (br < bb ? br : bb) : (bg < bb ? bg : bb);
+            if (bl >= minHlLum && bl <= 236 && (mx - mn) >= minHlSat) { isHlS[p] = 1; hlCellCnt++; }
+          }
+
+          if (hlCellCnt >= 12) {
+            const isHlNearS = dilate2D(isHlS, 2);
+            const hlBuf = (scratch && scratch.hlBuf && scratch.hlBuf.length === Npix * 4) ? scratch.hlBuf : new Uint8ClampedArray(Npix * 4);
+            if (scratch) scratch.hlBuf = hlBuf;
+            hlBuf.set(sData);
+
+            const bxHlLUT = (scratch && scratch.bxHlLUT && scratch.bxHlLUT.length === w) ? scratch.bxHlLUT : new Int32Array(w);
+            if (scratch) scratch.bxHlLUT = bxHlLUT;
+            for (let x = 0; x < w; x++) bxHlLUT[x] = Math.min(wHl - 1, (x * wHl / w) | 0);
+
+            const noiseFloor = 0.05 + hlPre * 0.011;
+            const gain = 1.40 + hlPre * 0.08;
+            const scaleG = gain / Math.max(0.2, 1.0 - noiseFloor);
+            const seamTolHl = 22 + hlPre * 2.0;
+            const seamDirs = [[-2,0],[2,0],[0,-2],[0,2],[-1,-1],[1,1],[-1,1],[1,-1]];
+
+            for (let y = 0; y < h; y++) {
+              const by = Math.min(hHl - 1, (y * hHl / h) | 0);
+              const byRow = by * wHl;
+              const rOff = y * w;
+              for (let x = 0; x < w; x++) {
+                const bx = bxHlLUT[x];
+                const bp = byRow + bx;
+                if (!isHlNearS[bp]) continue;
+                const idx = (rOff + x) << 2;
+                const r = sData[idx], g = sData[idx+1], b = sData[idx+2];
+                const lum = (77 * r + 150 * g + 29 * b) >> 8;
+                const bl = bgLs[bp], br0 = bgRs[bp], bg0 = bgGs[bp], bb0 = bgBs[bp];
+
+                if (isHlS[bp]) {
+                  if (lum > bl + 30) continue;
+                  let dR = (br0 - r) / (br0 > 35 ? br0 : 35) - noiseFloor; if (dR < 0) dR = 0;
+                  let dG = (bg0 - g) / (bg0 > 35 ? bg0 : 35) - noiseFloor; if (dG < 0) dG = 0;
+                  let dB = (bb0 - b) / (bb0 > 35 ? bb0 : 35) - noiseFloor; if (dB < 0) dB = 0;
+                  let dL = (bl - lum) / (bl > 35 ? bl : 35) - noiseFloor * 0.85; if (dL < 0) dL = 0;
+                  const dL9 = dL * 0.92;
+                  let kR = (dR > dL9 ? dR : dL9) * scaleG; if (kR > 1) kR = 1;
+                  let kG = (dG > dL9 ? dG : dL9) * scaleG; if (kG > 1) kG = 1;
+                  let kB = (dB > dL9 ? dB : dL9) * scaleG; if (kB > 1) kB = 1;
+                  hlBuf[idx]     = Math.round(paperR * (1 - kR));
+                  hlBuf[idx + 1] = Math.round(paperG * (1 - kG));
+                  hlBuf[idx + 2] = Math.round(paperB * (1 - kB));
+                  hlBuf[idx + 3] = 255;
+                } else if (lum >= 62) {
+                  let seamHit = false;
+                  for (let di = 0; di < 8; di++) {
+                    const ny = by + seamDirs[di][0], nx = bx + seamDirs[di][1];
+                    if (ny < 0 || ny >= hHl || nx < 0 || nx >= wHl) continue;
+                    const np = ny * wHl + nx;
+                    if (!isHlS[np]) continue;
+                    const vr = bgRs[np] - br0, vg = bgGs[np] - bg0, vb = bgBs[np] - bb0;
+                    const v2 = vr * vr + vg * vg + vb * vb + 0.001;
+                    let tt = ((r - br0) * vr + (g - bg0) * vg + (b - bb0) * vb) / v2;
+                    if (tt < 0) tt = 0; else if (tt > 1) tt = 1;
+                    const dr = Math.abs(r - (br0 + tt * vr)), dg = Math.abs(g - (bg0 + tt * vg)), db = Math.abs(b - (bb0 + tt * vb));
+                    if ((dr > dg ? (dr > db ? dr : db) : (dg > db ? dg : db)) < seamTolHl) { seamHit = true; break; }
+                  }
+                  if (seamHit) {
+                    hlBuf[idx] = paperR; hlBuf[idx + 1] = paperG; hlBuf[idx + 2] = paperB; hlBuf[idx + 3] = 255;
+                  }
+                }
+              }
             }
+            workData = hlBuf;
           }
         }
-
-        const hlBuf = (scratch && scratch.hlBuf && scratch.hlBuf.length === Npix * 4) ? scratch.hlBuf : new Uint8ClampedArray(Npix * 4);
-        if (scratch) scratch.hlBuf = hlBuf;
-        hlBuf.set(sData);
-
-        const bxHlLUT = (scratch && scratch.bxHlLUT && scratch.bxHlLUT.length === w) ? scratch.bxHlLUT : new Int32Array(w);
-        if (scratch) scratch.bxHlLUT = bxHlLUT;
-        for (let x = 0; x < w; x++) bxHlLUT[x] = Math.min(wHl - 1, (x * wHl / w) | 0);
-
-        const noiseFloor = 0.05 + hlPre * 0.011;
-        const gain = 1.40 + hlPre * 0.08;
-        const scaleG = gain / Math.max(0.2, 1.0 - noiseFloor);
-        const seamTolHl = 22 + hlPre * 2.0;
-        const seamDirs = [[-2,0],[2,0],[0,-2],[0,2],[-1,-1],[1,1],[-1,1],[1,-1]];
-
-        for (let y = 0; y < h; y++) {
-          const by = Math.min(hHl - 1, (y * hHl / h) | 0);
-          const byRow = by * wHl;
-          const rOff = y * w;
-          for (let x = 0; x < w; x++) {
-            const bx = bxHlLUT[x];
-            const bp = byRow + bx;
-            if (!isHlNearS[bp]) continue;
-            const idx = (rOff + x) << 2;
-            const r = sData[idx], g = sData[idx+1], b = sData[idx+2];
-            const lum = (77 * r + 150 * g + 29 * b) >> 8;
-            const bl = bgLs[bp], br0 = bgRs[bp], bg0 = bgGs[bp], bb0 = bgBs[bp];
-
-            if (isHlS[bp]) {
-              // Guard: NEVER erase bright white text on a colored box (lum > bl + 30)
-              if (lum > bl + 30) continue;
-              let dR = (br0 - r) / (br0 > 35 ? br0 : 35) - noiseFloor; if (dR < 0) dR = 0;
-              let dG = (bg0 - g) / (bg0 > 35 ? bg0 : 35) - noiseFloor; if (dG < 0) dG = 0;
-              let dB = (bb0 - b) / (bb0 > 35 ? bb0 : 35) - noiseFloor; if (dB < 0) dB = 0;
-              let dL = (bl - lum) / (bl > 35 ? bl : 35) - noiseFloor * 0.85; if (dL < 0) dL = 0;
-              const dL9 = dL * 0.92;
-              let kR = (dR > dL9 ? dR : dL9) * scaleG; if (kR > 1) kR = 1;
-              let kG = (dG > dL9 ? dG : dL9) * scaleG; if (kG > 1) kG = 1;
-              let kB = (dB > dL9 ? dB : dL9) * scaleG; if (kB > 1) kB = 1;
-              hlBuf[idx]     = Math.round(paperR * (1 - kR));
-              hlBuf[idx + 1] = Math.round(paperG * (1 - kG));
-              hlBuf[idx + 2] = Math.round(paperB * (1 - kB));
-              hlBuf[idx + 3] = 255;
-            } else if (lum >= 62) {
-              // Feathered edge around highlighter circle -> project onto paper-to-HL RGB segment
-              let seamHit = false;
-              for (let di = 0; di < 8; di++) {
-                const ny = by + seamDirs[di][0], nx = bx + seamDirs[di][1];
-                if (ny < 0 || ny >= hHl || nx < 0 || nx >= wHl) continue;
-                const np = ny * wHl + nx;
-                if (!isHlS[np]) continue;
-                const vr = bgRs[np] - br0, vg = bgGs[np] - bg0, vb = bgBs[np] - bb0;
-                const v2 = vr * vr + vg * vg + vb * vb + 0.001;
-                let tt = ((r - br0) * vr + (g - bg0) * vg + (b - bb0) * vb) / v2;
-                if (tt < 0) tt = 0; else if (tt > 1) tt = 1;
-                const dr = Math.abs(r - (br0 + tt * vr)), dg = Math.abs(g - (bg0 + tt * vg)), db = Math.abs(b - (bb0 + tt * vb));
-                if ((dr > dg ? (dr > db ? dr : db) : (dg > db ? dg : db)) < seamTolHl) { seamHit = true; break; }
-              }
-              if (seamHit) {
-                hlBuf[idx] = paperR; hlBuf[idx + 1] = paperG; hlBuf[idx + 2] = paperB; hlBuf[idx + 3] = 255;
-              }
-            }
-          }
-        }
-        workData = hlBuf;
       }
     }
   }
@@ -3286,12 +3349,10 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
         const isCanComp = Math.abs(mr - canR) <= 28 && Math.abs(mg - canG) <= 28 && Math.abs(mb - canB) <= 28;
         const hasRealBox = (bhC >= 7 && bwC >= 14) && ((barCnt >= minBarNeeded) || (enclCnt >= 16));
         const coreRatio = 1.0 - (edgeCnt / Math.max(1, cnt));
-        const mSatC = Math.max(mr, mg, mb) - Math.min(mr, mg, mb);
-        const isHlCircle = (hl >= 1.0) && !isCanComp && mLum > 105 && mLum < 228 && mSatC > 24 && cnt >= Math.max(12, Math.round(N * 0.00035)) && coreRatio >= 0.22;
-        let isBg = isCanComp || isHlCircle || ((cnt >= minBgArea) && (hasRealBox || cnt >= bigArea));
+        let isBg = isCanComp || ((cnt >= minBgArea) && (hasRealBox || cnt >= bigArea));
         let shielded = 0;
 
-        if (tp >= 1.0 && !isCanComp && !isHlCircle) {
+        if (tp >= 1.0 && !isCanComp) {
           if (cnt < maxGlyphArea) {
             if (!hasRealBox) { isBg = false; shielded = 1; }
             else if (coreRatio < minCoreRatio && enclCnt < 18 && cnt < N * 0.012) { isBg = false; shielded = 1; }
@@ -3638,7 +3699,10 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
 
           const sLum = sharpLum[pIdx];
           const lumContrast = isDarkLocal ? (sLum > bgLum ? sLum - bgLum : 0) : (bgLum > sLum ? bgLum - sLum : 0);
-          let signal = lumContrast > 0.75 * minDiff ? lumContrast : 0.75 * minDiff;
+          const sdr = r - br, sdg = g - bg, sdb = b - bb;
+          const chromaJump = (sdr > sdg ? (sdr > sdb ? sdr : sdb) : (sdg > sdb ? sdg : sdb)) - (sdr < sdg ? (sdr < sdb ? sdr : sdb) : (sdg < sdb ? sdg : sdb));
+          const diffSig = (isDarkLocal && chromaJump > 42) ? (1.25 * minDiff) : (0.75 * minDiff);
+          let signal = lumContrast > diffSig ? lumContrast : diffSig;
           if (isShield) signal *= textBoost;
           const rawIdx = (signal - lowT) * invCC255;
           if (rawIdx <= 0) {
