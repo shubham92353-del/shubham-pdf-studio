@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<!-- Shubham PDF Print Studio Pro v18.1 Laser-Type 300-DPI Anti-Aliased Engine (Zero Pixelation + Zero Bloat) — 100% Offline 5-in-1 Chained PDF Studio | Owner: Shubham Patel -->
+<!-- Shubham PDF Print Studio Pro v18.2 Laser-Type 300-DPI Anti-Aliased Engine (Zero Pixelation + Zero Bloat) — 100% Offline 5-in-1 Chained PDF Studio | Owner: Shubham Patel -->
 <html lang="hi">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#040814" />
-  <title>🖨️ Shubham PDF Print Studio Pro v18.1</title>
+  <title>🖨️ Shubham PDF Print Studio Pro v18.2</title>
   <link rel="manifest" href="manifest.json" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
@@ -426,7 +426,7 @@
   <div class="brand">
     <div class="brand-ico">🖨️</div>
     <div>
-      <div class="brand-t">Shubham PDF Print Studio v18.1</div>
+      <div class="brand-t">Shubham PDF Print Studio v18.2</div>
       <div class="brand-s" data-i18n="hdr_sub">Genius Offline Engine • Unlimited Size &amp; Pages • Owner: Shubham Patel</div>
     </div>
   </div>
@@ -648,7 +648,7 @@
   <section id="sec-color" class="hidden">
     <div class="card">
       <div class="between" style="margin-bottom:8px;">
-        <h2 style="margin:0;" data-i18n="c_title">3. Genius Color Cleaner &amp; Whiteout Studio v18.1</h2>
+        <h2 style="margin:0;" data-i18n="c_title">3. Genius Color Cleaner &amp; Whiteout Studio v18.2</h2>
         <div class="row" style="gap:6px;">
           <span id="colorGroupSummary" class="badge b-purple">Scanning Groups...</span>
           <button id="btnUndoAct_color" type="button" class="btn btn-sm btn-amber" onclick="undoToolAction('color')" disabled>↩️ <span data-i18n="btn_undo_act">Undo Action</span></button>
@@ -1148,7 +1148,7 @@ const I18N = {
     r_btn_range: 'Mark Range', r_keep_all: '✅ Keep All', r_invert: '🔁 Invert',
     r_desc: 'Har page bada-bada dikhega — jo page hatana ho us par red Remove button tick kar dein, aur end mein Apply daba dein (100% lossless).',
     r_apply_btn: '✅ Apply & Remove Selected Pages',
-    c_title: '3. Genius Color Cleaner & Whiteout Studio v18.1',
+    c_title: '3. Genius Color Cleaner & Whiteout Studio v18.2',
     c_grp_lbl: 'Auto-Detected Page Groups (Concept + Question Dono Crystal-Clear):',
     c_rst_pg: '↺ Reset Pg', c_scope_tip: '💡 Slider ya setting badalne par sirf Current Page par apply hota hai — sabhi pages par same lagane ke liye neeche Apply to ALL Pages dabayein:', c_apply_all_pg: '✅ Apply to ALL Pages', c_apply_grp: '📦 This Group',
     c_out_lbl: '🖨️ Output Color Style',
@@ -1338,7 +1338,7 @@ const I18N = {
     r_btn_range: 'Mark Range', r_keep_all: '✅ Keep All', r_invert: '🔁 Invert',
     r_desc: 'Scroll through large previews, mark unwanted slides to remove, and tap Apply for an instant lossless output PDF.',
     r_apply_btn: '✅ Apply & Remove Selected Pages',
-    c_title: '3. Genius Color Cleaner & Whiteout Studio v18.1',
+    c_title: '3. Genius Color Cleaner & Whiteout Studio v18.2',
     c_grp_lbl: 'Auto-Detected Page Groups (Concept + Question Both Crystal-Clear):',
     c_rst_pg: '↺ Reset Pg', c_scope_tip: '💡 Moving any slider applies to the Current Page ONLY — tap Apply to ALL Pages below to apply the same look across the whole PDF:', c_apply_all_pg: '✅ Apply to ALL Pages', c_apply_grp: '📦 This Group',
     c_out_lbl: '🖨️ Output Color Style',
@@ -2616,6 +2616,172 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
   const isPureLightSlide = (settings.mode === 'light_clean') || (settings.mode === 'genius_auto' && brightFrac > 0.62 && darkFrac < 0.20);
   const isPureDarkSlide = (settings.mode === 'pw_invert') || (settings.mode === 'genius_auto' && !isPureLightSlide && veryDarkFrac > 0.72);
 
+  // ==================== v18.2 UNIVERSAL PRE-ENGINE HIGHLIGHTER UN-BLENDER ====================
+  // Runs BEFORE BOTH `isPureLightSlide` AND `Mixed BFS` whenever slide has light/cream paper (brightFrac > 0.25)!
+  // Physics: Digital highlighters (pink/purple/lavender/green/yellow/cyan) are semi-transparent alpha-over layers on light paper.
+  // Un-blending them directly onto the slide's own paper RGB restores faded ink inside circles to crisp dark ink (identical to '72' outside!)
+  // and eliminates the dw=280 grey/blocky BFS artifact permanently — while leaving dark maroon/navy banners with white text untouched!
+  const hlPre = (typeof settings.hlClean === 'number' && Number.isFinite(settings.hlClean)) ? Math.max(0, Math.min(10, settings.hlClean)) : 7.0;
+  let workData = sData;
+  if (hlPre >= 0.5 && !isPureDarkSlide && brightFrac > 0.25) {
+    let hlSamp = 0, pSumR = 0, pSumG = 0, pSumB = 0, pCnt = 0;
+    for (let i = 0; i < sData.length; i += 24) {
+      const r0 = sData[i], g0 = sData[i+1], b0 = sData[i+2];
+      const l0 = (77 * r0 + 150 * g0 + 29 * b0) >> 8;
+      if (l0 > 220) {
+        pSumR += r0; pSumG += g0; pSumB += b0; pCnt++;
+      } else if (l0 >= 112 && l0 <= 236) {
+        const mx = r0 > g0 ? (r0 > b0 ? r0 : b0) : (g0 > b0 ? g0 : b0);
+        const mn = r0 < g0 ? (r0 < b0 ? r0 : b0) : (g0 < b0 ? g0 : b0);
+        if (mx - mn >= 22) hlSamp++;
+      }
+    }
+    if (hlSamp >= 8) {
+      const paperR = pCnt > 20 ? Math.round(pSumR / pCnt) : 255;
+      const paperG = pCnt > 20 ? Math.round(pSumG / pCnt) : 255;
+      const paperB = pCnt > 20 ? Math.round(pSumB / pCnt) : 255;
+
+      const wHl = Math.min(w, 960);
+      const hHl = Math.max(24, Math.round(h * wHl / Math.max(1, w)));
+      const nHl = wHl * hHl;
+      const sL = new Uint8Array(nHl), sR = new Uint8Array(nHl), sG = new Uint8Array(nHl), sB = new Uint8Array(nHl);
+      for (let sy = 0; sy < hHl; sy++) {
+        const oy = Math.min(h - 1, (sy * h / hHl) | 0) * w;
+        const sRow = sy * wHl;
+        for (let sx = 0; sx < wHl; sx++) {
+          const oi = (oy + Math.min(w - 1, (sx * w / wHl) | 0)) << 2;
+          const r0 = sData[oi], g0 = sData[oi+1], b0 = sData[oi+2];
+          sR[sRow + sx] = r0; sG[sRow + sx] = g0; sB[sRow + sx] = b0;
+          sL[sRow + sx] = (77 * r0 + 150 * g0 + 29 * b0) >> 8;
+        }
+      }
+      // Stroke-safe FIXED radius (does NOT explode at hl=10, so cream paper NEVER floods small circles!)
+      const rad = wHl < 600
+        ? Math.max(5, Math.min(8, Math.round(wHl / 70)))
+        : Math.max(4, Math.min(7, Math.round(wHl / 155)));
+      const tmpM = new Uint8Array(nHl), dilM = new Uint8Array(nHl);
+      const dqM = new Int32Array(Math.max(wHl, hHl) + rad + 2);
+      const max1 = (arr, n, r, dst, st, off) => {
+        let hd = 0, tl = 0;
+        for (let i = 0; i < n + r; i++) {
+          if (i < n) { const v = arr[off + i * st]; while (tl > hd && arr[off + dqM[tl - 1] * st] <= v) tl--; dqM[tl++] = i; }
+          const wi = i - r;
+          if (wi >= 0) { const lf = wi - r; while (hd < tl && dqM[hd] < lf) hd++; dst[off + wi * st] = arr[off + dqM[hd] * st]; }
+        }
+      };
+      const min1 = (arr, n, r, dst, st, off) => {
+        let hd = 0, tl = 0;
+        for (let i = 0; i < n + r; i++) {
+          if (i < n) { const v = arr[off + i * st]; while (tl > hd && arr[off + dqM[tl - 1] * st] >= v) tl--; dqM[tl++] = i; }
+          const wi = i - r;
+          if (wi >= 0) { const lf = wi - r; while (hd < tl && dqM[hd] < lf) hd++; dst[off + wi * st] = arr[off + dqM[hd] * st]; }
+        }
+      };
+      const close2D = plane => {
+        const ero = new Uint8Array(nHl);
+        for (let y = 0; y < hHl; y++) max1(plane, wHl, rad, tmpM, 1, y * wHl);
+        for (let x = 0; x < wHl; x++) max1(tmpM, hHl, rad, dilM, wHl, x);
+        for (let y = 0; y < hHl; y++) min1(dilM, wHl, rad, tmpM, 1, y * wHl);
+        for (let x = 0; x < wHl; x++) min1(tmpM, hHl, rad, ero, wHl, x);
+        return ero;
+      };
+      const bgLs = close2D(sL), bgRs = close2D(sR), bgGs = close2D(sG), bgBs = close2D(sB);
+
+      const minHlLum = Math.max(112, Math.round(134 - hlPre * 2.0));
+      const minHlSat = Math.max(16, Math.round(30 - hlPre * 1.2));
+      const isHlS = new Uint8Array(nHl);
+      let hlCellCnt = 0;
+      for (let p = 0; p < nHl; p++) {
+        const br = bgRs[p], bg = bgGs[p], bb = bgBs[p], bl = bgLs[p];
+        if (br > 228 && bg > 220 && bb > 185) continue; // normal white/cream paper
+        const mx = br > bg ? (br > bb ? br : bb) : (bg > bb ? bg : bb);
+        const mn = br < bg ? (br < bb ? br : bb) : (bg < bb ? bg : bb);
+        if (bl >= minHlLum && bl <= 238 && (mx - mn) >= minHlSat) { isHlS[p] = 1; hlCellCnt++; }
+      }
+
+      if (hlCellCnt >= 12) {
+        const isHlNearS = new Uint8Array(nHl);
+        for (let sy = 0; sy < hHl; sy++) {
+          const sRow = sy * wHl;
+          for (let sx = 0; sx < wHl; sx++) {
+            if (!isHlS[sRow + sx]) continue;
+            const y0 = sy > 2 ? sy - 2 : 0, y1 = sy + 2 < hHl ? sy + 2 : hHl - 1;
+            const x0 = sx > 2 ? sx - 2 : 0, x1 = sx + 2 < wHl ? sx + 2 : wHl - 1;
+            for (let yy = y0; yy <= y1; yy++) {
+              const r0 = yy * wHl;
+              for (let xx = x0; xx <= x1; xx++) isHlNearS[r0 + xx] = 1;
+            }
+          }
+        }
+
+        const hlBuf = (scratch && scratch.hlBuf && scratch.hlBuf.length === Npix * 4) ? scratch.hlBuf : new Uint8ClampedArray(Npix * 4);
+        if (scratch) scratch.hlBuf = hlBuf;
+        hlBuf.set(sData);
+
+        const bxHlLUT = (scratch && scratch.bxHlLUT && scratch.bxHlLUT.length === w) ? scratch.bxHlLUT : new Int32Array(w);
+        if (scratch) scratch.bxHlLUT = bxHlLUT;
+        for (let x = 0; x < w; x++) bxHlLUT[x] = Math.min(wHl - 1, (x * wHl / w) | 0);
+
+        const noiseFloor = 0.05 + hlPre * 0.011;
+        const gain = 1.40 + hlPre * 0.08;
+        const scaleG = gain / Math.max(0.2, 1.0 - noiseFloor);
+        const seamTolHl = 22 + hlPre * 2.0;
+        const seamDirs = [[-2,0],[2,0],[0,-2],[0,2],[-1,-1],[1,1],[-1,1],[1,-1]];
+
+        for (let y = 0; y < h; y++) {
+          const by = Math.min(hHl - 1, (y * hHl / h) | 0);
+          const byRow = by * wHl;
+          const rOff = y * w;
+          for (let x = 0; x < w; x++) {
+            const bx = bxHlLUT[x];
+            const bp = byRow + bx;
+            if (!isHlNearS[bp]) continue;
+            const idx = (rOff + x) << 2;
+            const r = sData[idx], g = sData[idx+1], b = sData[idx+2];
+            const lum = (77 * r + 150 * g + 29 * b) >> 8;
+            const bl = bgLs[bp], br0 = bgRs[bp], bg0 = bgGs[bp], bb0 = bgBs[bp];
+
+            if (isHlS[bp]) {
+              // Guard: NEVER erase bright white text on a colored box (lum > bl + 30)
+              if (lum > bl + 30) continue;
+              let dR = (br0 - r) / (br0 > 35 ? br0 : 35) - noiseFloor; if (dR < 0) dR = 0;
+              let dG = (bg0 - g) / (bg0 > 35 ? bg0 : 35) - noiseFloor; if (dG < 0) dG = 0;
+              let dB = (bb0 - b) / (bb0 > 35 ? bb0 : 35) - noiseFloor; if (dB < 0) dB = 0;
+              let dL = (bl - lum) / (bl > 35 ? bl : 35) - noiseFloor * 0.85; if (dL < 0) dL = 0;
+              const dL9 = dL * 0.92;
+              let kR = (dR > dL9 ? dR : dL9) * scaleG; if (kR > 1) kR = 1;
+              let kG = (dG > dL9 ? dG : dL9) * scaleG; if (kG > 1) kG = 1;
+              let kB = (dB > dL9 ? dB : dL9) * scaleG; if (kB > 1) kB = 1;
+              hlBuf[idx]     = Math.round(paperR * (1 - kR));
+              hlBuf[idx + 1] = Math.round(paperG * (1 - kG));
+              hlBuf[idx + 2] = Math.round(paperB * (1 - kB));
+              hlBuf[idx + 3] = 255;
+            } else if (lum >= 62) {
+              // Feathered edge around highlighter circle -> project onto paper-to-HL RGB segment
+              let seamHit = false;
+              for (let di = 0; di < 8; di++) {
+                const ny = by + seamDirs[di][0], nx = bx + seamDirs[di][1];
+                if (ny < 0 || ny >= hHl || nx < 0 || nx >= wHl) continue;
+                const np = ny * wHl + nx;
+                if (!isHlS[np]) continue;
+                const vr = bgRs[np] - br0, vg = bgGs[np] - bg0, vb = bgBs[np] - bb0;
+                const v2 = vr * vr + vg * vg + vb * vb + 0.001;
+                let tt = ((r - br0) * vr + (g - bg0) * vg + (b - bb0) * vb) / v2;
+                if (tt < 0) tt = 0; else if (tt > 1) tt = 1;
+                const dr = Math.abs(r - (br0 + tt * vr)), dg = Math.abs(g - (bg0 + tt * vg)), db = Math.abs(b - (bb0 + tt * vb));
+                if ((dr > dg ? (dr > db ? dr : db) : (dg > db ? dg : db)) < seamTolHl) { seamHit = true; break; }
+              }
+              if (seamHit) {
+                hlBuf[idx] = paperR; hlBuf[idx + 1] = paperG; hlBuf[idx + 2] = paperB; hlBuf[idx + 3] = 255;
+              }
+            }
+          }
+        }
+        workData = hlBuf;
+      }
+    }
+  }
+
   // 2) Precompute ANTI-ALIASING-SAFE FUSED Gamma + Faint-Pen LUTs (preserves silky-smooth typed curves!)
   const gamma = Math.max(0.76, 1.18 - settings.inkDark * 0.065);
   const pb = (typeof settings.penBold === 'number' && Number.isFinite(settings.penBold)) ? Math.max(0, Math.min(5, settings.penBold)) : 0;
@@ -2682,110 +2848,17 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
     const doSharp = settings.typedSharp !== false;
     const rowStride4 = w << 2;
 
-    // v18.1 SMART HIGHLIGHTER / COLOR-CIRCLE ERASER (Self-contained for Main Thread + Multi-Core Web Workers!)
-    let useMorphHl = false;
-    let wHl = 0, hHl = 0, bgLs = null, bgRs = null, bgGs = null, bgBs = null, isHlS = null, seamS = null, bxHlLUT = null;
-    const hlLo = 0.13 + hl * 0.014;
-    const hlHi = Math.max(hlLo + 0.10, hlLo + 0.24 - settings.inkDark * 0.020);
-    const invHl255 = 255.0 / Math.max(0.05, hlHi - hlLo);
-    const seamTolHl = 22 + hl * 1.4;
-    const seamDirs = [[-2,0],[2,0],[0,-2],[0,2],[-1,-1],[1,1],[-1,1],[1,-1]];
-
-    if (hl >= 0.5) {
-      let hlSamp = 0;
-      for (let i = 0; i < sData.length; i += 24) {
-        const r0 = sData[i], g0 = sData[i+1], b0 = sData[i+2];
-        const l0 = (77 * r0 + 150 * g0 + 29 * b0) >> 8;
-        if (l0 >= 70 && l0 <= 225) {
-          const mx = r0 > g0 ? (r0 > b0 ? r0 : b0) : (g0 > b0 ? g0 : b0);
-          const mn = r0 < g0 ? (r0 < b0 ? r0 : b0) : (g0 < b0 ? g0 : b0);
-          if (mx - mn > 24 && ++hlSamp >= 10) break;
-        }
-      }
-      if (hlSamp >= 10) {
-        useMorphHl = true;
-        wHl = Math.min(w, 960);
-        hHl = Math.max(24, Math.round(h * wHl / Math.max(1, w)));
-        const nHl = wHl * hHl;
-        const sL = new Uint8Array(nHl), sR = new Uint8Array(nHl), sG = new Uint8Array(nHl), sB = new Uint8Array(nHl);
-        for (let sy = 0; sy < hHl; sy++) {
-          const oy = Math.min(h - 1, (sy * h / hHl) | 0) * w;
-          const sRow = sy * wHl;
-          for (let sx = 0; sx < wHl; sx++) {
-            const oi = (oy + Math.min(w - 1, (sx * w / wHl) | 0)) << 2;
-            const r0 = sData[oi], g0 = sData[oi+1], b0 = sData[oi+2];
-            sR[sRow + sx] = r0; sG[sRow + sx] = g0; sB[sRow + sx] = b0;
-            sL[sRow + sx] = (77 * r0 + 150 * g0 + 29 * b0) >> 8;
-          }
-        }
-        const rad = Math.max(3, Math.min(10, Math.round(2.5 + hl * 0.42)));
-        const tmpM = new Uint8Array(nHl), dilM = new Uint8Array(nHl);
-        const dqM = new Int32Array(Math.max(wHl, hHl) + rad + 2);
-        const max1 = (arr, n, r, dst, st, off) => {
-          let hd = 0, tl = 0;
-          for (let i = 0; i < n + r; i++) {
-            if (i < n) { const v = arr[off + i * st]; while (tl > hd && arr[off + dqM[tl - 1] * st] <= v) tl--; dqM[tl++] = i; }
-            const wi = i - r;
-            if (wi >= 0) { const lf = wi - r; while (hd < tl && dqM[hd] < lf) hd++; dst[off + wi * st] = arr[off + dqM[hd] * st]; }
-          }
-        };
-        const min1 = (arr, n, r, dst, st, off) => {
-          let hd = 0, tl = 0;
-          for (let i = 0; i < n + r; i++) {
-            if (i < n) { const v = arr[off + i * st]; while (tl > hd && arr[off + dqM[tl - 1] * st] >= v) tl--; dqM[tl++] = i; }
-            const wi = i - r;
-            if (wi >= 0) { const lf = wi - r; while (hd < tl && dqM[hd] < lf) hd++; dst[off + wi * st] = arr[off + dqM[hd] * st]; }
-          }
-        };
-        const close2D = plane => {
-          const ero = new Uint8Array(nHl);
-          for (let y = 0; y < hHl; y++) max1(plane, wHl, rad, tmpM, 1, y * wHl);
-          for (let x = 0; x < wHl; x++) max1(tmpM, hHl, rad, dilM, wHl, x);
-          for (let y = 0; y < hHl; y++) min1(dilM, wHl, rad, tmpM, 1, y * wHl);
-          for (let x = 0; x < wHl; x++) min1(tmpM, hHl, rad, ero, wHl, x);
-          return ero;
-        };
-        bgLs = close2D(sL); bgRs = close2D(sR); bgGs = close2D(sG); bgBs = close2D(sB);
-        isHlS = new Uint8Array(nHl);
-        seamS = new Uint8Array(nHl);
-        for (let p = 0; p < nHl; p++) {
-          const br = bgRs[p], bg = bgGs[p], bb = bgBs[p];
-          const mx = br > bg ? (br > bb ? br : bb) : (bg > bb ? bg : bb);
-          const mn = br < bg ? (br < bb ? br : bb) : (bg < bb ? bg : bb);
-          if (bgLs[p] < 224 && (mx - mn) > 22) isHlS[p] = 1;
-        }
-        for (let sy = 0; sy < hHl; sy++) {
-          const sRow = sy * wHl;
-          for (let sx = 0; sx < wHl; sx++) {
-            const sp = sRow + sx;
-            const br = bgRs[sp], bg = bgGs[sp], bb = bgBs[sp];
-            for (let di = 0; di < 8; di++) {
-              const ny = sy + seamDirs[di][0], nx = sx + seamDirs[di][1];
-              if (ny < 0 || ny >= hHl || nx < 0 || nx >= wHl) continue;
-              const np = ny * wHl + nx;
-              if (Math.abs(bgRs[np] - br) > 26 || Math.abs(bgGs[np] - bg) > 26 || Math.abs(bgBs[np] - bb) > 26) {
-                seamS[sp] = 1; break;
-              }
-            }
-          }
-        }
-        bxHlLUT = new Int32Array(w);
-        for (let x = 0; x < w; x++) bxHlLUT[x] = Math.min(wHl - 1, (x * wHl / w) | 0);
-      }
-    }
-
     for (let y = 0; y < h; y++) {
       const tyRow = useTmpl ? (Math.min(tH - 1, (y * tH / h) | 0) * tW) : 0;
-      const byHl = useMorphHl ? Math.min(hHl - 1, (y * hHl / h) | 0) : 0;
-      const byHlRow = byHl * wHl;
       const rOff = y * w, row4 = (y >> 2) * dw4;
       const canSharpY = doSharp && y > 0 && y < h - 1;
       for (let x = 0; x < w; x++) {
         const pIdx = rOff + x;
         const idx = pIdx << 2;
-        const r = sData[idx], g = sData[idx+1], b = sData[idx+2];
+        const r = workData[idx], g = workData[idx+1], b = workData[idx+2];
         const lum = (77 * r + 150 * g + 29 * b) >> 8;
 
+        // Instant short-circuit for 85%+ white/cream paper pixels!
         if (lum > fastWhiteCut) {
           out32[pIdx] = 0xFFFFFFFF;
           if (doPenDilate) gCur[pIdx] = 255;
@@ -2808,74 +2881,26 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
         const minC = r < g ? (r < b ? r : b) : (g < b ? g : b);
         const sat = maxC - minC;
 
-        let rawIdx = 0;
-        let onHlPix = false;
-        let bl = 255, br0 = 255, bg0 = 255, bb0 = 255;
-
-        if (useMorphHl) {
-          const bx = bxHlLUT[x];
-          const bp = byHlRow + bx;
-          bl = bgLs[bp]; br0 = bgRs[bp]; bg0 = bgGs[bp]; bb0 = bgBs[bp];
-          onHlPix = isHlS[bp] === 1;
-
-          // Circle/Banner boundary seam projection killer (erases feathered halo rings while keeping dark ink < 48 solid!)
-          if (seamS[bp] === 1 && lum >= 48) {
-            let seamHit = false;
-            for (let di = 0; di < 8; di++) {
-              const ny = byHl + seamDirs[di][0], nx = bx + seamDirs[di][1];
-              if (ny < 0 || ny >= hHl || nx < 0 || nx >= wHl) continue;
-              const np = ny * wHl + nx;
-              const vr = bgRs[np] - br0, vg = bgGs[np] - bg0, vb = bgBs[np] - bb0;
-              if (Math.abs(vr) <= 26 && Math.abs(vg) <= 26 && Math.abs(vb) <= 26) continue;
-              const v2 = vr * vr + vg * vg + vb * vb + 0.001;
-              let tt = ((r - br0) * vr + (g - bg0) * vg + (b - bb0) * vb) / v2;
-              if (tt < 0) tt = 0; else if (tt > 1) tt = 1;
-              const dr = Math.abs(r - (br0 + tt * vr)), dg = Math.abs(g - (bg0 + tt * vg)), db = Math.abs(b - (bb0 + tt * vb));
-              if ((dr > dg ? (dr > db ? dr : db) : (dg > db ? dg : db)) < seamTolHl) { seamHit = true; break; }
-            }
-            if (seamHit) {
-              out32[pIdx] = 0xFFFFFFFF;
-              if (doPenDilate) gCur[pIdx] = 255;
-              continue;
-            }
-          }
+        if (hl < 0.5 && lum > hlCut && (r > 160 || g > 160) && sat > 38) {
+          out32[pIdx] = 0xFFFFFFFF;
+          if (doPenDilate) gCur[pIdx] = 255;
+          continue;
         }
 
         // Inline 4-neighbor unsharp ONLY on dark/colored ink pixels!
         let sLum = lum;
         if (canSharpY && x > 0 && x < w - 1) {
-          const lL = (77*sData[idx-4] + 150*sData[idx-3] + 29*sData[idx-2]) >> 8;
-          const lR = (77*sData[idx+4] + 150*sData[idx+5] + 29*sData[idx+6]) >> 8;
-          const lU = (77*sData[idx-rowStride4] + 150*sData[idx-rowStride4+1] + 29*sData[idx-rowStride4+2]) >> 8;
-          const lD = (77*sData[idx+rowStride4] + 150*sData[idx+rowStride4+1] + 29*sData[idx+rowStride4+2]) >> 8;
+          const lL = (77*workData[idx-4] + 150*workData[idx-3] + 29*workData[idx-2]) >> 8;
+          const lR = (77*workData[idx+4] + 150*workData[idx+5] + 29*workData[idx+6]) >> 8;
+          const lU = (77*workData[idx-rowStride4] + 150*workData[idx-rowStride4+1] + 29*workData[idx-rowStride4+2]) >> 8;
+          const lD = (77*workData[idx+rowStride4] + 150*workData[idx+rowStride4+1] + 29*workData[idx+rowStride4+2]) >> 8;
           const blur = (lL + lR + lU + lD + (lum << 2)) >> 3;
           sLum = lum + (((lum - blur) * 72) >> 8);
           if (sLum < 0) sLum = 0; else if (sLum > 255) sLum = 255;
         }
 
-        if (onHlPix) {
-          const dL = bl > sLum ? (bl - sLum) / (bl > 35 ? bl : 35) : 0;
-          const dR = br0 > r ? (br0 - r) / (br0 > 35 ? br0 : 35) : 0;
-          const dG = bg0 > g ? (bg0 - g) / (bg0 > 35 ? bg0 : 35) : 0;
-          const dB = bb0 > b ? (bb0 - b) / (bb0 > 35 ? bb0 : 35) : 0;
-          const relCh = dR > dG ? (dR > dB ? dR : dB) : (dG > dB ? dG : dB);
-          const hlSig = (dL * 1.22) > (relCh * 0.96) ? (dL * 1.22) : (relCh * 0.96);
-          rawIdx = (hlSig - hlLo) * invHl255;
-        } else {
-          if (!useMorphHl && lum > hlCut && (r > 160 || g > 160) && sat > 38) {
-            out32[pIdx] = 0xFFFFFFFF;
-            if (doPenDilate) gCur[pIdx] = 255;
-            continue;
-          }
-          const effLum = (sat > 35 && lum < 210) ? (sLum - sat * 0.38) : sLum;
-          rawIdx = (ltWhite - effLum) * invLt255;
-        }
-
-        if (lum < 42) {
-          const hardIdx = ((42 - lum) / 14.0) * 255.0;
-          if (hardIdx > rawIdx) rawIdx = hardIdx;
-        }
-
+        const effLum = (sat > 35 && lum < 210) ? (sLum - sat * 0.38) : sLum;
+        const rawIdx = (ltWhite - effLum) * invLt255;
         if (rawIdx <= 0) {
           out32[pIdx] = 0xFFFFFFFF;
           if (doPenDilate) gCur[pIdx] = 255;
@@ -2891,10 +2916,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
           }
         } else {
           const ink = inkLUT[kIdx], w1 = 1 - ink;
-          const cr = onHlPix ? Math.min(255, (r * 255 / (br0 > 35 ? br0 : 35)) | 0) : r;
-          const cg = onHlPix ? Math.min(255, (g * 255 / (bg0 > 35 ? bg0 : 35)) | 0) : g;
-          const cb = onHlPix ? Math.min(255, (b * 255 / (bb0 > 35 ? bb0 : 35)) | 0) : b;
-          let rr = (255 * w1 + cr * ink) | 0, gg = (255 * w1 + cg * ink) | 0, bb = (255 * w1 + cb * ink) | 0;
+          let rr = (255 * w1 + r * ink) | 0, gg = (255 * w1 + g * ink) | 0, bb = (255 * w1 + b * ink) | 0;
           if (pbActive) {
             const l0 = (77*rr + 150*gg + 29*bb) >> 8;
             const l1 = pbGrayLUT[l0];
@@ -2910,7 +2932,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
     if (scratch) scratch.lumArr = lumArr;
     for (let p = 0; p < Npix; p++) {
       const i = p << 2;
-      lumArr[p] = (77 * sData[i] + 150 * sData[i+1] + 29 * sData[i+2]) >> 8;
+      lumArr[p] = (77 * workData[i] + 150 * workData[i+1] + 29 * workData[i+2]) >> 8;
     }
     let sharpLum = lumArr;
     if (settings.typedSharp !== false) {
@@ -2945,7 +2967,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
         for (let x = 0; x < w; x++) {
           const pIdx = rOff + x;
           const idx = pIdx << 2;
-          const r = sData[idx], g = sData[idx+1], b = sData[idx+2];
+          const r = workData[idx], g = workData[idx+1], b = workData[idx+2];
           const maxC = r > g ? (r > b ? r : b) : (g > b ? g : b);
           const sL = sharpLum[pIdx];
           const sig = sL > maxC * 0.82 ? sL : maxC * 0.82;
@@ -2989,7 +3011,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
         for (let sx = 0; sx < dw; sx++) {
           const ox = Math.min(w - 1, (sx * w / dw) | 0);
           const oi = (oRow + ox) << 2, si = (sRow + sx) * 3;
-          small[si] = sData[oi]; small[si + 1] = sData[oi + 1]; small[si + 2] = sData[oi + 2];
+          small[si] = workData[oi]; small[si + 1] = workData[oi + 1]; small[si + 2] = workData[oi + 2];
         }
       }
 
@@ -3550,7 +3572,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
         for (let x = 0; x < w; x++) {
           const pIdx = rOff + x;
           const idx = pIdx << 2;
-          const r = sData[idx], g = sData[idx+1], b = sData[idx+2];
+          const r = workData[idx], g = workData[idx+1], b = workData[idx+2];
 
           if (useTmpl) {
             const tpIdx = tyRow + Math.min(tW - 1, (x * tW / w) | 0);
