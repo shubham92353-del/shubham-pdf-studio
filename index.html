@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<!-- Shubham PDF Print Studio Pro v18.3 Laser-Type 300-DPI Anti-Aliased Engine (Zero Pixelation + Zero Bloat) — 100% Offline 5-in-1 Chained PDF Studio | Owner: Shubham Patel -->
+<!-- Shubham PDF Print Studio Pro v18.4 Laser-Type 300-DPI Anti-Aliased Engine (Zero Pixelation + Zero Bloat) — 100% Offline 5-in-1 Chained PDF Studio | Owner: Shubham Patel -->
 <html lang="hi">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#040814" />
-  <title>🖨️ Shubham PDF Print Studio Pro v18.3</title>
+  <title>🖨️ Shubham PDF Print Studio Pro v18.4</title>
   <link rel="manifest" href="manifest.json" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
@@ -426,7 +426,7 @@
   <div class="brand">
     <div class="brand-ico">🖨️</div>
     <div>
-      <div class="brand-t">Shubham PDF Print Studio v18.3</div>
+      <div class="brand-t">Shubham PDF Print Studio v18.4</div>
       <div class="brand-s" data-i18n="hdr_sub">Genius Offline Engine • Unlimited Size &amp; Pages • Owner: Shubham Patel</div>
     </div>
   </div>
@@ -648,7 +648,7 @@
   <section id="sec-color" class="hidden">
     <div class="card">
       <div class="between" style="margin-bottom:8px;">
-        <h2 style="margin:0;" data-i18n="c_title">3. Genius Color Cleaner &amp; Whiteout Studio v18.3</h2>
+        <h2 style="margin:0;" data-i18n="c_title">3. Genius Color Cleaner &amp; Whiteout Studio v18.4</h2>
         <div class="row" style="gap:6px;">
           <span id="colorGroupSummary" class="badge b-purple">Scanning Groups...</span>
           <button id="btnUndoAct_color" type="button" class="btn btn-sm btn-amber" onclick="undoToolAction('color')" disabled>↩️ <span data-i18n="btn_undo_act">Undo Action</span></button>
@@ -871,7 +871,7 @@
       <div class="between" style="margin-top:12px; gap:10px;">
         <div class="row" style="gap:8px;">
           <label class="chk-row"><input type="checkbox" id="chkTypedSharp" checked onchange="onColorSettingChanged()" /> <span data-i18n="c_typed_sharp">✨ Typed-Crisp Laser Sharpen</span></label>
-          <select id="cfgExportDpi" style="width:auto; padding:6px 9px; font-size:0.76rem;">
+          <select id="cfgExportDpi" style="width:auto; padding:6px 9px; font-size:0.76rem;" onchange="if(colorState.rawCanvas) loadColorPage(colorState.curPage)">
             <option value="1400" data-i18n="c_dpi_turbo">⚡ Fast HD (1400px • Max Speed)</option>
             <option value="2200" selected data-i18n="c_dpi_fast">🔥 Laser-Type HD (2200px • Crisp Zoom — Best!)</option>
             <option value="2800" data-i18n="c_dpi_hd">💎 300-DPI Book Print (2800px • Zero Pixelation)</option>
@@ -1148,7 +1148,7 @@ const I18N = {
     r_btn_range: 'Mark Range', r_keep_all: '✅ Keep All', r_invert: '🔁 Invert',
     r_desc: 'Har page bada-bada dikhega — jo page hatana ho us par red Remove button tick kar dein, aur end mein Apply daba dein (100% lossless).',
     r_apply_btn: '✅ Apply & Remove Selected Pages',
-    c_title: '3. Genius Color Cleaner & Whiteout Studio v18.3',
+    c_title: '3. Genius Color Cleaner & Whiteout Studio v18.4',
     c_grp_lbl: 'Auto-Detected Page Groups (Concept + Question Dono Crystal-Clear):',
     c_rst_pg: '↺ Reset Pg', c_scope_tip: '💡 Slider ya setting badalne par sirf Current Page par apply hota hai — sabhi pages par same lagane ke liye neeche Apply to ALL Pages dabayein:', c_apply_all_pg: '✅ Apply to ALL Pages', c_apply_grp: '📦 This Group',
     c_out_lbl: '🖨️ Output Color Style',
@@ -1338,7 +1338,7 @@ const I18N = {
     r_btn_range: 'Mark Range', r_keep_all: '✅ Keep All', r_invert: '🔁 Invert',
     r_desc: 'Scroll through large previews, mark unwanted slides to remove, and tap Apply for an instant lossless output PDF.',
     r_apply_btn: '✅ Apply & Remove Selected Pages',
-    c_title: '3. Genius Color Cleaner & Whiteout Studio v18.3',
+    c_title: '3. Genius Color Cleaner & Whiteout Studio v18.4',
     c_grp_lbl: 'Auto-Detected Page Groups (Concept + Question Both Crystal-Clear):',
     c_rst_pg: '↺ Reset Pg', c_scope_tip: '💡 Moving any slider applies to the Current Page ONLY — tap Apply to ALL Pages below to apply the same look across the whole PDF:', c_apply_all_pg: '✅ Apply to ALL Pages', c_apply_grp: '📦 This Group',
     c_out_lbl: '🖨️ Output Color Style',
@@ -1825,7 +1825,7 @@ function initRemoveTool() {
   }
   updateRemoveBadges();
 
-  const targetW = rmViewMode === 'big' ? Math.min(820, Math.max(420, window.innerWidth - 52)) : 220;
+  const targetW = rmViewMode === 'big' ? 1450 : 560;
   rmObserver = new IntersectionObserver(entries => {
     entries.forEach(en => {
       if (!en.isIntersecting) return;
@@ -2273,7 +2273,7 @@ function onColorSettingChanged() {
   colorState.pageCustom[p] = s;
   updateColorScopeBadgeUI();
   clearTimeout(window._colDeb);
-  window._colDeb = setTimeout(renderColorPreview, 65);
+  window._colDeb = setTimeout(renderColorPreview, 30);
 }
 
 function applyColorSettingsToScope(scope) {
@@ -2326,7 +2326,8 @@ async function loadColorPage(p) {
   document.getElementById('colorJumpInp2').value = colorState.curPage;
   renderColorGroupPills();
   syncColorControlsFromCurrentPage();
-  const prevW = Math.min(1360, Math.max(760, Math.round((window.innerWidth - 32) * Math.min(2.2, window.devicePixelRatio || 1.5))));
+  const expDpi = parseInt(document.getElementById('cfgExportDpi')?.value, 10) || 2200;
+  const prevW = Math.min(2400, Math.max(1800, expDpi));
   colorState.rawCanvas = await renderPdfPageCanvas(ws.pdfDoc, colorState.curPage, prevW);
   colorState._lastSnap = captureColorSnap();
   renderColorPreview();
@@ -2616,7 +2617,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
   const isPureLightSlide = (settings.mode === 'light_clean') || (settings.mode === 'genius_auto' && brightFrac > 0.62 && darkFrac < 0.20);
   const isPureDarkSlide = (settings.mode === 'pw_invert') || (settings.mode === 'genius_auto' && !isPureLightSlide && veryDarkFrac > 0.72);
 
-  // ==================== v18.3 SEED-LOCKED UNIVERSAL HIGHLIGHTER UN-BLENDER ====================
+  // ==================== v18.4 SEED-LOCKED UNIVERSAL HIGHLIGHTER UN-BLENDER ====================
   // Fixes BOTH:
   //   (A) Bright yellow/green handwritten pen on dark maroon/mauve (`30x40x6`, `31x40x6=7440`) & white text on dark green pill (`Sum of Factors`)
   //       can NEVER be dilated into fake highlighter blobs -> ZERO grey blocks & ZERO hollow text even at slider = 10!
@@ -2690,6 +2691,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
       // 2) Strict 4-neighbor RAW FLAT pastel highlighter seed (kills thin pen strokes & grey card shadows!)
       const minHlLum = Math.max(118, Math.round(138 - hlPre * 1.8));
       const minHlSat = Math.max(28, Math.round(42 - hlPre * 1.2));
+      const minHlMinC = Math.max(85, Math.round(114 - hlPre * 2.4));
       const rawSeed = new Uint8Array(nHl);
       let rawSeedCnt = 0;
       for (let y = 1; y < hHl - 1; y++) {
@@ -2702,7 +2704,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
           if (r0 > 226 && g0 > 218 && b0 > 184) continue; // normal white/cream paper
           const mx = r0 > g0 ? (r0 > b0 ? r0 : b0) : (g0 > b0 ? g0 : b0);
           const mn = r0 < g0 ? (r0 < b0 ? r0 : b0) : (g0 < b0 ? g0 : b0);
-          if (mx - mn < minHlSat) continue;
+          if (mn < minHlMinC || mx - mn < minHlSat) continue;
           // Must be flat against all 4 immediate neighbors (<20 max channel diff -> never a thin 2-4px pen stroke!)
           const pL = p - 1, pR = p + 1, pU = p - wHl, pD = p + wHl;
           if (Math.abs(r0 - sR[pL]) >= 20 || Math.abs(g0 - sG[pL]) >= 20 || Math.abs(b0 - sB[pL]) >= 20) continue;
@@ -2772,7 +2774,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
             if (br > 226 && bg > 218 && bb > 184) continue;
             const mx = br > bg ? (br > bb ? br : bb) : (bg > bb ? bg : bb);
             const mn = br < bg ? (br < bb ? br : bb) : (bg < bb ? bg : bb);
-            if (bl >= minHlLum && bl <= 236 && (mx - mn) >= minHlSat) { isHlS[p] = 1; hlCellCnt++; }
+            if (bl >= minHlLum && bl <= 236 && mn >= minHlMinC && (mx - mn) >= minHlSat) { isHlS[p] = 1; hlCellCnt++; }
           }
 
           if (hlCellCnt >= 12) {
@@ -3137,12 +3139,18 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
       const boxEnclosed = new Uint8Array(N);
 
       const spanHasOtherH = (rOff, x1, x2, mr, mg, mb) => {
+        const mMin = mr < mg ? (mr < mb ? mr : mb) : (mg < mb ? mg : mb);
+        const mMax = mr > mg ? (mr > mb ? mr : mb) : (mg > mb ? mg : mb);
+        const mLum = (77 * mr + 150 * mg + 29 * mb) >> 8;
+        const isHeadingTone = (mLum > 224) || (mMin < 72 && (mMax - mMin) > 95);
         let diffRun = 0;
         for (let xx = x1 + 1; xx < x2; xx++) {
           const gp = rOff + xx;
           if (isCanvasFlat[gp]) return true;
+          if (isHeadingTone && nearCanvas[gp]) return true;
+          const g3 = gp * 3;
+          if (mMin < 72 && (mMax - mMin) > 95 && ((77 * small[g3] + 150 * small[g3+1] + 29 * small[g3+2]) >> 8) > 210) return true;
           if (flat[gp]) {
-            const g3 = gp * 3;
             if (Math.abs(small[g3]-mr) > 42 || Math.abs(small[g3+1]-mg) > 42 || Math.abs(small[g3+2]-mb) > 42) {
               if (++diffRun >= 3) return true;
             } else diffRun = 0;
@@ -3310,7 +3318,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
         const si = start * 3;
         const sr0 = bridged[si], sg0 = bridged[si+1], sb0 = bridged[si+2];
         let qh = 0, qt = 0; qBuf[qt++] = start; labels[start] = compId;
-        let cnt = 0, sumR = 0, sumG = 0, sumB = 0, barCnt = 0, enclCnt = 0, edgeCnt = 0;
+        let cnt = 0, sumR = 0, sumG = 0, sumB = 0, barCnt = 0, enclCnt = 0, edgeCnt = 0, rawFlatCnt = 0;
         let minX = start % dw, maxX = minX, minY = (start / dw) | 0, maxY = minY;
 
         while (qh < qt) {
@@ -3318,6 +3326,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
           const c3 = cur * 3;
           const pr = bridged[c3], pg = bridged[c3+1], pb = bridged[c3+2];
           cnt++; sumR += pr; sumG += pg; sumB += pb;
+          if (flat[cur]) rawFlatCnt++;
           if (barSeed[cur]) barCnt++;
           if (boxEnclosed[cur]) enclCnt++;
           const cx = cur % dw, cy = (cur / dw) | 0;
@@ -3352,10 +3361,16 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
         let isBg = isCanComp || ((cnt >= minBgArea) && (hasRealBox || cnt >= bigArea));
         let shielded = 0;
 
+        const mMinC = Math.min(mr, mg, mb), mMaxC = Math.max(mr, mg, mb);
+        const isHeadingToneC = (mLum > 224) || (mMinC < 72 && (mMaxC - mMinC) > 95);
+        const rawFlatRatio = rawFlatCnt / Math.max(1, cnt);
         if (tp >= 1.0 && !isCanComp) {
           if (cnt < maxGlyphArea) {
             if (!hasRealBox) { isBg = false; shielded = 1; }
             else if (coreRatio < minCoreRatio && enclCnt < 18 && cnt < N * 0.012) { isBg = false; shielded = 1; }
+          }
+          if (isBg && isHeadingToneC && bhC < 26 && cnt < N * 0.018 && (rawFlatRatio < 0.72 || coreRatio < Math.max(0.32, minCoreRatio + 0.08))) {
+            isBg = false; shielded = 1;
           }
           if (isBg && mLum > 224 && cnt < N * 0.012 && enclCnt < 20) { isBg = false; shielded = 1; }
         }
@@ -3440,6 +3455,33 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
               }
             }
 
+            // Vertical ±12px reclamation for 2-line yellow/mint pills (e.g. Rational No / परिमेय संख्या)
+            if (!foundSame) {
+              const midX = (x0 + x1) >> 1;
+              const scanXs = [x0, midX, x1];
+              for (let si = 0; si < 3 && !foundSame; si++) {
+                const xx = scanXs[si];
+                if (si > 0 && xx === scanXs[si - 1]) continue;
+                for (let yy = y1 + 1, lim = Math.min(dh, y1 + 13); yy < lim; yy++) {
+                  const nbCid = labels[yy * dw + xx];
+                  if (nbCid >= 0 && compIsBg[nbCid]) {
+                    const nr = compR[nbCid], ng = compG[nbCid], nb = compB[nbCid];
+                    if (Math.abs(nr - mr) <= palTol && Math.abs(ng - mg) <= palTol && Math.abs(nb - mb) <= palTol) { foundSame = true; break; }
+                    else if (Math.abs(nr - canR) > 28 || Math.abs(ng - canG) > 28 || Math.abs(nb - canB) > 28) break;
+                  }
+                }
+                if (foundSame) break;
+                for (let yy = y0 - 1, lim = Math.max(-1, y0 - 13); yy > lim; yy--) {
+                  const nbCid = labels[yy * dw + xx];
+                  if (nbCid >= 0 && compIsBg[nbCid]) {
+                    const nr = compR[nbCid], ng = compG[nbCid], nb = compB[nbCid];
+                    if (Math.abs(nr - mr) <= palTol && Math.abs(ng - mg) <= palTol && Math.abs(nb - mb) <= palTol) { foundSame = true; break; }
+                    else if (Math.abs(nr - canR) > 28 || Math.abs(ng - canG) > 28 || Math.abs(nb - canB) > 28) break;
+                  }
+                }
+              }
+            }
+
             if (foundSame) {
               compIsBg[cid] = 1; compShield[cid] = 0; changed = true;
             } else if (otherDarkBoxHits >= 4) {
@@ -3499,7 +3541,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
                     const ml = (77*mr+150*mg+29*mb)>>8, ms = Math.max(mr,mg,mb)-Math.min(mr,mg,mb);
                     for (let yy = lastY + 1; yy < y; yy++) {
                       const bp = yy * dw + x;
-                      if (!filled[bp]) { const b3 = bp * 3; bgRgbS[b3]=mr; bgRgbS[b3+1]=mg; bgRgbS[b3+2]=mb; bgLumS[bp]=ml; bgSatS[bp]=ms; filled[bp]=1; isBoxPix[bp]=1; }
+                      if (!filled[bp]) { const b3 = bp * 3; bgRgbS[b3]=mr; bgRgbS[b3+1]=mg; bgRgbS[b3+2]=mb; bgLumS[bp]=ml; bgSatS[bp]=ms; filled[bp]=1; isBoxPix[bp]=1; shieldMaskS[bp]=0; }
                     }
                   }
                 }
@@ -3531,7 +3573,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
                     const ml = (77*mr+150*mg+29*mb)>>8, ms = Math.max(mr,mg,mb)-Math.min(mr,mg,mb);
                     for (let xx = lastX + 1; xx < x; xx++) {
                       const bp = rOff + xx;
-                      if (!filled[bp]) { const b3 = bp * 3; bgRgbS[b3]=mr; bgRgbS[b3+1]=mg; bgRgbS[b3+2]=mb; bgLumS[bp]=ml; bgSatS[bp]=ms; filled[bp]=1; isBoxPix[bp]=1; }
+                      if (!filled[bp]) { const b3 = bp * 3; bgRgbS[b3]=mr; bgRgbS[b3+1]=mg; bgRgbS[b3+2]=mb; bgLumS[bp]=ml; bgSatS[bp]=ms; filled[bp]=1; isBoxPix[bp]=1; shieldMaskS[bp]=0; }
                     }
                   }
                 }
@@ -3563,6 +3605,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
           if (!filled[nb] && !nearCanvas[nb]) {
             const n3 = nb * 3;
             filled[nb] = 1; bgRgbS[n3]=cr; bgRgbS[n3+1]=cg; bgRgbS[n3+2]=cb; bgLumS[nb]=cl; bgSatS[nb]=cs;
+            if (shieldMaskS[nb] && Math.abs(small[n3]-cr) <= 34 && Math.abs(small[n3+1]-cg) <= 34 && Math.abs(small[n3+2]-cb) <= 34) shieldMaskS[nb] = 0;
             if (dist + 1 < 2) { qBox[qbt] = nb; qBoxDist[qbt] = dist + 1; qbt++; }
             else { qBuf[pt++] = nb; }
           }
@@ -4471,7 +4514,7 @@ function openColorAllPreview() {
       </div>`;
   }).join('');
 
-  const targetW = colorAllPrevLayout === 'grid' ? 380 : Math.min(780, Math.max(460, window.innerWidth - 64));
+  const targetW = colorAllPrevLayout === 'grid' ? 1100 : 1850;
   colorAllPrevObserver = new IntersectionObserver(entries => {
     entries.forEach(en => {
       if (!en.isIntersecting) return;
@@ -5185,7 +5228,7 @@ function buildCropAllPagesGrid() {
       if (!p || cropRenderedMini.has(p)) return;
       cropRenderedMini.add(p);
       cropAllObserver.unobserve(en.target);
-      renderPdfPageCanvas(ws.pdfDoc, p, 240).then(c => {
+      renderPdfPageCanvas(ws.pdfDoc, p, 560).then(c => {
         const wEl = document.getElementById('crmini_w_' + p);
         if (!wEl) return;
         const boxEl = document.getElementById('crmini_b_' + p);
@@ -5245,7 +5288,7 @@ async function renderCropBasePreview() {
   document.getElementById('cropPageLbl').textContent = `Page ${cropState.curPage} / ${ws.numPages}`;
   const baseC = document.getElementById('cropBaseCanvas');
   const ovC = document.getElementById('cropOverlayCanvas');
-  const prevW = Math.min(820, Math.max(440, window.innerWidth - 48));
+  const prevW = 1600;
 
   if (cropState.mode === 'single' || ws.numPages === 1) {
     const c = await renderPdfPageCanvas(ws.pdfDoc, cropState.curPage, prevW);
@@ -5804,7 +5847,7 @@ async function renderMpPreviewSheet() {
   const sheet = mpState.plan[mpState.curSheet];
   document.getElementById('mpSheetLbl').textContent = `Sheet ${mpState.curSheet + 1} / ${mpState.plan.length} (${sheet.length} Slides)`;
   const c = document.getElementById('mpPreviewCanvas');
-  const scale = 1.15;
+  const scale = 2.2;
   c.width = Math.round(mpState.pw * scale);
   c.height = Math.round(mpState.ph * scale);
   const ctx = c.getContext('2d');
@@ -5816,7 +5859,7 @@ async function renderMpPreviewSheet() {
   const ec = getMpEdgeCleanCfg();
 
   const thumbs = await Promise.all(sheet.map(item =>
-    renderPdfPageCanvas(ws.pdfDoc, item.pageNum, Math.max(260, Math.round(item.dw * scale * 1.25)))
+    renderPdfPageCanvas(ws.pdfDoc, item.pageNum, Math.max(760, Math.round(item.dw * scale * 1.25)))
   ));
 
   for (let i = 0; i < sheet.length; i++) {
