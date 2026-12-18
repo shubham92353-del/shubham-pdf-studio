@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<!-- Shubham PDF Print Studio Pro v18.4 Laser-Type 300-DPI Anti-Aliased Engine (Zero Pixelation + Zero Bloat) — 100% Offline 5-in-1 Chained PDF Studio | Owner: Shubham Patel -->
+<!-- Shubham PDF Print Studio Pro v18.5 Laser-Type 300-DPI Anti-Aliased Engine (Zero Pixelation + Zero Bloat) — 100% Offline 5-in-1 Chained PDF Studio | Owner: Shubham Patel -->
 <html lang="hi">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#040814" />
-  <title>🖨️ Shubham PDF Print Studio Pro v18.4</title>
+  <title>🖨️ Shubham PDF Print Studio Pro v18.5</title>
   <link rel="manifest" href="manifest.json" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
@@ -426,7 +426,7 @@
   <div class="brand">
     <div class="brand-ico">🖨️</div>
     <div>
-      <div class="brand-t">Shubham PDF Print Studio v18.4</div>
+      <div class="brand-t">Shubham PDF Print Studio v18.5</div>
       <div class="brand-s" data-i18n="hdr_sub">Genius Offline Engine • Unlimited Size &amp; Pages • Owner: Shubham Patel</div>
     </div>
   </div>
@@ -648,7 +648,7 @@
   <section id="sec-color" class="hidden">
     <div class="card">
       <div class="between" style="margin-bottom:8px;">
-        <h2 style="margin:0;" data-i18n="c_title">3. Genius Color Cleaner &amp; Whiteout Studio v18.4</h2>
+        <h2 style="margin:0;" data-i18n="c_title">3. Genius Color Cleaner &amp; Whiteout Studio v18.5</h2>
         <div class="row" style="gap:6px;">
           <span id="colorGroupSummary" class="badge b-purple">Scanning Groups...</span>
           <button id="btnUndoAct_color" type="button" class="btn btn-sm btn-amber" onclick="undoToolAction('color')" disabled>↩️ <span data-i18n="btn_undo_act">Undo Action</span></button>
@@ -1148,7 +1148,7 @@ const I18N = {
     r_btn_range: 'Mark Range', r_keep_all: '✅ Keep All', r_invert: '🔁 Invert',
     r_desc: 'Har page bada-bada dikhega — jo page hatana ho us par red Remove button tick kar dein, aur end mein Apply daba dein (100% lossless).',
     r_apply_btn: '✅ Apply & Remove Selected Pages',
-    c_title: '3. Genius Color Cleaner & Whiteout Studio v18.4',
+    c_title: '3. Genius Color Cleaner & Whiteout Studio v18.5',
     c_grp_lbl: 'Auto-Detected Page Groups (Concept + Question Dono Crystal-Clear):',
     c_rst_pg: '↺ Reset Pg', c_scope_tip: '💡 Slider ya setting badalne par sirf Current Page par apply hota hai — sabhi pages par same lagane ke liye neeche Apply to ALL Pages dabayein:', c_apply_all_pg: '✅ Apply to ALL Pages', c_apply_grp: '📦 This Group',
     c_out_lbl: '🖨️ Output Color Style',
@@ -1338,7 +1338,7 @@ const I18N = {
     r_btn_range: 'Mark Range', r_keep_all: '✅ Keep All', r_invert: '🔁 Invert',
     r_desc: 'Scroll through large previews, mark unwanted slides to remove, and tap Apply for an instant lossless output PDF.',
     r_apply_btn: '✅ Apply & Remove Selected Pages',
-    c_title: '3. Genius Color Cleaner & Whiteout Studio v18.4',
+    c_title: '3. Genius Color Cleaner & Whiteout Studio v18.5',
     c_grp_lbl: 'Auto-Detected Page Groups (Concept + Question Both Crystal-Clear):',
     c_rst_pg: '↺ Reset Pg', c_scope_tip: '💡 Moving any slider applies to the Current Page ONLY — tap Apply to ALL Pages below to apply the same look across the whole PDF:', c_apply_all_pg: '✅ Apply to ALL Pages', c_apply_grp: '📦 This Group',
     c_out_lbl: '🖨️ Output Color Style',
@@ -2617,7 +2617,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
   const isPureLightSlide = (settings.mode === 'light_clean') || (settings.mode === 'genius_auto' && brightFrac > 0.62 && darkFrac < 0.20);
   const isPureDarkSlide = (settings.mode === 'pw_invert') || (settings.mode === 'genius_auto' && !isPureLightSlide && veryDarkFrac > 0.72);
 
-  // ==================== v18.4 SEED-LOCKED UNIVERSAL HIGHLIGHTER UN-BLENDER ====================
+  // ==================== v18.5 SEED-LOCKED UNIVERSAL HIGHLIGHTER UN-BLENDER ====================
   // Fixes BOTH:
   //   (A) Bright yellow/green handwritten pen on dark maroon/mauve (`30x40x6`, `31x40x6=7440`) & white text on dark green pill (`Sum of Factors`)
   //       can NEVER be dilated into fake highlighter blobs -> ZERO grey blocks & ZERO hollow text even at slider = 10!
@@ -3364,15 +3364,16 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
         const mMinC = Math.min(mr, mg, mb), mMaxC = Math.max(mr, mg, mb);
         const isHeadingToneC = (mLum > 224) || (mMinC < 72 && (mMaxC - mMinC) > 95);
         const rawFlatRatio = rawFlatCnt / Math.max(1, cnt);
+        const isSolidPill = (coreRatio >= 0.62 && barCnt >= 90);
         if (tp >= 1.0 && !isCanComp) {
           if (cnt < maxGlyphArea) {
             if (!hasRealBox) { isBg = false; shielded = 1; }
             else if (coreRatio < minCoreRatio && enclCnt < 18 && cnt < N * 0.012) { isBg = false; shielded = 1; }
           }
-          if (isBg && isHeadingToneC && bhC < 26 && cnt < N * 0.018 && (rawFlatRatio < 0.72 || coreRatio < Math.max(0.32, minCoreRatio + 0.08))) {
+          if (isBg && isHeadingToneC && !isSolidPill && bhC < 26 && cnt < N * 0.018 && (rawFlatRatio < 0.72 || coreRatio < Math.max(0.32, minCoreRatio + 0.08))) {
             isBg = false; shielded = 1;
           }
-          if (isBg && mLum > 224 && cnt < N * 0.012 && enclCnt < 20) { isBg = false; shielded = 1; }
+          if (isBg && mLum > 224 && !isSolidPill && cnt < N * 0.012 && enclCnt < 20) { isBg = false; shielded = 1; }
         }
 
         compIsBg.push(isBg ? 1 : 0); compShield.push(shielded);
@@ -3381,7 +3382,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
         compId++;
       }
 
-      // STEP 3 (v16.0): NESTED WHITE PILL RESCUE + HORIZONTAL PROXIMITY RECLAMATION + DARK-BOX WHITE-DIGIT SHIELD!
+      // STEP 3 (v18.5): NESTED WHITE PILL RESCUE + CANVAS-STOPPING PROXIMITY RECLAMATION + DARK-BOX WHITE-TEXT SHIELD!
       if (bc >= 1.0 && compId > 0) {
         const palTol = Math.round(26 + bc * 1.4);
         for (let pass = 0; pass < 3; pass++) {
@@ -3405,9 +3406,9 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
                 const nr = compR[nbCid], ng = compG[nbCid], nb = compB[nbCid];
                 if (Math.abs(nr - mr) <= palTol && Math.abs(ng - mg) <= palTol && Math.abs(nb - mb) <= palTol) {
                   sameBgNear++;
-                } else if (Math.abs(nr - canR) > 28 || Math.abs(ng - canG) > 28 || Math.abs(nb - canB) > 28) {
-                  if (0.299 * nr + 0.587 * ng + 0.114 * nb < 172) otherDarkBoxHits++;
-                  else otherLightBoxHits++;
+                } else {
+                  if (0.299 * nr + 0.587 * ng + 0.114 * nb < 168) otherDarkBoxHits++;
+                  else if (Math.abs(nr - canR) > 28 || Math.abs(ng - canG) > 28 || Math.abs(nb - canB) > 28) otherLightBoxHits++;
                 }
               }
             }
@@ -3426,7 +3427,13 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
               if (innerTxt >= 6) { compIsBg[cid] = 1; compShield[cid] = 0; changed = true; continue; }
             }
 
-            // Rescue 3: Horizontal Proximity Reclamation (±18px on same row, stops at ANY other box color!)
+            // CRITICAL v18.5 GUARD: Bright white/light glyphs (`0,1,2,3,4,5`, `T G`) sitting inside a DARK box/banner
+            // MUST NEVER be reclaimed into white background (prevents hollow white digits & headings!)
+            if (mlum > 205 && otherDarkBoxHits >= 3 && sameBgNear < 2) {
+              compShield[cid] = 1; continue;
+            }
+
+            // Rescue 3: Horizontal & Vertical Proximity Reclamation (stops strictly at ANY other BG including dark canvas!)
             let foundSame = sameBgNear >= 2;
             if (!foundSame) {
               const midY = (y0 + y1) >> 1;
@@ -3440,7 +3447,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
                   if (nbCid >= 0 && compIsBg[nbCid]) {
                     const nr = compR[nbCid], ng = compG[nbCid], nb = compB[nbCid];
                     if (Math.abs(nr - mr) <= palTol && Math.abs(ng - mg) <= palTol && Math.abs(nb - mb) <= palTol) { foundSame = true; break; }
-                    else if (Math.abs(nr - canR) > 28 || Math.abs(ng - canG) > 28 || Math.abs(nb - canB) > 28) break;
+                    else break;
                   }
                 }
                 if (foundSame) break;
@@ -3449,13 +3456,12 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
                   if (nbCid >= 0 && compIsBg[nbCid]) {
                     const nr = compR[nbCid], ng = compG[nbCid], nb = compB[nbCid];
                     if (Math.abs(nr - mr) <= palTol && Math.abs(ng - mg) <= palTol && Math.abs(nb - mb) <= palTol) { foundSame = true; break; }
-                    else if (Math.abs(nr - canR) > 28 || Math.abs(ng - canG) > 28 || Math.abs(nb - canB) > 28) break;
+                    else break;
                   }
                 }
               }
             }
 
-            // Vertical ±12px reclamation for 2-line yellow/mint pills (e.g. Rational No / परिमेय संख्या)
             if (!foundSame) {
               const midX = (x0 + x1) >> 1;
               const scanXs = [x0, midX, x1];
@@ -3467,7 +3473,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
                   if (nbCid >= 0 && compIsBg[nbCid]) {
                     const nr = compR[nbCid], ng = compG[nbCid], nb = compB[nbCid];
                     if (Math.abs(nr - mr) <= palTol && Math.abs(ng - mg) <= palTol && Math.abs(nb - mb) <= palTol) { foundSame = true; break; }
-                    else if (Math.abs(nr - canR) > 28 || Math.abs(ng - canG) > 28 || Math.abs(nb - canB) > 28) break;
+                    else break;
                   }
                 }
                 if (foundSame) break;
@@ -3476,7 +3482,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
                   if (nbCid >= 0 && compIsBg[nbCid]) {
                     const nr = compR[nbCid], ng = compG[nbCid], nb = compB[nbCid];
                     if (Math.abs(nr - mr) <= palTol && Math.abs(ng - mg) <= palTol && Math.abs(nb - mb) <= palTol) { foundSame = true; break; }
-                    else if (Math.abs(nr - canR) > 28 || Math.abs(ng - canG) > 28 || Math.abs(nb - canB) > 28) break;
+                    else break;
                   }
                 }
               }
@@ -3584,29 +3590,36 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
         }
       }
 
-      // STEP 3C: CANVAS-GUARDED BOX HEAD-START BFS
-      const qBox = new Int32Array(N), qBoxDist = new Uint8Array(N), qCan = new Int32Array(N);
+      // STEP 3C (v18.5): LIGHT-CARD-PROTECTED HEAD-START BFS
+      // Prevents dark outer navy/maroon frames (bgLum < 120) from invading white/cream cards (`Real no's / वास्तविक संख्यायें`)!
+      const canLum = (77 * canR + 150 * canG + 29 * canB) >> 8;
+      const qBox = new Int32Array(N), qBoxDist = new Uint8Array(N), qBoxCanFlag = new Uint8Array(N), qCan = new Int32Array(N);
       let qbh = 0, qbt = 0, qch = 0, qct = 0;
       for (let p = 0; p < N; p++) {
         if (!filled[p]) continue;
         const x = p % dw, y = (p / dw) | 0;
         if ((x > 0 && !filled[p-1]) || (x+1 < dw && !filled[p+1]) || (y > 0 && !filled[p-dw]) || (y+1 < dh && !filled[p+dw])) {
-          if (isBoxPix[p]) { qBox[qbt] = p; qBoxDist[qbt] = 0; qbt++; }
-          else { qCan[qct++] = p; }
+          if (isBoxPix[p] && (canLum < 150 || bgLumS[p] >= 120)) {
+            qBox[qbt] = p; qBoxDist[qbt] = 0; qBoxCanFlag[qbt] = 0; qbt++;
+          } else if (!isBoxPix[p] && canLum > 180) {
+            qBox[qbt] = p; qBoxDist[qbt] = 0; qBoxCanFlag[qbt] = 1; qbt++;
+          } else {
+            qCan[qct++] = p;
+          }
         }
       }
       let ph = 0, pt = 0;
       while (qbh < qbt) {
-        const cur = qBox[qbh], dist = qBoxDist[qbh]; qbh++;
+        const cur = qBox[qbh], dist = qBoxDist[qbh], fromLightCan = qBoxCanFlag[qbh]; qbh++;
         const c3 = cur * 3;
         const cr = bgRgbS[c3], cg = bgRgbS[c3+1], cb = bgRgbS[c3+2], cl = bgLumS[cur], cs = bgSatS[cur];
         const x = cur % dw, y = (cur / dw) | 0;
         const fillBoxNb = nb => {
-          if (!filled[nb] && !nearCanvas[nb]) {
+          if (!filled[nb] && (fromLightCan || !nearCanvas[nb])) {
             const n3 = nb * 3;
             filled[nb] = 1; bgRgbS[n3]=cr; bgRgbS[n3+1]=cg; bgRgbS[n3+2]=cb; bgLumS[nb]=cl; bgSatS[nb]=cs;
             if (shieldMaskS[nb] && Math.abs(small[n3]-cr) <= 34 && Math.abs(small[n3+1]-cg) <= 34 && Math.abs(small[n3+2]-cb) <= 34) shieldMaskS[nb] = 0;
-            if (dist + 1 < 2) { qBox[qbt] = nb; qBoxDist[qbt] = dist + 1; qbt++; }
+            if (dist + 1 < 2) { qBox[qbt] = nb; qBoxDist[qbt] = dist + 1; qBoxCanFlag[qbt] = fromLightCan; qbt++; }
             else { qBuf[pt++] = nb; }
           }
         };
