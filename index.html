@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<!-- Shubham PDF Print Studio Pro v18.8 Laser-Type 300-DPI Anti-Aliased Engine (Zero Pixelation + Zero Bloat) — 100% Offline 5-in-1 Chained PDF Studio | Owner: Shubham Patel -->
+<!-- Shubham PDF Print Studio Pro v18.9 Laser-Type 300-DPI Anti-Aliased Engine (Zero Pixelation + Zero Bloat) — 100% Offline 5-in-1 Chained PDF Studio | Owner: Shubham Patel -->
 <html lang="hi">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#040814" />
-  <title>🖨️ Shubham PDF Print Studio Pro v18.8</title>
+  <title>🖨️ Shubham PDF Print Studio Pro v18.9</title>
   <link rel="manifest" href="manifest.json" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
@@ -443,7 +443,7 @@
   <div class="brand">
     <div class="brand-ico">🖨️</div>
     <div>
-      <div class="brand-t">Shubham PDF Print Studio v18.8</div>
+      <div class="brand-t">Shubham PDF Print Studio v18.9</div>
       <div class="brand-s" data-i18n="hdr_sub">Genius Offline Engine • Unlimited Size &amp; Pages • Owner: Shubham Patel</div>
     </div>
   </div>
@@ -665,7 +665,7 @@
   <section id="sec-color" class="hidden">
     <div class="card">
       <div class="between" style="margin-bottom:8px;">
-        <h2 style="margin:0;" data-i18n="c_title">3. Genius Color Cleaner &amp; Whiteout Studio v18.8</h2>
+        <h2 style="margin:0;" data-i18n="c_title">3. Genius Color Cleaner &amp; Whiteout Studio v18.9</h2>
         <div class="row" style="gap:6px;">
           <span id="colorGroupSummary" class="badge b-purple">Scanning Groups...</span>
           <button id="btnUndoAct_color" type="button" class="btn btn-sm btn-amber" onclick="undoToolAction('color')" disabled>↩️ <span data-i18n="btn_undo_act">Undo Action</span></button>
@@ -795,6 +795,25 @@
         <label class="chk-row"><input type="checkbox" id="chkStripFrame" checked onchange="onColorSettingChanged()" /> <span data-i18n="c_strip_frame">🔲 Auto-Remove 4-Side Outer Border Lines</span></label>
         <label class="chk-row"><input type="checkbox" id="chkStripTmpl" checked onchange="onColorSettingChanged()" /> <span data-i18n="c_strip_tmpl">🧹 Auto-Erase Repeating Footer/Logo</span></label>
         <label class="chk-row"><input type="checkbox" id="chkShowOrig" onchange="renderColorPreview()" /> <span data-i18n="c_show_orig">👁️ Show Original</span></label>
+      </div>
+
+      <!-- DEDICATED 1-CLICK CONTROLS: MULTI-BOX PAGE BORDER REMOVER + EXTREME LASER CLARITY (v18.9) -->
+      <div style="padding:10px 12px; border-radius:15px; margin-bottom:10px; background:linear-gradient(135deg, rgba(16,185,129,0.14), rgba(59,130,246,0.12)); border:1.5px solid rgba(134,239,172,0.48);">
+        <div class="between" style="margin-bottom:7px;">
+          <strong style="font-size:0.83rem; color:#86efac;">⚡ 1-Click Page Box Border Remover &amp; Extreme Laser Clarity</strong>
+          <span id="pageBoxStatusBadge" class="badge b-green">🔲 Borders: AUTO REMOVE</span>
+        </div>
+        <div class="row" style="gap:8px;">
+          <button id="btnTogglePageBoxes" type="button" class="btn btn-sm btn-green" style="flex:1; min-width:190px;" onclick="toggleSlideBoxBorderRemover()">
+            ✂️ Remove Page Box Borders: ON (ALL Pages)
+          </button>
+          <button id="btnToggleExtremeClarity" type="button" class="btn btn-sm btn-purple" style="flex:1; min-width:190px;" onclick="toggleExtremeClarityMode()">
+            💎 Extreme Text + Pure White BG: ON
+          </button>
+        </div>
+        <div class="muted" style="font-size:0.70rem; margin-top:6px;">
+          💡 Page par 1, 2, ya 3 alag-alag rectangular borders hon to bina heading pill, photo ya page number chhede sirf patli border line hatata hai — button daba kar kabhi bhi ON/OFF karein!
+        </div>
       </div>
 
       <!-- AUTO LOGO / IMAGE FINDER & REMOVER BOX (REMOVES GIVEN LOGO WHEREVER IT APPEARS ACROSS ENTIRE PDF!) -->
@@ -1165,7 +1184,7 @@ const I18N = {
     r_btn_range: 'Mark Range', r_keep_all: '✅ Keep All', r_invert: '🔁 Invert',
     r_desc: 'Har page bada-bada dikhega — jo page hatana ho us par red Remove button tick kar dein, aur end mein Apply daba dein (100% lossless).',
     r_apply_btn: '✅ Apply & Remove Selected Pages',
-    c_title: '3. Genius Color Cleaner & Whiteout Studio v18.8',
+    c_title: '3. Genius Color Cleaner & Whiteout Studio v18.9',
     c_grp_lbl: 'Auto-Detected Page Groups (Concept + Question Dono Crystal-Clear):',
     c_rst_pg: '↺ Reset Pg', c_scope_tip: '💡 Slider ya setting badalne par sirf Current Page par apply hota hai — sabhi pages par same lagane ke liye neeche Apply to ALL Pages dabayein:', c_apply_all_pg: '✅ Apply to ALL Pages', c_apply_grp: '📦 This Group',
     c_out_lbl: '🖨️ Output Color Style',
@@ -1355,7 +1374,7 @@ const I18N = {
     r_btn_range: 'Mark Range', r_keep_all: '✅ Keep All', r_invert: '🔁 Invert',
     r_desc: 'Scroll through large previews, mark unwanted slides to remove, and tap Apply for an instant lossless output PDF.',
     r_apply_btn: '✅ Apply & Remove Selected Pages',
-    c_title: '3. Genius Color Cleaner & Whiteout Studio v18.8',
+    c_title: '3. Genius Color Cleaner & Whiteout Studio v18.9',
     c_grp_lbl: 'Auto-Detected Page Groups (Concept + Question Both Crystal-Clear):',
     c_rst_pg: '↺ Reset Pg', c_scope_tip: '💡 Moving any slider applies to the Current Page ONLY — tap Apply to ALL Pages below to apply the same look across the whole PDF:', c_apply_all_pg: '✅ Apply to ALL Pages', c_apply_grp: '📦 This Group',
     c_out_lbl: '🖨️ Output Color Style',
@@ -1445,7 +1464,7 @@ function parsePageRangeStr(str, maxP) {
   return Array.from(out).sort((a, b) => a - b);
 }
 
-// ==================== 1.5 ZERO-OOM MOBILE ENGINE & SLIDING-WINDOW SCROLL VIRTUALIZER (v18.8) ====================
+// ==================== 1.5 ZERO-OOM MOBILE ENGINE & SLIDING-WINDOW SCROLL VIRTUALIZER (v18.9) ====================
 const IS_MOBILE_MEM = (/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)) || (typeof navigator.deviceMemory === 'number' && navigator.deviceMemory <= 6);
 
 function freeDomCanvases(container) {
@@ -2099,6 +2118,7 @@ const colorState = {
   logoThresh: 0.72,
   logoPad: 0.08,
   lastLogoHits: [],
+  lastBoxCount: 0,
   curPage: 1,
   activeTool: 'pan',
   zoom: 1,
@@ -2136,10 +2156,10 @@ function defaultSettingsForSlideType(medRgb, darkFrac) {
   const isDarkBoard = lum < 120 || darkFrac > 0.42;
   const isCream = lum > 195 && (medRgb[0] - medRgb[2] > 10 || medRgb[1] - medRgb[2] > 10);
   // Independent Auto-Best defaults for Box Whitener (`boxClean`), Big Heading Shield (`textProtect`), and Solution Pen Boldness (`penBold`)!
-  if (isPureBlack) return { typeName: 'Dark Board (PW)', outStyle: 'bw', mode: 'genius_auto', bgCut: 3, inkDark: 3.5, boxClean: 6.0, textProtect: 6.5, penBold: 0.0, autoBestBox: 6.0, autoBestTp: 6.5, autoBestPb: 0.0, hlClean: 7.0, autoBestHl: 7.0, stripFrame: true, stripTmpl: true, typedSharp: true, keepBoxBorders: true };
-  if (isDarkBoard) return { typeName: 'Concept / Dark Slides', outStyle: 'bw', mode: 'genius_auto', bgCut: 3, inkDark: 3.5, boxClean: 6.5, textProtect: 6.5, penBold: 0.0, autoBestBox: 6.5, autoBestTp: 6.5, autoBestPb: 0.0, hlClean: 7.0, autoBestHl: 7.0, stripFrame: true, stripTmpl: true, typedSharp: true, keepBoxBorders: true };
-  if (isCream) return { typeName: 'Cream Question Slides', outStyle: 'bw', mode: 'genius_auto', bgCut: 3, inkDark: 3.5, boxClean: 0.0, textProtect: 6.0, penBold: 0.0, autoBestBox: 0.0, autoBestTp: 6.0, autoBestPb: 0.0, hlClean: 7.0, autoBestHl: 7.0, stripFrame: true, stripTmpl: true, typedSharp: true, keepBoxBorders: true };
-  return { typeName: 'Light / Mixed Slides', outStyle: 'bw', mode: 'genius_auto', bgCut: 3, inkDark: 3.5, boxClean: 6.5, textProtect: 6.5, penBold: 0.0, autoBestBox: 6.5, autoBestTp: 6.5, autoBestPb: 0.0, hlClean: 7.0, autoBestHl: 7.0, stripFrame: true, stripTmpl: true, typedSharp: true, keepBoxBorders: true };
+  if (isPureBlack) return { typeName: 'Dark Board (PW)', outStyle: 'bw', mode: 'genius_auto', bgCut: 3, inkDark: 3.5, boxClean: 6.0, textProtect: 6.5, penBold: 0.0, autoBestBox: 6.0, autoBestTp: 6.5, autoBestPb: 0.0, hlClean: 7.0, autoBestHl: 7.0, stripFrame: true, stripTmpl: true, typedSharp: true, keepBoxBorders: true, stripPageBoxes: true, extremeClarity: true };
+  if (isDarkBoard) return { typeName: 'Concept / Dark Slides', outStyle: 'bw', mode: 'genius_auto', bgCut: 3, inkDark: 3.5, boxClean: 6.5, textProtect: 6.5, penBold: 0.0, autoBestBox: 6.5, autoBestTp: 6.5, autoBestPb: 0.0, hlClean: 7.0, autoBestHl: 7.0, stripFrame: true, stripTmpl: true, typedSharp: true, keepBoxBorders: true, stripPageBoxes: true, extremeClarity: true };
+  if (isCream) return { typeName: 'Cream Question Slides', outStyle: 'bw', mode: 'genius_auto', bgCut: 3, inkDark: 3.5, boxClean: 0.0, textProtect: 6.0, penBold: 0.0, autoBestBox: 0.0, autoBestTp: 6.0, autoBestPb: 0.0, hlClean: 7.0, autoBestHl: 7.0, stripFrame: true, stripTmpl: true, typedSharp: true, keepBoxBorders: true, stripPageBoxes: true, extremeClarity: true };
+  return { typeName: 'Light / Mixed Slides', outStyle: 'bw', mode: 'genius_auto', bgCut: 3, inkDark: 3.5, boxClean: 6.5, textProtect: 6.5, penBold: 0.0, autoBestBox: 6.5, autoBestTp: 6.5, autoBestPb: 0.0, hlClean: 7.0, autoBestHl: 7.0, stripFrame: true, stripTmpl: true, typedSharp: true, keepBoxBorders: true, stripPageBoxes: true, extremeClarity: true };
 }
 
 async function initColorStudio() {
@@ -2156,7 +2176,7 @@ async function initColorStudio() {
       id: 'g_0', name: def1.typeName, medRgb: st1.medRgb, darkFrac: st1.darkFrac,
       pages: Array.from({ length: ws.numPages }, (_, i) => i + 1),
       autoBestBox: def1.autoBestBox, autoBestTp: def1.autoBestTp, autoBestPb: def1.autoBestPb, autoBestHl: def1.autoBestHl,
-      settings: { outStyle: def1.outStyle, mode: def1.mode, bgCut: def1.bgCut, inkDark: def1.inkDark, boxClean: def1.boxClean, textProtect: def1.textProtect, penBold: def1.penBold, hlClean: def1.hlClean, stripFrame: def1.stripFrame, stripTmpl: def1.stripTmpl, typedSharp: def1.typedSharp !== false, keepBoxBorders: def1.keepBoxBorders !== false }
+      settings: { outStyle: def1.outStyle, mode: def1.mode, bgCut: def1.bgCut, inkDark: def1.inkDark, boxClean: def1.boxClean, textProtect: def1.textProtect, penBold: def1.penBold, hlClean: def1.hlClean, stripFrame: def1.stripFrame, stripTmpl: def1.stripTmpl, typedSharp: def1.typedSharp !== false, keepBoxBorders: def1.keepBoxBorders !== false, stripPageBoxes: true, extremeClarity: true }
     };
     colorState.groups = [initGrp];
     for (let p = 1; p <= ws.numPages; p++) colorState.pageGroup[p] = 'g_0';
@@ -2217,7 +2237,7 @@ async function initColorStudio() {
             const g = {
               id: gid, name: def.typeName, medRgb: st.medRgb, darkFrac: st.darkFrac, pages: [st.p],
               autoBestBox: def.autoBestBox, autoBestTp: def.autoBestTp, autoBestPb: def.autoBestPb, autoBestHl: def.autoBestHl,
-              settings: prevG0Settings ? { ...prevG0Settings } : { outStyle: def.outStyle, mode: def.mode, bgCut: def.bgCut, inkDark: def.inkDark, boxClean: def.boxClean, textProtect: def.textProtect, penBold: def.penBold, hlClean: def.hlClean, stripFrame: def.stripFrame, stripTmpl: def.stripTmpl, typedSharp: def.typedSharp !== false, keepBoxBorders: def.keepBoxBorders !== false }
+              settings: prevG0Settings ? { ...prevG0Settings } : { outStyle: def.outStyle, mode: def.mode, bgCut: def.bgCut, inkDark: def.inkDark, boxClean: def.boxClean, textProtect: def.textProtect, penBold: def.penBold, hlClean: def.hlClean, stripFrame: def.stripFrame, stripTmpl: def.stripTmpl, typedSharp: def.typedSharp !== false, keepBoxBorders: def.keepBoxBorders !== false, stripPageBoxes: true, extremeClarity: true }
             };
             groups.push(g);
             newPageGroup[st.p] = gid;
@@ -2300,7 +2320,7 @@ function getGroupObj(gid) { return colorState.groups.find(g => g.id === gid) || 
 function getEffectiveSettingsForPage(p) {
   if (colorState.pageCustom[p]) return colorState.pageCustom[p];
   const g = getGroupObj(colorState.pageGroup[p]);
-  return g ? g.settings : { outStyle: 'bw', mode: 'genius_auto', bgCut: 3, inkDark: 3.5, boxClean: 6.5, textProtect: 6.5, penBold: 0.0, hlClean: 7.0, stripFrame: true, stripTmpl: true, typedSharp: true, keepBoxBorders: true };
+  return g ? g.settings : { outStyle: 'bw', mode: 'genius_auto', bgCut: 3, inkDark: 3.5, boxClean: 6.5, textProtect: 6.5, penBold: 0.0, hlClean: 7.0, stripFrame: true, stripTmpl: true, typedSharp: true, keepBoxBorders: true, stripPageBoxes: true, extremeClarity: true };
 }
 
 function renderColorGroupPills() {
@@ -2435,6 +2455,69 @@ function syncColorControlsFromCurrentPage() {
   document.getElementById('lblHlAutoHint').textContent = `✨ Auto Best: ${best.hl.toFixed(1)}`;
   updateColorScopeBadgeUI();
   updateMaskCountBadge();
+  updateDedicatedBorderClarityUI(s);
+}
+
+function updateDedicatedBorderClarityUI(s) {
+  const curS = s || getEffectiveSettingsForPage(colorState.curPage);
+  const boxOn = curS.stripPageBoxes !== false;
+  const extOn = curS.extremeClarity !== false;
+  const btnB = document.getElementById('btnTogglePageBoxes');
+  const btnE = document.getElementById('btnToggleExtremeClarity');
+  const badge = document.getElementById('pageBoxStatusBadge');
+  if (btnB) {
+    btnB.className = 'btn btn-sm ' + (boxOn ? 'btn-green' : 'btn-outline');
+    btnB.textContent = boxOn
+      ? tl('✂️ Remove Page Box Borders: ON (ALL Pages)', '✂️ पेज बॉक्स बॉर्डर हटाएँ: ON (सभी पेज)', '✂️ Remove Page Box Borders: ON (ALL Pages)')
+      : tl('🔲 Remove Page Box Borders: OFF (Borders Kept)', '🔲 पेज बॉक्स बॉर्डर: OFF (सुरक्षित)', '🔲 Remove Page Box Borders: OFF (Kept)');
+  }
+  if (btnE) {
+    btnE.className = 'btn btn-sm ' + (extOn ? 'btn-purple' : 'btn-outline');
+    btnE.textContent = extOn
+      ? tl('💎 Extreme Text + Pure White BG: ON', '💎 एक्सट्रीम टेक्स्ट + प्योर व्हाइट BG: ON', '💎 Extreme Text + Pure White BG: ON')
+      : tl('💎 Extreme Text + Pure White BG: OFF (Soft)', '💎 एक्सट्रीम क्लैरिटी: OFF (सॉफ्ट)', '💎 Extreme Text + Pure White BG: OFF (Soft)');
+  }
+  if (badge) {
+    const cnt = colorState.lastBoxCount || 0;
+    if (!boxOn) {
+      badge.className = 'badge b-amber';
+      badge.textContent = tl('👁️ Borders Kept (OFF)', '👁️ बॉर्डर सुरक्षित (OFF)', '👁️ Borders Kept (OFF)');
+    } else if (cnt > 0) {
+      badge.className = 'badge b-green';
+      badge.textContent = tl(`✂️ ${cnt} Border${cnt > 1 ? 's' : ''} Removed (Pg ${colorState.curPage})`, `✂️ ${cnt} बॉर्डर हटे (पेज ${colorState.curPage})`, `✂️ ${cnt} Border${cnt > 1 ? 's' : ''} Removed (Pg ${colorState.curPage})`);
+    } else {
+      badge.className = 'badge b-blue';
+      badge.textContent = tl('🔲 Auto Border Remover: ON', '🔲 ऑटो बॉर्डर रिमूवर: ON', '🔲 Auto Border Remover: ON');
+    }
+  }
+}
+
+function toggleSlideBoxBorderRemover() {
+  pushColorActionUndo(true);
+  const cur = getEffectiveSettingsForPage(colorState.curPage);
+  const nextVal = !(cur.stripPageBoxes !== false);
+  colorState.groups.forEach(g => { if (g && g.settings) g.settings.stripPageBoxes = nextVal; });
+  Object.keys(colorState.pageCustom || {}).forEach(k => { if (colorState.pageCustom[k]) colorState.pageCustom[k].stripPageBoxes = nextVal; });
+  invalidateCleanPreviewCache(false);
+  updateDedicatedBorderClarityUI({ ...cur, stripPageBoxes: nextVal });
+  renderColorPreview();
+  toast(nextVal
+    ? tl('✂️ Page/Slide Box Border Remover: ON — sabhi pages ke 1/2/3 borders hat jayenge!', '✂️ पेज बॉक्स बॉर्डर रिमूवर: ON — सभी पेजों के बॉर्डर हट जाएँगे!', '✂️ Page Box Border Remover: ON for ALL pages!')
+    : tl('🔲 Page/Slide Box Border Remover: OFF — sabhi borders safe rahenge.', '🔲 पेज बॉक्स बॉर्डर रिमूवर: OFF — बॉर्डर सुरक्षित रहेंगे।', '🔲 Page Box Border Remover: OFF — borders kept.'));
+}
+
+function toggleExtremeClarityMode() {
+  pushColorActionUndo(true);
+  const cur = getEffectiveSettingsForPage(colorState.curPage);
+  const nextVal = !(cur.extremeClarity !== false);
+  colorState.groups.forEach(g => { if (g && g.settings) g.settings.extremeClarity = nextVal; });
+  Object.keys(colorState.pageCustom || {}).forEach(k => { if (colorState.pageCustom[k]) colorState.pageCustom[k].extremeClarity = nextVal; });
+  invalidateCleanPreviewCache(false);
+  updateDedicatedBorderClarityUI({ ...cur, extremeClarity: nextVal });
+  renderColorPreview();
+  toast(nextVal
+    ? tl('💎 Extreme Laser Text + Pure Snow-White BG: ON (Sabhi pages)!', '💎 एक्सट्रीम लेज़र टेक्स्ट + प्योर व्हाइट BG: ON!', '💎 Extreme Laser Text + Snow-White BG: ON!')
+    : tl('📄 Extreme Clarity: OFF (Standard Soft Tone).', '📄 एक्सट्रीम क्लैरिटी: OFF (सामान्य टोन)।', '📄 Extreme Clarity: OFF (Standard Tone).'));
 }
 
 function updateMaskCountBadge() {
@@ -2462,7 +2545,9 @@ function onColorSettingChanged() {
     keepBoxBorders: document.getElementById('chkKeepBoxBorders').checked,
     stripFrame: document.getElementById('chkStripFrame').checked,
     stripTmpl: document.getElementById('chkStripTmpl').checked,
-    typedSharp: document.getElementById('chkTypedSharp').checked
+    typedSharp: document.getElementById('chkTypedSharp').checked,
+    stripPageBoxes: getEffectiveSettingsForPage(colorState.curPage).stripPageBoxes !== false,
+    extremeClarity: getEffectiveSettingsForPage(colorState.curPage).extremeClarity !== false
   };
   document.getElementById('lblBgCut').textContent = s.bgCut;
   document.getElementById('lblInkDark').textContent = s.inkDark;
@@ -2567,7 +2652,7 @@ function clearColorPreviewCaches(clearRaw = true) {
 function makePreviewCleanKey(p, targetW, s) {
   const gid = colorState.pageGroup[p] || '';
   const mLen = (colorState.masks[p] || []).length;
-  return `${p}|${targetW}|${gid}|${s.outStyle}|${s.mode}|${s.bgCut}|${s.inkDark}|${s.boxClean}|${s.textProtect}|${s.penBold}|${s.hlClean}|${s.keepBoxBorders!==false?1:0}|${s.stripFrame!==false?1:0}|${s.stripTmpl?1:0}|${s.typedSharp!==false?1:0}|${mLen}|${colorState.workerSyncVer}`;
+  return `${p}|${targetW}|${gid}|${s.outStyle}|${s.mode}|${s.bgCut}|${s.inkDark}|${s.boxClean}|${s.textProtect}|${s.penBold}|${s.hlClean}|${s.keepBoxBorders!==false?1:0}|${s.stripFrame!==false?1:0}|${s.stripTmpl?1:0}|${s.typedSharp!==false?1:0}|${s.stripPageBoxes!==false?1:0}|${s.extremeClarity!==false?1:0}|${mLen}|${colorState.workerSyncVer}`;
 }
 
 async function ensurePreviewFastSpecs() {
@@ -2692,7 +2777,7 @@ async function cleanSlideCanvasAsync(srcCanvas, pageNum, settings, masksArr) {
       const wRes = await runJobInWorker(slot, { type: 'clean_preview', buf: copyBuf, w, h, settings, tmplId }, [copyBuf]);
       octx.putImageData(new ImageData(new Uint8ClampedArray(wRes.outBuf), w, h), 0, 0);
       drawWhiteoutMasksOnCtx(octx, w, h, masksArr);
-      return { canvas: outC, logoHits: wRes.logoHits || [] };
+      return { canvas: outC, logoHits: wRes.logoHits || [], boxCount: wRes.boxCount || 0 };
     } catch {}
   }
   const tmplObj = tmplId ? colorState.templates[tmplId] : null;
@@ -2700,10 +2785,10 @@ async function cleanSlideCanvasAsync(srcCanvas, pageNum, settings, masksArr) {
   const res = coreCleanPixelsV4(sData, w, h, settings, tmplObj, getActiveLogoPayload());
   octx.putImageData(new ImageData(res.out, w, h), 0, 0);
   drawWhiteoutMasksOnCtx(octx, w, h, masksArr);
-  return { canvas: outC, logoHits: res.logoHits || [] };
+  return { canvas: outC, logoHits: res.logoHits || [], boxCount: res.boxCount || 0 };
 }
 
-function paintCanvasToMainPreview(srcC, logoHits) {
+function paintCanvasToMainPreview(srcC, logoHits, boxCount = 0) {
   const prevC = document.getElementById('colorPreviewCanvas');
   const ovC = document.getElementById('colorDrawOverlay');
   if (!prevC || !ovC || !srcC || !srcC.width) return;
@@ -2713,9 +2798,11 @@ function paintCanvasToMainPreview(srcC, logoHits) {
   ovC.width = prevC.width;
   ovC.height = prevC.height;
   colorState.lastLogoHits = logoHits || [];
+  colorState.lastBoxCount = boxCount || 0;
   drawLogoHitIndicatorsOnOverlay();
   updateColorZoom();
   updateMaskCountBadge();
+  updateDedicatedBorderClarityUI();
 }
 
 function getOrCleanPagePreview(pageNum, prevW, s, masksArr) {
@@ -2796,7 +2883,7 @@ async function loadColorPage(p) {
     if (!showOrig && colorState.cleanCache.has(cKey)) {
       const hit = colorState.cleanCache.get(cKey);
       if (prevC) prevC.classList.remove('is-loading');
-      paintCanvasToMainPreview(hit.canvas, hit.logoHits);
+      paintCanvasToMainPreview(hit.canvas, hit.logoHits, hit.boxCount || 0);
       const rKey = `${curP}|${prevW}`;
       if (colorState.rawCache.has(rKey)) {
         colorState.rawCanvas = colorState.rawCache.get(rKey);
@@ -2817,7 +2904,7 @@ async function loadColorPage(p) {
       const cleaned = await getOrCleanPagePreview(curP, prevW, s, colorState.masks[curP] || []);
       if (colorState.loadSeq !== mySeq) return;
       if (prevC) prevC.classList.remove('is-loading');
-      if (cleaned) paintCanvasToMainPreview(cleaned.canvas, cleaned.logoHits);
+      if (cleaned) paintCanvasToMainPreview(cleaned.canvas, cleaned.logoHits, cleaned.boxCount || 0);
       const rKey = `${curP}|${prevW}`;
       colorState.rawCanvas = colorState.rawCache.get(rKey) || null;
       colorState._lastSnap = captureColorSnap();
@@ -3124,7 +3211,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
   const isPureLightSlide = (settings.mode === 'light_clean') || (settings.mode === 'genius_auto' && brightFrac > 0.62 && darkFrac < 0.20);
   const isPureDarkSlide = (settings.mode === 'pw_invert') || (settings.mode === 'genius_auto' && !isPureLightSlide && veryDarkFrac > 0.72);
 
-  // ==================== v18.8 SEED-LOCKED UNIVERSAL HIGHLIGHTER UN-BLENDER ====================
+  // ==================== v18.9 SEED-LOCKED UNIVERSAL HIGHLIGHTER UN-BLENDER ====================
   // Fixes BOTH:
   //   (A) Bright yellow/green handwritten pen on dark maroon/mauve (`30x40x6`, `31x40x6=7440`) & white text on dark green pill (`Sum of Factors`)
   //       can NEVER be dilated into fake highlighter blobs -> ZERO grey blocks & ZERO hollow text even at slider = 10!
@@ -3369,11 +3456,27 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
     pbGrayLUT[v] = Math.round(255 * (1.0 - ink1));
   }
 
+  const extClarity = settings.extremeClarity !== false;
   const grayLUT = new Uint8Array(256);
   const inkLUT = new Float32Array(256);
   const abgrGrayLUT = new Uint32Array(256);
   for (let k = 0; k < 256; k++) {
-    const gInk = Math.pow(k / 255, gamma);
+    let gInk;
+    if (extClarity) {
+      // v18.9 EXTREME LASER CLARITY S-CURVE:
+      // - k <= 20 -> 0.00 ink (100% pure snow-white #FFFFFF background, ZERO grey haze/halo!)
+      // - k >= 198 -> 1.00 ink (100% pure jet-black #000000 text core, razor-sharp thin matras!)
+      // - 21..197 -> silky Hermite-blended anti-aliasing (zero pixelation at 400% zoom + crisp photos!)
+      if (k <= 20) gInk = 0.0;
+      else if (k >= 198) gInk = 1.0;
+      else {
+        const u = (k - 20.0) / 178.0;
+        const sm = u * u * (3.0 - 2.0 * u);
+        gInk = Math.min(1.0, Math.max(0.0, 0.55 * Math.pow(u, gamma) + 0.45 * sm));
+      }
+    } else {
+      gInk = Math.pow(k / 255, gamma);
+    }
     inkLUT[k] = gInk;
     const gr0 = Math.round(255 * (1 - gInk));
     const gr = pbActive ? pbGrayLUT[gr0] : gr0;
@@ -3467,7 +3570,8 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
           const lU = (77*workData[idx-rowStride4] + 150*workData[idx-rowStride4+1] + 29*workData[idx-rowStride4+2]) >> 8;
           const lD = (77*workData[idx+rowStride4] + 150*workData[idx+rowStride4+1] + 29*workData[idx+rowStride4+2]) >> 8;
           const blur = (lL + lR + lU + lD + (lum << 2)) >> 3;
-          sLum = lum + (((lum - blur) * 72) >> 8);
+          const _duL = lum - blur;
+          sLum = (extClarity && (_duL >= 5 || _duL <= -5)) ? (lum + ((_duL * 124) >> 8)) : (lum + ((_duL * 72) >> 8));
           if (sLum < 0) sLum = 0; else if (sLum > 255) sLum = 255;
         }
 
@@ -3499,7 +3603,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
       }
     }
   } else {
-    // 3) v18.8 ZERO-PASS FUSED UNSHARP (skips 82%+ background pixels -> ~40% faster + 4MB less RAM/worker!)
+    // 3) v18.9 ZERO-PASS FUSED UNSHARP (skips 82%+ background pixels -> ~40% faster + 4MB less RAM/worker!)
     const doSharpDM = settings.typedSharp !== false;
     const rowStride4DM = w << 2;
 
@@ -3527,7 +3631,8 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
             const lU = (77*workData[idx-rowStride4DM] + 150*workData[idx-rowStride4DM+1] + 29*workData[idx-rowStride4DM+2]) >> 8;
             const lD = (77*workData[idx+rowStride4DM] + 150*workData[idx+rowStride4DM+1] + 29*workData[idx+rowStride4DM+2]) >> 8;
             const blur = (lL + lR + lU + lD + (lum << 2)) >> 3;
-            sL = lum + (((lum - blur) * 72) >> 8);
+            const _duD = lum - blur;
+            sL = (extClarity && (_duD >= 5 || _duD <= -5)) ? (lum + ((_duD * 124) >> 8)) : (lum + ((_duD * 72) >> 8));
             if (sL < 0) sL = 0; else if (sL > 255) sL = 255;
           }
           const sig = sL > maxC * 0.82 ? sL : maxC * 0.82;
@@ -3852,7 +3957,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
         const isCanColor = Math.abs(mr - canR) <= 28 && Math.abs(mg - canG) <= 28 && Math.abs(mb - canB) <= 28;
         const coreRatio = 1.0 - (edgeCnt / Math.max(1, cnt));
         const rawFlatRatio = rawFlatCnt / Math.max(1, cnt);
-        // v18.8 FIX: Only mark canvas-colored regions unconditionally as background if big or solid-core;
+        // v18.9 FIX: Only mark canvas-colored regions unconditionally as background if big or solid-core;
         // tiny isolated white letters (`D,E,C,I,M,A,L` on purple banner) defer to STEP 3 where dark surroundings lock them as SOLID BLACK!
         const isCanComp = isCanColor && (cnt >= Math.max(85, Math.round(N * 0.0025)) || coreRatio >= 0.38);
         const hasRealBox = (bhC >= 7 && bwC >= 14) && ((barCnt >= minBarNeeded) || (enclCnt >= 16));
@@ -3879,7 +3984,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
         compId++;
       }
 
-      // STEP 3 (v18.8): NESTED WHITE PILL RESCUE + CANVAS-STOPPING PROXIMITY RECLAMATION + DARK-BOX WHITE-TEXT SHIELD!
+      // STEP 3 (v18.9): NESTED WHITE PILL RESCUE + CANVAS-STOPPING PROXIMITY RECLAMATION + DARK-BOX WHITE-TEXT SHIELD!
       if (bc >= 1.0 && compId > 0) {
         const palTol = Math.round(26 + bc * 1.4);
         for (let pass = 0; pass < 3; pass++) {
@@ -3914,7 +4019,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
             if (mlum > 218 && bwC >= 7 && bhC >= 7 && compCnt[cid] >= 30 && otherLightBoxHits >= 4 && otherDarkBoxHits === 0) {
               compIsBg[cid] = 1; compShield[cid] = 0; changed = true; continue;
             }
-            // Rescue 2 (v18.8): Real solid white inner box (e.g. D.S[0] = D.S[9] inside Pink) — NEVER bridged heading letters like `T G` (`rf=0.45, bw=16`)!
+            // Rescue 2 (v18.9): Real solid white inner box (e.g. D.S[0] = D.S[9] inside Pink) — NEVER bridged heading letters like `T G` (`rf=0.45, bw=16`)!
             if (mlum > 220 && bwC >= 22 && bhC >= 8 && compCnt[cid] >= 120 && compRf[cid] >= 0.62) {
               let innerTxt = 0;
               for (let yy = y0 + 1; yy < y1; yy++) {
@@ -3930,7 +4035,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
               if (innerTxt >= 8) { compIsBg[cid] = 1; compShield[cid] = 0; changed = true; continue; }
             }
 
-            // CRITICAL v18.8 GUARD: Bright white/light glyphs (`0,1,2,3,4,5`, `T G`) sitting inside a DARK box/banner
+            // CRITICAL v18.9 GUARD: Bright white/light glyphs (`0,1,2,3,4,5`, `T G`) sitting inside a DARK box/banner
             // MUST NEVER be reclaimed into white background (prevents hollow white digits & headings!)
             if (mlum > 205 && otherDarkBoxHits >= 3 && sameBgNear < 2) {
               compShield[cid] = 1; continue;
@@ -4093,7 +4198,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
         }
       }
 
-      // STEP 3C (v18.8): LIGHT-CARD-PROTECTED HEAD-START BFS
+      // STEP 3C (v18.9): LIGHT-CARD-PROTECTED HEAD-START BFS
       // Prevents dark outer navy/maroon frames (bgLum < 120) from invading white/cream cards (`Real no's / वास्तविक संख्यायें`)!
       const canLum = (77 * canR + 150 * canG + 29 * canB) >> 8;
       const qBox = new Int32Array(N), qBoxDist = new Uint8Array(N), qBoxCanFlag = new Uint8Array(N), qCan = new Int32Array(N);
@@ -4264,7 +4369,8 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
             const lU = (77*workData[idx-rowStride4DM] + 150*workData[idx-rowStride4DM+1] + 29*workData[idx-rowStride4DM+2]) >> 8;
             const lD = (77*workData[idx+rowStride4DM] + 150*workData[idx+rowStride4DM+1] + 29*workData[idx+rowStride4DM+2]) >> 8;
             const blur = (lL + lR + lU + lD + (lum << 2)) >> 3;
-            sLum = lum + (((lum - blur) * 72) >> 8);
+            const _duM = lum - blur;
+            sLum = (extClarity && (_duM >= 5 || _duM <= -5)) ? (lum + ((_duM * 124) >> 8)) : (lum + ((_duM * 72) >> 8));
             if (sLum < 0) sLum = 0; else if (sLum > 255) sLum = 255;
           }
           const lumContrast = isDarkLocal ? (sLum > bgLum ? sLum - bgLum : 0) : (bgLum > sLum ? bgLum - sLum : 0);
@@ -4430,11 +4536,150 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
     colsToWipe.forEach(wipeCol);
   }
 
+  // 5B) v18.9 UNIVERSAL MULTI-BOX SLIDE/PAGE BORDER REMOVER (Removes 1, 2, 3+ separate rectangular borders ANYWHERE on page!)
+  // Corner-connected & thickness-verified: erases ONLY thin rectangular page/slide frames, NEVER touches heading pills, photos, tables, or page numbers!
+  let boxCount = 0;
+  if (settings.stripPageBoxes !== false && w >= 120 && h >= 120) {
+    const minW = (w * 0.42) | 0;
+    const minH = (h * 0.14) | 0;
+    const maxThick = Math.max(9, Math.round(Math.min(w, h) * 0.015));
+    const alignTol = Math.max(10, Math.round(w * 0.018));
+    const gapAllow = Math.max(3, Math.round(w * 0.004));
+    const vPad = Math.max(6, Math.round(w * 0.011));
+    const cornerSpan = Math.max(12, Math.round(h * 0.018));
+
+    // Step A: Find all long horizontal dark runs (>= 42% of page width) & cluster into thin horizontal line bands
+    const hBands = [];
+    for (let y = 0; y < h; y++) {
+      const rOff = y * w;
+      let runS = -1, lastDark = -1;
+      for (let x = 0; x < w; x++) {
+        if (out[(rOff + x) << 2] < 195) {
+          if (runS === -1) runS = x;
+          else if (x - lastDark > gapAllow) {
+            if (lastDark - runS + 1 >= minW) {
+              let merged = false;
+              for (let bi = hBands.length - 1; bi >= 0; bi--) {
+                const b = hBands[bi];
+                if (y - b.y1 > 3) break;
+                if (y - b.y1 <= 2 && Math.abs(runS - b.x0) <= alignTol && Math.abs(lastDark - b.x1) <= alignTol) {
+                  b.y1 = y; if (runS < b.x0) b.x0 = runS; if (lastDark > b.x1) b.x1 = lastDark;
+                  merged = true; break;
+                }
+              }
+              if (!merged) hBands.push({ y0: y, y1: y, x0: runS, x1: lastDark });
+            }
+            runS = x;
+          }
+          lastDark = x;
+        }
+      }
+      if (runS !== -1 && lastDark - runS + 1 >= minW) {
+        let merged = false;
+        for (let bi = hBands.length - 1; bi >= 0; bi--) {
+          const b = hBands[bi];
+          if (y - b.y1 > 3) break;
+          if (y - b.y1 <= 2 && Math.abs(runS - b.x0) <= alignTol && Math.abs(lastDark - b.x1) <= alignTol) {
+            b.y1 = y; if (runS < b.x0) b.x0 = runS; if (lastDark > b.x1) b.x1 = lastDark;
+            merged = true; break;
+          }
+        }
+        if (!merged) hBands.push({ y0: y, y1: y, x0: runS, x1: lastDark });
+      }
+    }
+
+    const thinH = [];
+    for (let i = 0; i < hBands.length; i++) {
+      if (hBands[i].y1 - hBands[i].y0 + 1 <= maxThick) thinH.push(hBands[i]);
+    }
+
+    // Step B: Pair top + bottom thin horizontal bands & strictly verify BOTH left/right vertical strokes + 4 corners!
+    const frames = [];
+    for (let i = 0; i < thinH.length; i++) {
+      const th = thinH[i];
+      for (let j = i + 1; j < thinH.length; j++) {
+        const bh = thinH[j];
+        const boxH = bh.y0 - th.y1;
+        if (boxH < minH) continue;
+        if (Math.abs(th.x0 - bh.x0) > alignTol || Math.abs(th.x1 - bh.x1) > alignTol) continue;
+        const bx0 = th.x0 < bh.x0 ? th.x0 : bh.x0;
+        const bx1 = th.x1 > bh.x1 ? th.x1 : bh.x1;
+        if (bx1 - bx0 + 1 < minW) continue;
+
+        const lxLo = bx0 > vPad ? bx0 - vPad : 0, lxHi = bx0 + vPad < w ? bx0 + vPad : w - 1;
+        const rxLo = bx1 > vPad ? bx1 - vPad : 0, rxHi = bx1 + vPad < w ? bx1 + vPad : w - 1;
+        const vy0 = th.y0, vy1 = bh.y1, spanY = vy1 - vy0 + 1;
+        const lSpan = lxHi - lxLo + 1, rSpan = rxHi - rxLo + 1;
+        const lColCnt = new Int32Array(lSpan), rColCnt = new Int32Array(rSpan);
+
+        const tcLo = th.y1 + 2, tcHi = Math.min(vy1, tcLo + cornerSpan);
+        const bcHi = bh.y0 - 1, bcLo = Math.max(vy0, bcHi - cornerSpan);
+        const tcTot = Math.max(1, tcHi - tcLo), bcTot = Math.max(1, bcHi - bcLo);
+        let lRows = 0, rRows = 0, lTc = 0, rTc = 0, lBc = 0, rBc = 0;
+
+        for (let y = vy0; y <= vy1; y++) {
+          const rOff = y * w;
+          let hitL = false, hitR = false;
+          for (let x = lxLo; x <= lxHi; x++) {
+            if (out[(rOff + x) << 2] < 195) { hitL = true; lColCnt[x - lxLo]++; }
+          }
+          for (let x = rxLo; x <= rxHi; x++) {
+            if (out[(rOff + x) << 2] < 195) { hitR = true; rColCnt[x - rxLo]++; }
+          }
+          if (hitL) {
+            lRows++;
+            if (y >= tcLo && y < tcHi) lTc++;
+            if (y >= bcLo && y < bcHi) lBc++;
+          }
+          if (hitR) {
+            rRows++;
+            if (y >= tcLo && y < tcHi) rTc++;
+            if (y >= bcLo && y < bcHi) rBc++;
+          }
+        }
+
+        // Strict full-side + 4-corner connectivity check (prevents bridging gap between Box 1 & Box 2 where page # sits!)
+        if (lRows < spanY * 0.85 || rRows < spanY * 0.85) continue;
+        if (lTc < tcTot * 0.65 || rTc < tcTot * 0.65 || lBc < bcTot * 0.65 || rBc < bcTot * 0.65) continue;
+
+        const minColHits = spanY * 0.45;
+        let lx0 = -1, lx1 = -1, rx0 = -1, rx1 = -1;
+        for (let k = 0; k < lSpan; k++) if (lColCnt[k] >= minColHits) { if (lx0 === -1) lx0 = lxLo + k; lx1 = lxLo + k; }
+        for (let k = 0; k < rSpan; k++) if (rColCnt[k] >= minColHits) { if (rx0 === -1) rx0 = rxLo + k; rx1 = rxLo + k; }
+        if (lx0 === -1 || rx0 === -1) continue;
+        if (lx1 - lx0 + 1 > maxThick || rx1 - rx0 + 1 > maxThick) continue;
+
+        frames.push({ lx0, lx1, rx0, rx1, ty0: th.y0, ty1: th.y1, by0: bh.y0, by1: bh.y1 });
+        break;
+      }
+    }
+
+    // Step C: Surgically wipe ONLY the 4 thin line strips (+2px anti-alias halo) to pure #FFFFFF!
+    if (frames.length) {
+      boxCount = frames.length;
+      const pad = Math.max(2, Math.round(w / 650));
+      for (let fi = 0; fi < frames.length; fi++) {
+        const f = frames[fi];
+        const xA = Math.max(0, f.lx0 - pad), xB = Math.min(w, f.rx1 + pad + 1);
+        const yA = Math.max(0, f.ty0 - pad), yB = Math.min(h, f.by1 + pad + 1);
+        for (let y = Math.max(0, f.ty0 - pad), ye = Math.min(h, f.ty1 + pad + 1); y < ye; y++) out32.fill(0xFFFFFFFF, y * w + xA, y * w + xB);
+        for (let y = Math.max(0, f.by0 - pad), ye = Math.min(h, f.by1 + pad + 1); y < ye; y++) out32.fill(0xFFFFFFFF, y * w + xA, y * w + xB);
+        const lA = Math.max(0, f.lx0 - pad), lB = Math.min(w, f.lx1 + pad + 1);
+        const rA = Math.max(0, f.rx0 - pad), rB = Math.min(w, f.rx1 + pad + 1);
+        for (let y = yA; y < yB; y++) {
+          const row = y * w;
+          out32.fill(0xFFFFFFFF, row + lA, row + lB);
+          out32.fill(0xFFFFFFFF, row + rA, row + rB);
+        }
+      }
+    }
+  }
+
   let logoHits = [];
   if (logoPayload && logoPayload.logos && logoPayload.logos.length) {
     logoHits = findAndEraseLogosV7(sData, out, w, h, logoPayload.logos, logoPayload.thresh, logoPayload.pad, scratch);
   }
-  return { out, logoHits };
+  return { out, logoHits, boxCount };
 }
 
 function getActiveLogoPayload() {
@@ -4553,7 +4798,7 @@ function getTurboWorkerPool() {
           const tmpl = tmplId ? (cachedTmpls[tmplId] || null) : null;
           const res = coreCleanPixelsV4(sData, w, h, settings, tmpl, cachedLogos, _wkScratch);
           const outCopy = res.out.slice(0);
-          self.postMessage({ id, outBuf: outCopy.buffer, logoHits: res.logoHits || [], w, h }, [outCopy.buffer]);
+          self.postMessage({ id, outBuf: outCopy.buffer, logoHits: res.logoHits || [], boxCount: res.boxCount || 0, w, h }, [outCopy.buffer]);
           return;
         }
 
@@ -5042,7 +5287,7 @@ async function renderColorPreview() {
 
   if (masksArr.length === 0 && colorState.cleanCache.has(cKey)) {
     const hit = colorState.cleanCache.get(cKey);
-    if (colorState.prevSeq === myPrevSeq) paintCanvasToMainPreview(hit.canvas, hit.logoHits);
+    if (colorState.prevSeq === myPrevSeq) paintCanvasToMainPreview(hit.canvas, hit.logoHits, hit.boxCount || 0);
     return;
   }
 
@@ -5052,7 +5297,7 @@ async function renderColorPreview() {
     return;
   }
   lruPutCanvas(colorState.cleanCache, cKey, cleaned);
-  paintCanvasToMainPreview(cleaned.canvas, cleaned.logoHits);
+  paintCanvasToMainPreview(cleaned.canvas, cleaned.logoHits, cleaned.boxCount || 0);
 }
 
 // ==================== ALL-PAGES LIVE COLOR PREVIEW (SCROLLABLE + CORNER PAGE NUMBERS + 1-TAP EDIT!) ====================
@@ -5594,7 +5839,7 @@ function applyPageMasksToScope(scope) {
 function canvasToImgBytes(canvas, fmt = 'jpg') {
   return new Promise((resolve, reject) => {
     const mime = fmt === 'png' ? 'image/png' : 'image/jpeg';
-    const q = fmt === 'png' ? undefined : 0.95;
+    const q = fmt === 'png' ? undefined : 0.96;
     canvas.toBlob(blob => {
       if (!blob) { reject(new Error('Blob encode failed')); return; }
       blob.arrayBuffer().then(ab => resolve(new Uint8Array(ab))).catch(reject);
@@ -5607,7 +5852,7 @@ async function applyColorStudioToPdf() {
   const exportFmt = document.getElementById('cfgExportFmt')?.value || 'jpg';
   const total = ws.numPages;
 
-  // ZERO-OOM MOBILE RAM PROTECTION (v18.8):
+  // ZERO-OOM MOBILE RAM PROTECTION (v18.9):
   // 1) Free all preview caches & off-screen DOM canvases BEFORE starting batch processing (~150-250MB freed immediately!)
   closeColorAllPreview();
   clearColorPreviewCaches(true);
@@ -5618,8 +5863,8 @@ async function applyColorStudioToPdf() {
   // 2) For massive PDFs (120+ pages) on mobile phones, cap working width to 1850px (>300 DPI on 1x3 A4 print!)
   //    and use crisp 0.88 JPEG quality -> cuts peak RAM & PDF size ~45% with zero visible quality loss!
   const isMassiveMobile = IS_MOBILE_MEM && total >= 120;
-  const targetW = isMassiveMobile ? Math.min(requestedW, 1850) : requestedW;
-  const jpgQuality = isMassiveMobile ? 0.88 : 0.95;
+  const targetW = isMassiveMobile ? Math.min(requestedW, 2000) : requestedW;
+  const jpgQuality = isMassiveMobile ? 0.94 : 0.96;
 
   const pool = getTurboWorkerPool();
   const nCores = pool ? pool.length : 1;
