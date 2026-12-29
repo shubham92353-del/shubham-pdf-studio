@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<!-- Shubham PDF Print Studio Pro v19.6 Laser-Type 300-DPI Anti-Aliased Engine (Zero Pixelation + Zero Bloat) — 100% Offline 5-in-1 Chained PDF Studio | Owner: Shubham Patel -->
+<!-- Shubham PDF Print Studio Pro v20.0 Laser-Type 300-DPI Anti-Aliased Engine (Zero Pixelation + Zero Bloat) — 100% Offline 5-in-1 Chained PDF Studio | Owner: Shubham Patel -->
 <html lang="hi">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#040814" />
-  <title>🖨️ Shubham PDF Print Studio Pro v19.6</title>
+  <title>🖨️ Shubham PDF Print Studio Pro v20.0</title>
   <link rel="manifest" href="manifest.json" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
@@ -473,7 +473,7 @@
   <div class="brand">
     <div class="brand-ico">🖨️</div>
     <div>
-      <div class="brand-t">Shubham PDF Print Studio v19.6</div>
+      <div class="brand-t">Shubham PDF Print Studio v20.0</div>
       <div class="brand-s" data-i18n="hdr_sub">Genius Offline Engine • Unlimited Size &amp; Pages • Owner: Shubham Patel</div>
     </div>
   </div>
@@ -569,7 +569,7 @@
   </div>
 </div>
 
-<!-- DEDICATED ZOOMABLE ORIGINAL-PDF WATERMARK / LOGO CAPTURE MODAL (v19.6) -->
+<!-- DEDICATED ZOOMABLE ORIGINAL-PDF WATERMARK / LOGO CAPTURE MODAL (v20.0) -->
 <div id="logoCaptureModal" class="modal-bg hidden" onclick="if(event.target===this) closeLogoCaptureModal()">
   <div class="lgcap-modal-card">
     <div class="between" style="padding-bottom:7px; border-bottom:1px solid var(--border-soft);">
@@ -754,7 +754,7 @@
   <section id="sec-color" class="hidden">
     <div class="card">
       <div class="between" style="margin-bottom:8px;">
-        <h2 style="margin:0;" data-i18n="c_title">3. Genius Color Cleaner &amp; Whiteout Studio v19.6</h2>
+        <h2 style="margin:0;" data-i18n="c_title">3. Genius Color Cleaner &amp; Whiteout Studio v20.0</h2>
         <div class="row" style="gap:6px;">
           <span id="colorGroupSummary" class="badge b-purple">Scanning Groups...</span>
           <button id="btnUndoAct_color" type="button" class="btn btn-sm btn-amber" onclick="undoToolAction('color')" disabled>↩️ <span data-i18n="btn_undo_act">Undo Action</span></button>
@@ -840,7 +840,7 @@
           </div>
         </div>
 
-        <!-- SLIDER 2.5 (v19.6): NORMAL TEXT BOLDNESS SLIDER (HIERARCHY-PRESERVING — BOLD STAYS STRICTLY BOLDER THAN NORMAL!) -->
+        <!-- SLIDER 2.5 (v20.0): NORMAL TEXT BOLDNESS SLIDER (HIERARCHY-PRESERVING — BOLD STAYS STRICTLY BOLDER THAN NORMAL!) -->
         <div style="padding:8px 10px; border-radius:12px; background:rgba(59,130,246,0.11); border:1.5px solid rgba(96,165,250,0.45); margin-top:10px;">
           <div class="between" style="margin-bottom:4px;">
             <label style="margin:0;"><span>🅱️ Normal Text Boldness (Bold vs Normal Fark Safe!):</span> <strong id="lblTextBold" style="color:#93c5fd;">0.00</strong></label>
@@ -900,7 +900,7 @@
         <label class="chk-row"><input type="checkbox" id="chkShowOrig" onchange="renderColorPreview()" /> <span data-i18n="c_show_orig">👁️ Show Original</span></label>
       </div>
 
-      <!-- DEDICATED 1-CLICK CONTROLS: MULTI-BOX PAGE BORDER REMOVER + EXTREME LASER CLARITY (v19.6) -->
+      <!-- DEDICATED 1-CLICK CONTROLS: MULTI-BOX PAGE BORDER REMOVER + EXTREME LASER CLARITY (v20.0) -->
       <div style="padding:10px 12px; border-radius:15px; margin-bottom:10px; background:linear-gradient(135deg, rgba(16,185,129,0.14), rgba(59,130,246,0.12)); border:1.5px solid rgba(134,239,172,0.48);">
         <div class="between" style="margin-bottom:7px;">
           <strong style="font-size:0.83rem; color:#86efac;">⚡ 1-Click Page Box Border Remover &amp; Extreme Laser Clarity</strong>
@@ -1019,6 +1019,10 @@
           <select id="cfgExportFmt" style="width:auto; padding:6px 9px; font-size:0.76rem;">
             <option value="jpg" selected data-i18n="c_fmt_jpg">🔥 Crisp Laser JPEG (95% • Fast + Sharp)</option>
             <option value="png" data-i18n="c_fmt_png">💎 Lossless PNG (Zero Compression • 100% Typed)</option>
+          </select>
+          <select id="cfgExportEngine" style="width:auto; padding:6px 9px; font-size:0.76rem; border-color:rgba(134,239,172,0.65);">
+            <option value="auto_vector" selected data-i18n="c_eng_vec">👑 True Vector Text (Infinite Zoom — Best!)</option>
+            <option value="force_raster" data-i18n="c_eng_ras">🖼️ Raster HD Image Mode (Scanned/Board)</option>
           </select>
         </div>
         <button type="button" class="btn btn-green" onclick="applyColorStudioToPdf()" data-i18n="c_apply_pdf">⚡ Apply Color &amp; Touch-Up (Multi-Core Turbo)</button>
@@ -1394,7 +1398,7 @@ const I18N = {
     r_btn_range: 'Mark Range', r_keep_all: '✅ Keep All', r_invert: '🔁 Invert',
     r_desc: 'Har page bada-bada dikhega — jo page hatana ho us par red Remove button tick kar dein, aur end mein Apply daba dein (100% lossless).',
     r_apply_btn: '✅ Apply & Remove Selected Pages',
-    c_title: '3. Genius Color Cleaner & Whiteout Studio v19.6',
+    c_title: '3. Genius Color Cleaner & Whiteout Studio v20.0',
     c_grp_lbl: 'Auto-Detected Page Groups (Concept + Question Dono Crystal-Clear):',
     c_rst_pg: '↺ Reset Pg', c_scope_tip: '💡 Slider ya setting badalne par sirf Current Page par apply hota hai — sabhi pages par same lagane ke liye neeche Apply to ALL Pages dabayein:', c_apply_all_pg: '✅ Apply to ALL Pages', c_apply_grp: '📦 This Group',
     c_out_lbl: '🖨️ Output Color Style',
@@ -1414,6 +1418,7 @@ const I18N = {
     tb_size: 'Size:', tb_clr: 'Clear', tb_grp: '📋 → This Group', tb_all: '✅ Apply Whiteout → ALL Pages',
     c_typed_sharp: '✨ Typed-Crisp Laser Sharpen', c_fmt_png: '💎 Lossless PNG (Zero Text Blur)', c_fmt_jpg: '🔥 Crisp Laser JPEG (95% • Fast + Sharp)',
     c_dpi_lbl: 'Export Clarity:', c_dpi_fast: '🔥 Laser-Type HD (2200px • Crisp Zoom — Best!)', c_dpi_hd: '💎 300-DPI Book Print (2800px • Zero Pixelation)', c_dpi_ultra: '👑 Ultra Vector-Like (3400px • Max Detail)',
+    c_eng_vec: '👑 True Vector Text (Infinite Zoom — Best!)', c_eng_ras: '🖼️ Raster HD Image Mode (Scanned/Board)',
     c_apply_pdf: '✅ Apply Color & Touch-Up to Full PDF',
     cr_title: '4. Margin & Crop Editor (All Pages Live Preview)',
     cr_blended: '🔀 Blended Overlay', cr_single: '📄 Edit + All Pages Live',
@@ -1524,6 +1529,7 @@ const I18N = {
     tb_size: 'साइज:', tb_clr: 'हटाएँ', tb_grp: '📋 → इस ग्रुप में', tb_all: '✅ वाइटआउट → सभी पेजों पर लागू',
     c_typed_sharp: '✨ टाइप-जैसा लेज़र शार्पन', c_fmt_png: '💎 लॉसलेस PNG (बिल्कुल साफ टेक्स्ट)', c_fmt_jpg: '🔥 क्रिस्प लेज़र JPEG (95% • तेज़ + शार्प)',
     c_dpi_lbl: 'एक्सपोर्ट क्वालिटी:', c_dpi_fast: '🔥 लेज़र-टाइप HD (2200px • ज़ूम-प्रूफ़ शार्प — बेस्ट!)', c_dpi_hd: '💎 300-DPI बुक प्रिंट (2800px • बिल्कुल नहीं फटेगा)', c_dpi_ultra: '👑 अल्ट्रा वेक्टर-जैसा (3400px • अधिकतम डिटेल)',
+    c_eng_vec: '👑 ट्रू वेक्टर टेक्स्ट (इनफिनिट ज़ूम — बेस्ट!)', c_eng_ras: '🖼️ रास्टर HD इमेज मोड (स्कैन/बोर्ड)',
     c_apply_pdf: '✅ पूरी PDF पर कलर व टच-अप लागू करें',
     cr_title: '4. मार्जिन व क्रॉप एडिटर (सभी पेजों का लाइव प्रीव्यू)',
     cr_blended: '🔀 ब्लेंडेड ओवरले', cr_single: '📄 एडिट + सभी पेज लाइव',
@@ -1614,7 +1620,7 @@ const I18N = {
     r_btn_range: 'Mark Range', r_keep_all: '✅ Keep All', r_invert: '🔁 Invert',
     r_desc: 'Scroll through large previews, mark unwanted slides to remove, and tap Apply for an instant lossless output PDF.',
     r_apply_btn: '✅ Apply & Remove Selected Pages',
-    c_title: '3. Genius Color Cleaner & Whiteout Studio v19.6',
+    c_title: '3. Genius Color Cleaner & Whiteout Studio v20.0',
     c_grp_lbl: 'Auto-Detected Page Groups (Concept + Question Both Crystal-Clear):',
     c_rst_pg: '↺ Reset Pg', c_scope_tip: '💡 Moving any slider applies to the Current Page ONLY — tap Apply to ALL Pages below to apply the same look across the whole PDF:', c_apply_all_pg: '✅ Apply to ALL Pages', c_apply_grp: '📦 This Group',
     c_out_lbl: '🖨️ Output Color Style',
@@ -1634,6 +1640,7 @@ const I18N = {
     tb_size: 'Size:', tb_clr: 'Clear', tb_grp: '📋 → This Group', tb_all: '✅ Apply Whiteout → ALL Pages',
     c_typed_sharp: '✨ Typed-Crisp Laser Sharpen', c_fmt_png: '💎 Lossless PNG (Zero Text Blur)', c_fmt_jpg: '🔥 Crisp Laser JPEG (95% • Fast + Sharp)',
     c_dpi_lbl: 'Export Clarity:', c_dpi_fast: '🔥 Laser-Type HD (2200px • Crisp Zoom — Best!)', c_dpi_hd: '💎 300-DPI Book Print (2800px • Zero Pixelation)', c_dpi_ultra: '👑 Ultra Vector-Like (3400px • Max Detail)',
+    c_eng_vec: '👑 True Vector Text (Infinite Zoom — Best!)', c_eng_ras: '🖼️ Raster HD Image Mode (Scanned/Board)',
     c_apply_pdf: '✅ Apply Color & Touch-Up to Full PDF',
     cr_title: '4. Margin & Crop Editor (All Pages Live Preview)',
     cr_blended: '🔀 Blended Overlay', cr_single: '📄 Edit + All Pages Live',
@@ -1709,7 +1716,7 @@ function parsePageRangeStr(str, maxP) {
   return Array.from(out).sort((a, b) => a - b);
 }
 
-// ==================== 1.5 ZERO-OOM MOBILE ENGINE & SLIDING-WINDOW SCROLL VIRTUALIZER (v19.6) ====================
+// ==================== 1.5 ZERO-OOM MOBILE ENGINE & SLIDING-WINDOW SCROLL VIRTUALIZER (v20.0) ====================
 const IS_MOBILE_MEM = (/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)) || (typeof navigator.deviceMemory === 'number' && navigator.deviceMemory <= 6);
 const IS_TIGHT_LAPTOP = !IS_MOBILE_MEM && (
   (typeof navigator.deviceMemory === 'number' && navigator.deviceMemory <= 8) ||
@@ -1723,7 +1730,7 @@ const IS_ULTRA_TIGHT_LAPTOP = IS_TIGHT_LAPTOP && (
 );
 const IS_SAFE_MEM = IS_MOBILE_MEM || IS_TIGHT_LAPTOP;
 
-// v19.6 ZERO-COPY BLOB-URL PDF.JS OPENER:
+// v20.0 ZERO-COPY BLOB-URL PDF.JS OPENER:
 // Streams directly from native C++ Blob storage -> ZERO `u8.slice(0)` 100MB+ contiguous ArrayBuffer duplication on Laptop & Mobile!
 async function openPdfJsFromBlobOrBytes(blobOrBytes) {
   const blob = blobOrBytes instanceof Blob
@@ -1751,7 +1758,7 @@ async function openPdfJsFromBlobOrBytes(blobOrBytes) {
   }
 }
 
-// v19.6 MARK-AND-SWEEP PDF-LIB GARBAGE COLLECTOR:
+// v20.0 MARK-AND-SWEEP PDF-LIB GARBAGE COLLECTOR:
 // After in-place `src.removePage(i)`, sweeps ONLY unreachable objects (deleted pages' images/streams)
 // without EVER cloning kept pages into a 2nd PDFDocument -> 60% less peak RAM + zero `Array buffer allocation failed`!
 function pruneUnusedPdfLibObjects(pdfDoc) {
@@ -3158,7 +3165,7 @@ async function renderFastPreviewCanvas(pdfDoc, pageNum, targetW) {
           const sy = hasCrop ? Math.round(cr.t * bmp.height) : 0;
           const sw = hasCrop ? Math.max(4, Math.round((1 - cr.l - cr.r) * bmp.width)) : bmp.width;
           const sh = hasCrop ? Math.max(4, Math.round((1 - cr.t - cr.b) * bmp.height)) : bmp.height;
-          // v19.6 Up to 2.5x Bicubic SDF Supersampling for low-res raster slides -> 300-DPI smooth typeset curves!
+          // v20.0 Up to 2.5x Bicubic SDF Supersampling for low-res raster slides -> 300-DPI smooth typeset curves!
           const cw = sw < targetW ? Math.min(targetW, Math.round(sw * 2.8)) : Math.max(1, targetW);
           const ch = Math.max(1, Math.round(cw * sh / Math.max(1, sw)));
           const c = document.createElement('canvas');
@@ -3375,7 +3382,7 @@ function jumpColorPage(v) { const n = parseInt(v, 10); if (!isNaN(n)) loadColorP
 // Finds uploaded OR slide-captured coaching logos ANYWHERE on any page (top, bottom, left, right, corners) and erases them cleanly to #FFFFFF!
 function findAndEraseLogosV7(sData, outData, w, h, logos, logoThresh, logoPad, scratch) {
   if (!logos || !logos.length) return [];
-  // v19.6 GENIUS ORIGINAL-PAGE-FIRST + COLOR-CHANNEL + OCCLUSION-TOLERANT + POSITION-MEMORY WATERMARK ENGINE
+  // v20.0 GENIUS ORIGINAL-PAGE-FIRST + COLOR-CHANNEL + OCCLUSION-TOLERANT + POSITION-MEMORY WATERMARK ENGINE
   // Self-contained (runs identically on Main Thread AND inside Multi-Core Web Workers!)
   const activeLogos = [];
   let minWf = 0.08;
@@ -3939,7 +3946,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
   const isPureLightSlide = (settings.mode === 'light_clean') || (settings.mode === 'genius_auto' && brightFrac > 0.62 && darkFrac < 0.20);
   const isPureDarkSlide = (settings.mode === 'pw_invert') || (settings.mode === 'genius_auto' && !isPureLightSlide && veryDarkFrac > 0.72);
 
-  // ==================== v19.6 SEED-LOCKED UNIVERSAL HIGHLIGHTER UN-BLENDER ====================
+  // ==================== v20.0 SEED-LOCKED UNIVERSAL HIGHLIGHTER UN-BLENDER ====================
   // Fixes BOTH:
   //   (A) Bright yellow/green handwritten pen on dark maroon/mauve (`30x40x6`, `31x40x6=7440`) & white text on dark green pill (`Sum of Factors`)
   //       can NEVER be dilated into fake highlighter blobs -> ZERO grey blocks & ZERO hollow text even at slider = 10!
@@ -4191,16 +4198,16 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
   for (let k = 0; k < 256; k++) {
     let gInk;
     if (extClarity) {
-      // v19.6 ULTRA LASER-TYPE SDF TYPOGRAPHY CURVE (ZERO DHUNDHLAPAN + ZERO STAIRCASE!):
-      // - k <= 42  -> 0.00 ink (100% snow-white #FFFFFF paper, kills all JPEG/scanner haze!)
-      // - k >= 174 -> 1.00 ink (100% solid jet-black #000000 laser stroke core!)
-      // - 43..173  -> razor-crisp ~1.1px smooth cubic anti-aliased edge (looks like native vector laser print!)
-      if (k <= 42) gInk = 0.0;
-      else if (k >= 174) gInk = 1.0;
+      // v20.0 SILKY-SMOOTH ZERO-STAIRCASE VECTOR-LIKE SDF CURVE:
+      // - k <= 24  -> 0.00 ink (100% snow-white #FFFFFF paper, zero haze!)
+      // - k >= 204 -> 1.00 ink (100% jet-black #000000 stroke core!)
+      // - 25..203  -> 179 silky anti-aliased subpixel levels (ZERO 1-bit jagged teeth, preserves fine serifs & matras!)
+      if (k <= 24) gInk = 0.0;
+      else if (k >= 204) gInk = 1.0;
       else {
-        const u = (k - 42.0) / 132.0;
+        const u = (k - 24.0) / 180.0;
         const sm = u * u * (3.0 - 2.0 * u);
-        gInk = Math.min(1.0, Math.max(0.0, 0.18 * Math.pow(u, gamma) + 0.82 * sm));
+        gInk = Math.min(1.0, Math.max(0.0, 0.54 * Math.pow(u, gamma) + 0.46 * sm));
       }
     } else {
       gInk = Math.pow(k / 255, gamma);
@@ -4216,7 +4223,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
   const tp = (typeof settings.textProtect === 'number' && Number.isFinite(settings.textProtect)) ? Math.max(0, Math.min(10, settings.textProtect)) : 6.5;
   const hl = (typeof settings.hlClean === 'number' && Number.isFinite(settings.hlClean)) ? Math.max(0, Math.min(10, settings.hlClean)) : 7.0;
 
-  // v19.6 Wide Anti-Aliasing-Safe Tonal Ramps (~177 smooth gray shades for vector-like Devanagari & English curves!)
+  // v20.0 Wide Anti-Aliasing-Safe Tonal Ramps (~177 smooth gray shades for vector-like Devanagari & English curves!)
   const ltWhite = extClarity
     ? Math.max(176, Math.min(244, 239 - settings.bgCut * 5.0))
     : Math.max(165, Math.min(238, 232 - settings.bgCut * 7.5));
@@ -4294,7 +4301,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
           continue;
         }
 
-        // v19.6 DUAL-SCALE BICUBIC LASER DECONVOLUTION (Radius-2 + Radius-1 -> kills dhundhlapan without ringing!)
+        // v20.0 DUAL-SCALE BICUBIC LASER DECONVOLUTION (Radius-2 + Radius-1 -> kills dhundhlapan without ringing!)
         let sLum = lum;
         if (canSharpY && x > 0 && x < w - 1) {
           const lL = (77*workData[idx-4] + 150*workData[idx-3] + 29*workData[idx-2]) >> 8;
@@ -4303,7 +4310,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
           const lD = (77*workData[idx+rowStride4] + 150*workData[idx+rowStride4+1] + 29*workData[idx+rowStride4+2]) >> 8;
           const _du1 = lum - ((lL + lR + lU + lD + (lum << 2)) >> 3);
           if (extClarity) {
-            let boost = (_du1 >= 4 || _du1 <= -4) ? ((_du1 * 74) >> 8) : 0;
+            let boost = (_du1 >= 5 || _du1 <= -5) ? ((_du1 * 52) >> 8) : 0;
             if (x > 1 && x < w - 2 && y > 1 && y < h - 2) {
               const rs2 = rowStride4 << 1;
               const lL2 = (77*workData[idx-8] + 150*workData[idx-7] + 29*workData[idx-6]) >> 8;
@@ -4311,9 +4318,9 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
               const lU2 = (77*workData[idx-rs2] + 150*workData[idx-rs2+1] + 29*workData[idx-rs2+2]) >> 8;
               const lD2 = (77*workData[idx+rs2] + 150*workData[idx+rs2+1] + 29*workData[idx+rs2+2]) >> 8;
               const _du2 = lum - ((lL2 + lR2 + lU2 + lD2 + (lum << 2)) >> 3);
-              if (_du2 >= 4 || _du2 <= -4) boost += ((_du2 * 160) >> 8);
+              if (_du2 >= 5 || _du2 <= -5) boost += ((_du2 * 76) >> 8);
             }
-            if (boost > 52) boost = 52; else if (boost < -52) boost = -52;
+            if (boost > 32) boost = 32; else if (boost < -32) boost = -32;
             sLum = lum + boost;
           } else {
             sLum = lum + ((_du1 * 48) >> 8);
@@ -4349,7 +4356,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
       }
     }
   } else {
-    // 3) v19.6 ZERO-PASS FUSED UNSHARP (skips 82%+ background pixels -> ~40% faster + 4MB less RAM/worker!)
+    // 3) v20.0 ZERO-PASS FUSED UNSHARP (skips 82%+ background pixels -> ~40% faster + 4MB less RAM/worker!)
     const doSharpDM = settings.typedSharp !== false;
     const rowStride4DM = w << 2;
 
@@ -4378,7 +4385,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
             const lD = (77*workData[idx+rowStride4DM] + 150*workData[idx+rowStride4DM+1] + 29*workData[idx+rowStride4DM+2]) >> 8;
             const _duD1 = lum - ((lL + lR + lU + lD + (lum << 2)) >> 3);
             if (extClarity) {
-              let boost = (_duD1 >= 4 || _duD1 <= -4) ? ((_duD1 * 74) >> 8) : 0;
+              let boost = (_duD1 >= 5 || _duD1 <= -5) ? ((_duD1 * 52) >> 8) : 0;
               if (x > 1 && x < w - 2 && y > 1 && y < h - 2) {
                 const rs2 = rowStride4DM << 1;
                 const lL2 = (77*workData[idx-8] + 150*workData[idx-7] + 29*workData[idx-6]) >> 8;
@@ -4386,9 +4393,9 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
                 const lU2 = (77*workData[idx-rs2] + 150*workData[idx-rs2+1] + 29*workData[idx-rs2+2]) >> 8;
                 const lD2 = (77*workData[idx+rs2] + 150*workData[idx+rs2+1] + 29*workData[idx+rs2+2]) >> 8;
                 const _duD2 = lum - ((lL2 + lR2 + lU2 + lD2 + (lum << 2)) >> 3);
-                if (_duD2 >= 4 || _duD2 <= -4) boost += ((_duD2 * 160) >> 8);
+                if (_duD2 >= 5 || _duD2 <= -5) boost += ((_duD2 * 76) >> 8);
               }
-              if (boost > 52) boost = 52; else if (boost < -52) boost = -52;
+              if (boost > 32) boost = 32; else if (boost < -32) boost = -32;
               sL = lum + boost;
             } else {
               sL = lum + ((_duD1 * 48) >> 8);
@@ -4717,7 +4724,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
         const isCanColor = Math.abs(mr - canR) <= 28 && Math.abs(mg - canG) <= 28 && Math.abs(mb - canB) <= 28;
         const coreRatio = 1.0 - (edgeCnt / Math.max(1, cnt));
         const rawFlatRatio = rawFlatCnt / Math.max(1, cnt);
-        // v19.6 FIX: Only mark canvas-colored regions unconditionally as background if big or solid-core;
+        // v20.0 FIX: Only mark canvas-colored regions unconditionally as background if big or solid-core;
         // tiny isolated white letters (`D,E,C,I,M,A,L` on purple banner) defer to STEP 3 where dark surroundings lock them as SOLID BLACK!
         const isCanComp = isCanColor && (cnt >= Math.max(85, Math.round(N * 0.0025)) || coreRatio >= 0.38);
         const hasRealBox = (bhC >= 7 && bwC >= 14) && ((barCnt >= minBarNeeded) || (enclCnt >= 16));
@@ -4744,7 +4751,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
         compId++;
       }
 
-      // STEP 3 (v19.6): NESTED WHITE PILL RESCUE + CANVAS-STOPPING PROXIMITY RECLAMATION + DARK-BOX WHITE-TEXT SHIELD!
+      // STEP 3 (v20.0): NESTED WHITE PILL RESCUE + CANVAS-STOPPING PROXIMITY RECLAMATION + DARK-BOX WHITE-TEXT SHIELD!
       if (bc >= 1.0 && compId > 0) {
         const palTol = Math.round(26 + bc * 1.4);
         for (let pass = 0; pass < 3; pass++) {
@@ -4779,7 +4786,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
             if (mlum > 218 && bwC >= 7 && bhC >= 7 && compCnt[cid] >= 30 && otherLightBoxHits >= 4 && otherDarkBoxHits === 0) {
               compIsBg[cid] = 1; compShield[cid] = 0; changed = true; continue;
             }
-            // Rescue 2 (v19.6): Real solid white inner box (e.g. D.S[0] = D.S[9] inside Pink) — NEVER bridged heading letters like `T G` (`rf=0.45, bw=16`)!
+            // Rescue 2 (v20.0): Real solid white inner box (e.g. D.S[0] = D.S[9] inside Pink) — NEVER bridged heading letters like `T G` (`rf=0.45, bw=16`)!
             if (mlum > 220 && bwC >= 22 && bhC >= 8 && compCnt[cid] >= 120 && compRf[cid] >= 0.62) {
               let innerTxt = 0;
               for (let yy = y0 + 1; yy < y1; yy++) {
@@ -4795,7 +4802,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
               if (innerTxt >= 8) { compIsBg[cid] = 1; compShield[cid] = 0; changed = true; continue; }
             }
 
-            // CRITICAL v19.6 GUARD: Bright white/light glyphs (`0,1,2,3,4,5`, `T G`) sitting inside a DARK box/banner
+            // CRITICAL v20.0 GUARD: Bright white/light glyphs (`0,1,2,3,4,5`, `T G`) sitting inside a DARK box/banner
             // MUST NEVER be reclaimed into white background (prevents hollow white digits & headings!)
             if (mlum > 205 && otherDarkBoxHits >= 3 && sameBgNear < 2) {
               compShield[cid] = 1; continue;
@@ -4958,7 +4965,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
         }
       }
 
-      // STEP 3C (v19.6): LIGHT-CARD-PROTECTED HEAD-START BFS
+      // STEP 3C (v20.0): LIGHT-CARD-PROTECTED HEAD-START BFS
       // Prevents dark outer navy/maroon frames (bgLum < 120) from invading white/cream cards (`Real no's / वास्तविक संख्यायें`)!
       const canLum = (77 * canR + 150 * canG + 29 * canB) >> 8;
       const qBox = new Int32Array(N), qBoxDist = new Uint8Array(N), qBoxCanFlag = new Uint8Array(N), qCan = new Int32Array(N);
@@ -5130,7 +5137,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
             const lD = (77*workData[idx+rowStride4DM] + 150*workData[idx+rowStride4DM+1] + 29*workData[idx+rowStride4DM+2]) >> 8;
             const _duM1 = lum - ((lL + lR + lU + lD + (lum << 2)) >> 3);
             if (extClarity) {
-              let boost = (_duM1 >= 4 || _duM1 <= -4) ? ((_duM1 * 74) >> 8) : 0;
+              let boost = (_duM1 >= 5 || _duM1 <= -5) ? ((_duM1 * 52) >> 8) : 0;
               if (x > 1 && x < w - 2 && y > 1 && y < h - 2) {
                 const rs2 = rowStride4DM << 1;
                 const lL2 = (77*workData[idx-8] + 150*workData[idx-7] + 29*workData[idx-6]) >> 8;
@@ -5138,9 +5145,9 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
                 const lU2 = (77*workData[idx-rs2] + 150*workData[idx-rs2+1] + 29*workData[idx-rs2+2]) >> 8;
                 const lD2 = (77*workData[idx+rs2] + 150*workData[idx+rs2+1] + 29*workData[idx+rs2+2]) >> 8;
                 const _duM2 = lum - ((lL2 + lR2 + lU2 + lD2 + (lum << 2)) >> 3);
-                if (_duM2 >= 4 || _duM2 <= -4) boost += ((_duM2 * 160) >> 8);
+                if (_duM2 >= 5 || _duM2 <= -5) boost += ((_duM2 * 76) >> 8);
               }
-              if (boost > 52) boost = 52; else if (boost < -52) boost = -52;
+              if (boost > 32) boost = 32; else if (boost < -32) boost = -32;
               sLum = lum + boost;
             } else {
               sLum = lum + ((_duM1 * 48) >> 8);
@@ -5284,7 +5291,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
     }
   }
 
-  // 4.55) v19.6 HIERARCHY-PRESERVING SUBPIXEL SDF TEXT WEIGHT ENGINE (`textBold` 0..5)
+  // 4.55) v20.0 HIERARCHY-PRESERVING SUBPIXEL SDF TEXT WEIGHT ENGINE (`textBold` 0..5)
   const tb = (typeof settings.textBold === 'number' && Number.isFinite(settings.textBold)) ? Math.max(0, Math.min(5, settings.textBold)) : 0;
   if (!keepColor && tb >= 0.05 && w >= 64 && h >= 64) {
     const scaleF = Math.max(0.55, Math.min(1.6, w / 2000.0));
@@ -5337,7 +5344,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
     }
   }
 
-  // 4.6) v19.6 ZERO-BLUR L-CORNER SUBPIXEL DIAGONAL CURVE ANTI-ALIASER (Melts jagged staircase teeth on curves ONLY!)
+  // 4.6) v20.0 ZERO-BLUR L-CORNER SUBPIXEL DIAGONAL CURVE ANTI-ALIASER (Melts jagged staircase teeth on curves ONLY!)
   // Straight horizontal bars (Shirorekha), vertical stems, pure white paper, and solid black cores stay 100% untouched!
   if (!keepColor && extClarity && w >= 64 && h >= 64) {
     const aaSrc = (scratch && scratch.aaSrc && scratch.aaSrc.length === Npix) ? scratch.aaSrc : new Uint8Array(Npix);
@@ -5397,7 +5404,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
     colsToWipe.forEach(wipeCol);
   }
 
-  // 5B) v19.6 UNIVERSAL MULTI-BOX SLIDE/PAGE BORDER REMOVER (Removes 1, 2, 3+ separate rectangular borders ANYWHERE on page!)
+  // 5B) v20.0 UNIVERSAL MULTI-BOX SLIDE/PAGE BORDER REMOVER (Removes 1, 2, 3+ separate rectangular borders ANYWHERE on page!)
   // Corner-connected & thickness-verified: erases ONLY thin rectangular page/slide frames, NEVER touches heading pills, photos, tables, or page numbers!
   let boxCount = 0;
   if (settings.stripPageBoxes === true && w >= 120 && h >= 120) {
@@ -5713,7 +5720,7 @@ function getTurboWorkerPool() {
             const sy = hasCrop ? Math.round(cr.t * bmp.height) : 0;
             const sw = hasCrop ? Math.max(4, Math.round((1 - cr.l - cr.r) * bmp.width)) : bmp.width;
             const sh = hasCrop ? Math.max(4, Math.round((1 - cr.t - cr.b) * bmp.height)) : bmp.height;
-            // v19.6 Up to 2.5x BICUBIC SDF SUPERSAMPLING: smoothly upscales low-res slides (e.g. 1008px -> 2200/2400px) BEFORE cleaning
+            // v20.0 Up to 2.5x BICUBIC SDF SUPERSAMPLING: smoothly upscales low-res slides (e.g. 1008px -> 2200/2400px) BEFORE cleaning
             // so diagonal Devanagari & English curves reconstruct like razor-sharp vector fonts!
             const cw = sw < msg.cw ? Math.min(msg.cw, Math.round(sw * 2.8)) : Math.max(1, msg.cw);
             const ch = Math.max(1, Math.round(cw * sh / Math.max(1, sw)));
@@ -5842,7 +5849,7 @@ async function buildFastJpgPdfBytesSafe(pages, dropSrc = false, forceBlob = fals
       return buildFastJpgPdfBytes(pages, dropSrc);
     } catch {}
   }
-  // v19.6 ZERO-ARRAYBUFFER-HEAP NATIVE BLOB PDF 1.4 PACKER:
+  // v20.0 ZERO-ARRAYBUFFER-HEAP NATIVE BLOB PDF 1.4 PACKER:
   // Streams per-page native Blobs straight into `new Blob(chunks)` -> 0 MB contiguous ArrayBuffer allocation even for 500 pages!
   const enc = new TextEncoder();
   const chunks = [];
@@ -6421,7 +6428,7 @@ function setTouchTool(tool) {
   ov.style.cursor = tool === 'pan' ? 'default' : 'crosshair';
 }
 
-// ==================== v19.6 ZOOMABLE ORIGINAL-PDF LOGO CAPTURE MODAL + AUTO-BORDER-STRIP + SILHOUETTE MASK ====================
+// ==================== v20.0 ZOOMABLE ORIGINAL-PDF LOGO CAPTURE MODAL + AUTO-BORDER-STRIP + SILHOUETTE MASK ====================
 const lgCapState = {
   pageNum: 1,
   zoom: 2.5,
@@ -7180,12 +7187,784 @@ function canvasToImgBytes(canvas, fmt = 'jpg') {
   });
 }
 
+
+// ==================== v20.0 TRUE NATIVE VECTOR PDF CLEANING ENGINE (INFINITE 10,000% ZOOM!) ====================
+function u8ToLatin1(u8) {
+  const CHUNK = 32768;
+  let out = '';
+  for (let i = 0; i < u8.length; i += CHUNK) {
+    out += String.fromCharCode.apply(null, u8.subarray(i, Math.min(u8.length, i + CHUNK)));
+  }
+  return out;
+}
+
+function latin1ToU8(str) {
+  const out = new Uint8Array(str.length);
+  for (let i = 0; i < str.length; i++) out[i] = str.charCodeAt(i) & 0xFF;
+  return out;
+}
+
+function decodePdfPageRawContent(nodeOrStream, ctx) {
+  if (!nodeOrStream) return null;
+  if (nodeOrStream instanceof PDFLib.PDFRawStream) {
+    try { return PDFLib.decodePDFRawStream(nodeOrStream).decode(); } catch { return nodeOrStream.contents; }
+  }
+  const contRaw = typeof nodeOrStream.Contents === 'function' ? nodeOrStream.Contents() : nodeOrStream;
+  if (!contRaw) return null;
+  const parts = [];
+  let total = 0;
+  const pushOne = obj => {
+    const s = ctx.lookup(obj);
+    if (s instanceof PDFLib.PDFRawStream) {
+      let dec;
+      try { dec = PDFLib.decodePDFRawStream(s).decode(); } catch { dec = s.contents; }
+      parts.push(dec);
+      total += dec.length + 1;
+    }
+  };
+  if (contRaw instanceof PDFLib.PDFArray) {
+    for (let i = 0; i < contRaw.size(); i++) pushOne(contRaw.get(i));
+  } else {
+    pushOne(contRaw);
+  }
+  if (!parts.length) return null;
+  const merged = new Uint8Array(total);
+  let off = 0;
+  for (let i = 0; i < parts.length; i++) {
+    merged.set(parts[i], off);
+    off += parts[i].length;
+    merged[off++] = 0x0A;
+  }
+  return merged;
+}
+
+// Binary-safe PDF Content Stream Tokenizer (handles CID/Devanagari strings, nested parens, arrays, dicts, inline images)
+function tokenizePdfContentStr(str) {
+  const tokens = [];
+  const n = str.length;
+  let i = 0;
+  const isWs = c => c === 32 || c === 10 || c === 13 || c === 9 || c === 12 || c === 0;
+  const isDelim = c => c === 40 || c === 41 || c === 60 || c === 62 || c === 91 || c === 93 || c === 123 || c === 125 || c === 47 || c === 37;
+
+  const scanString = () => {
+    const s0 = i++;
+    let depth = 1;
+    while (i < n && depth > 0) {
+      const ch = str.charCodeAt(i);
+      if (ch === 92) { i += 2; continue; }
+      if (ch === 40) depth++;
+      else if (ch === 41) depth--;
+      i++;
+    }
+    return str.slice(s0, i);
+  };
+
+  const scanHexOrDict = () => {
+    const s0 = i;
+    if (i + 1 < n && str.charCodeAt(i + 1) === 60) {
+      i += 2;
+      let d = 1;
+      while (i < n && d > 0) {
+        const ch = str.charCodeAt(i);
+        if (ch === 40) { scanString(); continue; }
+        if (ch === 60 && i + 1 < n && str.charCodeAt(i + 1) === 60) { d++; i += 2; continue; }
+        if (ch === 62 && i + 1 < n && str.charCodeAt(i + 1) === 62) { d--; i += 2; continue; }
+        i++;
+      }
+      return { type: 'dict', raw: str.slice(s0, i) };
+    }
+    i++;
+    while (i < n && str.charCodeAt(i) !== 62) i++;
+    if (i < n) i++;
+    return { type: 'str', raw: str.slice(s0, i) };
+  };
+
+  const scanArray = () => {
+    const s0 = i++;
+    let depth = 1;
+    while (i < n && depth > 0) {
+      const ch = str.charCodeAt(i);
+      if (ch === 37) { while (i < n && str.charCodeAt(i) !== 10 && str.charCodeAt(i) !== 13) i++; continue; }
+      if (ch === 40) { scanString(); continue; }
+      if (ch === 60) { scanHexOrDict(); continue; }
+      if (ch === 91) depth++;
+      else if (ch === 93) depth--;
+      i++;
+    }
+    return str.slice(s0, i);
+  };
+
+  while (i < n) {
+    const c = str.charCodeAt(i);
+    if (isWs(c)) { i++; continue; }
+    if (c === 37) { while (i < n && str.charCodeAt(i) !== 10 && str.charCodeAt(i) !== 13) i++; continue; }
+    if (c === 40) { tokens.push({ type: 'str', raw: scanString() }); continue; }
+    if (c === 60) { tokens.push(scanHexOrDict()); continue; }
+    if (c === 91) { tokens.push({ type: 'arr', raw: scanArray() }); continue; }
+    if (c === 47) {
+      const s0 = i++;
+      while (i < n && !isWs(str.charCodeAt(i)) && !isDelim(str.charCodeAt(i))) i++;
+      tokens.push({ type: 'name', raw: str.slice(s0, i) });
+      continue;
+    }
+    const s0 = i;
+    while (i < n && !isWs(str.charCodeAt(i)) && !isDelim(str.charCodeAt(i))) i++;
+    const word = str.slice(s0, i);
+    if (!word) { i++; continue; }
+    if (word === 'BI') {
+      let j = i;
+      while (j < n - 1) {
+        if (str.charCodeAt(j) === 69 && str.charCodeAt(j + 1) === 73) {
+          const prevC = j > 0 ? str.charCodeAt(j - 1) : 32;
+          const nextC = j + 2 < n ? str.charCodeAt(j + 2) : 32;
+          if (isWs(prevC) && (isWs(nextC) || isDelim(nextC))) { j += 2; break; }
+        }
+        j++;
+      }
+      tokens.push({ type: 'inline_img', raw: str.slice(s0, j) });
+      i = j;
+      continue;
+    }
+    const first = word.charCodeAt(0);
+    if ((first >= 48 && first <= 57) || first === 45 || first === 43 || first === 46) {
+      const num = parseFloat(word);
+      if (Number.isFinite(num)) { tokens.push({ type: 'num', val: num, raw: word }); continue; }
+    }
+    if (word === 'true' || word === 'false' || word === 'null') {
+      tokens.push({ type: 'lit', raw: word });
+    } else {
+      tokens.push({ type: 'op', raw: word });
+    }
+  }
+  return tokens;
+}
+
+function mulMat2D(m1, m2) {
+  return [
+    m1[0]*m2[0] + m1[2]*m2[1], m1[1]*m2[0] + m1[3]*m2[1],
+    m1[0]*m2[2] + m1[2]*m2[3], m1[1]*m2[2] + m1[3]*m2[3],
+    m1[0]*m2[4] + m1[2]*m2[5] + m1[4], m1[1]*m2[4] + m1[3]*m2[5] + m1[5]
+  ];
+}
+
+function applyMatPt(m, x, y) {
+  return [m[0]*x + m[2]*y + m[4], m[1]*x + m[3]*y + m[5]];
+}
+
+function cmykToRgb01(c, m, y, k) {
+  return [
+    Math.max(0, Math.min(1, (1 - c) * (1 - k))),
+    Math.max(0, Math.min(1, (1 - m) * (1 - k))),
+    Math.max(0, Math.min(1, (1 - y) * (1 - k)))
+  ];
+}
+
+function getExtGStateAlphas(resources, ctx) {
+  const map = {};
+  if (!resources) return map;
+  try {
+    const gDict = resources.lookupMaybe(PDFLib.PDFName.of('ExtGState'), PDFLib.PDFDict);
+    if (!gDict) return map;
+    for (const [k, v] of gDict.entries()) {
+      const gs = ctx.lookup(v);
+      if (gs instanceof PDFLib.PDFDict) {
+        const caObj = gs.lookup(PDFLib.PDFName.of('ca'));
+        const CAObj = gs.lookup(PDFLib.PDFName.of('CA'));
+        const ca = caObj && typeof caObj.asNumber === 'function' ? caObj.asNumber() : 1.0;
+        const CA = CAObj && typeof CAObj.asNumber === 'function' ? CAObj.asNumber() : 1.0;
+        map[k.asString()] = { ca, CA };
+      }
+    }
+  } catch {}
+  return map;
+}
+
+// Inspects whether a page is cleanly Vector-Cleanable (real native visible vector text, NOT a full-page raster scan!)
+function inspectVectorPageCapability(pdfLibPage, ctx) {
+  try {
+    const cb = pdfLibPage.getCropBox();
+    const pageW = Math.max(1, cb.width), pageH = Math.max(1, cb.height);
+    const pageArea = pageW * pageH;
+    const resources = pdfLibPage.node.Resources();
+    if (!resources) return { ok: false };
+
+    let visibleTextOps = 0, hiddenOcrOps = 0, fullPageImgCnt = 0;
+    const visitedForms = new Set();
+
+    const scanStream = (rawU8, resDict, initCtm) => {
+      if (!rawU8 || !rawU8.length) return;
+      const tokens = tokenizePdfContentStr(u8ToLatin1(rawU8));
+      const xDict = resDict ? resDict.lookupMaybe(PDFLib.PDFName.of('XObject'), PDFLib.PDFDict) : null;
+      const stack = [];
+      let ctm = initCtm.slice();
+      let trMode = 0;
+      const ops = [];
+
+      for (let i = 0; i < tokens.length; i++) {
+        const tk = tokens[i];
+        if (tk.type !== 'op') { ops.push(tk); continue; }
+        const op = tk.raw;
+        if (op === 'q') { stack.push({ ctm: ctm.slice(), trMode }); }
+        else if (op === 'Q') { const st = stack.pop(); if (st) { ctm = st.ctm; trMode = st.trMode; } }
+        else if (op === 'cm' && ops.length >= 6) {
+          const n = ops.slice(-6).map(x => x.val || 0);
+          ctm = mulMat2D(ctm, n);
+        } else if (op === 'Tr' && ops.length >= 1) {
+          trMode = Math.round(ops[ops.length - 1].val || 0);
+        } else if (op === 'Tj' || op === 'TJ' || op === "'" || op === '"') {
+          if (trMode === 3) hiddenOcrOps++; else visibleTextOps++;
+        } else if (op === 'Do' && ops.length >= 1 && xDict) {
+          const name = ops[ops.length - 1].raw;
+          const ref = xDict.get(PDFLib.PDFName.of(name.slice(1)));
+          const obj = ref ? ctx.lookup(ref) : null;
+          if (obj instanceof PDFLib.PDFRawStream) {
+            const sub = obj.dict.lookupMaybe(PDFLib.PDFName.of('Subtype'), PDFLib.PDFName);
+            const subStr = sub ? sub.asString() : '';
+            if (subStr === '/Image') {
+              const p0 = applyMatPt(ctm, 0, 0), p1 = applyMatPt(ctm, 1, 0), p2 = applyMatPt(ctm, 0, 1), p3 = applyMatPt(ctm, 1, 1);
+              const bw = Math.max(p0[0], p1[0], p2[0], p3[0]) - Math.min(p0[0], p1[0], p2[0], p3[0]);
+              const bh = Math.max(p0[1], p1[1], p2[1], p3[1]) - Math.min(p0[1], p1[1], p2[1], p3[1]);
+              if (bw * bh >= pageArea * 0.72) fullPageImgCnt++;
+            } else if (subStr === '/Form') {
+              const rKey = ref instanceof PDFLib.PDFRef ? (ref.objectNumber + ':' + ref.generationNumber) : name;
+              if (!visitedForms.has(rKey)) {
+                visitedForms.add(rKey);
+                const fRes = obj.dict.lookupMaybe(PDFLib.PDFName.of('Resources'), PDFLib.PDFDict) || resDict;
+                const fBytes = decodePdfPageRawContent(obj, ctx);
+                scanStream(fBytes, fRes, ctm);
+              }
+            }
+          }
+        }
+        ops.length = 0;
+      }
+    };
+
+    const rawU8 = decodePdfPageRawContent(pdfLibPage.node, ctx);
+    scanStream(rawU8, resources, [1, 0, 0, 1, 0, 0]);
+    const ok = (visibleTextOps >= 2) && (fullPageImgCnt === 0) && (visibleTextOps >= hiddenOcrOps);
+    return { ok, visibleTextOps, hiddenOcrOps, fullPageImgCnt };
+  } catch {
+    return { ok: false };
+  }
+}
+
+// Rewrites a PDF Page (and its Form XObjects) directly in PURE VECTOR — ZERO RASTERIZATION, INFINITE 10,000% ZOOM!
+function cleanVectorPdfPageInPlace(pdfDoc, pdfLibPage, settings, masksArr, logoHits, logoPad) {
+  const ctx = pdfDoc.context;
+  const cb = pdfLibPage.getCropBox();
+  const pageX = cb.x, pageY = cb.y, pageW = Math.max(1, cb.width), pageH = Math.max(1, cb.height);
+  const outStyle = settings.outStyle || 'bw';
+  const isBw = outStyle === 'bw';
+  const isOrig = settings.mode === 'original';
+  const boxClean = typeof settings.boxClean === 'number' ? settings.boxClean : 6.5;
+  const hlClean = typeof settings.hlClean === 'number' ? settings.hlClean : 7.0;
+  const textBold = typeof settings.textBold === 'number' ? Math.max(0, Math.min(5, settings.textBold)) : 0;
+  const keepBoxBorders = settings.keepBoxBorders !== false;
+  const stripFrame = settings.stripFrame === true;
+  const stripPageBoxes = settings.stripPageBoxes === true;
+  const stripTmpl = !!settings.stripTmpl;
+  const padFrac = Math.max(0, Math.min(0.22, typeof logoPad === 'number' ? logoPad : 0.03));
+
+  const logoBoxesPdf = (logoHits || []).map(h => {
+    const px = h.w * padFrac, py = h.h * padFrac;
+    const x0 = pageX + Math.max(0, h.x - px) * pageW;
+    const x1 = pageX + Math.min(1, h.x + h.w + px) * pageW;
+    const y1 = pageY + (1 - Math.max(0, h.y - py)) * pageH;
+    const y0 = pageY + (1 - Math.min(1, h.y + h.h + py)) * pageH;
+    return { x0, y0, x1, y1, erasedByImgDelete: false };
+  });
+
+  const rewrittenFormCache = new Map();
+
+  function rewriteStreamBytes(rawU8, resDict, initCtm, isTopPage) {
+    if (!rawU8 || !rawU8.length) return rawU8;
+    const tokens = tokenizePdfContentStr(u8ToLatin1(rawU8));
+    const xDict = resDict ? resDict.lookupMaybe(PDFLib.PDFName.of('XObject'), PDFLib.PDFDict) : null;
+    const gsAlphaMap = getExtGStateAlphas(resDict, ctx);
+
+    const outParts = [];
+    if (isTopPage && !isOrig) {
+      outParts.push(`q 1 1 1 rg ${pageX.toFixed(2)} ${pageY.toFixed(2)} ${pageW.toFixed(2)} ${pageH.toFixed(2)} re f Q
+`);
+    }
+
+    const newPath = () => ({ minX: 1e9, minY: 1e9, maxX: -1e9, maxY: -1e9, has: false, rectCnt: 0, moveCnt: 0, segCnt: 0 });
+    const addPt = (pth, x, y) => {
+      if (x < pth.minX) pth.minX = x; if (x > pth.maxX) pth.maxX = x;
+      if (y < pth.minY) pth.minY = y; if (y > pth.maxY) pth.maxY = y;
+      pth.has = true;
+    };
+
+    const gsStack = [];
+    let state = {
+      ctm: initCtm.slice(),
+      tm: [1, 0, 0, 1, 0, 0],
+      fillRgb: [0, 0, 0],
+      strokeRgb: [0, 0, 0],
+      ca: 1.0,
+      CA: 1.0,
+      trMode: 0,
+      inText: false,
+      hadDarkBackdrop: false
+    };
+    let curPath = newPath();
+    let pathBuf = [];
+    const ops = [];
+
+    const flushPathBuf = () => {
+      if (pathBuf.length) { outParts.push(pathBuf.join(' ') + '
+'); pathBuf.length = 0; }
+    };
+    const emitOp = (opName) => {
+      if (ops.length) outParts.push(ops.map(x => x.raw).join(' ') + ' ' + opName + '
+');
+      else outParts.push(opName + '
+');
+    };
+    const getPathPageBox = () => {
+      if (!curPath.has) return { x0: 0, y0: 0, x1: 0, y1: 0, w: 0, h: 0 };
+      const c0 = applyMatPt(state.ctm, curPath.minX, curPath.minY);
+      const c1 = applyMatPt(state.ctm, curPath.maxX, curPath.minY);
+      const c2 = applyMatPt(state.ctm, curPath.minX, curPath.maxY);
+      const c3 = applyMatPt(state.ctm, curPath.maxX, curPath.maxY);
+      const x0 = Math.min(c0[0], c1[0], c2[0], c3[0]), x1 = Math.max(c0[0], c1[0], c2[0], c3[0]);
+      const y0 = Math.min(c0[1], c1[1], c2[1], c3[1]), y1 = Math.max(c0[1], c1[1], c2[1], c3[1]);
+      return { x0, y0, x1, y1, w: x1 - x0, h: y1 - y0 };
+    };
+    const rgbLum = rgb => 0.299 * rgb[0] + 0.587 * rgb[1] + 0.114 * rgb[2];
+    const rgbSat = rgb => Math.max(rgb[0], rgb[1], rgb[2]) - Math.min(rgb[0], rgb[1], rgb[2]);
+
+    for (let i = 0; i < tokens.length; i++) {
+      const tk = tokens[i];
+      if (tk.type === 'inline_img') { flushPathBuf(); outParts.push(tk.raw + '
+'); continue; }
+      if (tk.type !== 'op') { ops.push(tk); continue; }
+      const op = tk.raw;
+
+      if (op === 'm' || op === 'l' || op === 'c' || op === 'v' || op === 'y' || op === 'h' || op === 're') {
+        if (op === 're' && ops.length >= 4) {
+          const rx = ops[0].val || 0, ry = ops[1].val || 0, rw = ops[2].val || 0, rh = ops[3].val || 0;
+          addPt(curPath, rx, ry); addPt(curPath, rx + rw, ry + rh);
+          curPath.rectCnt++;
+        } else if ((op === 'm' || op === 'l') && ops.length >= 2) {
+          addPt(curPath, ops[0].val || 0, ops[1].val || 0);
+          if (op === 'm') curPath.moveCnt++; else curPath.segCnt++;
+        } else if (op === 'c' && ops.length >= 6) {
+          addPt(curPath, ops[0].val || 0, ops[1].val || 0);
+          addPt(curPath, ops[2].val || 0, ops[3].val || 0);
+          addPt(curPath, ops[4].val || 0, ops[5].val || 0);
+          curPath.segCnt++;
+        } else if ((op === 'v' || op === 'y') && ops.length >= 4) {
+          addPt(curPath, ops[0].val || 0, ops[1].val || 0);
+          addPt(curPath, ops[2].val || 0, ops[3].val || 0);
+          curPath.segCnt++;
+        }
+        pathBuf.push((ops.length ? ops.map(x => x.raw).join(' ') + ' ' : '') + op);
+        ops.length = 0;
+        continue;
+      }
+
+      if (op === 'W' || op === 'W*') { flushPathBuf(); emitOp(op); ops.length = 0; continue; }
+      if (op === 'n') { flushPathBuf(); emitOp('n'); curPath = newPath(); ops.length = 0; continue; }
+
+      if (op === 'q') {
+        flushPathBuf();
+        gsStack.push({
+          ctm: state.ctm.slice(), tm: state.tm.slice(),
+          fillRgb: state.fillRgb.slice(), strokeRgb: state.strokeRgb.slice(),
+          ca: state.ca, CA: state.CA, trMode: state.trMode,
+          inText: state.inText, hadDarkBackdrop: state.hadDarkBackdrop
+        });
+        emitOp('q'); ops.length = 0; continue;
+      }
+      if (op === 'Q') {
+        flushPathBuf();
+        const prev = gsStack.pop();
+        if (prev) state = prev;
+        emitOp('Q'); ops.length = 0; continue;
+      }
+      if (op === 'cm' && ops.length >= 6) {
+        flushPathBuf();
+        const m = ops.slice(-6).map(x => x.val || 0);
+        state.ctm = mulMat2D(state.ctm, m);
+        emitOp('cm'); ops.length = 0; continue;
+      }
+      if (op === 'gs' && ops.length >= 1) {
+        flushPathBuf();
+        const gName = ops[ops.length - 1].raw;
+        if (gsAlphaMap[gName]) { state.ca = gsAlphaMap[gName].ca; state.CA = gsAlphaMap[gName].CA; }
+        emitOp('gs'); ops.length = 0; continue;
+      }
+
+      if (op === 'g' && ops.length >= 1) { const v = ops[0].val || 0; state.fillRgb = [v, v, v]; flushPathBuf(); emitOp(op); ops.length = 0; continue; }
+      if (op === 'G' && ops.length >= 1) { const v = ops[0].val || 0; state.strokeRgb = [v, v, v]; flushPathBuf(); emitOp(op); ops.length = 0; continue; }
+      if (op === 'rg' && ops.length >= 3) { state.fillRgb = [ops[0].val||0, ops[1].val||0, ops[2].val||0]; flushPathBuf(); emitOp(op); ops.length = 0; continue; }
+      if (op === 'RG' && ops.length >= 3) { state.strokeRgb = [ops[0].val||0, ops[1].val||0, ops[2].val||0]; flushPathBuf(); emitOp(op); ops.length = 0; continue; }
+      if (op === 'k' && ops.length >= 4) { state.fillRgb = cmykToRgb01(ops[0].val||0, ops[1].val||0, ops[2].val||0, ops[3].val||0); flushPathBuf(); emitOp(op); ops.length = 0; continue; }
+      if (op === 'K' && ops.length >= 4) { state.strokeRgb = cmykToRgb01(ops[0].val||0, ops[1].val||0, ops[2].val||0, ops[3].val||0); flushPathBuf(); emitOp(op); ops.length = 0; continue; }
+      if ((op === 'sc' || op === 'scn') && ops.length >= 1) {
+        const nums = ops.filter(x => x.type === 'num').map(x => x.val);
+        if (nums.length === 1) state.fillRgb = [nums[0], nums[0], nums[0]];
+        else if (nums.length === 3) state.fillRgb = [nums[0], nums[1], nums[2]];
+        else if (nums.length === 4) state.fillRgb = cmykToRgb01(nums[0], nums[1], nums[2], nums[3]);
+        flushPathBuf(); emitOp(op); ops.length = 0; continue;
+      }
+      if ((op === 'SC' || op === 'SCN') && ops.length >= 1) {
+        const nums = ops.filter(x => x.type === 'num').map(x => x.val);
+        if (nums.length === 1) state.strokeRgb = [nums[0], nums[0], nums[0]];
+        else if (nums.length === 3) state.strokeRgb = [nums[0], nums[1], nums[2]];
+        else if (nums.length === 4) state.strokeRgb = cmykToRgb01(nums[0], nums[1], nums[2], nums[3]);
+        flushPathBuf(); emitOp(op); ops.length = 0; continue;
+      }
+
+      if (op === 'BT') { flushPathBuf(); state.inText = true; state.tm = [1,0,0,1,0,0]; emitOp('BT'); ops.length = 0; continue; }
+      if (op === 'ET') { flushPathBuf(); state.inText = false; emitOp('ET'); ops.length = 0; continue; }
+      if (op === 'Tm' && ops.length >= 6) { state.tm = ops.slice(-6).map(x => x.val || 0); emitOp('Tm'); ops.length = 0; continue; }
+      if (op === 'Tr' && ops.length >= 1) { state.trMode = Math.round(ops[0].val || 0); emitOp('Tr'); ops.length = 0; continue; }
+
+      if (!isOrig && (op === 'Tj' || op === 'TJ' || op === "'" || op === '"')) {
+        flushPathBuf();
+        if (state.trMode === 3) { emitOp(op); ops.length = 0; continue; }
+        const isRotText = Math.abs(state.tm[1]) > 0.08 || Math.abs(state.tm[2]) > 0.08 || Math.abs(state.ctm[1]) > 0.08 || Math.abs(state.ctm[2]) > 0.08;
+        if (state.ca <= 0.38 && isRotText && stripTmpl) {
+          ops.length = 0; continue;
+        }
+        if (state.ca >= 0.40) {
+          const lum = rgbLum(state.fillRgb), sat = rgbSat(state.fillRgb);
+          const doVecBold = isBw && textBold >= 0.1 && state.trMode === 0;
+          let lw = 0;
+          if (doVecBold) {
+            const scX = Math.hypot(state.ctm[0], state.ctm[1]) || 1;
+            const tmSc = Math.hypot(state.tm[0], state.tm[1]) || 1;
+            lw = Math.max(0.04, Math.min(1.2, (textBold * 0.14) / Math.max(0.2, scX * tmSc)));
+          }
+          if (isBw) {
+            if (doVecBold) {
+              outParts.push(`0 0 0 rg 0 0 0 RG 2 Tr ${lw.toFixed(3)} w
+`);
+              emitOp(op);
+              outParts.push(`0 Tr
+`);
+            } else {
+              outParts.push(state.trMode === 1 || state.trMode === 2 ? '0 0 0 rg 0 0 0 RG
+' : '0 0 0 rg
+');
+              emitOp(op);
+            }
+          } else {
+            if (lum > 0.68) {
+              if (sat < 0.18) outParts.push('0 0 0 rg
+');
+              else outParts.push(`${(state.fillRgb[0]*0.46).toFixed(3)} ${(state.fillRgb[1]*0.46).toFixed(3)} ${(state.fillRgb[2]*0.46).toFixed(3)} rg
+`);
+            }
+            emitOp(op);
+          }
+          ops.length = 0; continue;
+        }
+        emitOp(op); ops.length = 0; continue;
+      }
+
+      if (!isOrig && op === 'sh') {
+        flushPathBuf();
+        if (boxClean >= 1.0) { ops.length = 0; continue; }
+        emitOp('sh'); ops.length = 0; continue;
+      }
+
+      if (!isOrig && (op === 'f' || op === 'F' || op === 'f*' || op === 'S' || op === 's' || op === 'B' || op === 'B*' || op === 'b' || op === 'b*')) {
+        const box = getPathPageBox();
+        const pw = box.w, ph = box.h, area = pw * ph;
+        const isSingleRect = (curPath.rectCnt === 1 && curPath.segCnt === 0) || (curPath.rectCnt === 0 && curPath.moveCnt === 1 && curPath.segCnt >= 3 && curPath.segCnt <= 5);
+        const isFill = (op === 'f' || op === 'F' || op === 'f*' || op === 'B' || op === 'B*' || op === 'b' || op === 'b*');
+        const isStroke = (op === 'S' || op === 's' || op === 'B' || op === 'B*' || op === 'b' || op === 'b*');
+        const fLum = rgbLum(state.fillRgb), sLum = rgbLum(state.strokeRgb);
+
+        const isPageOuterBox = isSingleRect && pw >= pageW * 0.42 && ph >= pageH * 0.14;
+        const isOuterEdgeLine = stripFrame && (
+          (ph <= 6 && pw >= pageW * 0.72 && (box.y0 <= pageY + pageH * 0.06 || box.y1 >= pageY + pageH * 0.94)) ||
+          (pw <= 6 && ph >= pageH * 0.72 && (box.x0 <= pageX + pageW * 0.05 || box.x1 >= pageX + pageW * 0.95))
+        );
+
+        if (isStroke && !isFill) {
+          if ((stripPageBoxes && isPageOuterBox) || isOuterEdgeLine) {
+            pathBuf.length = 0; curPath = newPath(); ops.length = 0; continue;
+          }
+          flushPathBuf();
+          if (isBw) {
+            if (sLum < 0.92 || state.hadDarkBackdrop) outParts.push('0.14 0.14 0.14 RG
+');
+          } else if (sLum > 0.76 && state.hadDarkBackdrop) {
+            outParts.push('0.18 0.18 0.18 RG
+');
+          }
+          emitOp(op);
+          curPath = newPath(); ops.length = 0; continue;
+        }
+
+        const isBackdrop = pw >= pageW * 0.45 && ph >= pageH * 0.18;
+        const isBoxOrHl = (boxClean >= 1.0 || hlClean >= 1.0) && pw >= 22 && ph >= 8 && area >= 220 && (isSingleRect || (boxClean >= 2.0 && pw >= 28 && ph >= 11 && area >= 350));
+
+        if (isBackdrop || isBoxOrHl) {
+          if (isBackdrop && fLum < 0.55) state.hadDarkBackdrop = true;
+          if (isStroke && keepBoxBorders && !(stripPageBoxes && isPageOuterBox)) {
+            outParts.push('q 1 1 1 rg 0.22 0.22 0.22 RG
+');
+            flushPathBuf();
+            emitOp(op);
+            outParts.push('Q
+');
+          } else if (isBackdrop) {
+            outParts.push('q 1 1 1 rg
+');
+            flushPathBuf();
+            emitOp(op === 'f*' || op === 'B*' || op === 'b*' ? 'f*' : 'f');
+            outParts.push('Q
+');
+          } else {
+            pathBuf.length = 0;
+          }
+          curPath = newPath(); ops.length = 0; continue;
+        }
+
+        if (isOuterEdgeLine) { pathBuf.length = 0; curPath = newPath(); ops.length = 0; continue; }
+        flushPathBuf();
+        if (isBw) {
+          if (fLum < 0.90 || (state.hadDarkBackdrop && fLum > 0.72 && area < 180)) {
+            outParts.push(isStroke ? '0 0 0 rg 0 0 0 RG
+' : '0 0 0 rg
+');
+          }
+        }
+        emitOp(op);
+        curPath = newPath(); ops.length = 0; continue;
+      }
+
+      if (op === 'Do' && ops.length >= 1 && xDict) {
+        flushPathBuf();
+        const nameRaw = ops[ops.length - 1].raw;
+        const xKey = PDFLib.PDFName.of(nameRaw.slice(1));
+        const ref = xDict.get(xKey);
+        const obj = ref ? ctx.lookup(ref) : null;
+        if (obj instanceof PDFLib.PDFRawStream) {
+          const sub = obj.dict.lookupMaybe(PDFLib.PDFName.of('Subtype'), PDFLib.PDFName);
+          const subStr = sub ? sub.asString() : '';
+          if (subStr === '/Image' && !isOrig && logoBoxesPdf.length) {
+            const p0 = applyMatPt(state.ctm, 0, 0), p1 = applyMatPt(state.ctm, 1, 0), p2 = applyMatPt(state.ctm, 0, 1), p3 = applyMatPt(state.ctm, 1, 1);
+            const ix0 = Math.min(p0[0], p1[0], p2[0], p3[0]), ix1 = Math.max(p0[0], p1[0], p2[0], p3[0]);
+            const iy0 = Math.min(p0[1], p1[1], p2[1], p3[1]), iy1 = Math.max(p0[1], p1[1], p2[1], p3[1]);
+            const iArea = Math.max(1, (ix1 - ix0) * (iy1 - iy0));
+            let isLogoImg = false;
+            if (iArea < pageW * pageH * 0.35) {
+              for (let li = 0; li < logoBoxesPdf.length; li++) {
+                const lb = logoBoxesPdf[li];
+                const ox = Math.max(0, Math.min(ix1, lb.x1) - Math.max(ix0, lb.x0));
+                const oy = Math.max(0, Math.min(iy1, lb.y1) - Math.max(iy0, lb.y0));
+                const lArea = Math.max(1, (lb.x1 - lb.x0) * (lb.y1 - lb.y0));
+                if ((ox * oy) / Math.min(iArea, lArea) >= 0.30) {
+                  isLogoImg = true;
+                  lb.erasedByImgDelete = true;
+                }
+              }
+            }
+            if (isLogoImg) { ops.length = 0; continue; }
+          } else if (subStr === '/Form' && !isOrig) {
+            const fKey = ref instanceof PDFLib.PDFRef ? (ref.objectNumber + ':' + ref.generationNumber) : nameRaw;
+            let newFormRef = rewrittenFormCache.get(fKey);
+            if (!newFormRef) {
+              const fRes = obj.dict.lookupMaybe(PDFLib.PDFName.of('Resources'), PDFLib.PDFDict) || resDict;
+              const fMatArr = obj.dict.lookupMaybe(PDFLib.PDFName.of('Matrix'), PDFLib.PDFArray);
+              let fCtm = state.ctm.slice();
+              if (fMatArr && fMatArr.size() === 6) {
+                const fm = [];
+                for (let k = 0; k < 6; k++) { const el = ctx.lookup(fMatArr.get(k)); fm.push(el && typeof el.asNumber === 'function' ? el.asNumber() : 0); }
+                fCtm = mulMat2D(fCtm, fm);
+              }
+              const fBytes = decodePdfPageRawContent(obj, ctx);
+              const newFBytes = rewriteStreamBytes(fBytes, fRes, fCtm, false);
+              const newDict = obj.dict.clone(ctx);
+              newDict.delete(PDFLib.PDFName.of('Filter'));
+              newDict.delete(PDFLib.PDFName.of('DecodeParms'));
+              newDict.set(PDFLib.PDFName.of('Length'), PDFLib.PDFNumber.of(newFBytes.length));
+              const newStream = PDFLib.PDFRawStream.of(newDict, newFBytes);
+              newFormRef = ctx.register(newStream);
+              rewrittenFormCache.set(fKey, newFormRef);
+            }
+            xDict.set(xKey, newFormRef);
+          }
+        }
+        emitOp('Do'); ops.length = 0; continue;
+      }
+
+      flushPathBuf();
+      emitOp(op);
+      ops.length = 0;
+    }
+
+    flushPathBuf();
+
+    if (isTopPage) {
+      const extraOps = [];
+      for (let li = 0; li < logoBoxesPdf.length; li++) {
+        const lb = logoBoxesPdf[li];
+        if (!lb.erasedByImgDelete) {
+          extraOps.push(`q 1 1 1 rg ${lb.x0.toFixed(2)} ${lb.y0.toFixed(2)} ${(lb.x1 - lb.x0).toFixed(2)} ${(lb.y1 - lb.y0).toFixed(2)} re f Q`);
+        }
+      }
+      if (masksArr && masksArr.length) {
+        extraOps.push('q 1 1 1 rg 1 1 1 RG 1 J 1 j');
+        for (let mi = 0; mi < masksArr.length; mi++) {
+          const m = masksArr[mi];
+          if (m.type === 'rect' && m.pts?.length === 2) {
+            const x0 = pageX + Math.min(m.pts[0].x, m.pts[1].x) * pageW;
+            const y1 = pageY + (1 - Math.min(m.pts[0].y, m.pts[1].y)) * pageH;
+            const rw = Math.abs(m.pts[1].x - m.pts[0].x) * pageW;
+            const rh = Math.abs(m.pts[1].y - m.pts[0].y) * pageH;
+            extraOps.push(`${x0.toFixed(2)} ${(y1 - rh).toFixed(2)} ${rw.toFixed(2)} ${rh.toFixed(2)} re f`);
+          } else if (m.type === 'lasso' && m.pts?.length >= 3) {
+            const segs = [];
+            for (let k = 0; k < m.pts.length; k++) {
+              const px = pageX + m.pts[k].x * pageW;
+              const py = pageY + (1 - m.pts[k].y) * pageH;
+              segs.push(`${px.toFixed(2)} ${py.toFixed(2)} ${k === 0 ? 'm' : 'l'}`);
+            }
+            segs.push('h f');
+            extraOps.push(segs.join(' '));
+          } else if (m.type === 'brush' && m.pts?.length) {
+            const bw = Math.max(1.5, (m.sizeFrac || 0.03) * pageW);
+            const segs = [`${bw.toFixed(2)} w`];
+            for (let k = 0; k < m.pts.length; k++) {
+              const px = pageX + m.pts[k].x * pageW;
+              const py = pageY + (1 - m.pts[k].y) * pageH;
+              segs.push(`${px.toFixed(2)} ${py.toFixed(2)} ${k === 0 ? 'm' : 'l'}`);
+            }
+            if (m.pts.length === 1) {
+              const px = pageX + m.pts[0].x * pageW + 0.1, py = pageY + (1 - m.pts[0].y) * pageH + 0.1;
+              segs.push(`${px.toFixed(2)} ${py.toFixed(2)} l`);
+            }
+            segs.push('S');
+            extraOps.push(segs.join(' '));
+          }
+        }
+        extraOps.push('Q');
+      }
+      if (extraOps.length) outParts.push(extraOps.join('
+') + '
+');
+    }
+
+    return latin1ToU8(outParts.join(''));
+  }
+
+  const rawPageU8 = decodePdfPageRawContent(pdfLibPage.node, ctx);
+  if (!rawPageU8 || !rawPageU8.length) return false;
+  const resDict = pdfLibPage.node.Resources();
+  const newPageBytes = rewriteStreamBytes(rawPageU8, resDict, [1, 0, 0, 1, 0, 0], true);
+  const newStream = ctx.flateStream(newPageBytes);
+  const newRef = ctx.register(newStream);
+  pdfLibPage.node.set(PDFLib.PDFName.of('Contents'), newRef);
+  return true;
+}
+
+// Fast Vector-First Pipeline: keeps ALL native vector pages at INFINITE 10,000% ZOOM (zero rasterization!)
+// and automatically cleans any non-vector scanned pages cleanly inside the same PDF!
+async function tryRunTrueVectorColorClean(total, targetW, exportFmt, jpgQuality, t0) {
+  const backupBlob = ws.blob || (ws.bytes ? new Blob([ws.bytes], { type: 'application/pdf' }) : null);
+  if (!backupBlob) return false;
+
+  updateProcModal(5, tl('👑 Checking Native Vector Fonts...', '👑 नेटिव वेक्टर फ़ॉन्ट्स चेक हो रहे हैं...', '👑 Checking Native Vector Fonts...'));
+  let srcU8 = new Uint8Array(await backupBlob.arrayBuffer());
+  let vecDoc = await PDFLib.PDFDocument.load(srcU8, { ignoreEncryption: true, updateMetadata: false });
+  srcU8 = null;
+
+  const pdfPages = vecDoc.getPages();
+  if (pdfPages.length !== total) return false;
+
+  const isVecPage = new Uint8Array(total);
+  let vecCount = 0;
+  for (let i = 0; i < total; i++) {
+    const cap = inspectVectorPageCapability(pdfPages[i], vecDoc.context);
+    if (cap.ok) { isVecPage[i] = 1; vecCount++; }
+    if ((i & 15) === 15) await new Promise(r => setTimeout(r, 0));
+  }
+  if (vecCount === 0) { vecDoc = null; return false; }
+
+  const activeLogos = getActiveLogoPayload();
+  let rasDone = 0;
+  let sharedC = null, sharedCtx = null;
+
+  for (let i = 0; i < total; i++) {
+    if (procCancelFlag) { vecDoc = null; closeProcModal(); return true; }
+    const p = i + 1;
+    const s = getEffectiveSettingsForPage(p);
+    const masks = colorState.masks[p] || [];
+
+    if (isVecPage[i]) {
+      let logoHits = [];
+      if (activeLogos && activeLogos.logos && activeLogos.logos.length && s.mode !== 'original') {
+        try {
+          const pdfPage = await ws.pdfDoc.getPage(p);
+          const vp1 = pdfPage.getViewport({ scale: 1.0 });
+          const sc = Math.min(2.0, 960 / Math.max(1, vp1.width));
+          const vp = pdfPage.getViewport({ scale: sc });
+          const lw = Math.max(1, Math.round(vp.width)), lh = Math.max(1, Math.round(vp.height));
+          if (!sharedC) { sharedC = document.createElement('canvas'); sharedCtx = sharedC.getContext('2d', { willReadFrequently: true, alpha: false }); }
+          if (sharedC.width !== lw || sharedC.height !== lh) { sharedC.width = lw; sharedC.height = lh; }
+          sharedCtx.fillStyle = '#ffffff'; sharedCtx.fillRect(0, 0, lw, lh);
+          await pdfPage.render({ canvasContext: sharedCtx, viewport: vp, intent: 'display' }).promise;
+          const rawD = sharedCtx.getImageData(0, 0, lw, lh).data;
+          const tmpOut = new Uint8ClampedArray(rawD);
+          logoHits = findAndEraseLogosV7(rawD, tmpOut, lw, lh, activeLogos.logos, activeLogos.thresh, activeLogos.pad, null);
+          try { pdfPage.cleanup(); } catch {}
+        } catch { logoHits = []; }
+      }
+      cleanVectorPdfPageInPlace(vecDoc, pdfPages[i], s, masks, logoHits, colorState.logoPad);
+    } else {
+      const rawC = await renderPdfPageCanvas(ws.pdfDoc, p, targetW);
+      const tmpl = colorState.templates[colorState.pageGroup[p]] || null;
+      const cleanC = processSlideCanvas(rawC, p, s, tmpl, masks);
+      rawC.width = 0; rawC.height = 0;
+      const imgBytes = await canvasToImgBytes(cleanC, exportFmt);
+      cleanC.width = 0; cleanC.height = 0;
+      const emb = exportFmt === 'png' ? await vecDoc.embedPng(imgBytes) : await vecDoc.embedJpg(imgBytes);
+      const cb = pdfPages[i].getCropBox();
+      const repPage = vecDoc.insertPage(i, [cb.width, cb.height]);
+      repPage.drawImage(emb, { x: 0, y: 0, width: cb.width, height: cb.height });
+      vecDoc.removePage(i + 1);
+      rasDone++;
+    }
+
+    if (p === total || p <= 5 || (p & 3) === 0) {
+      updateProcModal(8 + (p / total) * 84, `👑 True Vector Clean (Infinite Zoom) • ${p}/${total} (Vector:${vecCount}${rasDone ? ' Raster:' + rasDone : ''})`);
+      await new Promise(r => setTimeout(r, 0));
+    }
+  }
+  if (sharedC) { sharedC.width = 0; sharedC.height = 0; sharedC = null; sharedCtx = null; }
+
+  updateProcModal(95, tl('👑 Saving True Vector PDF (Infinite Zoom)...', '👑 ट्रू वेक्टर PDF सेव हो रही है...', '👑 Saving True Vector PDF...'));
+  let savedU8 = await vecDoc.save({ useObjectStreams: false });
+  vecDoc = null;
+  const outBlob = new Blob([savedU8], { type: 'application/pdf' });
+  savedU8 = null;
+
+  const totalSec = ((Date.now() - t0) / 1000).toFixed(1);
+  await loadIntoWorkspace(outBlob, ws.fileName, 'Vector_Cleaned', true, null, false, null);
+  markStepDone('color', false);
+  closeProcModal();
+  openHandoffModal(tl(
+    `👑 True Vector Clean Complete! (${vecCount}/${total} Infinite-Zoom Vector Pages in ${totalSec}s!)`,
+    `👑 ट्रू वेक्टर क्लीन पूरा! (${vecCount}/${total} इनफिनिट-ज़ूम वेक्टर पेज ${totalSec}s में!)`,
+    `👑 True Vector Clean Complete! (${vecCount}/${total} Infinite-Zoom Vector Pages in ${totalSec}s!)`
+  ));
+  return true;
+}
+
 async function applyColorStudioToPdf() {
   const requestedW = parseInt(document.getElementById('cfgExportDpi').value, 10) || 2200;
   const exportFmt = document.getElementById('cfgExportFmt')?.value || 'jpg';
   const total = ws.numPages;
 
-  // ZERO-OOM MOBILE RAM PROTECTION (v19.6):
+  // ZERO-OOM MOBILE RAM PROTECTION (v20.0):
   // 1) Free all preview caches & off-screen DOM canvases BEFORE starting batch processing (~150-250MB freed immediately!)
   closeColorAllPreview();
   clearColorPreviewCaches(true);
@@ -7193,14 +7972,14 @@ async function applyColorStudioToPdf() {
   freeDomCanvases(document.getElementById('removePagesContainer'));
   freeDomCanvases(document.getElementById('cropAllPagesGrid'));
 
-  // 2) DUAL-PROFILE RAM + LASER CLARITY ENGINE (v19.6):
+  // 2) DUAL-PROFILE RAM + LASER CLARITY ENGINE (v20.0):
   //    - MOBILE (`IS_MOBILE_MEM`): 100% full multi-core speed (ZERO laptop throttling!)
   //    - LAPTOP (`!IS_MOBILE_MEM`): Native Disk-Backed Blob per-page storage + bounded workers + 24-page GC sweep
   //      -> NEVER crashes/ends at Page 80-90 even at full 2800px Laser 300-DPI!
-  const isMassiveMobile = IS_MOBILE_MEM && total >= 120;
+  const isMassiveMobile = IS_MOBILE_MEM && total >= 150;
   const useLaptopSafePipe = !IS_MOBILE_MEM && (IS_TIGHT_LAPTOP || total >= 45);
   const storePagesAsBlob = useLaptopSafePipe || (IS_MOBILE_MEM && total >= 100);
-  const targetW = isMassiveMobile ? Math.min(requestedW, 2400) : requestedW;
+  const targetW = isMassiveMobile ? Math.min(requestedW, 2600) : requestedW;
   const jpgQuality = 0.97;
 
   const pool = getTurboWorkerPool();
@@ -7219,6 +7998,13 @@ async function applyColorStudioToPdf() {
     if (colorState.scanPromise && !colorState.scanned && !colorState.appliedAllFlag) {
       updateProcModal(3, tl('Finishing quick group scan...', 'ग्रुप स्कैन पूरा हो रहा है...', 'Finishing quick group scan...'));
       await colorState.scanPromise;
+    }
+
+    // v20.0 TRUE VECTOR-FIRST PATH: preserves 100% native PDF vector fonts (infinite 10,000% zoom, zero pixelation!)
+    const exportEngine = document.getElementById('cfgExportEngine')?.value || 'auto_vector';
+    if (exportEngine === 'auto_vector') {
+      const vecHandled = await tryRunTrueVectorColorClean(total, targetW, exportFmt, jpgQuality, t0);
+      if (vecHandled) return;
     }
 
     const results = new Array(total);
