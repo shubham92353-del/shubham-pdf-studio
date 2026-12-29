@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<!-- Shubham PDF Print Studio Pro v19.3 Laser-Type 300-DPI Anti-Aliased Engine (Zero Pixelation + Zero Bloat) — 100% Offline 5-in-1 Chained PDF Studio | Owner: Shubham Patel -->
+<!-- Shubham PDF Print Studio Pro v19.4 Laser-Type 300-DPI Anti-Aliased Engine (Zero Pixelation + Zero Bloat) — 100% Offline 5-in-1 Chained PDF Studio | Owner: Shubham Patel -->
 <html lang="hi">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#040814" />
-  <title>🖨️ Shubham PDF Print Studio Pro v19.3</title>
+  <title>🖨️ Shubham PDF Print Studio Pro v19.4</title>
   <link rel="manifest" href="manifest.json" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
@@ -444,6 +444,10 @@
       padding: 9px 11px; margin-top: 8px; border-radius: 13px;
       background: var(--card2); border: 1.5px solid rgba(252,211,77,0.48);
     }
+    .add-item-thumb {
+      width: 46px; height: 60px; object-fit: contain; border-radius: 7px;
+      background: #fff; border: 1px solid var(--border); padding: 2px; flex-shrink: 0;
+    }
     .lgcap-thumb {
       width: 56px; height: 56px; object-fit: contain; border-radius: 8px;
       background: #fff; border: 1.5px solid #38bdf8; padding: 3px; flex-shrink: 0;
@@ -469,7 +473,7 @@
   <div class="brand">
     <div class="brand-ico">🖨️</div>
     <div>
-      <div class="brand-t">Shubham PDF Print Studio v19.3</div>
+      <div class="brand-t">Shubham PDF Print Studio v19.4</div>
       <div class="brand-s" data-i18n="hdr_sub">Genius Offline Engine • Unlimited Size &amp; Pages • Owner: Shubham Patel</div>
     </div>
   </div>
@@ -531,6 +535,11 @@
         <strong data-i18n="t_multi">📄 Multi-Page (1×3)</strong>
         <span data-i18n="t_multi_d">0-Gap 1×3, 1×4, 2×2, Smart Flow A4</span>
       </button>
+      <button id="tileNext_add" type="button" class="next-tile" onclick="handoffTo('add')">
+        <div id="tilePill_add"></div>
+        <strong data-i18n="t_add">➕ Add Pages / Cover</strong>
+        <span data-i18n="t_add_d">Front Cover, Back ya kisi bhi page par Image/PDF jodein</span>
+      </button>
       <button id="tileNext_merge" type="button" class="next-tile" onclick="handoffTo('merge')">
         <div id="tilePill_merge"></div>
         <strong data-i18n="t_merge_more">➕ Merge More PDFs</strong>
@@ -560,7 +569,7 @@
   </div>
 </div>
 
-<!-- DEDICATED ZOOMABLE ORIGINAL-PDF WATERMARK / LOGO CAPTURE MODAL (v19.3) -->
+<!-- DEDICATED ZOOMABLE ORIGINAL-PDF WATERMARK / LOGO CAPTURE MODAL (v19.4) -->
 <div id="logoCaptureModal" class="modal-bg hidden" onclick="if(event.target===this) closeLogoCaptureModal()">
   <div class="lgcap-modal-card">
     <div class="between" style="padding-bottom:7px; border-bottom:1px solid var(--border-soft);">
@@ -655,6 +664,7 @@
     <button id="nav_color" type="button" class="step-btn" onclick="switchTool('color')" data-i18n="nav_3">3. 🎨 Color &amp; Brush</button>
     <button id="nav_crop" type="button" class="step-btn" onclick="switchTool('crop')" data-i18n="nav_4">4. ✂️ Margin Crop</button>
     <button id="nav_multi" type="button" class="step-btn" onclick="switchTool('multi')" data-i18n="nav_5">5. 📄 Multi-Page</button>
+    <button id="nav_add" type="button" class="step-btn" onclick="switchTool('add')" data-i18n="nav_6">6. ➕ Add Pages / Cover</button>
   </div>
 
   <!-- ==================== TOOL 1: MERGE / UPLOAD ==================== -->
@@ -712,6 +722,7 @@
         <div class="row" style="gap:6px;">
           <button id="btnRmBig" type="button" class="btn btn-sm btn-blue" onclick="setRemoveView('big')" data-i18n="r_view_big">🖼️ Big Preview</button>
           <button id="btnRmGrid" type="button" class="btn btn-sm btn-outline" onclick="setRemoveView('grid')" data-i18n="r_view_grid">🔲 Grid View</button>
+          <button type="button" class="btn btn-sm btn-purple" onclick="openAddPagesFromRemove()" data-i18n="r_add_btn">➕ Add Page / Cover</button>
           <button id="btnUndoAct_remove" type="button" class="btn btn-sm btn-amber" onclick="undoToolAction('remove')" disabled>↩️ <span data-i18n="btn_undo_act">Undo Action</span></button>
         </div>
       </div>
@@ -732,7 +743,10 @@
         <span id="rmKeepBadge" class="badge b-green">Keep: 0</span>
         <span id="rmDelBadge" class="badge b-red">Remove: 0</span>
       </div>
-      <button type="button" class="btn btn-green btn-sm" onclick="applyRemovePages()" data-i18n="r_apply_btn">✅ Apply &amp; Remove Selected Pages</button>
+      <div class="row" style="gap:6px;">
+        <button type="button" class="btn btn-purple btn-sm" onclick="openAddPagesFromRemove()" data-i18n="r_add_short">➕ Add Page</button>
+        <button type="button" class="btn btn-green btn-sm" onclick="applyRemovePages()" data-i18n="r_apply_btn">✅ Apply &amp; Remove Selected Pages</button>
+      </div>
     </div>
   </section>
 
@@ -740,7 +754,7 @@
   <section id="sec-color" class="hidden">
     <div class="card">
       <div class="between" style="margin-bottom:8px;">
-        <h2 style="margin:0;" data-i18n="c_title">3. Genius Color Cleaner &amp; Whiteout Studio v19.3</h2>
+        <h2 style="margin:0;" data-i18n="c_title">3. Genius Color Cleaner &amp; Whiteout Studio v19.4</h2>
         <div class="row" style="gap:6px;">
           <span id="colorGroupSummary" class="badge b-purple">Scanning Groups...</span>
           <button id="btnUndoAct_color" type="button" class="btn btn-sm btn-amber" onclick="undoToolAction('color')" disabled>↩️ <span data-i18n="btn_undo_act">Undo Action</span></button>
@@ -826,7 +840,7 @@
           </div>
         </div>
 
-        <!-- SLIDER 2.5 (v19.3): NORMAL TEXT BOLDNESS SLIDER (HIERARCHY-PRESERVING — BOLD STAYS STRICTLY BOLDER THAN NORMAL!) -->
+        <!-- SLIDER 2.5 (v19.4): NORMAL TEXT BOLDNESS SLIDER (HIERARCHY-PRESERVING — BOLD STAYS STRICTLY BOLDER THAN NORMAL!) -->
         <div style="padding:8px 10px; border-radius:12px; background:rgba(59,130,246,0.11); border:1.5px solid rgba(96,165,250,0.45); margin-top:10px;">
           <div class="between" style="margin-bottom:4px;">
             <label style="margin:0;"><span>🅱️ Normal Text Boldness (Bold vs Normal Fark Safe!):</span> <strong id="lblTextBold" style="color:#93c5fd;">0.00</strong></label>
@@ -886,7 +900,7 @@
         <label class="chk-row"><input type="checkbox" id="chkShowOrig" onchange="renderColorPreview()" /> <span data-i18n="c_show_orig">👁️ Show Original</span></label>
       </div>
 
-      <!-- DEDICATED 1-CLICK CONTROLS: MULTI-BOX PAGE BORDER REMOVER + EXTREME LASER CLARITY (v19.3) -->
+      <!-- DEDICATED 1-CLICK CONTROLS: MULTI-BOX PAGE BORDER REMOVER + EXTREME LASER CLARITY (v19.4) -->
       <div style="padding:10px 12px; border-radius:15px; margin-bottom:10px; background:linear-gradient(135deg, rgba(16,185,129,0.14), rgba(59,130,246,0.12)); border:1.5px solid rgba(134,239,172,0.48);">
         <div class="between" style="margin-bottom:7px;">
           <strong style="font-size:0.83rem; color:#86efac;">⚡ 1-Click Page Box Border Remover &amp; Extreme Laser Clarity</strong>
@@ -1213,6 +1227,63 @@
       <button type="button" class="btn btn-green" style="width:100%; margin-top:12px; padding:12px; font-size:0.92rem;" onclick="applyMultiPageToPdf()" data-i18n="mp_apply_btn">📄 Build Multi-Page A4 PDF (Next: Side Margin Crop / Download)</button>
     </div>
   </section>
+
+  <!-- ==================== TOOL 6: DEDICATED ADD PAGES / COVER STUDIO (LAST PROCESS) ==================== -->
+  <section id="sec-add" class="hidden">
+    <div class="card">
+      <div class="between" style="margin-bottom:8px;">
+        <h2 style="margin:0;" data-i18n="ad_title">6. Add Pages / Cover Page (Image ya PDF)</h2>
+        <div class="row" style="gap:6px;">
+          <button id="btnAddBackRemove" type="button" class="btn btn-sm btn-outline hidden" onclick="switchTool('remove')" data-i18n="ad_back_rm">← Back to Remove</button>
+          <span id="addCountBadge" class="badge b-purple">0 Items</span>
+          <button id="btnAddClear" type="button" class="btn btn-sm btn-red hidden" onclick="clearAddPageQueue()" data-i18n="btn_clear">Clear</button>
+          <button id="btnUndoAct_add" type="button" class="btn btn-sm btn-amber" onclick="undoToolAction('add')" disabled>↩️ <span data-i18n="btn_undo_act">Undo Action</span></button>
+        </div>
+      </div>
+      <p class="muted" style="margin-bottom:10px;" data-i18n="ad_desc">PDF ke shuruat mein Front Cover (Image ya PDF), end mein Back Cover, ya kisi bhi page number ke baad naye pages 1 click mein lossless insert karein!</p>
+
+      <!-- INSERTION POSITION & IMAGE FIT CONTROLS -->
+      <div class="grid2" style="margin-bottom:10px;">
+        <div>
+          <label data-i18n="ad_pos_lbl">📍 Kahan Add Karna Hai? (Position)</label>
+          <select id="cfgAddPos" onchange="onAddPosChanged()">
+            <option value="start" selected data-i18n="ad_pos_start">📕 Start (Front Cover — Page 1 se Pehle)</option>
+            <option value="end" data-i18n="ad_pos_end">📘 End (Last Page ke Baad / Back Cover)</option>
+            <option value="after" data-i18n="ad_pos_after">📍 Specific Page Number ke Baad</option>
+          </select>
+        </div>
+        <div id="addAfterWrap" class="hidden">
+          <label><span data-i18n="ad_after_lbl">After Page # (0 = Start, Max:</span> <strong id="lblAddMaxPg">1</strong>)</label>
+          <input type="number" id="cfgAddAfterPg" min="0" value="1" />
+        </div>
+        <div>
+          <label data-i18n="ad_fit_lbl">📐 Image Cover / Page Size Mode</label>
+          <select id="cfgAddImgFit">
+            <option value="match_pdf" selected data-i18n="ad_fit_match">📐 Match Current PDF Size (Full Clear • No Crop)</option>
+            <option value="match_fill" data-i18n="ad_fit_fill">🖼️ Full-Bleed Cover (Fill Edge-to-Edge)</option>
+            <option value="a4_port" data-i18n="ad_fit_a4">📄 Standard A4 Portrait (Fit)</option>
+            <option value="img_native" data-i18n="ad_fit_nat">🔍 Keep Image Original Aspect Size</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- DROP ZONE FOR COVER IMAGES + PDF FILES -->
+      <div id="addDropZone" class="drop-zone" onclick="document.getElementById('addPageUpload').click()">
+        <div style="font-size:1.8rem; margin-bottom:4px;">🖼️➕📄</div>
+        <div style="font-weight:900; font-size:0.94rem;" data-i18n="ad_drop_t">Tap karke Cover Image (PNG/JPG/WebP) ya PDF Select Karein</div>
+        <div class="muted" style="margin-top:3px;" data-i18n="ad_drop_s">1 ya Multiple Images / PDFs • Order upar-neeche set kar sakte hain</div>
+        <input type="file" id="addPageUpload" accept="application/pdf,image/*,.pdf,.png,.jpg,.jpeg,.webp,.bmp" multiple class="hidden" />
+      </div>
+
+      <!-- QUEUED COVER / PAGES PREVIEW LIST -->
+      <div id="addQueueList" style="margin-top:8px;"></div>
+
+      <!-- APPLY INSERT BUTTON -->
+      <div id="addActions" class="row hidden" style="margin-top:12px;">
+        <button id="btnRunAddPages" type="button" class="btn btn-green" style="flex:1; padding:12px; font-size:0.92rem;" onclick="applyAddPagesToPdf()" data-i18n="ad_apply_btn">✅ Add / Insert Cover &amp; Pages to PDF</button>
+      </div>
+    </div>
+  </section>
 </div>
 
 <script>
@@ -1260,7 +1331,17 @@ const I18N = {
     t_crop: '✂️ Margin & Crop', t_crop_d: 'All-Pages Live Preview + Apply All',
     t_multi: '📄 Multi-Page (1×3)', t_multi_d: '0-Gap 1×3, 1×4, 2×2, Smart Flow A4',
     t_merge_more: '➕ Merge More PDFs', t_merge_more_d: 'Is PDF ke saath aur files jodein',
-    nav_1: '1. ➕ Merge / Open', nav_2: '2. 🗑️ Remove Pages', nav_3: '3. 🎨 Color & Brush', nav_4: '4. ✂️ Margin Crop', nav_5: '5. 📄 Multi-Page',
+    nav_1: '1. ➕ Merge / Open', nav_2: '2. 🗑️ Remove Pages', nav_3: '3. 🎨 Color & Brush', nav_4: '4. ✂️ Margin Crop', nav_5: '5. 📄 Multi-Page', nav_6: '6. ➕ Add Pages / Cover',
+    t_add: '➕ Add Pages / Cover', t_add_d: 'Front Cover, Back ya kisi bhi page par Image/PDF jodein',
+    r_add_btn: '➕ Add Page / Cover', r_add_short: '➕ Add Page',
+    ad_title: '6. Add Pages / Cover Page (Image ya PDF)', ad_back_rm: '← Back to Remove',
+    ad_desc: 'PDF ke shuruat mein Front Cover (Image ya PDF), end mein Back Cover, ya kisi bhi page number ke baad naye pages 1 click mein lossless insert karein!',
+    ad_pos_lbl: '📍 Kahan Add Karna Hai? (Position)',
+    ad_pos_start: '📕 Start (Front Cover — Page 1 se Pehle)', ad_pos_end: '📘 End (Last Page ke Baad / Back Cover)', ad_pos_after: '📍 Specific Page Number ke Baad',
+    ad_after_lbl: 'After Page # (0 = Start, Max:', ad_fit_lbl: '📐 Image Cover / Page Size Mode',
+    ad_fit_match: '📐 Match Current PDF Size (Full Clear • No Crop)', ad_fit_fill: '🖼️ Full-Bleed Cover (Fill Edge-to-Edge)', ad_fit_a4: '📄 Standard A4 Portrait (Fit)', ad_fit_nat: '🔍 Keep Image Original Aspect Size',
+    ad_drop_t: 'Tap karke Cover Image (PNG/JPG/WebP) ya PDF Select Karein', ad_drop_s: '1 ya Multiple Images / PDFs • Order upar-neeche set kar sakte hain',
+    ad_apply_btn: '✅ Add / Insert Cover & Pages to PDF',
     m_title: '1. PDF Upload & Lossless Merge',
     m_desc: 'Ek chapter ki sabhi class PDFs yahan upload karein — order set karke 1 second mein bina quality loss ke merge ho jayengi. Single PDF ho to seedha agle step par ja sakte hain.',
     m_drop_t: 'Tap karke 1 ya Multiple PDFs Select Karein', m_drop_s: '100% Offline • Koi file size ya page limit nahi',
@@ -1273,7 +1354,7 @@ const I18N = {
     r_btn_range: 'Mark Range', r_keep_all: '✅ Keep All', r_invert: '🔁 Invert',
     r_desc: 'Har page bada-bada dikhega — jo page hatana ho us par red Remove button tick kar dein, aur end mein Apply daba dein (100% lossless).',
     r_apply_btn: '✅ Apply & Remove Selected Pages',
-    c_title: '3. Genius Color Cleaner & Whiteout Studio v19.3',
+    c_title: '3. Genius Color Cleaner & Whiteout Studio v19.4',
     c_grp_lbl: 'Auto-Detected Page Groups (Concept + Question Dono Crystal-Clear):',
     c_rst_pg: '↺ Reset Pg', c_scope_tip: '💡 Slider ya setting badalne par sirf Current Page par apply hota hai — sabhi pages par same lagane ke liye neeche Apply to ALL Pages dabayein:', c_apply_all_pg: '✅ Apply to ALL Pages', c_apply_grp: '📦 This Group',
     c_out_lbl: '🖨️ Output Color Style',
@@ -1355,7 +1436,17 @@ const I18N = {
     t_crop: '✂️ मार्जिन व क्रॉप', t_crop_d: 'सभी पेजों का लाइव प्रीव्यू + एक साथ लागू',
     t_multi: '📄 मल्टी-पेज (1×3)', t_multi_d: '0-गैप 1×3, 1×4, 2×2, स्मार्ट फ्लो A4',
     t_merge_more: '➕ और PDF जोड़ें', t_merge_more_d: 'इस PDF के साथ और फाइलें मर्ज करें',
-    nav_1: '1. ➕ मर्ज / खोलें', nav_2: '2. 🗑️ पेज हटाएँ', nav_3: '3. 🎨 कलर व ब्रश', nav_4: '4. ✂️ मार्जिन क्रॉप', nav_5: '5. 📄 मल्टी-पेज',
+    nav_1: '1. ➕ मर्ज / खोलें', nav_2: '2. 🗑️ पेज हटाएँ', nav_3: '3. 🎨 कलर व ब्रश', nav_4: '4. ✂️ मार्जिन क्रॉप', nav_5: '5. 📄 मल्टी-पेज', nav_6: '6. ➕ पेज / कवर जोड़ें',
+    t_add: '➕ पेज / कवर जोड़ें', t_add_d: 'फ्रंट कवर, बैक या किसी भी पेज के बाद इमेज/PDF जोड़ें',
+    r_add_btn: '➕ पेज / कवर जोड़ें', r_add_short: '➕ पेज जोड़ें',
+    ad_title: '6. पेज / कवर पेज जोड़ें (इमेज या PDF)', ad_back_rm: '← वापस रिमूव पेज पर',
+    ad_desc: 'PDF की शुरुआत में फ्रंट कवर (इमेज या PDF), अंत में बैक कवर, या किसी भी पेज नंबर के बाद नए पेज 1 क्लिक में जोड़ें!',
+    ad_pos_lbl: '📍 कहाँ जोड़ना है? (स्थिति)',
+    ad_pos_start: '📕 शुरुआत में (फ्रंट कवर — पेज 1 से पहले)', ad_pos_end: '📘 अंत में (आखिरी पेज के बाद / बैक कवर)', ad_pos_after: '📍 किसी विशेष पेज नंबर के बाद',
+    ad_after_lbl: 'पेज नंबर के बाद (0 = शुरुआत, अधिकतम:', ad_fit_lbl: '📐 इमेज कवर / पेज साइज मोड',
+    ad_fit_match: '📐 वर्तमान PDF साइज के बराबर (पूरा साफ़)', ad_fit_fill: '🖼️ फुल-ब्लीड कवर (पूरे पेज पर फिट)', ad_fit_a4: '📄 मानक A4 पोर्ट्रेट (फिट)', ad_fit_nat: '🔍 इमेज का मूल अनुपात रखें',
+    ad_drop_t: 'टैप कर कवर इमेज (PNG/JPG/WebP) या PDF चुनें', ad_drop_s: '1 या अनेक इमेज / PDF • क्रम ऊपर-नीचे सेट करें',
+    ad_apply_btn: '✅ PDF में कवर व पेज जोड़ें',
     m_title: '1. PDF अपलोड व लॉसलेस मर्ज',
     m_desc: 'एक अध्याय की सभी क्लास PDF यहाँ अपलोड करें — क्रम तय करके 1 सेकंड में बिना क्वालिटी घटाए मर्ज हो जाएँगी। सिंगल PDF हो तो सीधे अगले स्टेप पर जा सकते हैं।',
     m_drop_t: 'टैप करके 1 या एक से अधिक PDF चुनें', m_drop_s: '100% ऑफ़लाइन • कोई फाइल साइज या पेज सीमा नहीं',
@@ -1450,7 +1541,17 @@ const I18N = {
     t_crop: '✂️ Margin & Crop', t_crop_d: 'All-Pages Live Preview + Apply All',
     t_multi: '📄 Multi-Page (1×3)', t_multi_d: '0-Gap 1×3, 1×4, 2×2, Smart Flow A4',
     t_merge_more: '➕ Merge More PDFs', t_merge_more_d: 'Append more class PDFs to this file',
-    nav_1: '1. ➕ Merge / Open', nav_2: '2. 🗑️ Remove Pages', nav_3: '3. 🎨 Color & Brush', nav_4: '4. ✂️ Margin Crop', nav_5: '5. 📄 Multi-Page',
+    nav_1: '1. ➕ Merge / Open', nav_2: '2. 🗑️ Remove Pages', nav_3: '3. 🎨 Color & Brush', nav_4: '4. ✂️ Margin Crop', nav_5: '5. 📄 Multi-Page', nav_6: '6. ➕ Add Pages / Cover',
+    t_add: '➕ Add Pages / Cover', t_add_d: 'Insert Cover image or PDF pages at start, end, or anywhere',
+    r_add_btn: '➕ Add Page / Cover', r_add_short: '➕ Add Page',
+    ad_title: '6. Add Pages / Cover Page (Image or PDF)', ad_back_rm: '← Back to Remove',
+    ad_desc: 'Insert a Front Cover (Image or PDF) before Page 1, Back Cover at the end, or add pages after any page number in 1 click!',
+    ad_pos_lbl: '📍 Where to Insert? (Position)',
+    ad_pos_start: '📕 Start (Front Cover — Before Page 1)', ad_pos_end: '📘 End (After Last Page / Back Cover)', ad_pos_after: '📍 After Specific Page Number',
+    ad_after_lbl: 'After Page # (0 = Start, Max:', ad_fit_lbl: '📐 Image Cover / Page Size Mode',
+    ad_fit_match: '📐 Match Current PDF Size (Contain • No Crop)', ad_fit_fill: '🖼️ Full-Bleed Cover (Fill Edge-to-Edge)', ad_fit_a4: '📄 Standard A4 Portrait (Fit)', ad_fit_nat: '🔍 Keep Image Original Aspect Size',
+    ad_drop_t: 'Tap to Select Cover Image (PNG/JPG/WebP) or PDF', ad_drop_s: 'Single or multiple Images / PDFs • Reorder freely',
+    ad_apply_btn: '✅ Add / Insert Cover & Pages to PDF',
     m_title: '1. Upload & Lossless PDF Merge',
     m_desc: 'Upload all class PDFs of a chapter, arrange their order, and merge losslessly in 1 second. For a single PDF, jump straight into any tool.',
     m_drop_t: 'Tap to Select 1 or Multiple PDFs', m_drop_s: '100% Offline • Zero file size or page limits',
@@ -1463,7 +1564,7 @@ const I18N = {
     r_btn_range: 'Mark Range', r_keep_all: '✅ Keep All', r_invert: '🔁 Invert',
     r_desc: 'Scroll through large previews, mark unwanted slides to remove, and tap Apply for an instant lossless output PDF.',
     r_apply_btn: '✅ Apply & Remove Selected Pages',
-    c_title: '3. Genius Color Cleaner & Whiteout Studio v19.3',
+    c_title: '3. Genius Color Cleaner & Whiteout Studio v19.4',
     c_grp_lbl: 'Auto-Detected Page Groups (Concept + Question Both Crystal-Clear):',
     c_rst_pg: '↺ Reset Pg', c_scope_tip: '💡 Moving any slider applies to the Current Page ONLY — tap Apply to ALL Pages below to apply the same look across the whole PDF:', c_apply_all_pg: '✅ Apply to ALL Pages', c_apply_grp: '📦 This Group',
     c_out_lbl: '🖨️ Output Color Style',
@@ -1553,7 +1654,7 @@ function parsePageRangeStr(str, maxP) {
   return Array.from(out).sort((a, b) => a - b);
 }
 
-// ==================== 1.5 ZERO-OOM MOBILE ENGINE & SLIDING-WINDOW SCROLL VIRTUALIZER (v19.3) ====================
+// ==================== 1.5 ZERO-OOM MOBILE ENGINE & SLIDING-WINDOW SCROLL VIRTUALIZER (v19.4) ====================
 const IS_MOBILE_MEM = (/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)) || (typeof navigator.deviceMemory === 'number' && navigator.deviceMemory <= 6);
 const IS_TIGHT_LAPTOP = !IS_MOBILE_MEM && (
   (typeof navigator.deviceMemory === 'number' && navigator.deviceMemory <= 8) ||
@@ -1567,7 +1668,7 @@ const IS_ULTRA_TIGHT_LAPTOP = IS_TIGHT_LAPTOP && (
 );
 const IS_SAFE_MEM = IS_MOBILE_MEM || IS_TIGHT_LAPTOP;
 
-// v19.3 ZERO-COPY BLOB-URL PDF.JS OPENER:
+// v19.4 ZERO-COPY BLOB-URL PDF.JS OPENER:
 // Streams directly from native C++ Blob storage -> ZERO `u8.slice(0)` 100MB+ contiguous ArrayBuffer duplication on Laptop & Mobile!
 async function openPdfJsFromBlobOrBytes(blobOrBytes) {
   const blob = blobOrBytes instanceof Blob
@@ -1595,7 +1696,7 @@ async function openPdfJsFromBlobOrBytes(blobOrBytes) {
   }
 }
 
-// v19.3 MARK-AND-SWEEP PDF-LIB GARBAGE COLLECTOR:
+// v19.4 MARK-AND-SWEEP PDF-LIB GARBAGE COLLECTOR:
 // After in-place `src.removePage(i)`, sweeps ONLY unreachable objects (deleted pages' images/streams)
 // without EVER cloning kept pages into a 2nd PDFDocument -> 60% less peak RAM + zero `Array buffer allocation failed`!
 function pruneUnusedPdfLibObjects(pdfDoc) {
@@ -1798,8 +1899,8 @@ function markStepDone(stepKey, isFinal = false) {
   scheduleHistorySave(900);
 }
 function renderStepDoneStates() {
-  const stepKeys = ['merge', 'remove', 'color', 'crop', 'multi'];
-  const i18nKeys = { merge: 'nav_1', remove: 'nav_2', color: 'nav_3', crop: 'nav_4', multi: 'nav_5' };
+  const stepKeys = ['merge', 'remove', 'color', 'crop', 'multi', 'add'];
+  const i18nKeys = { merge: 'nav_1', remove: 'nav_2', color: 'nav_3', crop: 'nav_4', multi: 'nav_5', add: 'nav_6' };
   stepKeys.forEach(k => {
     const btn = document.getElementById('nav_' + k);
     if (!btn) return;
@@ -1873,8 +1974,9 @@ function resetToolCachesForNewPdf() {
   // 1) Clear ALL per-tool action undo stacks so undone-stage actions never leak
   if (typeof clearAllToolUndoStacks === 'function') clearAllToolUndoStacks();
 
-  // 2) Reset Merge Queue UI (no stale queued items from previous/undone stage)
+  // 2) Reset Merge Queue & Add-Pages Queue UI (no stale queued items from previous/undone stage)
   if (typeof mergeQueue !== 'undefined') { mergeQueue = []; if (typeof renderMergeQueue === 'function') renderMergeQueue(); }
+  if (typeof addPageQueue !== 'undefined') { addPageQueue = []; addOpenedFromRemove = false; if (typeof renderAddPageQueue === 'function') renderAddPageQueue(); }
   const incWs = document.getElementById('chkIncludeCurrentWs');
   if (incWs) incWs.checked = false;
 
@@ -1997,7 +2099,7 @@ function openHandoffModal(stepDoneLabel, highlightPostMpCrop = false) {
   document.getElementById('btnHandoffFastCrop').classList.toggle('hidden', !highlightPostMpCrop);
 
   // Recommend next logical uncompleted step
-  const order = ['merge', 'remove', 'color', 'crop', 'multi'];
+  const order = ['merge', 'remove', 'color', 'crop', 'multi', 'add'];
   const recNext = highlightPostMpCrop ? 'crop' : (order.find(k => !ws.completedSteps.has(k)) || null);
 
   order.forEach(k => {
@@ -2046,7 +2148,7 @@ async function switchTool(tool, forceReload = false) {
   if (prevTool === 'color' && tool !== 'color') {
     if (typeof releaseWorkerPoolMemory === 'function') releaseWorkerPoolMemory();
   }
-  ['merge', 'remove', 'color', 'crop', 'multi'].forEach(k => {
+  ['merge', 'remove', 'color', 'crop', 'multi', 'add'].forEach(k => {
     document.getElementById('sec-' + k).classList.toggle('hidden', k !== tool);
     document.getElementById('nav_' + k).classList.toggle('active', k === tool);
   });
@@ -2057,6 +2159,7 @@ async function switchTool(tool, forceReload = false) {
   if (tool === 'color') await initColorStudio();
   if (tool === 'crop') await initCropStudio();
   if (tool === 'multi') await initMultiPageStudio();
+  if (tool === 'add') initAddPagesStudio();
 }
 
 async function renderPdfPageCanvas(pdfDoc, pageNum, targetWidth) {
@@ -2997,7 +3100,7 @@ async function renderFastPreviewCanvas(pdfDoc, pageNum, targetW) {
           const sy = hasCrop ? Math.round(cr.t * bmp.height) : 0;
           const sw = hasCrop ? Math.max(4, Math.round((1 - cr.l - cr.r) * bmp.width)) : bmp.width;
           const sh = hasCrop ? Math.max(4, Math.round((1 - cr.t - cr.b) * bmp.height)) : bmp.height;
-          // v19.3 Up to 2.5x Bicubic SDF Supersampling for low-res raster slides -> 300-DPI smooth typeset curves!
+          // v19.4 Up to 2.5x Bicubic SDF Supersampling for low-res raster slides -> 300-DPI smooth typeset curves!
           const cw = sw < targetW ? Math.min(targetW, Math.round(sw * 2.8)) : Math.max(1, targetW);
           const ch = Math.max(1, Math.round(cw * sh / Math.max(1, sw)));
           const c = document.createElement('canvas');
@@ -3214,7 +3317,7 @@ function jumpColorPage(v) { const n = parseInt(v, 10); if (!isNaN(n)) loadColorP
 // Finds uploaded OR slide-captured coaching logos ANYWHERE on any page (top, bottom, left, right, corners) and erases them cleanly to #FFFFFF!
 function findAndEraseLogosV7(sData, outData, w, h, logos, logoThresh, logoPad, scratch) {
   if (!logos || !logos.length) return [];
-  // v19.3 GENIUS MULTI-INSTANCE ADAPTIVE-RESOLUTION WATERMARK / LOGO ENGINE
+  // v19.4 GENIUS MULTI-INSTANCE ADAPTIVE-RESOLUTION WATERMARK / LOGO ENGINE
   const activeLogos = [];
   let minWf = 0.08;
   for (let i = 0; i < logos.length; i++) {
@@ -3595,7 +3698,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
   const isPureLightSlide = (settings.mode === 'light_clean') || (settings.mode === 'genius_auto' && brightFrac > 0.62 && darkFrac < 0.20);
   const isPureDarkSlide = (settings.mode === 'pw_invert') || (settings.mode === 'genius_auto' && !isPureLightSlide && veryDarkFrac > 0.72);
 
-  // ==================== v19.3 SEED-LOCKED UNIVERSAL HIGHLIGHTER UN-BLENDER ====================
+  // ==================== v19.4 SEED-LOCKED UNIVERSAL HIGHLIGHTER UN-BLENDER ====================
   // Fixes BOTH:
   //   (A) Bright yellow/green handwritten pen on dark maroon/mauve (`30x40x6`, `31x40x6=7440`) & white text on dark green pill (`Sum of Factors`)
   //       can NEVER be dilated into fake highlighter blobs -> ZERO grey blocks & ZERO hollow text even at slider = 10!
@@ -3847,7 +3950,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
   for (let k = 0; k < 256; k++) {
     let gInk;
     if (extClarity) {
-      // v19.3 ULTRA LASER-TYPE SDF TYPOGRAPHY CURVE (ZERO DHUNDHLAPAN + ZERO STAIRCASE!):
+      // v19.4 ULTRA LASER-TYPE SDF TYPOGRAPHY CURVE (ZERO DHUNDHLAPAN + ZERO STAIRCASE!):
       // - k <= 42  -> 0.00 ink (100% snow-white #FFFFFF paper, kills all JPEG/scanner haze!)
       // - k >= 174 -> 1.00 ink (100% solid jet-black #000000 laser stroke core!)
       // - 43..173  -> razor-crisp ~1.1px smooth cubic anti-aliased edge (looks like native vector laser print!)
@@ -3872,7 +3975,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
   const tp = (typeof settings.textProtect === 'number' && Number.isFinite(settings.textProtect)) ? Math.max(0, Math.min(10, settings.textProtect)) : 6.5;
   const hl = (typeof settings.hlClean === 'number' && Number.isFinite(settings.hlClean)) ? Math.max(0, Math.min(10, settings.hlClean)) : 7.0;
 
-  // v19.3 Wide Anti-Aliasing-Safe Tonal Ramps (~177 smooth gray shades for vector-like Devanagari & English curves!)
+  // v19.4 Wide Anti-Aliasing-Safe Tonal Ramps (~177 smooth gray shades for vector-like Devanagari & English curves!)
   const ltWhite = extClarity
     ? Math.max(176, Math.min(244, 239 - settings.bgCut * 5.0))
     : Math.max(165, Math.min(238, 232 - settings.bgCut * 7.5));
@@ -3950,7 +4053,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
           continue;
         }
 
-        // v19.3 DUAL-SCALE BICUBIC LASER DECONVOLUTION (Radius-2 + Radius-1 -> kills dhundhlapan without ringing!)
+        // v19.4 DUAL-SCALE BICUBIC LASER DECONVOLUTION (Radius-2 + Radius-1 -> kills dhundhlapan without ringing!)
         let sLum = lum;
         if (canSharpY && x > 0 && x < w - 1) {
           const lL = (77*workData[idx-4] + 150*workData[idx-3] + 29*workData[idx-2]) >> 8;
@@ -4005,7 +4108,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
       }
     }
   } else {
-    // 3) v19.3 ZERO-PASS FUSED UNSHARP (skips 82%+ background pixels -> ~40% faster + 4MB less RAM/worker!)
+    // 3) v19.4 ZERO-PASS FUSED UNSHARP (skips 82%+ background pixels -> ~40% faster + 4MB less RAM/worker!)
     const doSharpDM = settings.typedSharp !== false;
     const rowStride4DM = w << 2;
 
@@ -4373,7 +4476,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
         const isCanColor = Math.abs(mr - canR) <= 28 && Math.abs(mg - canG) <= 28 && Math.abs(mb - canB) <= 28;
         const coreRatio = 1.0 - (edgeCnt / Math.max(1, cnt));
         const rawFlatRatio = rawFlatCnt / Math.max(1, cnt);
-        // v19.3 FIX: Only mark canvas-colored regions unconditionally as background if big or solid-core;
+        // v19.4 FIX: Only mark canvas-colored regions unconditionally as background if big or solid-core;
         // tiny isolated white letters (`D,E,C,I,M,A,L` on purple banner) defer to STEP 3 where dark surroundings lock them as SOLID BLACK!
         const isCanComp = isCanColor && (cnt >= Math.max(85, Math.round(N * 0.0025)) || coreRatio >= 0.38);
         const hasRealBox = (bhC >= 7 && bwC >= 14) && ((barCnt >= minBarNeeded) || (enclCnt >= 16));
@@ -4400,7 +4503,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
         compId++;
       }
 
-      // STEP 3 (v19.3): NESTED WHITE PILL RESCUE + CANVAS-STOPPING PROXIMITY RECLAMATION + DARK-BOX WHITE-TEXT SHIELD!
+      // STEP 3 (v19.4): NESTED WHITE PILL RESCUE + CANVAS-STOPPING PROXIMITY RECLAMATION + DARK-BOX WHITE-TEXT SHIELD!
       if (bc >= 1.0 && compId > 0) {
         const palTol = Math.round(26 + bc * 1.4);
         for (let pass = 0; pass < 3; pass++) {
@@ -4435,7 +4538,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
             if (mlum > 218 && bwC >= 7 && bhC >= 7 && compCnt[cid] >= 30 && otherLightBoxHits >= 4 && otherDarkBoxHits === 0) {
               compIsBg[cid] = 1; compShield[cid] = 0; changed = true; continue;
             }
-            // Rescue 2 (v19.3): Real solid white inner box (e.g. D.S[0] = D.S[9] inside Pink) — NEVER bridged heading letters like `T G` (`rf=0.45, bw=16`)!
+            // Rescue 2 (v19.4): Real solid white inner box (e.g. D.S[0] = D.S[9] inside Pink) — NEVER bridged heading letters like `T G` (`rf=0.45, bw=16`)!
             if (mlum > 220 && bwC >= 22 && bhC >= 8 && compCnt[cid] >= 120 && compRf[cid] >= 0.62) {
               let innerTxt = 0;
               for (let yy = y0 + 1; yy < y1; yy++) {
@@ -4451,7 +4554,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
               if (innerTxt >= 8) { compIsBg[cid] = 1; compShield[cid] = 0; changed = true; continue; }
             }
 
-            // CRITICAL v19.3 GUARD: Bright white/light glyphs (`0,1,2,3,4,5`, `T G`) sitting inside a DARK box/banner
+            // CRITICAL v19.4 GUARD: Bright white/light glyphs (`0,1,2,3,4,5`, `T G`) sitting inside a DARK box/banner
             // MUST NEVER be reclaimed into white background (prevents hollow white digits & headings!)
             if (mlum > 205 && otherDarkBoxHits >= 3 && sameBgNear < 2) {
               compShield[cid] = 1; continue;
@@ -4614,7 +4717,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
         }
       }
 
-      // STEP 3C (v19.3): LIGHT-CARD-PROTECTED HEAD-START BFS
+      // STEP 3C (v19.4): LIGHT-CARD-PROTECTED HEAD-START BFS
       // Prevents dark outer navy/maroon frames (bgLum < 120) from invading white/cream cards (`Real no's / वास्तविक संख्यायें`)!
       const canLum = (77 * canR + 150 * canG + 29 * canB) >> 8;
       const qBox = new Int32Array(N), qBoxDist = new Uint8Array(N), qBoxCanFlag = new Uint8Array(N), qCan = new Int32Array(N);
@@ -4940,7 +5043,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
     }
   }
 
-  // 4.55) v19.3 HIERARCHY-PRESERVING SUBPIXEL SDF TEXT WEIGHT ENGINE (`textBold` 0..5)
+  // 4.55) v19.4 HIERARCHY-PRESERVING SUBPIXEL SDF TEXT WEIGHT ENGINE (`textBold` 0..5)
   const tb = (typeof settings.textBold === 'number' && Number.isFinite(settings.textBold)) ? Math.max(0, Math.min(5, settings.textBold)) : 0;
   if (!keepColor && tb >= 0.05 && w >= 64 && h >= 64) {
     const scaleF = Math.max(0.55, Math.min(1.6, w / 2000.0));
@@ -4993,7 +5096,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
     }
   }
 
-  // 4.6) v19.3 ZERO-BLUR L-CORNER SUBPIXEL DIAGONAL CURVE ANTI-ALIASER (Melts jagged staircase teeth on curves ONLY!)
+  // 4.6) v19.4 ZERO-BLUR L-CORNER SUBPIXEL DIAGONAL CURVE ANTI-ALIASER (Melts jagged staircase teeth on curves ONLY!)
   // Straight horizontal bars (Shirorekha), vertical stems, pure white paper, and solid black cores stay 100% untouched!
   if (!keepColor && extClarity && w >= 64 && h >= 64) {
     const aaSrc = (scratch && scratch.aaSrc && scratch.aaSrc.length === Npix) ? scratch.aaSrc : new Uint8Array(Npix);
@@ -5053,7 +5156,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
     colsToWipe.forEach(wipeCol);
   }
 
-  // 5B) v19.3 UNIVERSAL MULTI-BOX SLIDE/PAGE BORDER REMOVER (Removes 1, 2, 3+ separate rectangular borders ANYWHERE on page!)
+  // 5B) v19.4 UNIVERSAL MULTI-BOX SLIDE/PAGE BORDER REMOVER (Removes 1, 2, 3+ separate rectangular borders ANYWHERE on page!)
   // Corner-connected & thickness-verified: erases ONLY thin rectangular page/slide frames, NEVER touches heading pills, photos, tables, or page numbers!
   let boxCount = 0;
   if (settings.stripPageBoxes === true && w >= 120 && h >= 120) {
@@ -5365,7 +5468,7 @@ function getTurboWorkerPool() {
             const sy = hasCrop ? Math.round(cr.t * bmp.height) : 0;
             const sw = hasCrop ? Math.max(4, Math.round((1 - cr.l - cr.r) * bmp.width)) : bmp.width;
             const sh = hasCrop ? Math.max(4, Math.round((1 - cr.t - cr.b) * bmp.height)) : bmp.height;
-            // v19.3 Up to 2.5x BICUBIC SDF SUPERSAMPLING: smoothly upscales low-res slides (e.g. 1008px -> 2200/2400px) BEFORE cleaning
+            // v19.4 Up to 2.5x BICUBIC SDF SUPERSAMPLING: smoothly upscales low-res slides (e.g. 1008px -> 2200/2400px) BEFORE cleaning
             // so diagonal Devanagari & English curves reconstruct like razor-sharp vector fonts!
             const cw = sw < msg.cw ? Math.min(msg.cw, Math.round(sw * 2.8)) : Math.max(1, msg.cw);
             const ch = Math.max(1, Math.round(cw * sh / Math.max(1, sw)));
@@ -5494,7 +5597,7 @@ async function buildFastJpgPdfBytesSafe(pages, dropSrc = false, forceBlob = fals
       return buildFastJpgPdfBytes(pages, dropSrc);
     } catch {}
   }
-  // v19.3 ZERO-ARRAYBUFFER-HEAP NATIVE BLOB PDF 1.4 PACKER:
+  // v19.4 ZERO-ARRAYBUFFER-HEAP NATIVE BLOB PDF 1.4 PACKER:
   // Streams per-page native Blobs straight into `new Blob(chunks)` -> 0 MB contiguous ArrayBuffer allocation even for 500 pages!
   const enc = new TextEncoder();
   const chunks = [];
@@ -6051,7 +6154,7 @@ function setTouchTool(tool) {
   ov.style.cursor = tool === 'pan' ? 'default' : 'crosshair';
 }
 
-// ==================== v19.3 ZOOMABLE ORIGINAL-PDF LOGO CAPTURE MODAL + AUTO-BORDER-STRIP + SILHOUETTE MASK ====================
+// ==================== v19.4 ZOOMABLE ORIGINAL-PDF LOGO CAPTURE MODAL + AUTO-BORDER-STRIP + SILHOUETTE MASK ====================
 const lgCapState = {
   pageNum: 1,
   zoom: 2.5,
@@ -6810,7 +6913,7 @@ async function applyColorStudioToPdf() {
   const exportFmt = document.getElementById('cfgExportFmt')?.value || 'jpg';
   const total = ws.numPages;
 
-  // ZERO-OOM MOBILE RAM PROTECTION (v19.3):
+  // ZERO-OOM MOBILE RAM PROTECTION (v19.4):
   // 1) Free all preview caches & off-screen DOM canvases BEFORE starting batch processing (~150-250MB freed immediately!)
   closeColorAllPreview();
   clearColorPreviewCaches(true);
@@ -6818,7 +6921,7 @@ async function applyColorStudioToPdf() {
   freeDomCanvases(document.getElementById('removePagesContainer'));
   freeDomCanvases(document.getElementById('cropAllPagesGrid'));
 
-  // 2) DUAL-PROFILE RAM + LASER CLARITY ENGINE (v19.3):
+  // 2) DUAL-PROFILE RAM + LASER CLARITY ENGINE (v19.4):
   //    - MOBILE (`IS_MOBILE_MEM`): 100% full multi-core speed (ZERO laptop throttling!)
   //    - LAPTOP (`!IS_MOBILE_MEM`): Native Disk-Backed Blob per-page storage + bounded workers + 24-page GC sweep
   //      -> NEVER crashes/ends at Page 80-90 even at full 2800px Laser 300-DPI!
@@ -8028,6 +8131,352 @@ async function applyMultiPageToPdf() {
   }
 }
 
+// ==================== 7.5 TOOL 6: DEDICATED ADD PAGES / COVER STUDIO (IMAGE + PDF • SAFE-RAM ZERO-OOM!) ====================
+let addPageQueue = [];
+let addOpenedFromRemove = false;
+
+function openAddPagesFromRemove() {
+  addOpenedFromRemove = true;
+  switchTool('add');
+}
+
+function initAddPagesStudio() {
+  if (!ws.pdfDoc) return;
+  const maxEl = document.getElementById('lblAddMaxPg');
+  const inp = document.getElementById('cfgAddAfterPg');
+  if (maxEl) maxEl.textContent = ws.numPages;
+  if (inp) {
+    inp.max = ws.numPages;
+    const curV = parseInt(inp.value, 10);
+    if (isNaN(curV) || curV > ws.numPages) inp.value = Math.min(1, ws.numPages);
+  }
+  const backBtn = document.getElementById('btnAddBackRemove');
+  if (backBtn) backBtn.classList.toggle('hidden', !addOpenedFromRemove);
+  onAddPosChanged();
+  renderAddPageQueue();
+}
+
+function onAddPosChanged() {
+  const pos = document.getElementById('cfgAddPos')?.value || 'start';
+  const wrap = document.getElementById('addAfterWrap');
+  if (wrap) wrap.classList.toggle('hidden', pos !== 'after');
+}
+
+(function bindAddPageDropZone() {
+  const adz = document.getElementById('addDropZone');
+  const inp = document.getElementById('addPageUpload');
+  if (adz) {
+    adz.addEventListener('dragover', e => { e.preventDefault(); adz.classList.add('drag'); });
+    adz.addEventListener('dragleave', () => adz.classList.remove('drag'));
+    adz.addEventListener('drop', e => {
+      e.preventDefault(); adz.classList.remove('drag');
+      if (e.dataTransfer?.files?.length) addItemsToAddPageQueue(e.dataTransfer.files);
+    });
+  }
+  if (inp) {
+    inp.addEventListener('change', e => {
+      if (e.target.files?.length) addItemsToAddPageQueue(e.target.files);
+      e.target.value = '';
+    });
+  }
+})();
+
+async function makeAddThumbFromImageBlob(blob) {
+  return new Promise(resolve => {
+    const url = URL.createObjectURL(blob);
+    const im = new Image();
+    im.onload = () => {
+      const tw = 64, th = Math.max(24, Math.min(96, Math.round(tw * im.naturalHeight / Math.max(1, im.naturalWidth))));
+      const c = document.createElement('canvas');
+      c.width = tw; c.height = th;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, tw, th);
+      ctx.drawImage(im, 0, 0, tw, th);
+      const dataUrl = c.toDataURL('image/jpeg', 0.80);
+      const w = im.naturalWidth, h = im.naturalHeight;
+      c.width = 0; c.height = 0;
+      URL.revokeObjectURL(url);
+      resolve({ thumbUrl: dataUrl, imgW: w, imgH: h });
+    };
+    im.onerror = () => { URL.revokeObjectURL(url); resolve({ thumbUrl: '', imgW: 0, imgH: 0 }); };
+    im.src = url;
+  });
+}
+
+async function addItemsToAddPageQueue(fileList) {
+  const files = Array.from(fileList).filter(f =>
+    f.type === 'application/pdf' || /\.pdf$/i.test(f.name) ||
+    (f.type && f.type.startsWith('image/')) || /\.(png|jpe?g|webp|bmp|gif|avif)$/i.test(f.name)
+  );
+  if (!files.length) {
+    toast(tl('Kripya valid Image (PNG/JPG/WebP) ya PDF file select karein.', 'कृपया सही इमेज या PDF फ़ाइल चुनें।', 'Please select valid Image or PDF file(s).'));
+    return;
+  }
+  openProcModal(tl('➕ Cover / Pages load ho rahe hain...', '➕ कवर / पेज लोड हो रहे हैं...', '➕ Loading Cover / Pages...'));
+  try {
+    pushToolActionUndo('add');
+    let added = 0;
+    for (let i = 0; i < files.length; i++) {
+      const f = files[i];
+      updateProcModal(((i + 0.5) / files.length) * 90, `${f.name} (${i + 1}/${files.length})`);
+      const isPdf = f.type === 'application/pdf' || /\.pdf$/i.test(f.name);
+      if (isPdf) {
+        const opened = await openPdfJsFromBlobOrBytes(f);
+        let thumbUrl = '';
+        try {
+          const tc = await renderPdfPageCanvas(opened.doc, 1, 90);
+          thumbUrl = tc.toDataURL('image/jpeg', 0.78);
+          tc.width = 0; tc.height = 0;
+        } catch {}
+        const nP = opened.doc.numPages;
+        try { await opened.doc.destroy(); } catch {}
+        if (opened.blobUrl) { try { URL.revokeObjectURL(opened.blobUrl); } catch {} }
+        addPageQueue.push({
+          id: 'ap_' + Date.now() + '_' + i + '_' + Math.random().toString(36).slice(2, 5),
+          kind: 'pdf', name: f.name, blob: f, size: f.size, numPages: nP, rangeStr: '', thumbUrl
+        });
+        added++;
+      } else {
+        const info = await makeAddThumbFromImageBlob(f);
+        if (info.imgW > 0 && info.imgH > 0) {
+          addPageQueue.push({
+            id: 'ap_' + Date.now() + '_' + i + '_' + Math.random().toString(36).slice(2, 5),
+            kind: 'image', name: f.name, blob: f, size: f.size, numPages: 1,
+            imgW: info.imgW, imgH: info.imgH, thumbUrl: info.thumbUrl
+          });
+          added++;
+        }
+      }
+    }
+    renderAddPageQueue();
+    if (added) toast(tl(`✅ ${added} Cover / File add ho gayi! Ab position check karke green button dabayein.`, `✅ ${added} कवर / फ़ाइल जुड़ गईं!`, `✅ Added ${added} file(s)! Tap Apply below to insert.`));
+  } catch (err) {
+    toast('Add File Error: ' + err.message);
+  } finally {
+    closeProcModal();
+  }
+}
+
+function renderAddPageQueue() {
+  const list = document.getElementById('addQueueList');
+  if (!list) return;
+  const totNewPages = addPageQueue.reduce((s, it) => {
+    if (it.kind === 'image') return s + 1;
+    const rng = it.rangeStr && it.rangeStr.trim() ? parsePageRangeStr(it.rangeStr, it.numPages).length : it.numPages;
+    return s + Math.max(0, rng);
+  }, 0);
+  const badge = document.getElementById('addCountBadge');
+  if (badge) badge.textContent = `${addPageQueue.length} File${addPageQueue.length !== 1 ? 's' : ''} (+${totNewPages}p)`;
+  const clrBtn = document.getElementById('btnAddClear');
+  if (clrBtn) clrBtn.classList.toggle('hidden', !addPageQueue.length);
+  const actRow = document.getElementById('addActions');
+  if (actRow) actRow.classList.toggle('hidden', !addPageQueue.length);
+
+  if (!addPageQueue.length) {
+    list.innerHTML = '';
+    return;
+  }
+  list.innerHTML = addPageQueue.map((it, idx) => `
+    <div class="file-pill" style="align-items:center;">
+      <div class="row" style="gap:9px; flex:1; min-width:190px;">
+        ${it.thumbUrl ? `<img src="${it.thumbUrl}" class="add-item-thumb" alt="Preview" />` : ''}
+        <div style="min-width:0; flex:1;">
+          <div><strong>${idx + 1}.</strong> ${esc(it.name)}</div>
+          <div class="muted" style="font-size:0.70rem;">
+            ${it.kind === 'image'
+              ? `🖼️ Image (${it.imgW}×${it.imgH} • ${fmtSize(it.size)})`
+              : `📄 PDF (${it.numPages}p • ${fmtSize(it.size)})`}
+          </div>
+          ${it.kind === 'pdf' && it.numPages > 1 ? `
+            <div style="margin-top:4px;">
+              <input type="text" value="${esc(it.rangeStr || '')}" placeholder="Pages e.g. 1 or 1-2 (blank = All ${it.numPages}p)" style="padding:4px 8px; font-size:0.72rem; max-width:240px;" onchange="updateAddPdfRange(${idx}, this.value)" />
+            </div>` : ''}
+        </div>
+      </div>
+      <div class="row" style="gap:5px;">
+        <button type="button" class="btn btn-sm btn-outline" onclick="moveAddQueueItem(${idx},-1)" ${idx===0?'disabled':''}>⬆️</button>
+        <button type="button" class="btn btn-sm btn-outline" onclick="moveAddQueueItem(${idx},1)" ${idx===addPageQueue.length-1?'disabled':''}>⬇️</button>
+        <button type="button" class="btn btn-sm btn-red" onclick="removeAddQueueItem(${idx})">✕</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function updateAddPdfRange(idx, val) {
+  if (!addPageQueue[idx]) return;
+  pushToolActionUndo('add');
+  addPageQueue[idx].rangeStr = String(val || '').trim();
+  renderAddPageQueue();
+}
+function moveAddQueueItem(idx, d) {
+  const n = idx + d;
+  if (n < 0 || n >= addPageQueue.length) return;
+  pushToolActionUndo('add');
+  const tmp = addPageQueue[idx]; addPageQueue[idx] = addPageQueue[n]; addPageQueue[n] = tmp;
+  renderAddPageQueue();
+}
+function removeAddQueueItem(idx) {
+  pushToolActionUndo('add');
+  addPageQueue.splice(idx, 1);
+  renderAddPageQueue();
+}
+function clearAddPageQueue() {
+  if (addPageQueue.length) pushToolActionUndo('add');
+  addPageQueue = [];
+  renderAddPageQueue();
+}
+
+async function encodeImageBlobForPdfLib(blob) {
+  const rawU8 = new Uint8Array(await blob.arrayBuffer());
+  // Fast native lossless path for genuine JPEG or PNG!
+  if (rawU8.length > 3 && rawU8[0] === 0xFF && rawU8[1] === 0xD8 && rawU8[2] === 0xFF) {
+    return { kind: 'jpg', bytes: rawU8 };
+  }
+  if (rawU8.length > 7 && rawU8[0] === 0x89 && rawU8[1] === 0x50 && rawU8[2] === 0x4E && rawU8[3] === 0x47) {
+    return { kind: 'png', bytes: rawU8 };
+  }
+  // Convert WebP / BMP / GIF / AVIF cleanly via canvas to crisp JPEG!
+  const url = URL.createObjectURL(blob);
+  try {
+    const im = await new Promise((res, rej) => {
+      const el = new Image();
+      el.onload = () => res(el);
+      el.onerror = rej;
+      el.src = url;
+    });
+    const c = document.createElement('canvas');
+    c.width = im.naturalWidth; c.height = im.naturalHeight;
+    const ctx = c.getContext('2d');
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, c.width, c.height);
+    ctx.drawImage(im, 0, 0);
+    const jpgBytes = await canvasToImgBytes(c, 'jpg');
+    c.width = 0; c.height = 0;
+    return { kind: 'jpg', bytes: jpgBytes };
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+}
+
+async function applyAddPagesToPdf() {
+  if (!addPageQueue.length) {
+    toast(tl('Pehle koi Cover Image ya PDF add karein!', 'पहले कोई कवर इमेज या PDF जोड़ें!', 'Please select a Cover image or PDF first!'));
+    return;
+  }
+  const backupBlob = ws.blob || (ws.bytes ? new Blob([ws.bytes], { type: 'application/pdf' }) : null);
+  if (!backupBlob) return;
+
+  const posMode = document.getElementById('cfgAddPos')?.value || 'start';
+  const imgFit = document.getElementById('cfgAddImgFit')?.value || 'match_pdf';
+  const rawAfter = parseInt(document.getElementById('cfgAddAfterPg')?.value, 10);
+  const itemsToInsert = addPageQueue.slice();
+  const prevWasFinal = !!ws.isFinalReady || ws.completedSteps.has('multi');
+
+  openProcModal(tl('➕ Safe-RAM Cover / Pages PDF mein add ho rahe hain...', '➕ सेफ़-RAM कवर / पेज PDF में जोड़े जा रहे हैं...', '➕ Inserting Cover / Pages (Safe-RAM)...'));
+  try {
+    updateProcModal(14, tl('Freeing RAM (Laptop + Mobile Safe)...', 'RAM खाली की जा रही है...', 'Freeing RAM...'));
+    await freeRamBeforeHeavyOp(true, true);
+
+    updateProcModal(30, tl('Loading current PDF...', 'वर्तमान PDF लोड हो रही है...', 'Loading current PDF...'));
+    let srcU8 = new Uint8Array(await backupBlob.arrayBuffer());
+    let pdfDoc = await PDFLib.PDFDocument.load(srcU8, { ignoreEncryption: true, updateMetadata: false });
+    srcU8 = null;
+
+    const origCount = pdfDoc.getPageCount();
+    let insertAt = 0;
+    if (posMode === 'start') insertAt = 0;
+    else if (posMode === 'end') insertAt = origCount;
+    else insertAt = Math.max(0, Math.min(origCount, isNaN(rawAfter) ? origCount : rawAfter));
+
+    const refPageIdx = Math.max(0, Math.min(origCount - 1, insertAt > 0 ? insertAt - 1 : 0));
+    const refCb = pdfDoc.getPage(refPageIdx).getCropBox();
+    const refW = Math.max(50, refCb.width), refH = Math.max(50, refCb.height);
+
+    let addedPagesCount = 0;
+    const white = PDFLib.rgb(1, 1, 1);
+
+    for (let i = 0; i < itemsToInsert.length; i++) {
+      if (procCancelFlag) {
+        if (backupBlob && !ws.pdfDoc) await loadIntoWorkspace(backupBlob, ws.fileName, ws.stageLabel, false, null, true);
+        closeProcModal(); return;
+      }
+      const item = itemsToInsert[i];
+      updateProcModal(35 + ((i + 0.5) / itemsToInsert.length) * 50, `${item.name} (${i + 1}/${itemsToInsert.length})`);
+
+      if (item.kind === 'image') {
+        const encImg = await encodeImageBlobForPdfLib(item.blob);
+        const embImg = encImg.kind === 'png' ? await pdfDoc.embedPng(encImg.bytes) : await pdfDoc.embedJpg(encImg.bytes);
+        const iw = Math.max(1, embImg.width), ih = Math.max(1, embImg.height);
+
+        let pw = refW, ph = refH, dx = 0, dy = 0, dw = refW, dh = refH;
+        if (imgFit === 'a4_port') {
+          pw = 595.28; ph = 841.89;
+          const sc = Math.min(pw / iw, ph / ih);
+          dw = iw * sc; dh = ih * sc; dx = (pw - dw) / 2; dy = (ph - dh) / 2;
+        } else if (imgFit === 'img_native') {
+          pw = 595.28; ph = Math.max(50, pw * ih / iw);
+          dx = 0; dy = 0; dw = pw; dh = ph;
+        } else if (imgFit === 'match_fill') {
+          pw = refW; ph = refH;
+          const sc = Math.max(pw / iw, ph / ih);
+          dw = iw * sc; dh = ih * sc; dx = (pw - dw) / 2; dy = (ph - dh) / 2;
+        } else {
+          pw = refW; ph = refH;
+          const sc = Math.min(pw / iw, ph / ih);
+          dw = iw * sc; dh = ih * sc; dx = (pw - dw) / 2; dy = (ph - dh) / 2;
+        }
+
+        const newPage = pdfDoc.insertPage(insertAt, [pw, ph]);
+        newPage.drawRectangle({ x: 0, y: 0, width: pw, height: ph, color: white });
+        newPage.drawImage(embImg, { x: dx, y: dy, width: dw, height: dh });
+        insertAt++;
+        addedPagesCount++;
+      } else {
+        let addU8 = new Uint8Array(await item.blob.arrayBuffer());
+        let addDoc = await PDFLib.PDFDocument.load(addU8, { ignoreEncryption: true, updateMetadata: false });
+        addU8 = null;
+        const addTotal = addDoc.getPageCount();
+        let indices = [];
+        if (item.rangeStr && item.rangeStr.trim()) {
+          indices = parsePageRangeStr(item.rangeStr, addTotal).map(p => p - 1);
+        }
+        if (!indices.length) indices = addDoc.getPageIndices();
+        const copied = await pdfDoc.copyPages(addDoc, indices);
+        addDoc = null;
+        for (let k = 0; k < copied.length; k++) {
+          pdfDoc.insertPage(insertAt, copied[k]);
+          insertAt++;
+          addedPagesCount++;
+        }
+      }
+      await new Promise(r => setTimeout(r, 15));
+    }
+
+    updateProcModal(90, tl('Saving updated PDF...', 'अपडेटेड PDF सेव हो रही है...', 'Saving updated PDF...'));
+    let outBytes = await pdfDoc.save({ useObjectStreams: false });
+    pdfDoc = null;
+    const outBlob = new Blob([outBytes], { type: 'application/pdf' });
+    outBytes = null;
+
+    const stageTag = (posMode === 'start' && addedPagesCount === 1) ? 'With_Cover' : `Added_${addedPagesCount}p`;
+    await loadIntoWorkspace(outBlob, ws.fileName, stageTag, true, null, false, null, null);
+    markStepDone('add', prevWasFinal);
+    addPageQueue = [];
+    renderAddPageQueue();
+    closeProcModal();
+    openHandoffModal(tl(
+      `✅ ${addedPagesCount} Page${addedPagesCount > 1 ? 's' : ''} / Cover Add Ho Gaya! (Total: ${ws.numPages} Pages)`,
+      `✅ ${addedPagesCount} पेज / कवर जुड़ गया! (कुल: ${ws.numPages} पेज)`,
+      `✅ Added ${addedPagesCount} Page(s) / Cover! (Total: ${ws.numPages} Pages)`
+    ));
+  } catch (err) {
+    if (backupBlob && !ws.pdfDoc) {
+      try { await loadIntoWorkspace(backupBlob, ws.fileName, ws.stageLabel, false, null, true); } catch {}
+    }
+    closeProcModal();
+    alert('Add Pages Error: ' + err.message);
+  }
+}
+
 // ==================== 8. PERSISTENT OFFLINE PDF HISTORY (INDEXEDDB — UNLIMITED SIZE, PER-FILE REMOVE, 1-TAP RESUME!) ====================
 const HIST_DB_NAME = 'ShubhamPDFStudioDB';
 const HIST_STORE = 'pdf_history_v1';
@@ -8280,7 +8729,7 @@ async function openHistoryModal() {
 function closeHistoryModal() { document.getElementById('historyModal').classList.add('hidden'); }
 
 // ==================== 9. PER-TOOL CORNER `↩️ UNDO ACTION` ENGINE (ALL 5 TOOLS!) ====================
-const actionUndoStacks = { merge: [], remove: [], color: [], crop: [], multi: [] };
+const actionUndoStacks = { merge: [], remove: [], color: [], crop: [], multi: [], add: [] };
 let _isRestoringToolUndo = false;
 let _lastColorBurstTs = 0, _colorSnapTimer = null;
 let _lastMpBurstTs = 0, _mpSnapTimer = null;
@@ -8295,7 +8744,7 @@ function updateToolUndoBtnUI(tool) {
     : `↩️ <span data-i18n="btn_undo_act">${t('btn_undo_act')}</span>`;
 }
 function clearAllToolUndoStacks() {
-  ['merge', 'remove', 'color', 'crop', 'multi'].forEach(k => {
+  ['merge', 'remove', 'color', 'crop', 'multi', 'add'].forEach(k => {
     actionUndoStacks[k] = [];
     updateToolUndoBtnUI(k);
   });
@@ -8374,6 +8823,13 @@ function pushToolActionUndo(tool) {
     snap = Array.from(rmRemovedSet);
   } else if (tool === 'crop') {
     snap = { ...cropState.box };
+  } else if (tool === 'add') {
+    snap = {
+      queue: addPageQueue.map(x => ({ ...x })),
+      pos: document.getElementById('cfgAddPos')?.value || 'start',
+      afterPg: document.getElementById('cfgAddAfterPg')?.value || '1',
+      fit: document.getElementById('cfgAddImgFit')?.value || 'match_pdf'
+    };
   }
   if (!snap) return;
   actionUndoStacks[tool].push(snap);
@@ -8426,6 +8882,13 @@ async function undoToolAction(tool) {
       cropState.box = { ...snap };
       syncInputsFromCrop();
       drawCropOverlay();
+    } else if (tool === 'add') {
+      addPageQueue = (snap.queue || []).map(x => ({ ...x }));
+      const pEl = document.getElementById('cfgAddPos'); if (pEl && snap.pos) pEl.value = snap.pos;
+      const aEl = document.getElementById('cfgAddAfterPg'); if (aEl && snap.afterPg !== undefined) aEl.value = snap.afterPg;
+      const fEl = document.getElementById('cfgAddImgFit'); if (fEl && snap.fit) fEl.value = snap.fit;
+      onAddPosChanged();
+      renderAddPageQueue();
     } else if (tool === 'multi') {
       const sv = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
       const sc = (id, v) => { const el = document.getElementById(id); if (el) el.checked = !!v; };
