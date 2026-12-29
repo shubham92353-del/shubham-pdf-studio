@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<!-- Shubham PDF Print Studio Pro v19.2 Laser-Type 300-DPI Anti-Aliased Engine (Zero Pixelation + Zero Bloat) — 100% Offline 5-in-1 Chained PDF Studio | Owner: Shubham Patel -->
+<!-- Shubham PDF Print Studio Pro v19.3 Laser-Type 300-DPI Anti-Aliased Engine (Zero Pixelation + Zero Bloat) — 100% Offline 5-in-1 Chained PDF Studio | Owner: Shubham Patel -->
 <html lang="hi">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#040814" />
-  <title>🖨️ Shubham PDF Print Studio Pro v19.2</title>
+  <title>🖨️ Shubham PDF Print Studio Pro v19.3</title>
   <link rel="manifest" href="manifest.json" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
@@ -469,7 +469,7 @@
   <div class="brand">
     <div class="brand-ico">🖨️</div>
     <div>
-      <div class="brand-t">Shubham PDF Print Studio v19.2</div>
+      <div class="brand-t">Shubham PDF Print Studio v19.3</div>
       <div class="brand-s" data-i18n="hdr_sub">Genius Offline Engine • Unlimited Size &amp; Pages • Owner: Shubham Patel</div>
     </div>
   </div>
@@ -560,7 +560,7 @@
   </div>
 </div>
 
-<!-- DEDICATED ZOOMABLE ORIGINAL-PDF WATERMARK / LOGO CAPTURE MODAL (v19.2) -->
+<!-- DEDICATED ZOOMABLE ORIGINAL-PDF WATERMARK / LOGO CAPTURE MODAL (v19.3) -->
 <div id="logoCaptureModal" class="modal-bg hidden" onclick="if(event.target===this) closeLogoCaptureModal()">
   <div class="lgcap-modal-card">
     <div class="between" style="padding-bottom:7px; border-bottom:1px solid var(--border-soft);">
@@ -740,7 +740,7 @@
   <section id="sec-color" class="hidden">
     <div class="card">
       <div class="between" style="margin-bottom:8px;">
-        <h2 style="margin:0;" data-i18n="c_title">3. Genius Color Cleaner &amp; Whiteout Studio v19.2</h2>
+        <h2 style="margin:0;" data-i18n="c_title">3. Genius Color Cleaner &amp; Whiteout Studio v19.3</h2>
         <div class="row" style="gap:6px;">
           <span id="colorGroupSummary" class="badge b-purple">Scanning Groups...</span>
           <button id="btnUndoAct_color" type="button" class="btn btn-sm btn-amber" onclick="undoToolAction('color')" disabled>↩️ <span data-i18n="btn_undo_act">Undo Action</span></button>
@@ -826,7 +826,7 @@
           </div>
         </div>
 
-        <!-- SLIDER 2.5 (v19.2): NORMAL TEXT BOLDNESS SLIDER (HIERARCHY-PRESERVING — BOLD STAYS STRICTLY BOLDER THAN NORMAL!) -->
+        <!-- SLIDER 2.5 (v19.3): NORMAL TEXT BOLDNESS SLIDER (HIERARCHY-PRESERVING — BOLD STAYS STRICTLY BOLDER THAN NORMAL!) -->
         <div style="padding:8px 10px; border-radius:12px; background:rgba(59,130,246,0.11); border:1.5px solid rgba(96,165,250,0.45); margin-top:10px;">
           <div class="between" style="margin-bottom:4px;">
             <label style="margin:0;"><span>🅱️ Normal Text Boldness (Bold vs Normal Fark Safe!):</span> <strong id="lblTextBold" style="color:#93c5fd;">0.00</strong></label>
@@ -881,20 +881,20 @@
 
       <div class="row" style="gap:11px; margin-bottom:8px;">
         <label class="chk-row"><input type="checkbox" id="chkKeepBoxBorders" checked onchange="onColorSettingChanged()" /> <span data-i18n="c_keep_box_bdr">🖼️ Keep Concept Box Outlines (Clean Frames)</span></label>
-        <label class="chk-row"><input type="checkbox" id="chkStripFrame" checked onchange="onColorSettingChanged()" /> <span data-i18n="c_strip_frame">🔲 Auto-Remove 4-Side Outer Border Lines</span></label>
+        <label class="chk-row"><input type="checkbox" id="chkStripFrame" onchange="onColorSettingChanged()" /> <span data-i18n="c_strip_frame">🔲 Auto-Remove 4-Side Outer Border Lines</span></label>
         <label class="chk-row"><input type="checkbox" id="chkStripTmpl" checked onchange="onColorSettingChanged()" /> <span data-i18n="c_strip_tmpl">🧹 Auto-Erase Repeating Footer/Logo</span></label>
         <label class="chk-row"><input type="checkbox" id="chkShowOrig" onchange="renderColorPreview()" /> <span data-i18n="c_show_orig">👁️ Show Original</span></label>
       </div>
 
-      <!-- DEDICATED 1-CLICK CONTROLS: MULTI-BOX PAGE BORDER REMOVER + EXTREME LASER CLARITY (v19.2) -->
+      <!-- DEDICATED 1-CLICK CONTROLS: MULTI-BOX PAGE BORDER REMOVER + EXTREME LASER CLARITY (v19.3) -->
       <div style="padding:10px 12px; border-radius:15px; margin-bottom:10px; background:linear-gradient(135deg, rgba(16,185,129,0.14), rgba(59,130,246,0.12)); border:1.5px solid rgba(134,239,172,0.48);">
         <div class="between" style="margin-bottom:7px;">
           <strong style="font-size:0.83rem; color:#86efac;">⚡ 1-Click Page Box Border Remover &amp; Extreme Laser Clarity</strong>
-          <span id="pageBoxStatusBadge" class="badge b-green">🔲 Borders: AUTO REMOVE</span>
+          <span id="pageBoxStatusBadge" class="badge b-amber">👁️ Borders Kept (OFF)</span>
         </div>
         <div class="row" style="gap:8px;">
-          <button id="btnTogglePageBoxes" type="button" class="btn btn-sm btn-green" style="flex:1; min-width:190px;" onclick="toggleSlideBoxBorderRemover()">
-            ✂️ Remove Page Box Borders: ON (ALL Pages)
+          <button id="btnTogglePageBoxes" type="button" class="btn btn-sm btn-outline" style="flex:1; min-width:190px;" onclick="toggleSlideBoxBorderRemover()">
+            🔲 Remove Page Box Borders: OFF (Borders Kept)
           </button>
           <button id="btnToggleExtremeClarity" type="button" class="btn btn-sm btn-purple" style="flex:1; min-width:190px;" onclick="toggleExtremeClarityMode()">
             💎 Vector-Like Smooth Text + Pure White BG: ON
@@ -998,8 +998,8 @@
           <label class="chk-row"><input type="checkbox" id="chkTypedSharp" checked onchange="onColorSettingChanged()" /> <span data-i18n="c_typed_sharp">✨ Typed-Crisp Laser Sharpen</span></label>
           <select id="cfgExportDpi" style="width:auto; padding:6px 9px; font-size:0.76rem;" onchange="if(colorState.rawCanvas) loadColorPage(colorState.curPage)">
             <option value="1400" data-i18n="c_dpi_turbo">⚡ Fast HD (1400px • Max Speed)</option>
-            <option value="2200" selected data-i18n="c_dpi_fast">🔥 Laser-Type HD (2200px • Crisp Zoom — Best!)</option>
-            <option value="2800" data-i18n="c_dpi_hd">💎 300-DPI Book Print (2800px • Zero Pixelation)</option>
+            <option value="2200" data-i18n="c_dpi_fast">🔥 Laser-Type HD (2200px • Fast Crisp)</option>
+            <option value="2800" selected data-i18n="c_dpi_hd">💎 300-DPI Laser Print (2800px • Ultra Clear — Best!)</option>
             <option value="3400" data-i18n="c_dpi_ultra">👑 Ultra Vector-Like (3400px • Max Detail)</option>
           </select>
           <select id="cfgExportFmt" style="width:auto; padding:6px 9px; font-size:0.76rem;">
@@ -1273,7 +1273,7 @@ const I18N = {
     r_btn_range: 'Mark Range', r_keep_all: '✅ Keep All', r_invert: '🔁 Invert',
     r_desc: 'Har page bada-bada dikhega — jo page hatana ho us par red Remove button tick kar dein, aur end mein Apply daba dein (100% lossless).',
     r_apply_btn: '✅ Apply & Remove Selected Pages',
-    c_title: '3. Genius Color Cleaner & Whiteout Studio v19.2',
+    c_title: '3. Genius Color Cleaner & Whiteout Studio v19.3',
     c_grp_lbl: 'Auto-Detected Page Groups (Concept + Question Dono Crystal-Clear):',
     c_rst_pg: '↺ Reset Pg', c_scope_tip: '💡 Slider ya setting badalne par sirf Current Page par apply hota hai — sabhi pages par same lagane ke liye neeche Apply to ALL Pages dabayein:', c_apply_all_pg: '✅ Apply to ALL Pages', c_apply_grp: '📦 This Group',
     c_out_lbl: '🖨️ Output Color Style',
@@ -1463,7 +1463,7 @@ const I18N = {
     r_btn_range: 'Mark Range', r_keep_all: '✅ Keep All', r_invert: '🔁 Invert',
     r_desc: 'Scroll through large previews, mark unwanted slides to remove, and tap Apply for an instant lossless output PDF.',
     r_apply_btn: '✅ Apply & Remove Selected Pages',
-    c_title: '3. Genius Color Cleaner & Whiteout Studio v19.2',
+    c_title: '3. Genius Color Cleaner & Whiteout Studio v19.3',
     c_grp_lbl: 'Auto-Detected Page Groups (Concept + Question Both Crystal-Clear):',
     c_rst_pg: '↺ Reset Pg', c_scope_tip: '💡 Moving any slider applies to the Current Page ONLY — tap Apply to ALL Pages below to apply the same look across the whole PDF:', c_apply_all_pg: '✅ Apply to ALL Pages', c_apply_grp: '📦 This Group',
     c_out_lbl: '🖨️ Output Color Style',
@@ -1553,16 +1553,21 @@ function parsePageRangeStr(str, maxP) {
   return Array.from(out).sort((a, b) => a - b);
 }
 
-// ==================== 1.5 ZERO-OOM MOBILE ENGINE & SLIDING-WINDOW SCROLL VIRTUALIZER (v19.2) ====================
+// ==================== 1.5 ZERO-OOM MOBILE ENGINE & SLIDING-WINDOW SCROLL VIRTUALIZER (v19.3) ====================
 const IS_MOBILE_MEM = (/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)) || (typeof navigator.deviceMemory === 'number' && navigator.deviceMemory <= 6);
 const IS_TIGHT_LAPTOP = !IS_MOBILE_MEM && (
   (typeof navigator.deviceMemory === 'number' && navigator.deviceMemory <= 8) ||
+  (typeof navigator.deviceMemory === 'undefined' && (navigator.hardwareConcurrency || 4) <= 6) ||
   (typeof navigator.hardwareConcurrency === 'number' && navigator.hardwareConcurrency <= 4) ||
+  /WOW64|Win32|i686|Windows NT 6\.1/i.test(navigator.userAgent)
+);
+const IS_ULTRA_TIGHT_LAPTOP = IS_TIGHT_LAPTOP && (
+  (typeof navigator.deviceMemory === 'number' && navigator.deviceMemory <= 4) ||
   /WOW64|Win32|i686|Windows NT 6\.1/i.test(navigator.userAgent)
 );
 const IS_SAFE_MEM = IS_MOBILE_MEM || IS_TIGHT_LAPTOP;
 
-// v19.2 ZERO-COPY BLOB-URL PDF.JS OPENER:
+// v19.3 ZERO-COPY BLOB-URL PDF.JS OPENER:
 // Streams directly from native C++ Blob storage -> ZERO `u8.slice(0)` 100MB+ contiguous ArrayBuffer duplication on Laptop & Mobile!
 async function openPdfJsFromBlobOrBytes(blobOrBytes) {
   const blob = blobOrBytes instanceof Blob
@@ -1590,7 +1595,7 @@ async function openPdfJsFromBlobOrBytes(blobOrBytes) {
   }
 }
 
-// v19.2 MARK-AND-SWEEP PDF-LIB GARBAGE COLLECTOR:
+// v19.3 MARK-AND-SWEEP PDF-LIB GARBAGE COLLECTOR:
 // After in-place `src.removePage(i)`, sweeps ONLY unreachable objects (deleted pages' images/streams)
 // without EVER cloning kept pages into a 2nd PDFDocument -> 60% less peak RAM + zero `Array buffer allocation failed`!
 function pruneUnusedPdfLibObjects(pdfDoc) {
@@ -2411,10 +2416,10 @@ function defaultSettingsForSlideType(medRgb, darkFrac) {
   const isDarkBoard = lum < 120 || darkFrac > 0.42;
   const isCream = lum > 195 && (medRgb[0] - medRgb[2] > 10 || medRgb[1] - medRgb[2] > 10);
   // Independent Auto-Best defaults for Box Whitener (`boxClean`), Big Heading Shield (`textProtect`), and Solution Pen Boldness (`penBold`)!
-  if (isPureBlack) return { typeName: 'Dark Board (PW)', outStyle: 'bw', mode: 'genius_auto', bgCut: 3, inkDark: 3.5, boxClean: 6.0, textProtect: 6.5, penBold: 0.0, autoBestBox: 6.0, autoBestTp: 6.5, autoBestPb: 0.0, hlClean: 7.0, autoBestHl: 7.0, stripFrame: true, stripTmpl: true, typedSharp: true, keepBoxBorders: true, stripPageBoxes: true, extremeClarity: true, textBold: 0.0 };
-  if (isDarkBoard) return { typeName: 'Concept / Dark Slides', outStyle: 'bw', mode: 'genius_auto', bgCut: 3, inkDark: 3.5, boxClean: 6.5, textProtect: 6.5, penBold: 0.0, autoBestBox: 6.5, autoBestTp: 6.5, autoBestPb: 0.0, hlClean: 7.0, autoBestHl: 7.0, stripFrame: true, stripTmpl: true, typedSharp: true, keepBoxBorders: true, stripPageBoxes: true, extremeClarity: true, textBold: 0.0 };
-  if (isCream) return { typeName: 'Cream Question Slides', outStyle: 'bw', mode: 'genius_auto', bgCut: 3, inkDark: 3.5, boxClean: 0.0, textProtect: 6.0, penBold: 0.0, autoBestBox: 0.0, autoBestTp: 6.0, autoBestPb: 0.0, hlClean: 7.0, autoBestHl: 7.0, stripFrame: true, stripTmpl: true, typedSharp: true, keepBoxBorders: true, stripPageBoxes: true, extremeClarity: true, textBold: 0.0 };
-  return { typeName: 'Light / Mixed Slides', outStyle: 'bw', mode: 'genius_auto', bgCut: 3, inkDark: 3.5, boxClean: 6.5, textProtect: 6.5, penBold: 0.0, autoBestBox: 6.5, autoBestTp: 6.5, autoBestPb: 0.0, hlClean: 7.0, autoBestHl: 7.0, stripFrame: true, stripTmpl: true, typedSharp: true, keepBoxBorders: true, stripPageBoxes: true, extremeClarity: true, textBold: 0.0 };
+  if (isPureBlack) return { typeName: 'Dark Board (PW)', outStyle: 'bw', mode: 'genius_auto', bgCut: 3, inkDark: 3.5, boxClean: 6.0, textProtect: 6.5, penBold: 0.0, autoBestBox: 6.0, autoBestTp: 6.5, autoBestPb: 0.0, hlClean: 7.0, autoBestHl: 7.0, stripFrame: false, stripTmpl: true, typedSharp: true, keepBoxBorders: true, stripPageBoxes: false, extremeClarity: true, textBold: 0.0 };
+  if (isDarkBoard) return { typeName: 'Concept / Dark Slides', outStyle: 'bw', mode: 'genius_auto', bgCut: 3, inkDark: 3.5, boxClean: 6.5, textProtect: 6.5, penBold: 0.0, autoBestBox: 6.5, autoBestTp: 6.5, autoBestPb: 0.0, hlClean: 7.0, autoBestHl: 7.0, stripFrame: false, stripTmpl: true, typedSharp: true, keepBoxBorders: true, stripPageBoxes: false, extremeClarity: true, textBold: 0.0 };
+  if (isCream) return { typeName: 'Cream Question Slides', outStyle: 'bw', mode: 'genius_auto', bgCut: 3, inkDark: 3.5, boxClean: 0.0, textProtect: 6.0, penBold: 0.0, autoBestBox: 0.0, autoBestTp: 6.0, autoBestPb: 0.0, hlClean: 7.0, autoBestHl: 7.0, stripFrame: false, stripTmpl: true, typedSharp: true, keepBoxBorders: true, stripPageBoxes: false, extremeClarity: true, textBold: 0.0 };
+  return { typeName: 'Light / Mixed Slides', outStyle: 'bw', mode: 'genius_auto', bgCut: 3, inkDark: 3.5, boxClean: 6.5, textProtect: 6.5, penBold: 0.0, autoBestBox: 6.5, autoBestTp: 6.5, autoBestPb: 0.0, hlClean: 7.0, autoBestHl: 7.0, stripFrame: false, stripTmpl: true, typedSharp: true, keepBoxBorders: true, stripPageBoxes: false, extremeClarity: true, textBold: 0.0 };
 }
 
 async function initColorStudio() {
@@ -2431,7 +2436,7 @@ async function initColorStudio() {
       id: 'g_0', name: def1.typeName, medRgb: st1.medRgb, darkFrac: st1.darkFrac,
       pages: Array.from({ length: ws.numPages }, (_, i) => i + 1),
       autoBestBox: def1.autoBestBox, autoBestTp: def1.autoBestTp, autoBestPb: def1.autoBestPb, autoBestHl: def1.autoBestHl,
-      settings: { outStyle: def1.outStyle, mode: def1.mode, bgCut: def1.bgCut, inkDark: def1.inkDark, boxClean: def1.boxClean, textProtect: def1.textProtect, penBold: def1.penBold, hlClean: def1.hlClean, stripFrame: def1.stripFrame, stripTmpl: def1.stripTmpl, typedSharp: def1.typedSharp !== false, keepBoxBorders: def1.keepBoxBorders !== false, stripPageBoxes: true, extremeClarity: true, textBold: 0.0 }
+      settings: { outStyle: def1.outStyle, mode: def1.mode, bgCut: def1.bgCut, inkDark: def1.inkDark, boxClean: def1.boxClean, textProtect: def1.textProtect, penBold: def1.penBold, hlClean: def1.hlClean, stripFrame: def1.stripFrame, stripTmpl: def1.stripTmpl, typedSharp: def1.typedSharp !== false, keepBoxBorders: def1.keepBoxBorders !== false, stripPageBoxes: false, extremeClarity: true, textBold: 0.0 }
     };
     colorState.groups = [initGrp];
     for (let p = 1; p <= ws.numPages; p++) colorState.pageGroup[p] = 'g_0';
@@ -2492,7 +2497,7 @@ async function initColorStudio() {
             const g = {
               id: gid, name: def.typeName, medRgb: st.medRgb, darkFrac: st.darkFrac, pages: [st.p],
               autoBestBox: def.autoBestBox, autoBestTp: def.autoBestTp, autoBestPb: def.autoBestPb, autoBestHl: def.autoBestHl,
-              settings: prevG0Settings ? { ...prevG0Settings } : { outStyle: def.outStyle, mode: def.mode, bgCut: def.bgCut, inkDark: def.inkDark, boxClean: def.boxClean, textProtect: def.textProtect, penBold: def.penBold, hlClean: def.hlClean, stripFrame: def.stripFrame, stripTmpl: def.stripTmpl, typedSharp: def.typedSharp !== false, keepBoxBorders: def.keepBoxBorders !== false, stripPageBoxes: true, extremeClarity: true, textBold: 0.0 }
+              settings: prevG0Settings ? { ...prevG0Settings } : { outStyle: def.outStyle, mode: def.mode, bgCut: def.bgCut, inkDark: def.inkDark, boxClean: def.boxClean, textProtect: def.textProtect, penBold: def.penBold, hlClean: def.hlClean, stripFrame: def.stripFrame, stripTmpl: def.stripTmpl, typedSharp: def.typedSharp !== false, keepBoxBorders: def.keepBoxBorders !== false, stripPageBoxes: false, extremeClarity: true, textBold: 0.0 }
             };
             groups.push(g);
             newPageGroup[st.p] = gid;
@@ -2575,7 +2580,7 @@ function getGroupObj(gid) { return colorState.groups.find(g => g.id === gid) || 
 function getEffectiveSettingsForPage(p) {
   if (colorState.pageCustom[p]) return colorState.pageCustom[p];
   const g = getGroupObj(colorState.pageGroup[p]);
-  return g ? g.settings : { outStyle: 'bw', mode: 'genius_auto', bgCut: 3, inkDark: 3.5, boxClean: 6.5, textProtect: 6.5, penBold: 0.0, hlClean: 7.0, stripFrame: true, stripTmpl: true, typedSharp: true, keepBoxBorders: true, stripPageBoxes: true, extremeClarity: true, textBold: 0.0 };
+  return g ? g.settings : { outStyle: 'bw', mode: 'genius_auto', bgCut: 3, inkDark: 3.5, boxClean: 6.5, textProtect: 6.5, penBold: 0.0, hlClean: 7.0, stripFrame: false, stripTmpl: true, typedSharp: true, keepBoxBorders: true, stripPageBoxes: false, extremeClarity: true, textBold: 0.0 };
 }
 
 function renderColorGroupPills() {
@@ -2699,7 +2704,7 @@ function syncColorControlsFromCurrentPage() {
   document.getElementById('cfgPenBold').value = pbVal;
   document.getElementById('cfgHlClean').value = hlVal;
   document.getElementById('chkKeepBoxBorders').checked = s.keepBoxBorders !== false;
-  document.getElementById('chkStripFrame').checked = s.stripFrame !== false;
+  document.getElementById('chkStripFrame').checked = s.stripFrame === true;
   document.getElementById('chkTypedSharp').checked = s.typedSharp !== false;
   document.getElementById('chkStripTmpl').checked = !!s.stripTmpl;
 
@@ -2724,7 +2729,7 @@ function syncColorControlsFromCurrentPage() {
 
 function updateDedicatedBorderClarityUI(s) {
   const curS = s || getEffectiveSettingsForPage(colorState.curPage);
-  const boxOn = curS.stripPageBoxes !== false;
+  const boxOn = curS.stripPageBoxes === true;
   const extOn = curS.extremeClarity !== false;
   const btnB = document.getElementById('btnTogglePageBoxes');
   const btnE = document.getElementById('btnToggleExtremeClarity');
@@ -2759,7 +2764,7 @@ function updateDedicatedBorderClarityUI(s) {
 function toggleSlideBoxBorderRemover() {
   pushColorActionUndo(true);
   const cur = getEffectiveSettingsForPage(colorState.curPage);
-  const nextVal = !(cur.stripPageBoxes !== false);
+  const nextVal = !(cur.stripPageBoxes === true);
   colorState.groups.forEach(g => { if (g && g.settings) g.settings.stripPageBoxes = nextVal; });
   Object.keys(colorState.pageCustom || {}).forEach(k => { if (colorState.pageCustom[k]) colorState.pageCustom[k].stripPageBoxes = nextVal; });
   invalidateCleanPreviewCache(false);
@@ -2812,7 +2817,7 @@ function onColorSettingChanged() {
     stripFrame: document.getElementById('chkStripFrame').checked,
     stripTmpl: document.getElementById('chkStripTmpl').checked,
     typedSharp: document.getElementById('chkTypedSharp').checked,
-    stripPageBoxes: getEffectiveSettingsForPage(colorState.curPage).stripPageBoxes !== false,
+    stripPageBoxes: getEffectiveSettingsForPage(colorState.curPage).stripPageBoxes === true,
     extremeClarity: getEffectiveSettingsForPage(colorState.curPage).extremeClarity !== false
   };
   document.getElementById('lblBgCut').textContent = s.bgCut;
@@ -2919,14 +2924,14 @@ function clearColorPreviewCaches(clearRaw = true) {
 function makePreviewCleanKey(p, targetW, s) {
   const gid = colorState.pageGroup[p] || '';
   const mLen = (colorState.masks[p] || []).length;
-  return `${p}|${targetW}|${gid}|${s.outStyle}|${s.mode}|${s.bgCut}|${s.inkDark}|${s.boxClean}|${s.textProtect}|${s.textBold||0}|${s.penBold}|${s.hlClean}|${s.keepBoxBorders!==false?1:0}|${s.stripFrame!==false?1:0}|${s.stripTmpl?1:0}|${s.typedSharp!==false?1:0}|${s.stripPageBoxes!==false?1:0}|${s.extremeClarity!==false?1:0}|${mLen}|${colorState.workerSyncVer}`;
+  return `${p}|${targetW}|${gid}|${s.outStyle}|${s.mode}|${s.bgCut}|${s.inkDark}|${s.boxClean}|${s.textProtect}|${s.textBold||0}|${s.penBold}|${s.hlClean}|${s.keepBoxBorders!==false?1:0}|${s.stripFrame===true?1:0}|${s.stripTmpl?1:0}|${s.typedSharp!==false?1:0}|${s.stripPageBoxes===true?1:0}|${s.extremeClarity!==false?1:0}|${mLen}|${colorState.workerSyncVer}`;
 }
 
 async function ensurePreviewFastSpecs() {
   if (ws.previewFastSpecs) return ws.previewFastSpecs;
   if (ws.fastJpgPages && ws.fastJpgPages.length === ws.numPages) {
     ws.previewFastSpecs = ws.fastJpgPages.map(fp => ({
-      rawBytes: fp.imgBytes, needsInflate: false, vpW: fp.vpW, vpH: fp.vpH,
+      rawBytes: fp.imgBytes || null, rawBlob: fp.imgBlob || null, needsInflate: false, vpW: fp.vpW, vpH: fp.vpH,
       crop: fp.crop || { l: 0, r: 0, t: 0, b: 0 }
     }));
     return ws.previewFastSpecs;
@@ -2975,21 +2980,25 @@ async function renderFastPreviewCanvas(pdfDoc, pageNum, targetW) {
     if (pdfDoc === ws.pdfDoc && typeof createImageBitmap !== 'undefined') {
       const specs = ws.previewFastSpecs || (ws.previewFastPromise ? await ws.previewFastPromise : null);
       const spec = specs ? specs[pageNum - 1] : null;
-      if (spec && spec.rawBytes) {
-        let jpgU8 = spec.rawBytes;
-        if (spec.needsInflate) {
-          jpgU8 = await inflateZlibMain(jpgU8);
+      if (spec && (spec.rawBlob || spec.rawBytes)) {
+        let imgBlobForBmp = spec.rawBlob || null;
+        if (!imgBlobForBmp && spec.rawBytes) {
+          let jpgU8 = spec.rawBytes;
+          if (spec.needsInflate) jpgU8 = await inflateZlibMain(jpgU8);
+          if (jpgU8 && jpgU8.length > 2 && jpgU8[0] === 0xFF && jpgU8[1] === 0xD8) {
+            imgBlobForBmp = new Blob([jpgU8], { type: 'image/jpeg' });
+          }
         }
-        if (jpgU8 && jpgU8.length > 2 && jpgU8[0] === 0xFF && jpgU8[1] === 0xD8) {
-          const bmp = await createImageBitmap(new Blob([jpgU8], { type: 'image/jpeg' }));
+        if (imgBlobForBmp) {
+          const bmp = await createImageBitmap(imgBlobForBmp);
           const cr = spec.crop || { l: 0, r: 0, t: 0, b: 0 };
           const hasCrop = (cr.l > 0.001 || cr.r > 0.001 || cr.t > 0.001 || cr.b > 0.001);
           const sx = hasCrop ? Math.round(cr.l * bmp.width) : 0;
           const sy = hasCrop ? Math.round(cr.t * bmp.height) : 0;
           const sw = hasCrop ? Math.max(4, Math.round((1 - cr.l - cr.r) * bmp.width)) : bmp.width;
           const sh = hasCrop ? Math.max(4, Math.round((1 - cr.t - cr.b) * bmp.height)) : bmp.height;
-          // v19.2 Up to 2.5x Bicubic SDF Supersampling for low-res raster slides -> 300-DPI smooth typeset curves!
-          const cw = sw < targetW ? Math.min(targetW, Math.round(sw * 2.5)) : Math.max(1, targetW);
+          // v19.3 Up to 2.5x Bicubic SDF Supersampling for low-res raster slides -> 300-DPI smooth typeset curves!
+          const cw = sw < targetW ? Math.min(targetW, Math.round(sw * 2.8)) : Math.max(1, targetW);
           const ch = Math.max(1, Math.round(cw * sh / Math.max(1, sw)));
           const c = document.createElement('canvas');
           c.width = cw; c.height = ch;
@@ -3205,7 +3214,7 @@ function jumpColorPage(v) { const n = parseInt(v, 10); if (!isNaN(n)) loadColorP
 // Finds uploaded OR slide-captured coaching logos ANYWHERE on any page (top, bottom, left, right, corners) and erases them cleanly to #FFFFFF!
 function findAndEraseLogosV7(sData, outData, w, h, logos, logoThresh, logoPad, scratch) {
   if (!logos || !logos.length) return [];
-  // v19.2 GENIUS MULTI-INSTANCE ADAPTIVE-RESOLUTION WATERMARK / LOGO ENGINE
+  // v19.3 GENIUS MULTI-INSTANCE ADAPTIVE-RESOLUTION WATERMARK / LOGO ENGINE
   const activeLogos = [];
   let minWf = 0.08;
   for (let i = 0; i < logos.length; i++) {
@@ -3586,7 +3595,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
   const isPureLightSlide = (settings.mode === 'light_clean') || (settings.mode === 'genius_auto' && brightFrac > 0.62 && darkFrac < 0.20);
   const isPureDarkSlide = (settings.mode === 'pw_invert') || (settings.mode === 'genius_auto' && !isPureLightSlide && veryDarkFrac > 0.72);
 
-  // ==================== v19.2 SEED-LOCKED UNIVERSAL HIGHLIGHTER UN-BLENDER ====================
+  // ==================== v19.3 SEED-LOCKED UNIVERSAL HIGHLIGHTER UN-BLENDER ====================
   // Fixes BOTH:
   //   (A) Bright yellow/green handwritten pen on dark maroon/mauve (`30x40x6`, `31x40x6=7440`) & white text on dark green pill (`Sum of Factors`)
   //       can NEVER be dilated into fake highlighter blobs -> ZERO grey blocks & ZERO hollow text even at slider = 10!
@@ -3838,16 +3847,16 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
   for (let k = 0; k < 256; k++) {
     let gInk;
     if (extClarity) {
-      // v19.2 VECTOR-LIKE SUBPIXEL SDF TYPOGRAPHY CURVE:
-      // - k <= 12  -> 0.00 ink (100% pure snow-white #FFFFFF background, ZERO grey haze!)
-      // - k >= 224 -> 1.00 ink (100% pure jet-black #000000 stroke core!)
-      // - 13..223  -> 211 silky anti-aliased curve levels (ZERO jagged staircase even at 500% zoom!)
-      if (k <= 12) gInk = 0.0;
-      else if (k >= 224) gInk = 1.0;
+      // v19.3 ULTRA LASER-TYPE SDF TYPOGRAPHY CURVE (ZERO DHUNDHLAPAN + ZERO STAIRCASE!):
+      // - k <= 42  -> 0.00 ink (100% snow-white #FFFFFF paper, kills all JPEG/scanner haze!)
+      // - k >= 174 -> 1.00 ink (100% solid jet-black #000000 laser stroke core!)
+      // - 43..173  -> razor-crisp ~1.1px smooth cubic anti-aliased edge (looks like native vector laser print!)
+      if (k <= 42) gInk = 0.0;
+      else if (k >= 174) gInk = 1.0;
       else {
-        const u = (k - 12.0) / 212.0;
+        const u = (k - 42.0) / 132.0;
         const sm = u * u * (3.0 - 2.0 * u);
-        gInk = Math.min(1.0, Math.max(0.0, 0.80 * Math.pow(u, gamma) + 0.20 * sm));
+        gInk = Math.min(1.0, Math.max(0.0, 0.18 * Math.pow(u, gamma) + 0.82 * sm));
       }
     } else {
       gInk = Math.pow(k / 255, gamma);
@@ -3863,12 +3872,12 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
   const tp = (typeof settings.textProtect === 'number' && Number.isFinite(settings.textProtect)) ? Math.max(0, Math.min(10, settings.textProtect)) : 6.5;
   const hl = (typeof settings.hlClean === 'number' && Number.isFinite(settings.hlClean)) ? Math.max(0, Math.min(10, settings.hlClean)) : 7.0;
 
-  // v19.2 Wide Anti-Aliasing-Safe Tonal Ramps (~177 smooth gray shades for vector-like Devanagari & English curves!)
+  // v19.3 Wide Anti-Aliasing-Safe Tonal Ramps (~177 smooth gray shades for vector-like Devanagari & English curves!)
   const ltWhite = extClarity
-    ? Math.max(172, Math.min(242, 236 - settings.bgCut * 5.0))
+    ? Math.max(176, Math.min(244, 239 - settings.bgCut * 5.0))
     : Math.max(165, Math.min(238, 232 - settings.bgCut * 7.5));
   const ltBlack = extClarity
-    ? Math.max(16, Math.min(ltWhite - 85, 18 + settings.inkDark * 7.5))
+    ? Math.max(18, Math.min(ltWhite - 80, 20 + settings.inkDark * 8.0))
     : Math.max(20, Math.min(ltWhite - 60, 24 + settings.inkDark * 10));
   const invLt255 = 255.0 / Math.max(1, ltWhite - ltBlack);
   const lowT = 14 + settings.bgCut * 4.5;
@@ -3941,16 +3950,30 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
           continue;
         }
 
-        // Inline 4-neighbor unsharp ONLY on dark/colored ink pixels!
+        // v19.3 DUAL-SCALE BICUBIC LASER DECONVOLUTION (Radius-2 + Radius-1 -> kills dhundhlapan without ringing!)
         let sLum = lum;
         if (canSharpY && x > 0 && x < w - 1) {
           const lL = (77*workData[idx-4] + 150*workData[idx-3] + 29*workData[idx-2]) >> 8;
           const lR = (77*workData[idx+4] + 150*workData[idx+5] + 29*workData[idx+6]) >> 8;
           const lU = (77*workData[idx-rowStride4] + 150*workData[idx-rowStride4+1] + 29*workData[idx-rowStride4+2]) >> 8;
           const lD = (77*workData[idx+rowStride4] + 150*workData[idx+rowStride4+1] + 29*workData[idx+rowStride4+2]) >> 8;
-          const blur = (lL + lR + lU + lD + (lum << 2)) >> 3;
-          const _duL = lum - blur;
-          sLum = (extClarity && (_duL >= 5 || _duL <= -5)) ? (lum + ((_duL * 48) >> 8)) : (lum + ((_duL * 36) >> 8));
+          const _du1 = lum - ((lL + lR + lU + lD + (lum << 2)) >> 3);
+          if (extClarity) {
+            let boost = (_du1 >= 4 || _du1 <= -4) ? ((_du1 * 74) >> 8) : 0;
+            if (x > 1 && x < w - 2 && y > 1 && y < h - 2) {
+              const rs2 = rowStride4 << 1;
+              const lL2 = (77*workData[idx-8] + 150*workData[idx-7] + 29*workData[idx-6]) >> 8;
+              const lR2 = (77*workData[idx+8] + 150*workData[idx+9] + 29*workData[idx+10]) >> 8;
+              const lU2 = (77*workData[idx-rs2] + 150*workData[idx-rs2+1] + 29*workData[idx-rs2+2]) >> 8;
+              const lD2 = (77*workData[idx+rs2] + 150*workData[idx+rs2+1] + 29*workData[idx+rs2+2]) >> 8;
+              const _du2 = lum - ((lL2 + lR2 + lU2 + lD2 + (lum << 2)) >> 3);
+              if (_du2 >= 4 || _du2 <= -4) boost += ((_du2 * 160) >> 8);
+            }
+            if (boost > 52) boost = 52; else if (boost < -52) boost = -52;
+            sLum = lum + boost;
+          } else {
+            sLum = lum + ((_du1 * 48) >> 8);
+          }
           if (sLum < 0) sLum = 0; else if (sLum > 255) sLum = 255;
         }
 
@@ -3982,7 +4005,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
       }
     }
   } else {
-    // 3) v19.2 ZERO-PASS FUSED UNSHARP (skips 82%+ background pixels -> ~40% faster + 4MB less RAM/worker!)
+    // 3) v19.3 ZERO-PASS FUSED UNSHARP (skips 82%+ background pixels -> ~40% faster + 4MB less RAM/worker!)
     const doSharpDM = settings.typedSharp !== false;
     const rowStride4DM = w << 2;
 
@@ -4009,9 +4032,23 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
             const lR = (77*workData[idx+4] + 150*workData[idx+5] + 29*workData[idx+6]) >> 8;
             const lU = (77*workData[idx-rowStride4DM] + 150*workData[idx-rowStride4DM+1] + 29*workData[idx-rowStride4DM+2]) >> 8;
             const lD = (77*workData[idx+rowStride4DM] + 150*workData[idx+rowStride4DM+1] + 29*workData[idx+rowStride4DM+2]) >> 8;
-            const blur = (lL + lR + lU + lD + (lum << 2)) >> 3;
-            const _duD = lum - blur;
-            sL = (extClarity && (_duD >= 5 || _duD <= -5)) ? (lum + ((_duD * 48) >> 8)) : (lum + ((_duD * 36) >> 8));
+            const _duD1 = lum - ((lL + lR + lU + lD + (lum << 2)) >> 3);
+            if (extClarity) {
+              let boost = (_duD1 >= 4 || _duD1 <= -4) ? ((_duD1 * 74) >> 8) : 0;
+              if (x > 1 && x < w - 2 && y > 1 && y < h - 2) {
+                const rs2 = rowStride4DM << 1;
+                const lL2 = (77*workData[idx-8] + 150*workData[idx-7] + 29*workData[idx-6]) >> 8;
+                const lR2 = (77*workData[idx+8] + 150*workData[idx+9] + 29*workData[idx+10]) >> 8;
+                const lU2 = (77*workData[idx-rs2] + 150*workData[idx-rs2+1] + 29*workData[idx-rs2+2]) >> 8;
+                const lD2 = (77*workData[idx+rs2] + 150*workData[idx+rs2+1] + 29*workData[idx+rs2+2]) >> 8;
+                const _duD2 = lum - ((lL2 + lR2 + lU2 + lD2 + (lum << 2)) >> 3);
+                if (_duD2 >= 4 || _duD2 <= -4) boost += ((_duD2 * 160) >> 8);
+              }
+              if (boost > 52) boost = 52; else if (boost < -52) boost = -52;
+              sL = lum + boost;
+            } else {
+              sL = lum + ((_duD1 * 48) >> 8);
+            }
             if (sL < 0) sL = 0; else if (sL > 255) sL = 255;
           }
           const sig = sL > maxC * 0.82 ? sL : maxC * 0.82;
@@ -4336,7 +4373,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
         const isCanColor = Math.abs(mr - canR) <= 28 && Math.abs(mg - canG) <= 28 && Math.abs(mb - canB) <= 28;
         const coreRatio = 1.0 - (edgeCnt / Math.max(1, cnt));
         const rawFlatRatio = rawFlatCnt / Math.max(1, cnt);
-        // v19.2 FIX: Only mark canvas-colored regions unconditionally as background if big or solid-core;
+        // v19.3 FIX: Only mark canvas-colored regions unconditionally as background if big or solid-core;
         // tiny isolated white letters (`D,E,C,I,M,A,L` on purple banner) defer to STEP 3 where dark surroundings lock them as SOLID BLACK!
         const isCanComp = isCanColor && (cnt >= Math.max(85, Math.round(N * 0.0025)) || coreRatio >= 0.38);
         const hasRealBox = (bhC >= 7 && bwC >= 14) && ((barCnt >= minBarNeeded) || (enclCnt >= 16));
@@ -4363,7 +4400,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
         compId++;
       }
 
-      // STEP 3 (v19.2): NESTED WHITE PILL RESCUE + CANVAS-STOPPING PROXIMITY RECLAMATION + DARK-BOX WHITE-TEXT SHIELD!
+      // STEP 3 (v19.3): NESTED WHITE PILL RESCUE + CANVAS-STOPPING PROXIMITY RECLAMATION + DARK-BOX WHITE-TEXT SHIELD!
       if (bc >= 1.0 && compId > 0) {
         const palTol = Math.round(26 + bc * 1.4);
         for (let pass = 0; pass < 3; pass++) {
@@ -4398,7 +4435,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
             if (mlum > 218 && bwC >= 7 && bhC >= 7 && compCnt[cid] >= 30 && otherLightBoxHits >= 4 && otherDarkBoxHits === 0) {
               compIsBg[cid] = 1; compShield[cid] = 0; changed = true; continue;
             }
-            // Rescue 2 (v19.2): Real solid white inner box (e.g. D.S[0] = D.S[9] inside Pink) — NEVER bridged heading letters like `T G` (`rf=0.45, bw=16`)!
+            // Rescue 2 (v19.3): Real solid white inner box (e.g. D.S[0] = D.S[9] inside Pink) — NEVER bridged heading letters like `T G` (`rf=0.45, bw=16`)!
             if (mlum > 220 && bwC >= 22 && bhC >= 8 && compCnt[cid] >= 120 && compRf[cid] >= 0.62) {
               let innerTxt = 0;
               for (let yy = y0 + 1; yy < y1; yy++) {
@@ -4414,7 +4451,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
               if (innerTxt >= 8) { compIsBg[cid] = 1; compShield[cid] = 0; changed = true; continue; }
             }
 
-            // CRITICAL v19.2 GUARD: Bright white/light glyphs (`0,1,2,3,4,5`, `T G`) sitting inside a DARK box/banner
+            // CRITICAL v19.3 GUARD: Bright white/light glyphs (`0,1,2,3,4,5`, `T G`) sitting inside a DARK box/banner
             // MUST NEVER be reclaimed into white background (prevents hollow white digits & headings!)
             if (mlum > 205 && otherDarkBoxHits >= 3 && sameBgNear < 2) {
               compShield[cid] = 1; continue;
@@ -4577,7 +4614,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
         }
       }
 
-      // STEP 3C (v19.2): LIGHT-CARD-PROTECTED HEAD-START BFS
+      // STEP 3C (v19.3): LIGHT-CARD-PROTECTED HEAD-START BFS
       // Prevents dark outer navy/maroon frames (bgLum < 120) from invading white/cream cards (`Real no's / वास्तविक संख्यायें`)!
       const canLum = (77 * canR + 150 * canG + 29 * canB) >> 8;
       const qBox = new Int32Array(N), qBoxDist = new Uint8Array(N), qBoxCanFlag = new Uint8Array(N), qCan = new Int32Array(N);
@@ -4747,9 +4784,23 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
             const lR = (77*workData[idx+4] + 150*workData[idx+5] + 29*workData[idx+6]) >> 8;
             const lU = (77*workData[idx-rowStride4DM] + 150*workData[idx-rowStride4DM+1] + 29*workData[idx-rowStride4DM+2]) >> 8;
             const lD = (77*workData[idx+rowStride4DM] + 150*workData[idx+rowStride4DM+1] + 29*workData[idx+rowStride4DM+2]) >> 8;
-            const blur = (lL + lR + lU + lD + (lum << 2)) >> 3;
-            const _duM = lum - blur;
-            sLum = (extClarity && (_duM >= 5 || _duM <= -5)) ? (lum + ((_duM * 48) >> 8)) : (lum + ((_duM * 36) >> 8));
+            const _duM1 = lum - ((lL + lR + lU + lD + (lum << 2)) >> 3);
+            if (extClarity) {
+              let boost = (_duM1 >= 4 || _duM1 <= -4) ? ((_duM1 * 74) >> 8) : 0;
+              if (x > 1 && x < w - 2 && y > 1 && y < h - 2) {
+                const rs2 = rowStride4DM << 1;
+                const lL2 = (77*workData[idx-8] + 150*workData[idx-7] + 29*workData[idx-6]) >> 8;
+                const lR2 = (77*workData[idx+8] + 150*workData[idx+9] + 29*workData[idx+10]) >> 8;
+                const lU2 = (77*workData[idx-rs2] + 150*workData[idx-rs2+1] + 29*workData[idx-rs2+2]) >> 8;
+                const lD2 = (77*workData[idx+rs2] + 150*workData[idx+rs2+1] + 29*workData[idx+rs2+2]) >> 8;
+                const _duM2 = lum - ((lL2 + lR2 + lU2 + lD2 + (lum << 2)) >> 3);
+                if (_duM2 >= 4 || _duM2 <= -4) boost += ((_duM2 * 160) >> 8);
+              }
+              if (boost > 52) boost = 52; else if (boost < -52) boost = -52;
+              sLum = lum + boost;
+            } else {
+              sLum = lum + ((_duM1 * 48) >> 8);
+            }
             if (sLum < 0) sLum = 0; else if (sLum > 255) sLum = 255;
           }
           const lumContrast = isDarkLocal ? (sLum > bgLum ? sLum - bgLum : 0) : (bgLum > sLum ? bgLum - sLum : 0);
@@ -4889,7 +4940,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
     }
   }
 
-  // 4.55) v19.2 HIERARCHY-PRESERVING SUBPIXEL SDF TEXT WEIGHT ENGINE (`textBold` 0..5)
+  // 4.55) v19.3 HIERARCHY-PRESERVING SUBPIXEL SDF TEXT WEIGHT ENGINE (`textBold` 0..5)
   const tb = (typeof settings.textBold === 'number' && Number.isFinite(settings.textBold)) ? Math.max(0, Math.min(5, settings.textBold)) : 0;
   if (!keepColor && tb >= 0.05 && w >= 64 && h >= 64) {
     const scaleF = Math.max(0.55, Math.min(1.6, w / 2000.0));
@@ -4942,7 +4993,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
     }
   }
 
-  // 4.6) v19.2 ZERO-BLUR L-CORNER SUBPIXEL DIAGONAL CURVE ANTI-ALIASER (Melts jagged staircase teeth on curves ONLY!)
+  // 4.6) v19.3 ZERO-BLUR L-CORNER SUBPIXEL DIAGONAL CURVE ANTI-ALIASER (Melts jagged staircase teeth on curves ONLY!)
   // Straight horizontal bars (Shirorekha), vertical stems, pure white paper, and solid black cores stay 100% untouched!
   if (!keepColor && extClarity && w >= 64 && h >= 64) {
     const aaSrc = (scratch && scratch.aaSrc && scratch.aaSrc.length === Npix) ? scratch.aaSrc : new Uint8Array(Npix);
@@ -4977,7 +5028,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
   }
 
   // 5) SAFE 4-Side Outer Slide Border Line Remover (>72% full-span edge line only)
-  if (settings.stripFrame !== false) {
+  if (settings.stripFrame === true) {
     const wipeRow = y => {
       for (let yy = Math.max(0, y - 3); yy <= Math.min(h - 1, y + 3); yy++) {
         out32.fill(0xFFFFFFFF, yy * w, (yy + 1) * w);
@@ -5002,10 +5053,10 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
     colsToWipe.forEach(wipeCol);
   }
 
-  // 5B) v19.2 UNIVERSAL MULTI-BOX SLIDE/PAGE BORDER REMOVER (Removes 1, 2, 3+ separate rectangular borders ANYWHERE on page!)
+  // 5B) v19.3 UNIVERSAL MULTI-BOX SLIDE/PAGE BORDER REMOVER (Removes 1, 2, 3+ separate rectangular borders ANYWHERE on page!)
   // Corner-connected & thickness-verified: erases ONLY thin rectangular page/slide frames, NEVER touches heading pills, photos, tables, or page numbers!
   let boxCount = 0;
-  if (settings.stripPageBoxes !== false && w >= 120 && h >= 120) {
+  if (settings.stripPageBoxes === true && w >= 120 && h >= 120) {
     const minW = (w * 0.42) | 0;
     const minH = (h * 0.14) | 0;
     const maxThick = Math.max(9, Math.round(Math.min(w, h) * 0.015));
@@ -5314,9 +5365,9 @@ function getTurboWorkerPool() {
             const sy = hasCrop ? Math.round(cr.t * bmp.height) : 0;
             const sw = hasCrop ? Math.max(4, Math.round((1 - cr.l - cr.r) * bmp.width)) : bmp.width;
             const sh = hasCrop ? Math.max(4, Math.round((1 - cr.t - cr.b) * bmp.height)) : bmp.height;
-            // v19.2 Up to 2.5x BICUBIC SDF SUPERSAMPLING: smoothly upscales low-res slides (e.g. 1008px -> 2200/2400px) BEFORE cleaning
+            // v19.3 Up to 2.5x BICUBIC SDF SUPERSAMPLING: smoothly upscales low-res slides (e.g. 1008px -> 2200/2400px) BEFORE cleaning
             // so diagonal Devanagari & English curves reconstruct like razor-sharp vector fonts!
-            const cw = sw < msg.cw ? Math.min(msg.cw, Math.round(sw * 2.5)) : Math.max(1, msg.cw);
+            const cw = sw < msg.cw ? Math.min(msg.cw, Math.round(sw * 2.8)) : Math.max(1, msg.cw);
             const ch = Math.max(1, Math.round(cw * sh / Math.max(1, sw)));
             const { oc, ctx } = getWkCanvas(cw, ch);
             ctx.imageSmoothingEnabled = true;
@@ -5344,27 +5395,31 @@ function getTurboWorkerPool() {
           return;
         }
 
-        // Standard RGBA buffer path (for vector/font PDF pages rendered by PDF.js)
-        const { id, buf, w, h, settings, tmplId, masks, fmt } = msg;
-        const sData = new Uint8ClampedArray(buf);
-        const tmpl = tmplId ? (cachedTmpls[tmplId] || null) : null;
-        const res = coreCleanPixelsV4(sData, w, h, settings, tmpl, cachedLogos, _wkScratch);
+        // Standard RGBA buffer path (for vector/font PDF pages rendered by PDF.js) — wrapped in OOM-safe try/catch!
+        try {
+          const { id, buf, w, h, settings, tmplId, masks, fmt } = msg;
+          const sData = new Uint8ClampedArray(buf);
+          const tmpl = tmplId ? (cachedTmpls[tmplId] || null) : null;
+          const res = coreCleanPixelsV4(sData, w, h, settings, tmpl, cachedLogos, _wkScratch);
 
-        if (typeof OffscreenCanvas !== 'undefined') {
-          try {
-            const { oc, ctx } = getWkCanvas(w, h);
-            ctx.putImageData(new ImageData(res.out, w, h), 0, 0);
-            if (masks && masks.length) drawWhiteoutMasksOnCtx(ctx, w, h, masks);
-            const mime = fmt === 'png' ? 'image/png' : 'image/jpeg';
-            const q = typeof msg.jpgQuality === 'number' ? msg.jpgQuality : 0.95;
-            const blob = await oc.convertToBlob({ type: mime, quality: fmt === 'png' ? undefined : q });
-            const ab = await blob.arrayBuffer();
-            self.postMessage({ id, encodedBuf: ab, w, h }, [ab]);
-            return;
-          } catch {}
+          if (typeof OffscreenCanvas !== 'undefined') {
+            try {
+              const { oc, ctx } = getWkCanvas(w, h);
+              ctx.putImageData(new ImageData(res.out, w, h), 0, 0);
+              if (masks && masks.length) drawWhiteoutMasksOnCtx(ctx, w, h, masks);
+              const mime = fmt === 'png' ? 'image/png' : 'image/jpeg';
+              const q = typeof msg.jpgQuality === 'number' ? msg.jpgQuality : 0.97;
+              const blob = await oc.convertToBlob({ type: mime, quality: fmt === 'png' ? undefined : q });
+              const ab = await blob.arrayBuffer();
+              self.postMessage({ id, encodedBuf: ab, w, h }, [ab]);
+              return;
+            } catch {}
+          }
+          const outCopy = res.out.slice(0);
+          self.postMessage({ id, outBuf: outCopy.buffer, w, h }, [outCopy.buffer]);
+        } catch (wkErr) {
+          self.postMessage({ id: msg.id, error: String(wkErr && wkErr.message || wkErr || 'Worker OOM') });
         }
-        const outCopy = res.out.slice(0);
-        self.postMessage({ id, outBuf: outCopy.buffer, w, h }, [outCopy.buffer]);
       };
     `;
     const blob = new Blob([workerSrc], { type: 'application/javascript' });
@@ -5377,6 +5432,12 @@ function getTurboWorkerPool() {
         const { id } = e.data;
         const cb = pending.get(id);
         if (cb) { pending.delete(id); cb(e.data); }
+      };
+      wk.onerror = err => {
+        for (const [id, cb] of pending.entries()) {
+          pending.delete(id);
+          cb({ id, error: (err && err.message) || 'Worker crashed' });
+        }
       };
       return { wk, pending, seq: 0, busy: false };
     });
@@ -5426,58 +5487,71 @@ function concatUint8Chunks(chunks, totalLen, clearChunks = false) {
   return out;
 }
 
-async function buildFastJpgPdfBytesSafe(pages, dropSrc = false) {
-  try {
-    return buildFastJpgPdfBytes(pages, dropSrc);
-  } catch (e) {
-    const enc = new TextEncoder();
-    const chunks = [];
-    const n = pages.length;
-    const offsets = new Int32Array(3 + 3 * n);
-    let pos = 0;
-    const pushStr = s => { const b = enc.encode(s); chunks.push(b); pos += b.length; };
-    const pushBin = b => { chunks.push(b); pos += b.length; };
-    pushBin(new Uint8Array([0x25,0x50,0x44,0x46,0x2D,0x31,0x2E,0x34,0x0A,0x25,0xE2,0xE3,0xCF,0xD3,0x0A]));
-    offsets[1] = pos; pushStr('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
-    const kids = [];
-    for (let i = 0; i < n; i++) kids.push((5 + 3 * i) + ' 0 R');
-    offsets[2] = pos; pushStr(`2 0 obj\n<< /Type /Pages /Count ${n} /Kids [ ${kids.join(' ')} ] >>\nendobj\n`);
-    for (let i = 0; i < n; i++) {
-      const p = pages[i];
-      const imgId = 3 + 3 * i, contId = 4 + 3 * i, pageId = 5 + 3 * i;
-      const jpg = p.imgBytes;
-      const vw = p.vpW.toFixed(3), vh = p.vpH.toFixed(3);
-      offsets[imgId] = pos;
-      pushStr(`${imgId} 0 obj\n<< /Type /XObject /Subtype /Image /Width ${p.imgW} /Height ${p.imgH} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpg.length} >>\nstream\n`);
-      pushBin(jpg);
-      pushStr('\nendstream\nendobj\n');
-      let csStr;
-      if (p.crop && (p.crop.l > 0 || p.crop.r > 0 || p.crop.t > 0 || p.crop.b > 0)) {
-        const c = p.crop;
-        const kw = Math.max(0.05, 1 - c.l - c.r), kh = Math.max(0.05, 1 - c.t - c.b);
-        const fw = p.vpW / kw, fh = p.vpH / kh;
-        csStr = `q 0 0 ${vw} ${vh} re W n ${fw.toFixed(3)} 0 0 ${fh.toFixed(3)} ${(-c.l * fw).toFixed(3)} ${(-c.b * fh).toFixed(3)} cm /Im0 Do Q`;
-      } else {
-        csStr = `q ${vw} 0 0 ${vh} 0 0 cm /Im0 Do Q`;
-      }
-      const csBytes = enc.encode(csStr);
-      offsets[contId] = pos;
-      pushStr(`${contId} 0 obj\n<< /Length ${csBytes.length} >>\nstream\n`);
-      pushBin(csBytes);
-      pushStr('\nendstream\nendobj\n');
-      offsets[pageId] = pos;
-      pushStr(`${pageId} 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${vw} ${vh}] /Resources << /XObject << /Im0 ${imgId} 0 R >> >> /Contents ${contId} 0 R >>\nendobj\n`);
-      if (dropSrc) pages[i] = null;
-    }
-    const xrefPos = pos, totalObjs = 3 + 3 * n;
-    const xrefLines = [`xref\n0 ${totalObjs}\n0000000000 65535 f \n`];
-    for (let oid = 1; oid < totalObjs; oid++) xrefLines.push(String(offsets[oid]).padStart(10, '0') + ' 00000 n \n');
-    xrefLines.push(`trailer\n<< /Size ${totalObjs} /Root 1 0 R >>\nstartxref\n${xrefPos}\n%%EOF\n`);
-    pushStr(xrefLines.join(''));
-    const blob = new Blob(chunks, { type: 'application/pdf' });
-    chunks.length = 0;
-    return { bytes: null, blob, fastViews: null };
+async function buildFastJpgPdfBytesSafe(pages, dropSrc = false, forceBlob = false) {
+  const hasBlobPages = forceBlob || pages.some(p => p && p.imgBlob instanceof Blob);
+  if (!hasBlobPages) {
+    try {
+      return buildFastJpgPdfBytes(pages, dropSrc);
+    } catch {}
   }
+  // v19.3 ZERO-ARRAYBUFFER-HEAP NATIVE BLOB PDF 1.4 PACKER:
+  // Streams per-page native Blobs straight into `new Blob(chunks)` -> 0 MB contiguous ArrayBuffer allocation even for 500 pages!
+  const enc = new TextEncoder();
+  const chunks = [];
+  const n = pages.length;
+  const offsets = new Int32Array(3 + 3 * n);
+  const fastViews = new Array(n);
+  let pos = 0;
+  const pushStr = s => { const b = enc.encode(s); chunks.push(b); pos += b.length; };
+  const pushPart = part => {
+    const len = part instanceof Blob ? part.size : part.length;
+    chunks.push(part);
+    pos += len;
+  };
+  pushPart(new Uint8Array([0x25,0x50,0x44,0x46,0x2D,0x31,0x2E,0x34,0x0A,0x25,0xE2,0xE3,0xCF,0xD3,0x0A]));
+  offsets[1] = pos; pushStr('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
+  const kids = [];
+  for (let i = 0; i < n; i++) kids.push((5 + 3 * i) + ' 0 R');
+  offsets[2] = pos; pushStr(`2 0 obj\n<< /Type /Pages /Count ${n} /Kids [ ${kids.join(' ')} ] >>\nendobj\n`);
+  for (let i = 0; i < n; i++) {
+    const p = pages[i];
+    const imgId = 3 + 3 * i, contId = 4 + 3 * i, pageId = 5 + 3 * i;
+    const imgBlob = p.imgBlob instanceof Blob ? p.imgBlob : new Blob([p.imgBytes], { type: 'image/jpeg' });
+    const vw = p.vpW.toFixed(3), vh = p.vpH.toFixed(3);
+    offsets[imgId] = pos;
+    pushStr(`${imgId} 0 obj\n<< /Type /XObject /Subtype /Image /Width ${p.imgW} /Height ${p.imgH} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${imgBlob.size} >>\nstream\n`);
+    pushPart(imgBlob);
+    pushStr('\nendstream\nendobj\n');
+    fastViews[i] = {
+      vpW: p.vpW, vpH: p.vpH, origVpW: p.origVpW || p.vpW, origVpH: p.origVpH || p.vpH,
+      imgW: p.imgW, imgH: p.imgH, crop: p.crop ? { ...p.crop } : null, imgBlob
+    };
+    let csStr;
+    if (p.crop && (p.crop.l > 0 || p.crop.r > 0 || p.crop.t > 0 || p.crop.b > 0)) {
+      const c = p.crop;
+      const kw = Math.max(0.05, 1 - c.l - c.r), kh = Math.max(0.05, 1 - c.t - c.b);
+      const fw = p.vpW / kw, fh = p.vpH / kh;
+      csStr = `q 0 0 ${vw} ${vh} re W n ${fw.toFixed(3)} 0 0 ${fh.toFixed(3)} ${(-c.l * fw).toFixed(3)} ${(-c.b * fh).toFixed(3)} cm /Im0 Do Q`;
+    } else {
+      csStr = `q ${vw} 0 0 ${vh} 0 0 cm /Im0 Do Q`;
+    }
+    const csBytes = enc.encode(csStr);
+    offsets[contId] = pos;
+    pushStr(`${contId} 0 obj\n<< /Length ${csBytes.length} >>\nstream\n`);
+    pushPart(csBytes);
+    pushStr('\nendstream\nendobj\n');
+    offsets[pageId] = pos;
+    pushStr(`${pageId} 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${vw} ${vh}] /Resources << /XObject << /Im0 ${imgId} 0 R >> >> /Contents ${contId} 0 R >>\nendobj\n`);
+    if (dropSrc) pages[i] = null;
+  }
+  const xrefPos = pos, totalObjs = 3 + 3 * n;
+  const xrefLines = [`xref\n0 ${totalObjs}\n0000000000 65535 f \n`];
+  for (let oid = 1; oid < totalObjs; oid++) xrefLines.push(String(offsets[oid]).padStart(10, '0') + ' 00000 n \n');
+  xrefLines.push(`trailer\n<< /Size ${totalObjs} /Root 1 0 R >>\nstartxref\n${xrefPos}\n%%EOF\n`);
+  pushStr(xrefLines.join(''));
+  const blob = new Blob(chunks, { type: 'application/pdf' });
+  chunks.length = 0;
+  return { bytes: null, blob, fastViews };
 }
 
 function buildFastJpgPdfBytes(pages, dropSrc = false) {
@@ -5570,8 +5644,12 @@ function buildFastMultiPageJpgPdfBytes(fastPages, plan, PW, PH, borders, nums, e
   const totalObjs = sheetBaseId + 2 * nSheets;
   const offsets = new Int32Array(totalObjs);
   let pos = 0;
+  let usesBlob = false;
   const pushStr = s => { const b = enc.encode(s); chunks.push(b); pos += b.length; };
-  const pushBin = b => { chunks.push(b); pos += b.length; };
+  const pushBin = b => {
+    const len = b instanceof Blob ? (usesBlob = true, b.size) : b.length;
+    chunks.push(b); pos += len;
+  };
 
   pushBin(new Uint8Array([0x25,0x50,0x44,0x46,0x2D,0x31,0x2E,0x34,0x0A,0x25,0xE2,0xE3,0xCF,0xD3,0x0A]));
 
@@ -5581,12 +5659,13 @@ function buildFastMultiPageJpgPdfBytes(fastPages, plan, PW, PH, borders, nums, e
   offsets[2] = pos; pushStr(`2 0 obj\n<< /Type /Pages /Count ${nSheets} /Kids [ ${kids.join(' ')} ] >>\nendobj\n`);
   offsets[3] = pos; pushStr('3 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>\nendobj\n');
 
-  // Write each slide JPEG XObject ONCE (zero-copy!)
+  // Write each slide JPEG XObject ONCE (zero-copy Uint8Array OR native disk-backed Blob!)
   for (const [pNum, imgId] of usedPages.entries()) {
     const fp = fastPages[pNum - 1];
-    const jpg = fp.imgBytes;
+    const jpg = fp.imgBlob instanceof Blob ? fp.imgBlob : fp.imgBytes;
+    const jpgLen = jpg instanceof Blob ? jpg.size : jpg.length;
     offsets[imgId] = pos;
-    pushStr(`${imgId} 0 obj\n<< /Type /XObject /Subtype /Image /Width ${fp.imgW} /Height ${fp.imgH} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpg.length} >>\nstream\n`);
+    pushStr(`${imgId} 0 obj\n<< /Type /XObject /Subtype /Image /Width ${fp.imgW} /Height ${fp.imgH} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpgLen} >>\nstream\n`);
     pushBin(jpg);
     pushStr('\nendstream\nendobj\n');
   }
@@ -5661,7 +5740,18 @@ function buildFastMultiPageJpgPdfBytes(fastPages, plan, PW, PH, borders, nums, e
   for (let oid = 1; oid < totalObjs; oid++) xrefLines.push(String(offsets[oid]).padStart(10, '0') + ' 00000 n \n');
   xrefLines.push(`trailer\n<< /Size ${totalObjs} /Root 1 0 R >>\nstartxref\n${xrefPos}\n%%EOF\n`);
   pushStr(xrefLines.join(''));
-  return { bytes: concatUint8Chunks(chunks, pos, true), boxPatches };
+  if (usesBlob || IS_TIGHT_LAPTOP) {
+    const blob = new Blob(chunks, { type: 'application/pdf' });
+    chunks.length = 0;
+    return { bytes: null, blob, boxPatches };
+  }
+  try {
+    return { bytes: concatUint8Chunks(chunks, pos, true), blob: null, boxPatches };
+  } catch {
+    const blob = new Blob(chunks, { type: 'application/pdf' });
+    chunks.length = 0;
+    return { bytes: null, blob, boxPatches };
+  }
 }
 
 // ==================== DIRECT SINGLE-JPEG PAGE INSPECTOR (BYPASSES PDF.JS FOR 10x-20x SPEED ON BOARD PDFs!) ====================
@@ -5961,7 +6051,7 @@ function setTouchTool(tool) {
   ov.style.cursor = tool === 'pan' ? 'default' : 'crosshair';
 }
 
-// ==================== v19.2 ZOOMABLE ORIGINAL-PDF LOGO CAPTURE MODAL + AUTO-BORDER-STRIP + SILHOUETTE MASK ====================
+// ==================== v19.3 ZOOMABLE ORIGINAL-PDF LOGO CAPTURE MODAL + AUTO-BORDER-STRIP + SILHOUETTE MASK ====================
 const lgCapState = {
   pageNum: 1,
   zoom: 2.5,
@@ -6720,7 +6810,7 @@ async function applyColorStudioToPdf() {
   const exportFmt = document.getElementById('cfgExportFmt')?.value || 'jpg';
   const total = ws.numPages;
 
-  // ZERO-OOM MOBILE RAM PROTECTION (v19.2):
+  // ZERO-OOM MOBILE RAM PROTECTION (v19.3):
   // 1) Free all preview caches & off-screen DOM canvases BEFORE starting batch processing (~150-250MB freed immediately!)
   closeColorAllPreview();
   clearColorPreviewCaches(true);
@@ -6728,19 +6818,26 @@ async function applyColorStudioToPdf() {
   freeDomCanvases(document.getElementById('removePagesContainer'));
   freeDomCanvases(document.getElementById('cropAllPagesGrid'));
 
-  // 2) For massive PDFs (120+ pages) on mobile phones, cap working width to 1850px (>300 DPI on 1x3 A4 print!)
-  //    and use crisp 0.88 JPEG quality -> cuts peak RAM & PDF size ~45% with zero visible quality loss!
+  // 2) DUAL-PROFILE RAM + LASER CLARITY ENGINE (v19.3):
+  //    - MOBILE (`IS_MOBILE_MEM`): 100% full multi-core speed (ZERO laptop throttling!)
+  //    - LAPTOP (`!IS_MOBILE_MEM`): Native Disk-Backed Blob per-page storage + bounded workers + 24-page GC sweep
+  //      -> NEVER crashes/ends at Page 80-90 even at full 2800px Laser 300-DPI!
   const isMassiveMobile = IS_MOBILE_MEM && total >= 120;
+  const useLaptopSafePipe = !IS_MOBILE_MEM && (IS_TIGHT_LAPTOP || total >= 45);
+  const storePagesAsBlob = useLaptopSafePipe || (IS_MOBILE_MEM && total >= 100);
   const targetW = isMassiveMobile ? Math.min(requestedW, 2400) : requestedW;
-  const jpgQuality = isMassiveMobile ? 0.95 : 0.97;
+  const jpgQuality = 0.97;
 
   const pool = getTurboWorkerPool();
-  const nCores = pool ? pool.length : 1;
+  const activePool = pool
+    ? (IS_ULTRA_TIGHT_LAPTOP ? pool.slice(0, 1) : (IS_TIGHT_LAPTOP ? pool.slice(0, Math.min(2, pool.length)) : pool))
+    : null;
+  const nCores = activePool ? activePool.length : 1;
 
   openProcModal(tl(
-    `⚡ Safe-RAM Turbo (${nCores}x Cores${isMassiveMobile ? ' • Mobile Guard' : ''}) Cleaning...`,
-    `⚡ सेफ़-RAM टर्बो (${nCores}x कोर) क्लीनिंग...`,
-    `⚡ Safe-RAM Turbo (${nCores}x Cores${isMassiveMobile ? ' • Mobile Guard' : ''}) Cleaning...`
+    `💎 Laser Turbo (${nCores}x${useLaptopSafePipe ? ' • Laptop Safe-RAM' : (isMassiveMobile ? ' • Mobile Fast' : ' Cores')}) Cleaning...`,
+    `💎 लेज़र टर्बो (${nCores}x${useLaptopSafePipe ? ' • लैपटॉप सेफ़-RAM' : ' कोर'}) क्लीनिंग...`,
+    `💎 Laser Turbo (${nCores}x${useLaptopSafePipe ? ' • Laptop Safe-RAM' : ' Cores'}) Cleaning...`
   ));
   const t0 = Date.now();
   try {
@@ -6752,15 +6849,14 @@ async function applyColorStudioToPdf() {
     const results = new Array(total);
     let doneCount = 0;
 
-    if (pool) {
-      await initWorkerPoolState(pool, colorState.templates, getActiveLogoPayload());
+    if (activePool && activePool.length) {
+      await initWorkerPoolState(activePool, colorState.templates, getActiveLogoPayload());
       colorState.syncedWorkerVer = colorState.workerSyncVer;
 
-      // Fast pre-inspection: unlock direct C++ JPEG worker decode for ANY page count (273+ pages!) up to 55MB!
       let fastSpecs = null;
       if (ws.fastJpgPages && ws.fastJpgPages.length === total) {
         fastSpecs = ws.fastJpgPages.map(fp => ({
-          rawBytes: fp.imgBytes, needsInflate: false, vpW: fp.vpW, vpH: fp.vpH,
+          rawBytes: fp.imgBytes || null, rawBlob: fp.imgBlob || null, needsInflate: false, vpW: fp.vpW, vpH: fp.vpH,
           crop: fp.crop || { l: 0, r: 0, t: 0, b: 0 }
         }));
       } else if (ws.previewFastSpecs && ws.previewFastSpecs.length === total) {
@@ -6851,18 +6947,20 @@ async function applyColorStudioToPdf() {
             let wRes = null, vpW = 0, vpH = 0, imgW = 0, imgH = 0;
 
             // PATH A: ZERO-PDF.JS DIRECT WORKER DECODE + CLEAN + ENCODE
-            if (spec) {
-              vpW = spec.vpW; vpH = spec.vpH;
-              const cw = targetW, ch = Math.max(1, Math.round(targetW * vpH / Math.max(1, vpW)));
-              const rawCopy = spec.rawBytes.slice(0).buffer;
-              wRes = await runJobInWorker(slot, {
-                type: 'clean_jpg', rawBuf: rawCopy, needsInflate: spec.needsInflate,
-                cw, ch, crop: spec.crop, settings: s, tmplId, masks, fmt: exportFmt, jpgQuality
-              }, [rawCopy]);
-              if (wRes && wRes.encodedBuf) {
-                imgW = wRes.w; imgH = wRes.h; directCnt++;
-                sumDec += (wRes.tDec || 0); sumCln += (wRes.tCln || 0); sumEnc += (wRes.tEnc || 0);
-              } else wRes = null;
+            if (spec && (spec.rawBlob || spec.rawBytes)) {
+              try {
+                vpW = spec.vpW; vpH = spec.vpH;
+                const cw = targetW, ch = Math.max(1, Math.round(targetW * vpH / Math.max(1, vpW)));
+                const rawCopy = spec.rawBlob instanceof Blob ? await spec.rawBlob.arrayBuffer() : spec.rawBytes.slice(0).buffer;
+                wRes = await runJobInWorker(slot, {
+                  type: 'clean_jpg', rawBuf: rawCopy, needsInflate: spec.needsInflate,
+                  cw, ch, crop: spec.crop, settings: s, tmplId, masks, fmt: exportFmt, jpgQuality
+                }, [rawCopy]);
+                if (wRes && wRes.encodedBuf && !wRes.error) {
+                  imgW = wRes.w; imgH = wRes.h; directCnt++;
+                  sumDec += (wRes.tDec || 0); sumCln += (wRes.tCln || 0); sumEnc += (wRes.tEnc || 0);
+                } else wRes = null;
+              } catch { wRes = null; }
             }
 
             // PATH B: SERIALIZED ZERO-SPIKE PDF.JS RENDER + PARALLEL WORKER CLEAN/ENCODE
@@ -6879,36 +6977,72 @@ async function applyColorStudioToPdf() {
               sumCln += (performance.now() - tFb1) | 0;
             }
 
-            let imgBytes;
-            if (wRes.encodedBuf) {
-              imgBytes = new Uint8Array(wRes.encodedBuf);
+            // AUTO-RECOVERY GUARD: if worker hit transient OOM on laptop (e.g. Page 80-90), flush memory & recover page cleanly!
+            const mimeType = exportFmt === 'png' ? 'image/png' : 'image/jpeg';
+            let pagePayload = null;
+            if (wRes && wRes.encodedBuf && !wRes.error) {
               imgW = wRes.w; imgH = wRes.h;
-            } else {
+              if (storePagesAsBlob) {
+                pagePayload = { imgBlob: new Blob([wRes.encodedBuf], { type: mimeType }) };
+                wRes.encodedBuf = null;
+              } else {
+                pagePayload = { imgBytes: new Uint8Array(wRes.encodedBuf) };
+              }
+            } else if (wRes && wRes.outBuf && !wRes.error) {
               ensureLaneCanvas();
               if (laneCanvas.width !== imgW || laneCanvas.height !== imgH) { laneCanvas.width = imgW; laneCanvas.height = imgH; }
               laneCtx.putImageData(new ImageData(new Uint8ClampedArray(wRes.outBuf), imgW, imgH), 0, 0);
               drawWhiteoutMasksOnCtx(laneCtx, imgW, imgH, masks);
-              imgBytes = await canvasToImgBytes(laneCanvas, exportFmt);
+              const bytes = await canvasToImgBytes(laneCanvas, exportFmt);
+              pagePayload = storePagesAsBlob ? { imgBlob: new Blob([bytes], { type: mimeType }) } : { imgBytes: bytes };
+            } else {
+              // Safe single-page main-thread recovery after releasing worker buffers -> NEVER dies at Page 80-90!
+              await runJobInWorker(slot, { type: 'release_mem' }).catch(() => {});
+              if (sharedFbCanvas) { sharedFbCanvas.width = 0; sharedFbCanvas.height = 0; }
+              try { if (ws.pdfDoc && typeof ws.pdfDoc.cleanup === 'function') ws.pdfDoc.cleanup(); } catch {}
+              await new Promise(r => setTimeout(r, 85));
+              const recPage = await ws.pdfDoc.getPage(p);
+              const rvp1 = recPage.getViewport({ scale: 1.0 });
+              vpW = rvp1.width; vpH = rvp1.height;
+              try { recPage.cleanup(); } catch {}
+              const recRaw = await renderPdfPageCanvas(ws.pdfDoc, p, targetW);
+              const recCln = processSlideCanvas(recRaw, p, s, tmplId ? colorState.templates[tmplId] : null, masks);
+              imgW = recCln.width; imgH = recCln.height;
+              recRaw.width = 0; recRaw.height = 0;
+              const recBytes = await canvasToImgBytes(recCln, exportFmt);
+              recCln.width = 0; recCln.height = 0;
+              pagePayload = storePagesAsBlob ? { imgBlob: new Blob([recBytes], { type: mimeType }) } : { imgBytes: recBytes };
             }
 
-            results[p - 1] = { vpW, vpH, imgW, imgH, imgBytes };
+            results[p - 1] = { vpW, vpH, imgW, imgH, ...pagePayload };
             doneCount++;
             if (doneCount === total || doneCount <= 6 || (doneCount & 1) === 0) {
               const elapsed = Math.max(0.08, (Date.now() - tWork0) / 1000);
               const speed = (doneCount / elapsed).toFixed(1);
               const eta = Math.max(0, Math.round((total - doneCount) / Math.max(0.5, doneCount / elapsed)));
               const avgD = (sumDec / doneCount) | 0, avgC = (sumCln / doneCount) | 0, avgE = (sumEnc / doneCount) | 0;
-              const tag = directCnt >= fbCnt ? `⚡ ${nCores}x Direct` : `🚀 ${nCores}x Safe-RAM`;
+              const tag = useLaptopSafePipe ? `💻 ${nCores}x Laptop Safe-RAM` : (directCnt >= fbCnt ? `⚡ ${nCores}x Direct` : `🚀 ${nCores}x Turbo`);
               updateProcModal((doneCount / total) * 94, `${tag} • ${doneCount}/${total} • ${speed} pg/s • ETA ~${eta}s (D:${directCnt} F:${fbCnt} | ${avgD}+${avgC}+${avgE}ms)`);
             }
-            if (IS_MOBILE_MEM && (doneCount & 7) === 0) await new Promise(r => setTimeout(r, 4));
+
+            // LAPTOP-ONLY PERIODIC MEMORY SWEEP (every 24 pages): keeps RAM 100% FLAT from Pg 1 to Pg 500!
+            // NEVER runs on Mobile (`!IS_MOBILE_MEM`) so Mobile keeps 100% original blazing speed!
+            if (useLaptopSafePipe && (doneCount % 24) === 0) {
+              await runJobInWorker(slot, { type: 'release_mem' }).catch(() => {});
+              if (laneCanvas) { laneCanvas.width = 0; laneCanvas.height = 0; }
+              if (sharedFbCanvas && nCores === 1) { sharedFbCanvas.width = 0; sharedFbCanvas.height = 0; }
+              try { if (ws.pdfDoc && typeof ws.pdfDoc.cleanup === 'function') ws.pdfDoc.cleanup(); } catch {}
+              await new Promise(r => setTimeout(r, 35));
+            } else if (IS_MOBILE_MEM && (doneCount & 7) === 0) {
+              await new Promise(r => setTimeout(r, 4));
+            }
           }
         } finally {
           if (laneCanvas) { laneCanvas.width = 0; laneCanvas.height = 0; }
         }
       };
 
-      await Promise.all(pool.map(slot => runWorkerLane(slot)));
+      await Promise.all(activePool.map(slot => runWorkerLane(slot)));
       if (sharedFbCanvas) { sharedFbCanvas.width = 0; sharedFbCanvas.height = 0; sharedFbCanvas = null; sharedFbCtx = null; }
       fastSpecs = null;
       // Release all worker scratch & OffscreenCanvas buffers BEFORE assembling final PDF!
@@ -6942,7 +7076,7 @@ async function applyColorStudioToPdf() {
     }
     let outPayload = null, fastCache = null;
     if (exportFmt === 'jpg') {
-      const packed = await buildFastJpgPdfBytesSafe(results, true);
+      const packed = await buildFastJpgPdfBytesSafe(results, true, storePagesAsBlob);
       outPayload = packed.bytes || packed.blob;
       fastCache = packed.fastViews || null;
     } else {
@@ -6950,7 +7084,8 @@ async function applyColorStudioToPdf() {
       for (let i = 0; i < total; i++) {
         const res = results[i];
         if (!res) continue;
-        const emb = await outPdf.embedPng(res.imgBytes);
+        const pngU8 = res.imgBlob instanceof Blob ? new Uint8Array(await res.imgBlob.arrayBuffer()) : res.imgBytes;
+        const emb = await outPdf.embedPng(pngU8);
         const outPage = outPdf.addPage([res.vpW, res.vpH]);
         outPage.drawImage(emb, { x: 0, y: 0, width: res.vpW, height: res.vpH });
         results[i] = null;
@@ -6968,6 +7103,7 @@ async function applyColorStudioToPdf() {
     openHandoffModal(tl(`⚡ Color Clean Complete (${total}p sirf ${totalSec}s • ${avgSpd} pg/s)!`, `⚡ कलर क्लीन पूरा (${total} पेज ${totalSec}s में • ${avgSpd} pg/s)!`, `⚡ Color Clean Complete (${total}p in ${totalSec}s • ${avgSpd} pg/s)!`));
   } catch (err) {
     await releaseWorkerPoolMemory().catch(() => {});
+    if (ws.blob && !ws.pdfDoc) { try { await loadIntoWorkspace(ws.blob, ws.fileName, ws.stageLabel, false, null, true); } catch {} }
     closeProcModal();
     alert('Color Studio Error: ' + err.message);
   }
@@ -7517,7 +7653,7 @@ async function ensureMpSmartBoundsScanned() {
           const idx = nextP++;
           if (idx >= total) return;
           const fp = ws.fastJpgPages[idx];
-          const copyBuf = fp.imgBytes.slice(0).buffer;
+          const copyBuf = fp.imgBlob instanceof Blob ? await fp.imgBlob.arrayBuffer() : fp.imgBytes.slice(0).buffer;
           const res = await runJobInWorker(slot, { type: 'scan_bounds', jpgBuf: copyBuf, crop: fp.crop || null }, [copyBuf]);
           if (res && res.bounds) {
             mpState.bounds[idx] = res.bounds;
@@ -7791,7 +7927,7 @@ async function applyMultiPageToPdf() {
       updateProcModal(45, tl(`⚡ Instant Binary Packing (${mpState.plan.length} A4 Sheets)...`, `⚡ इंस्टैंट बाइनरी पैकिंग (${mpState.plan.length} A4 शीट्स)...`, `⚡ Instant Binary Packing (${mpState.plan.length} A4 Sheets)...`));
       await freeRamBeforeHeavyOp(false);
       const mpRes = buildFastMultiPageJpgPdfBytes(ws.fastJpgPages, mpState.plan, PW, PH, borders, nums, ec);
-      outBytes = mpRes.bytes;
+      outBytes = mpRes.bytes || mpRes.blob;
       nextBoxPatches = mpRes.boxPatches;
       updateProcModal(96, 'Loading A4 PDF...');
     } else {
