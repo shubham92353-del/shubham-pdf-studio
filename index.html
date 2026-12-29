@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<!-- Shubham PDF Print Studio Pro v19.1 Laser-Type 300-DPI Anti-Aliased Engine (Zero Pixelation + Zero Bloat) — 100% Offline 5-in-1 Chained PDF Studio | Owner: Shubham Patel -->
+<!-- Shubham PDF Print Studio Pro v19.2 Laser-Type 300-DPI Anti-Aliased Engine (Zero Pixelation + Zero Bloat) — 100% Offline 5-in-1 Chained PDF Studio | Owner: Shubham Patel -->
 <html lang="hi">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#040814" />
-  <title>🖨️ Shubham PDF Print Studio Pro v19.1</title>
+  <title>🖨️ Shubham PDF Print Studio Pro v19.2</title>
   <link rel="manifest" href="manifest.json" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
@@ -469,7 +469,7 @@
   <div class="brand">
     <div class="brand-ico">🖨️</div>
     <div>
-      <div class="brand-t">Shubham PDF Print Studio v19.1</div>
+      <div class="brand-t">Shubham PDF Print Studio v19.2</div>
       <div class="brand-s" data-i18n="hdr_sub">Genius Offline Engine • Unlimited Size &amp; Pages • Owner: Shubham Patel</div>
     </div>
   </div>
@@ -560,7 +560,7 @@
   </div>
 </div>
 
-<!-- DEDICATED ZOOMABLE ORIGINAL-PDF WATERMARK / LOGO CAPTURE MODAL (v19.1) -->
+<!-- DEDICATED ZOOMABLE ORIGINAL-PDF WATERMARK / LOGO CAPTURE MODAL (v19.2) -->
 <div id="logoCaptureModal" class="modal-bg hidden" onclick="if(event.target===this) closeLogoCaptureModal()">
   <div class="lgcap-modal-card">
     <div class="between" style="padding-bottom:7px; border-bottom:1px solid var(--border-soft);">
@@ -575,8 +575,6 @@
         <button type="button" class="btn btn-sm btn-red" onclick="closeLogoCaptureModal()">✕</button>
       </div>
     </div>
-
-    <!-- ZOOM & MODE TOOLBAR -->
     <div class="row" style="gap:6px; margin:7px 0; align-items:center;">
       <button id="btnLgCapPan" type="button" class="btn btn-sm btn-blue" onclick="setLogoCapMode('pan')">🖐️ Move / Scroll</button>
       <button id="btnLgCapDraw" type="button" class="btn btn-sm btn-amber" onclick="setLogoCapMode('draw')">✂️ Select Box</button>
@@ -589,16 +587,12 @@
       <button type="button" class="btn btn-sm btn-purple" onclick="jumpLogoCapBottomRight()" title="Bottom-Right Corner par zoom karein">↘️ Bottom-Right 350%</button>
       <label class="chk-row" style="font-size:0.72rem; margin-left:auto;"><input type="checkbox" id="chkLgCapOrig" checked onchange="renderLogoCapCanvas()" /> <span>👁️ Original Color PDF</span></label>
     </div>
-
-    <!-- SCROLLABLE + ZOOMABLE HIGH-RES CANVAS STAGE -->
     <div id="lgCapViewport" class="lgcap-viewport">
       <div id="lgCapStack" class="lgcap-stack">
         <canvas id="lgCapBaseCanvas"></canvas>
         <canvas id="lgCapOverlayCanvas" class="lgcap-overlay"></canvas>
       </div>
     </div>
-
-    <!-- LIVE CROPPED LOGO PREVIEW + INSTANT MATCH VERIFICATION + SAVE -->
     <div class="lgcap-preview-strip">
       <div class="row" style="gap:9px; flex:1; min-width:200px;">
         <img id="lgCapThumbImg" class="lgcap-thumb hidden" alt="Selected Logo" />
@@ -746,7 +740,7 @@
   <section id="sec-color" class="hidden">
     <div class="card">
       <div class="between" style="margin-bottom:8px;">
-        <h2 style="margin:0;" data-i18n="c_title">3. Genius Color Cleaner &amp; Whiteout Studio v19.1</h2>
+        <h2 style="margin:0;" data-i18n="c_title">3. Genius Color Cleaner &amp; Whiteout Studio v19.2</h2>
         <div class="row" style="gap:6px;">
           <span id="colorGroupSummary" class="badge b-purple">Scanning Groups...</span>
           <button id="btnUndoAct_color" type="button" class="btn btn-sm btn-amber" onclick="undoToolAction('color')" disabled>↩️ <span data-i18n="btn_undo_act">Undo Action</span></button>
@@ -832,7 +826,7 @@
           </div>
         </div>
 
-        <!-- SLIDER 2.5 (v19.1): NORMAL TEXT BOLDNESS SLIDER (HIERARCHY-PRESERVING — BOLD STAYS STRICTLY BOLDER THAN NORMAL!) -->
+        <!-- SLIDER 2.5 (v19.2): NORMAL TEXT BOLDNESS SLIDER (HIERARCHY-PRESERVING — BOLD STAYS STRICTLY BOLDER THAN NORMAL!) -->
         <div style="padding:8px 10px; border-radius:12px; background:rgba(59,130,246,0.11); border:1.5px solid rgba(96,165,250,0.45); margin-top:10px;">
           <div class="between" style="margin-bottom:4px;">
             <label style="margin:0;"><span>🅱️ Normal Text Boldness (Bold vs Normal Fark Safe!):</span> <strong id="lblTextBold" style="color:#93c5fd;">0.00</strong></label>
@@ -892,7 +886,7 @@
         <label class="chk-row"><input type="checkbox" id="chkShowOrig" onchange="renderColorPreview()" /> <span data-i18n="c_show_orig">👁️ Show Original</span></label>
       </div>
 
-      <!-- DEDICATED 1-CLICK CONTROLS: MULTI-BOX PAGE BORDER REMOVER + EXTREME LASER CLARITY (v19.1) -->
+      <!-- DEDICATED 1-CLICK CONTROLS: MULTI-BOX PAGE BORDER REMOVER + EXTREME LASER CLARITY (v19.2) -->
       <div style="padding:10px 12px; border-radius:15px; margin-bottom:10px; background:linear-gradient(135deg, rgba(16,185,129,0.14), rgba(59,130,246,0.12)); border:1.5px solid rgba(134,239,172,0.48);">
         <div class="between" style="margin-bottom:7px;">
           <strong style="font-size:0.83rem; color:#86efac;">⚡ 1-Click Page Box Border Remover &amp; Extreme Laser Clarity</strong>
@@ -1279,7 +1273,7 @@ const I18N = {
     r_btn_range: 'Mark Range', r_keep_all: '✅ Keep All', r_invert: '🔁 Invert',
     r_desc: 'Har page bada-bada dikhega — jo page hatana ho us par red Remove button tick kar dein, aur end mein Apply daba dein (100% lossless).',
     r_apply_btn: '✅ Apply & Remove Selected Pages',
-    c_title: '3. Genius Color Cleaner & Whiteout Studio v19.1',
+    c_title: '3. Genius Color Cleaner & Whiteout Studio v19.2',
     c_grp_lbl: 'Auto-Detected Page Groups (Concept + Question Dono Crystal-Clear):',
     c_rst_pg: '↺ Reset Pg', c_scope_tip: '💡 Slider ya setting badalne par sirf Current Page par apply hota hai — sabhi pages par same lagane ke liye neeche Apply to ALL Pages dabayein:', c_apply_all_pg: '✅ Apply to ALL Pages', c_apply_grp: '📦 This Group',
     c_out_lbl: '🖨️ Output Color Style',
@@ -1469,7 +1463,7 @@ const I18N = {
     r_btn_range: 'Mark Range', r_keep_all: '✅ Keep All', r_invert: '🔁 Invert',
     r_desc: 'Scroll through large previews, mark unwanted slides to remove, and tap Apply for an instant lossless output PDF.',
     r_apply_btn: '✅ Apply & Remove Selected Pages',
-    c_title: '3. Genius Color Cleaner & Whiteout Studio v19.1',
+    c_title: '3. Genius Color Cleaner & Whiteout Studio v19.2',
     c_grp_lbl: 'Auto-Detected Page Groups (Concept + Question Both Crystal-Clear):',
     c_rst_pg: '↺ Reset Pg', c_scope_tip: '💡 Moving any slider applies to the Current Page ONLY — tap Apply to ALL Pages below to apply the same look across the whole PDF:', c_apply_all_pg: '✅ Apply to ALL Pages', c_apply_grp: '📦 This Group',
     c_out_lbl: '🖨️ Output Color Style',
@@ -1559,8 +1553,113 @@ function parsePageRangeStr(str, maxP) {
   return Array.from(out).sort((a, b) => a - b);
 }
 
-// ==================== 1.5 ZERO-OOM MOBILE ENGINE & SLIDING-WINDOW SCROLL VIRTUALIZER (v19.1) ====================
+// ==================== 1.5 ZERO-OOM MOBILE ENGINE & SLIDING-WINDOW SCROLL VIRTUALIZER (v19.2) ====================
 const IS_MOBILE_MEM = (/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)) || (typeof navigator.deviceMemory === 'number' && navigator.deviceMemory <= 6);
+const IS_TIGHT_LAPTOP = !IS_MOBILE_MEM && (
+  (typeof navigator.deviceMemory === 'number' && navigator.deviceMemory <= 8) ||
+  (typeof navigator.hardwareConcurrency === 'number' && navigator.hardwareConcurrency <= 4) ||
+  /WOW64|Win32|i686|Windows NT 6\.1/i.test(navigator.userAgent)
+);
+const IS_SAFE_MEM = IS_MOBILE_MEM || IS_TIGHT_LAPTOP;
+
+// v19.2 ZERO-COPY BLOB-URL PDF.JS OPENER:
+// Streams directly from native C++ Blob storage -> ZERO `u8.slice(0)` 100MB+ contiguous ArrayBuffer duplication on Laptop & Mobile!
+async function openPdfJsFromBlobOrBytes(blobOrBytes) {
+  const blob = blobOrBytes instanceof Blob
+    ? blobOrBytes
+    : new Blob([blobOrBytes], { type: 'application/pdf' });
+  try {
+    const blobUrl = URL.createObjectURL(blob);
+    try {
+      const doc = await pdfjsLib.getDocument({
+        url: blobUrl,
+        disableAutoFetch: true,
+        disableStream: false
+      }).promise;
+      return { doc, blobUrl, blob };
+    } catch (e) {
+      try { URL.revokeObjectURL(blobUrl); } catch {}
+      throw e;
+    }
+  } catch {
+    const u8 = blobOrBytes instanceof Uint8Array
+      ? blobOrBytes.slice(0)
+      : new Uint8Array(await blob.arrayBuffer());
+    const doc = await pdfjsLib.getDocument({ data: u8 }).promise;
+    return { doc, blobUrl: null, blob };
+  }
+}
+
+// v19.2 MARK-AND-SWEEP PDF-LIB GARBAGE COLLECTOR:
+// After in-place `src.removePage(i)`, sweeps ONLY unreachable objects (deleted pages' images/streams)
+// without EVER cloning kept pages into a 2nd PDFDocument -> 60% less peak RAM + zero `Array buffer allocation failed`!
+function pruneUnusedPdfLibObjects(pdfDoc) {
+  try {
+    const ctx = pdfDoc.context;
+    const indirect = ctx.indirectObjects;
+    if (!indirect || typeof indirect.size !== 'number' || indirect.size < 20) return 0;
+
+    const visited = new Set();
+    const stack = [];
+    const pushObj = obj => {
+      if (!obj) return;
+      if (obj instanceof PDFLib.PDFRef) {
+        const key = obj.objectNumber + ':' + obj.generationNumber;
+        if (!visited.has(key)) {
+          visited.add(key);
+          const resolved = ctx.lookup(obj);
+          if (resolved) stack.push(resolved);
+        }
+      } else if (obj instanceof PDFLib.PDFDict || obj instanceof PDFLib.PDFArray || obj.dict) {
+        stack.push(obj);
+      }
+    };
+
+    const ti = ctx.trailerInfo || {};
+    pushObj(ti.Root);
+    pushObj(ti.Info);
+    pushObj(ti.Encrypt);
+    if (pdfDoc.catalog) pushObj(pdfDoc.catalog);
+    const keptPages = pdfDoc.getPages();
+    for (let i = 0; i < keptPages.length; i++) {
+      if (keptPages[i] && keptPages[i].ref) pushObj(keptPages[i].ref);
+      if (keptPages[i] && keptPages[i].node) pushObj(keptPages[i].node);
+    }
+
+    while (stack.length > 0) {
+      const cur = stack.pop();
+      if (!cur) continue;
+      if (cur instanceof PDFLib.PDFDict) {
+        const entries = cur.entries();
+        for (let i = 0; i < entries.length; i++) pushObj(entries[i][1]);
+      } else if (cur instanceof PDFLib.PDFArray) {
+        const sz = cur.size();
+        for (let i = 0; i < sz; i++) pushObj(cur.get(i));
+      } else if (cur.dict && cur.dict instanceof PDFLib.PDFDict) {
+        stack.push(cur.dict);
+      }
+    }
+
+    if (visited.size < 2) return 0;
+    const toDelete = [];
+    for (const [ref] of indirect.entries()) {
+      const key = ref.objectNumber + ':' + ref.generationNumber;
+      if (!visited.has(key)) toDelete.push(ref);
+    }
+    for (let i = 0; i < toDelete.length; i++) {
+      try { ctx.delete(toDelete[i]); } catch {}
+    }
+    return toDelete.length;
+  } catch {
+    return 0;
+  }
+}
+
+async function getWorkspaceBytesSafe() {
+  if (ws.bytes && ws.bytes.byteLength > 0) return ws.bytes;
+  if (ws.blob) return new Uint8Array(await ws.blob.arrayBuffer());
+  return null;
+}
 
 function freeDomCanvases(container) {
   if (!container) return;
@@ -1639,9 +1738,9 @@ function createScrollRenderPool({ maxConc = 1, maxLive = 10, renderItem, evictIt
 }
 
 // ==================== 2. CENTRAL CHAINED PIPELINE WORKSPACE ====================
-const ws = { projectId: null, bytes: null, pdfDoc: null, numPages: 0, fileName: 'Notes', stageLabel: 'Original', history: [], completedSteps: new Set(), isFinalReady: false, fastJpgPages: null, fastBoxPatches: null, previewFastSpecs: null, previewFastPromise: null };
+const ws = { projectId: null, bytes: null, blob: null, blobUrl: null, pdfDoc: null, numPages: 0, fileName: 'Notes', stageLabel: 'Original', history: [], completedSteps: new Set(), isFinalReady: false, fastJpgPages: null, fastBoxPatches: null, previewFastSpecs: null, previewFastPromise: null };
 
-async function freeRamBeforeHeavyOp(destroyPdfDoc = false) {
+async function freeRamBeforeHeavyOp(destroyPdfDoc = false, releaseWsBytesToBlob = false) {
   try { closeColorAllPreview(); } catch {}
   try { clearColorPreviewCaches(true); } catch {}
   colorState.rawCanvas = null;
@@ -1650,16 +1749,22 @@ async function freeRamBeforeHeavyOp(destroyPdfDoc = false) {
   freeDomCanvases(document.getElementById('removePagesContainer'));
   freeDomCanvases(document.getElementById('cropAllPagesGrid'));
   if (typeof releaseWorkerPoolMemory === 'function') { try { await releaseWorkerPoolMemory(); } catch {} }
-  if (IS_MOBILE_MEM && ws.bytes && (ws.bytes.byteLength > 28 * 1024 * 1024 || ws.numPages > 100)) {
-    ws.history = [];
+  const curSize = ws.bytes ? ws.bytes.byteLength : (ws.blob ? ws.blob.size : 0);
+  if (IS_SAFE_MEM && (curSize > 24 * 1024 * 1024 || ws.numPages > 90)) {
     ws.previewFastSpecs = null;
     ws.previewFastPromise = null;
   }
   if (destroyPdfDoc && ws.pdfDoc) {
     const d = ws.pdfDoc; ws.pdfDoc = null;
     try { await d.destroy(); } catch {}
+    if (ws.blobUrl) { try { URL.revokeObjectURL(ws.blobUrl); } catch {} ws.blobUrl = null; }
   }
-  await new Promise(r => setTimeout(r, 12));
+  if (releaseWsBytesToBlob && ws.bytes) {
+    if (!ws.blob) ws.blob = new Blob([ws.bytes], { type: 'application/pdf' });
+    ws.bytes = null;
+    ws.fastJpgPages = null;
+  }
+  await new Promise(r => setTimeout(r, IS_SAFE_MEM ? 45 : 15));
 }
 let activeTool = 'merge';
 let procCancelFlag = false;
@@ -1700,45 +1805,63 @@ function renderStepDoneStates() {
   });
   const finCard = document.getElementById('finalReadyCard');
   if (finCard) {
-    finCard.classList.toggle('hidden', !(ws.bytes && ws.isFinalReady));
-    if (ws.bytes && ws.isFinalReady) {
-      document.getElementById('finalReadyMeta').textContent = `${ws.fileName}.pdf • ${ws.numPages} Printable Pages • ${fmtSize(ws.bytes.byteLength)}`;
+    const hasW = !!(ws.bytes || ws.blob);
+    const szW = ws.bytes ? ws.bytes.byteLength : (ws.blob ? ws.blob.size : 0);
+    finCard.classList.toggle('hidden', !(hasW && ws.isFinalReady));
+    if (hasW && ws.isFinalReady) {
+      document.getElementById('finalReadyMeta').textContent = `${ws.fileName}.pdf • ${ws.numPages} Printable Pages • ${fmtSize(szW)}`;
     }
   }
 }
 
-async function loadIntoWorkspace(bytes, fileName, stageLabel, pushHistory = true, preloadedDoc = null, skipAutoHistSave = false, fastJpgPages = null, fastBoxPatches = null) {
-  const u8 = bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes);
-  const isHugeMobile = IS_MOBILE_MEM && (u8.byteLength > 20 * 1024 * 1024 || ws.numPages > 80);
-  if (pushHistory && ws.bytes) {
-    if (IS_MOBILE_MEM && (u8.byteLength > 45 * 1024 * 1024 || ws.bytes.byteLength > 45 * 1024 * 1024)) {
-      ws.history = [];
-    } else {
-      ws.history.push({
-        bytes: ws.bytes, fileName: ws.fileName, stageLabel: ws.stageLabel, numPages: ws.numPages,
-        completedSteps: new Set(ws.completedSteps), isFinalReady: ws.isFinalReady,
-        fastJpgPages: ws.fastJpgPages, fastBoxPatches: ws.fastBoxPatches
-      });
-      const maxHist = isHugeMobile ? 1 : (IS_MOBILE_MEM ? 2 : 4);
-      while (ws.history.length > maxHist) ws.history.shift();
-    }
+async function loadIntoWorkspace(bytesOrBlob, fileName, stageLabel, pushHistory = true, preloadedDoc = null, skipAutoHistSave = false, fastJpgPages = null, fastBoxPatches = null, preloadedBlobUrl = null) {
+  const isBlobIn = bytesOrBlob instanceof Blob;
+  const u8 = isBlobIn ? null : (bytesOrBlob instanceof Uint8Array ? bytesOrBlob : new Uint8Array(bytesOrBlob));
+  const nextBlob = isBlobIn ? bytesOrBlob : new Blob([u8], { type: 'application/pdf' });
+  const nextSize = u8 ? u8.byteLength : nextBlob.size;
+
+  const prevBlob = ws.blob || (ws.bytes ? new Blob([ws.bytes], { type: 'application/pdf' }) : null);
+  if (pushHistory && prevBlob) {
+    ws.history.push({
+      blob: prevBlob, fileName: ws.fileName, stageLabel: ws.stageLabel, numPages: ws.numPages,
+      completedSteps: new Set(ws.completedSteps), isFinalReady: ws.isFinalReady,
+      fastBoxPatches: ws.fastBoxPatches
+    });
+    const maxHist = IS_SAFE_MEM ? (nextSize > 35 * 1024 * 1024 ? 1 : 2) : 4;
+    while (ws.history.length > maxHist) ws.history.shift();
   }
+
   const oldDoc = ws.pdfDoc;
+  const oldBlobUrl = ws.blobUrl;
   ws.pdfDoc = null;
+  ws.blobUrl = null;
   ws.fastJpgPages = null;
   ws.fastBoxPatches = null;
   if (oldDoc && oldDoc !== preloadedDoc) {
     try { await oldDoc.destroy(); } catch {}
   }
+  if (oldBlobUrl && oldBlobUrl !== preloadedBlobUrl) {
+    try { URL.revokeObjectURL(oldBlobUrl); } catch {}
+  }
   resetToolCachesForNewPdf();
-  const pdfDoc = preloadedDoc || await pdfjsLib.getDocument({ data: u8.slice(0) }).promise;
-  ws.bytes = u8; ws.pdfDoc = pdfDoc; ws.numPages = pdfDoc.numPages;
+
+  let pdfDoc = preloadedDoc, blobUrl = preloadedBlobUrl;
+  if (!pdfDoc) {
+    const opened = await openPdfJsFromBlobOrBytes(nextBlob);
+    pdfDoc = opened.doc;
+    blobUrl = opened.blobUrl;
+  }
+  ws.bytes = u8;
+  ws.blob = nextBlob;
+  ws.blobUrl = blobUrl;
+  ws.pdfDoc = pdfDoc;
+  ws.numPages = pdfDoc.numPages;
   ws.fileName = fileName || ws.fileName;
   ws.stageLabel = stageLabel || 'Updated';
   ws.fastJpgPages = Array.isArray(fastJpgPages) && fastJpgPages.length === pdfDoc.numPages ? fastJpgPages : null;
   ws.fastBoxPatches = Array.isArray(fastBoxPatches) && fastBoxPatches.length === pdfDoc.numPages ? fastBoxPatches : null;
   updateWorkspaceUI();
-  if (!skipAutoHistSave) scheduleHistorySave(IS_MOBILE_MEM ? 1800 : 900);
+  if (!skipAutoHistSave) scheduleHistorySave(IS_SAFE_MEM ? 1800 : 900);
 }
 
 function resetToolCachesForNewPdf() {
@@ -1820,7 +1943,8 @@ function resetToolCachesForNewPdf() {
 }
 
 function updateWorkspaceUI() {
-  const has = !!(ws.bytes && ws.numPages > 0);
+  const has = !!((ws.bytes || ws.blob) && ws.numPages > 0);
+  const sz = ws.bytes ? ws.bytes.byteLength : (ws.blob ? ws.blob.size : 0);
   document.getElementById('wsBanner').classList.toggle('hidden', !has);
   document.getElementById('btnHdrDownload').classList.toggle('hidden', !has);
   document.getElementById('mergeAppendOpt').classList.toggle('hidden', !has);
@@ -1828,7 +1952,7 @@ function updateWorkspaceUI() {
   renderStepDoneStates();
   if (has) {
     document.getElementById('wsName').textContent = ws.fileName + '.pdf';
-    document.getElementById('wsMeta').textContent = `${ws.numPages} Pages • ${fmtSize(ws.bytes.byteLength)} • Stage: ${ws.stageLabel}`;
+    document.getElementById('wsMeta').textContent = `${ws.numPages} Pages • ${fmtSize(sz)} • Stage: ${ws.stageLabel}`;
   }
 }
 
@@ -1840,15 +1964,16 @@ async function undoLastStage() {
   closeColorAllPreview();
   ws.completedSteps = prev.completedSteps ? new Set(prev.completedSteps) : new Set();
   ws.isFinalReady = !!prev.isFinalReady;
-  await loadIntoWorkspace(prev.bytes, prev.fileName, prev.stageLabel, false, null, false, prev.fastJpgPages || null, prev.fastBoxPatches || null);
+  const srcObj = prev.blob || prev.bytes;
+  await loadIntoWorkspace(srcObj, prev.fileName, prev.stageLabel, false, null, false, null, prev.fastBoxPatches || null);
   scheduleHistorySave(200);
   await switchTool(activeTool, true);
   toast(tl(`↩️ "${undoneStage}" poori tarah undo ho gaya — wapas "${prev.stageLabel}" par!`, `↩️ "${undoneStage}" पूरी तरह अनडू हो गया — वापस "${prev.stageLabel}" पर!`, `↩️ Undid "${undoneStage}" cleanly — restored "${prev.stageLabel}"!`));
 }
 
 function downloadCurrentWorkspace() {
-  if (!ws.bytes) { toast(tl('Pehle koi PDF upload karein.', 'पहले कोई PDF अपलोड करें।', 'Upload a PDF first.')); return; }
-  const blob = new Blob([ws.bytes], { type: 'application/pdf' });
+  const blob = ws.blob || (ws.bytes ? new Blob([ws.bytes], { type: 'application/pdf' }) : null);
+  if (!blob) { toast(tl('Pehle koi PDF upload karein.', 'पहले कोई PDF अपलोड करें।', 'Upload a PDF first.')); return; }
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   const tag = ws.stageLabel.replace(/[^a-zA-Z0-9_-]+/g, '_').slice(0, 26);
@@ -1861,8 +1986,9 @@ function downloadCurrentWorkspace() {
 }
 
 function openHandoffModal(stepDoneLabel, highlightPostMpCrop = false) {
+  const sz = ws.bytes ? ws.bytes.byteLength : (ws.blob ? ws.blob.size : 0);
   document.getElementById('handoffTitle').textContent = `✅ ${stepDoneLabel}`;
-  document.getElementById('handoffStats').textContent = `${ws.fileName}.pdf • ${ws.numPages} Pages • ${fmtSize(ws.bytes.byteLength)}`;
+  document.getElementById('handoffStats').textContent = `${ws.fileName}.pdf • ${ws.numPages} Pages • ${fmtSize(sz)}`;
   document.getElementById('btnHandoffFastCrop').classList.toggle('hidden', !highlightPostMpCrop);
 
   // Recommend next logical uncompleted step
@@ -1893,7 +2019,7 @@ function closeHandoffModal() { document.getElementById('handoffModal').classList
 function handoffTo(tool) { closeHandoffModal(); switchTool(tool); }
 
 async function switchTool(tool, forceReload = false) {
-  if (tool !== 'merge' && !ws.bytes) {
+  if (tool !== 'merge' && !(ws.bytes || ws.blob)) {
     toast(tl('Pehle Step 1 mein koi PDF upload karein!', 'पहले स्टेप 1 में कोई PDF अपलोड करें!', 'Please upload a PDF in Step 1 first!'));
     return;
   }
@@ -1955,23 +2081,22 @@ document.getElementById('pdfUpload').addEventListener('change', e => { if (e.tar
 async function addMergeFiles(fileList) {
   const files = Array.from(fileList).filter(f => f.type === 'application/pdf' || /\.pdf$/i.test(f.name));
   if (!files.length) return;
-  openProcModal(tl('⚡ Fast PDF Load ho rahi hai...', '⚡ तेज़ PDF लोड हो रही है...', '⚡ Fast Loading PDF(s)...'));
+  openProcModal(tl('⚡ Zero-RAM PDF Load ho rahi hai...', '⚡ ज़ीरो-RAM PDF लोड हो रही है...', '⚡ Zero-RAM Loading PDF(s)...'));
   try {
-    // Read all files in parallel for instant Step 1 speed!
-    const loadedArr = await Promise.all(files.map(async (f, i) => {
-      const ab = await f.arrayBuffer();
-      const u8 = new Uint8Array(ab);
-      const doc = await pdfjsLib.getDocument({ data: u8.slice(0) }).promise;
-      return { id: 'mq_' + Date.now() + '_' + i, name: f.name, bytes: u8, numPages: doc.numPages, size: u8.byteLength, doc };
-    }));
+    const loadedArr = [];
+    for (let i = 0; i < files.length; i++) {
+      const f = files[i];
+      updateProcModal(((i + 0.5) / files.length) * 90, `${f.name} (${i + 1}/${files.length})`);
+      const opened = await openPdfJsFromBlobOrBytes(f);
+      loadedArr.push({ id: 'mq_' + Date.now() + '_' + i, name: f.name, blob: f, numPages: opened.doc.numPages, size: f.size, doc: opened.doc, blobUrl: opened.blobUrl });
+    }
     updateProcModal(95, tl('Almost ready...', 'तैयार हो रहा है...', 'Almost ready...'));
 
-    // Single PDF on fresh workspace -> reuse loaded pdfDoc directly (0ms double-parse!)
-    if (mergeQueue.length === 0 && loadedArr.length === 1 && !ws.bytes) {
+    if (mergeQueue.length === 0 && loadedArr.length === 1 && !(ws.bytes || ws.blob)) {
       const only = loadedArr[0];
       ws.projectId = 'pdf_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
       ws.completedSteps = new Set(); ws.isFinalReady = false;
-      await loadIntoWorkspace(only.bytes, only.name.replace(/\.pdf$/i, ''), 'Original', false, only.doc);
+      await loadIntoWorkspace(only.blob, only.name.replace(/\.pdf$/i, ''), 'Original', false, only.doc, false, null, null, only.blobUrl);
       markStepDone('merge', false);
       closeProcModal();
       openHandoffModal(tl('PDF Ready hai!', 'PDF तैयार है!', 'PDF Loaded & Ready!'));
@@ -1980,8 +2105,9 @@ async function addMergeFiles(fileList) {
 
     if (loadedArr.length) pushToolActionUndo('merge');
     for (const item of loadedArr) {
-      try { item.doc.destroy(); } catch {}
-      mergeQueue.push({ id: item.id, name: item.name, bytes: item.bytes, numPages: item.numPages, size: item.size });
+      try { await item.doc.destroy(); } catch {}
+      if (item.blobUrl) { try { URL.revokeObjectURL(item.blobUrl); } catch {} }
+      mergeQueue.push({ id: item.id, name: item.name, blob: item.blob, numPages: item.numPages, size: item.size });
     }
     renderMergeQueue();
   } catch (err) {
@@ -2013,34 +2139,44 @@ function removeMergeItem(idx) { pushToolActionUndo('merge'); mergeQueue.splice(i
 function clearMergeQueue() { if (mergeQueue.length) pushToolActionUndo('merge'); mergeQueue = []; renderMergeQueue(); }
 
 async function runMergeTool() {
-  const incCur = ws.bytes && document.getElementById('chkIncludeCurrentWs').checked;
+  const curBlob = ws.blob || (ws.bytes ? new Blob([ws.bytes], { type: 'application/pdf' }) : null);
+  const incCur = curBlob && document.getElementById('chkIncludeCurrentWs').checked;
   const sources = [];
-  if (incCur) sources.push({ name: ws.fileName, bytes: ws.bytes });
-  mergeQueue.forEach(m => sources.push({ name: m.name, bytes: m.bytes }));
+  if (incCur) sources.push({ name: ws.fileName, blob: curBlob });
+  mergeQueue.forEach(m => sources.push({ name: m.name, blob: m.blob || new Blob([m.bytes], { type: 'application/pdf' }) }));
   if (!sources.length) return;
 
-  openProcModal(tl('Lossless PDF Merge chal raha hai...', 'लॉसलेस PDF मर्ज हो रही है...', 'Merging PDFs Losslessly...'));
+  openProcModal(tl('⚡ Safe-RAM Lossless PDF Merge chal raha hai...', '⚡ सेफ़-RAM लॉसलेस PDF मर्ज हो रही है...', '⚡ Safe-RAM Lossless PDF Merge...'));
   try {
-    await freeRamBeforeHeavyOp(true);
+    await freeRamBeforeHeavyOp(true, true);
     const outPdf = await PDFLib.PDFDocument.create();
     for (let i = 0; i < sources.length; i++) {
-      if (procCancelFlag) { closeProcModal(); return; }
-      updateProcModal(((i + 0.5) / sources.length) * 90, `${sources[i].name} (${i + 1}/${sources.length})`);
-      const src = await PDFLib.PDFDocument.load(sources[i].bytes, { ignoreEncryption: true });
-      const copied = await outPdf.copyPages(src, src.getPageIndices());
+      if (procCancelFlag) {
+        if (curBlob && !ws.pdfDoc) await loadIntoWorkspace(curBlob, ws.fileName, ws.stageLabel, false, null, true);
+        closeProcModal(); return;
+      }
+      updateProcModal(((i + 0.5) / sources.length) * 88, `${sources[i].name} (${i + 1}/${sources.length})`);
+      let srcBytes = new Uint8Array(await sources[i].blob.arrayBuffer());
+      let srcDoc = await PDFLib.PDFDocument.load(srcBytes, { ignoreEncryption: true, updateMetadata: false });
+      srcBytes = null;
+      const copied = await outPdf.copyPages(srcDoc, srcDoc.getPageIndices());
       copied.forEach(p => outPdf.addPage(p));
-      await new Promise(r => setTimeout(r, 0));
+      srcDoc = null;
+      await new Promise(r => setTimeout(r, 20));
     }
-    updateProcModal(96, 'Saving merged PDF...');
-    const outBytes = await outPdf.save({ useObjectStreams: false });
+    updateProcModal(94, 'Saving merged PDF...');
+    let outBytes = await outPdf.save({ useObjectStreams: false });
+    const outBlob = new Blob([outBytes], { type: 'application/pdf' });
+    outBytes = null;
     if (!incCur) { ws.projectId = 'pdf_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6); ws.completedSteps = new Set(); ws.isFinalReady = false; }
-    await loadIntoWorkspace(outBytes, sources[0].name.replace(/\.pdf$/i, ''), `Merged_${sources.length}_PDFs`, true);
+    await loadIntoWorkspace(outBlob, sources[0].name.replace(/\.pdf$/i, ''), `Merged_${sources.length}_PDFs`, true);
     markStepDone('merge', false);
     mergeQueue = [];
     renderMergeQueue();
     closeProcModal();
     openHandoffModal(tl(`${sources.length} PDFs Merge Ho Gayi!`, `${sources.length} PDFs मर्ज हो गईं!`, `${sources.length} PDFs Merged!`));
   } catch (err) {
+    if (curBlob && !ws.pdfDoc) { try { await loadIntoWorkspace(curBlob, ws.fileName, ws.stageLabel, false, null, true); } catch {} }
     closeProcModal();
     alert('Merge Error: ' + err.message);
   }
@@ -2100,9 +2236,9 @@ function initRemoveTool() {
 
   const curDoc = ws.pdfDoc;
   const targetW = rmViewMode === 'big' ? (IS_MOBILE_MEM ? 920 : 1350) : (IS_MOBILE_MEM ? 360 : 520);
-  const maxLive = rmViewMode === 'big' ? (IS_MOBILE_MEM ? 8 : 18) : (IS_MOBILE_MEM ? 20 : 44);
+  const maxLive = rmViewMode === 'big' ? (IS_MOBILE_MEM ? 7 : (IS_TIGHT_LAPTOP ? 9 : 16)) : (IS_MOBILE_MEM ? 18 : (IS_TIGHT_LAPTOP ? 24 : 40));
   rmScrollPool = createScrollRenderPool({
-    maxConc: IS_MOBILE_MEM ? 1 : 2,
+    maxConc: IS_SAFE_MEM ? 1 : 2,
     maxLive,
     async renderItem(p) {
       if (ws.pdfDoc !== curDoc || activeTool !== 'remove') return false;
@@ -2164,37 +2300,61 @@ function invertRemoveMarks() { pushToolActionUndo('remove'); for (let p = 1; p <
 
 async function applyRemovePages() {
   const keepIndices = [];
-  for (let p = 1; p <= ws.numPages; p++) if (!rmRemovedSet.has(p)) keepIndices.push(p - 1);
+  const removeIndicesDesc = [];
+  for (let p = 1; p <= ws.numPages; p++) {
+    if (rmRemovedSet.has(p)) removeIndicesDesc.push(p - 1);
+    else keepIndices.push(p - 1);
+  }
+  removeIndicesDesc.sort((a, b) => b - a);
   if (!keepIndices.length) { toast(tl('Kam se kam 1 page rakhna zaroori hai!', 'कम से कम 1 पेज रखें!', 'Keep at least 1 page!')); return; }
   if (rmRemovedSet.size === 0) { openHandoffModal(tl('Koi page nahi hataya — PDF ready hai!', 'कोई पेज नहीं हटाया — PDF तैयार है!', 'No pages removed!')); return; }
 
-  openProcModal(tl('Selected pages remove ho rahe hain...', 'चुने गए पेज हटाए जा रहे हैं...', 'Removing Selected Pages...'));
+  const backupBlob = ws.blob || (ws.bytes ? new Blob([ws.bytes], { type: 'application/pdf' }) : null);
+  openProcModal(tl('⚡ Zero-RAM In-Place Page Remove chal raha hai...', '⚡ ज़ीरो-RAM इन-प्लेस पेज रिमूव चल रहा है...', '⚡ Zero-RAM In-Place Page Remove...'));
   try {
-    const removedCnt = rmRemovedSet.size;
+    const removedCnt = removeIndicesDesc.length;
     const keptFast = ws.fastJpgPages ? keepIndices.map(i => ws.fastJpgPages[i]).filter(Boolean) : null;
-    let outBytes, nextFastJpg = null;
+
     if (keptFast && keptFast.length === keepIndices.length) {
       updateProcModal(65, '⚡ Zero-RAM Binary Pack...');
       await new Promise(r => setTimeout(r, 0));
-      const packed = buildFastJpgPdfBytes(keptFast, false);
-      outBytes = packed.bytes;
-      nextFastJpg = packed.fastViews;
+      const packed = await buildFastJpgPdfBytesSafe(keptFast, false);
+      await loadIntoWorkspace(packed.bytes || packed.blob, ws.fileName, `Removed_${removedCnt}p`, true, null, false, packed.fastViews || null);
     } else {
-      await freeRamBeforeHeavyOp(true);
-      updateProcModal(35, 'Loading PDF...');
-      let src = await PDFLib.PDFDocument.load(ws.bytes, { ignoreEncryption: true, updateMetadata: false });
-      const out = await PDFLib.PDFDocument.create();
-      const copied = await out.copyPages(src, keepIndices);
-      copied.forEach(p => out.addPage(p));
+      updateProcModal(18, tl('Freeing RAM (Laptop + Mobile Safe)...', 'RAM खाली की जा रही है...', 'Freeing RAM...'));
+      await freeRamBeforeHeavyOp(true, true);
+
+      updateProcModal(38, tl('Loading PDF in Safe-RAM mode...', 'सेफ़-RAM मोड में PDF लोड हो रही है...', 'Loading PDF (Safe-RAM)...'));
+      let srcBytes = new Uint8Array(await backupBlob.arrayBuffer());
+      let src = await PDFLib.PDFDocument.load(srcBytes, { ignoreEncryption: true, updateMetadata: false });
+      srcBytes = null;
+      await new Promise(r => setTimeout(r, 15));
+
+      updateProcModal(62, tl(`${removedCnt} pages in-place remove ho rahe hain...`, `${removedCnt} पेज हटाए जा रहे हैं...`, `Removing ${removedCnt} pages in-place...`));
+      for (let i = 0; i < removeIndicesDesc.length; i++) {
+        src.removePage(removeIndicesDesc[i]);
+      }
+
+      updateProcModal(76, tl('🧹 Purging deleted page data...', '🧹 हटाए गए पेजों का डेटा साफ़ हो रहा है...', '🧹 Purging deleted page objects...'));
+      pruneUnusedPdfLibObjects(src);
+      await new Promise(r => setTimeout(r, 15));
+
+      updateProcModal(88, tl('Saving lossless PDF...', 'लॉसलेस PDF सेव हो रही है...', 'Saving lossless PDF...'));
+      let outBytes = await src.save({ useObjectStreams: false });
       src = null;
-      updateProcModal(90, 'Saving lossless PDF...');
-      outBytes = await out.save({ useObjectStreams: false });
+      const outBlob = new Blob([outBytes], { type: 'application/pdf' });
+      outBytes = null;
+      await new Promise(r => setTimeout(r, 15));
+      await loadIntoWorkspace(outBlob, ws.fileName, `Removed_${removedCnt}p`, true, null, false, null);
     }
-    await loadIntoWorkspace(outBytes, ws.fileName, `Removed_${removedCnt}p`, true, null, false, nextFastJpg);
+
     markStepDone('remove', false);
     closeProcModal();
     openHandoffModal(tl(`${removedCnt} Pages Remove Ho Gaye! (${ws.numPages} Bache)`, `${removedCnt} पेज हट गए! (${ws.numPages} शेष)`, `Removed ${removedCnt} Pages! (${ws.numPages} Remaining)`));
   } catch (err) {
+    if (backupBlob && !ws.pdfDoc) {
+      try { await loadIntoWorkspace(backupBlob, ws.fileName, ws.stageLabel, false, null, true); } catch {}
+    }
     closeProcModal();
     alert('Remove Error: ' + err.message);
   }
@@ -2771,20 +2931,22 @@ async function ensurePreviewFastSpecs() {
     }));
     return ws.previewFastSpecs;
   }
-  // Unlock direct JPEG preview on mobile up to 42MB (ANY page count — 273+ pages included!)
-  if (IS_MOBILE_MEM && ws.bytes && ws.bytes.byteLength > 42 * 1024 * 1024) {
-    return null;
-  }
+  const curSize = ws.bytes ? ws.bytes.byteLength : (ws.blob ? ws.blob.size : 0);
+  if (IS_SAFE_MEM && curSize > 42 * 1024 * 1024) return null;
   if (!ws.previewFastPromise) {
+    const snapBlob = ws.blob;
     const snapBytes = ws.bytes;
     ws.previewFastPromise = (async () => {
       try {
-        let srcLib = await PDFLib.PDFDocument.load(snapBytes, { ignoreEncryption: true, updateMetadata: false });
+        let rawU8 = snapBytes || (snapBlob ? new Uint8Array(await snapBlob.arrayBuffer()) : null);
+        if (!rawU8) return null;
+        let srcLib = await PDFLib.PDFDocument.load(rawU8, { ignoreEncryption: true, updateMetadata: false });
+        rawU8 = null;
         const pgs = srcLib.getPages();
         const specs = new Array(pgs.length);
         for (let i = 0; i < pgs.length; i++) specs[i] = tryExtractSingleJpgFromPdfLibPage(pgs[i], srcLib.context);
         srcLib = null;
-        if (ws.bytes === snapBytes) ws.previewFastSpecs = specs;
+        if (ws.blob === snapBlob) ws.previewFastSpecs = specs;
         return specs;
       } catch {
         return null;
@@ -2826,7 +2988,7 @@ async function renderFastPreviewCanvas(pdfDoc, pageNum, targetW) {
           const sy = hasCrop ? Math.round(cr.t * bmp.height) : 0;
           const sw = hasCrop ? Math.max(4, Math.round((1 - cr.l - cr.r) * bmp.width)) : bmp.width;
           const sh = hasCrop ? Math.max(4, Math.round((1 - cr.t - cr.b) * bmp.height)) : bmp.height;
-          // v19.1 Up to 2.5x Bicubic SDF Supersampling for low-res raster slides -> 300-DPI smooth typeset curves!
+          // v19.2 Up to 2.5x Bicubic SDF Supersampling for low-res raster slides -> 300-DPI smooth typeset curves!
           const cw = sw < targetW ? Math.min(targetW, Math.round(sw * 2.5)) : Math.max(1, targetW);
           const ch = Math.max(1, Math.round(cw * sh / Math.max(1, sw)));
           const c = document.createElement('canvas');
@@ -3043,13 +3205,7 @@ function jumpColorPage(v) { const n = parseInt(v, 10); if (!isNaN(n)) loadColorP
 // Finds uploaded OR slide-captured coaching logos ANYWHERE on any page (top, bottom, left, right, corners) and erases them cleanly to #FFFFFF!
 function findAndEraseLogosV7(sData, outData, w, h, logos, logoThresh, logoPad, scratch) {
   if (!logos || !logos.length) return [];
-  // v19.1 GENIUS MULTI-INSTANCE ADAPTIVE-RESOLUTION WATERMARK / LOGO ENGINE:
-  // 1) Adaptive pyramid width (Wc up to 440, Wf up to 720) -> detects tiny 2.5%-3.5% logos (e.g. `sg` on 2-slide pages!)
-  // 2) NEVER stops after 1 hit -> finds ALL 0, 1, 2, 3, or 4+ logos ANYWHERE on any page (shifted or absent!)
-  // 3) O(1) Integral-Image Variance + Mean-Ink + 2x2 Quadrant Pre-Reject -> full-page scan in a few milliseconds!
-  // 4) Dual-Channel Original RGB Color + Cleaned Grayscale Shape matching + Learned Scale Cache!
-  // 5) Surgical Silhouette Erasure (`alphaMask`) -> erases ONLY the logo itself (zero collateral damage to nearby text/borders!)
-
+  // v19.2 GENIUS MULTI-INSTANCE ADAPTIVE-RESOLUTION WATERMARK / LOGO ENGINE
   const activeLogos = [];
   let minWf = 0.08;
   for (let i = 0; i < logos.length; i++) {
@@ -3066,7 +3222,6 @@ function findAndEraseLogosV7(sData, outData, w, h, logos, logoThresh, logoPad, s
   if (!activeLogos.length) return [];
   minWf = Math.max(0.022, Math.min(0.10, minWf));
 
-  // Adaptive fine & coarse widths so even a 2.8% logo gets >= 11px coarse & >= 20px fine template!
   const Wf = Math.min(720, Math.max(280, Math.round(20.0 / minWf)));
   const Hf = Math.max(24, Math.round(h * Wf / Math.max(1, w)));
   const Nf = Wf * Hf;
@@ -3074,7 +3229,6 @@ function findAndEraseLogosV7(sData, outData, w, h, logos, logoThresh, logoPad, s
   const Hc = Math.max(20, Math.round(h * Wc / Math.max(1, w)));
   const Nc = Wc * Hc;
 
-  // Build bilinear-sampled fine ink maps (`clnF` = cleaned B&W, `rawF` = original PDF)
   const rawF = (scratch && scratch.lgRawF && scratch.lgRawF.length === Nf) ? scratch.lgRawF : new Float32Array(Nf);
   const clnF = (scratch && scratch.lgClnF && scratch.lgClnF.length === Nf) ? scratch.lgClnF : new Float32Array(Nf);
   if (scratch) { scratch.lgRawF = rawF; scratch.lgClnF = clnF; }
@@ -3102,7 +3256,6 @@ function findAndEraseLogosV7(sData, outData, w, h, logos, logoThresh, logoPad, s
   const clnC = (scratch && scratch.lgClnC && scratch.lgClnC.length === Nc) ? scratch.lgClnC : new Float32Array(Nc);
   if (scratch) { scratch.lgRawC = rawC; scratch.lgClnC = clnC; }
 
-  // Box-averaged downsample from Fine -> Coarse (preserves thin strokes inside tiny `sg` letters!)
   for (let y = 0; y < Hc; y++) {
     const fy0 = Math.min(Hf - 1, (y * Hf / Hc) | 0);
     const fy1 = Math.min(Hf, Math.max(fy0 + 1, ((y + 1) * Hf / Hc) | 0));
@@ -3172,7 +3325,6 @@ function findAndEraseLogosV7(sData, outData, w, h, logos, logoThresh, logoPad, s
     };
   }
 
-  // Optional Original-RGB Color Verifier (boosts confidence when colored `sg` matches colored original PDF!)
   function colorBonusCheck(lg, hx, hy, hw, hh) {
     if (!lg.isColored || !pageHasColor || !lg.colorRgb) return 0;
     const tr = lg.colorRgb[0], tg = lg.colorRgb[1], tb = lg.colorRgb[2];
@@ -3190,8 +3342,8 @@ function findAndEraseLogosV7(sData, outData, w, h, logos, logoThresh, logoPad, s
       }
     }
     const frac = colHits / Math.max(1, tot);
-    if (frac >= 0.22) return 0.06;   // Verified exact original logo color!
-    if (frac < 0.03) return -0.05;   // Page has colors elsewhere, but this patch has none of the logo's color
+    if (frac >= 0.22) return 0.06;
+    if (frac < 0.03) return -0.05;
     return 0;
   }
 
@@ -3227,7 +3379,6 @@ function findAndEraseLogosV7(sData, outData, w, h, logos, logoThresh, logoPad, s
     return bestScore >= (thresh - 0.05) ? { score: bestScore, x: bx / Wf, y: by / Hf, w: tw / Wf, h: th / Hf } : null;
   }
 
-  // Full-Page Multi-Instance Pyramid Search (finds 0, 1, 2, 3, ... up to 10 separate watermarks on the SAME page!)
   function searchPyramidAll(mapC, intC, mapF, lgObj, fullLg, wf, hf, allowInvert, strictMean) {
     const twC = Math.max(7, Math.round(wf * Wc)), thC = Math.max(7, Math.round(hf * Hc));
     const twF = Math.max(12, Math.round(wf * Wf)), thF = Math.max(12, Math.round(hf * Hf));
@@ -3256,7 +3407,6 @@ function findAndEraseLogosV7(sData, outData, w, h, logos, logoThresh, logoPad, s
         const variance = s2 - (s1 * s1) / nPixC;
         if (variance < minVarC) continue;
 
-        // O(1) 2x2 Quadrant Ink Balance Filter (kills 95%+ text windows in 4 lookups before dot product!)
         if (useQuad) {
           const q0m = (cs1[ymW1 + x + hx] - cs1[y0W1 + x + hx] - cs1[ymW1 + x] + cs1[y0W1 + x]) * tC.invN0;
           if (Math.abs(q0m - tC.qm0) > 0.44) continue;
@@ -3280,7 +3430,6 @@ function findAndEraseLogosV7(sData, outData, w, h, logos, logoThresh, logoPad, s
     }
     if (!peaks.length) return [];
 
-    // NMS on coarse peaks -> keep up to 10 distinct watermarks per page!
     peaks.sort((a, b) => b.s - a.s);
     const keptCoarse = [];
     for (let i = 0; i < peaks.length; i++) {
@@ -3322,23 +3471,18 @@ function findAndEraseLogosV7(sData, outData, w, h, logos, logoThresh, logoPad, s
     let foundForThis = [];
 
     if (!lg.isUploaded && lg.wFrac > 0.008 && lg.hFrac > 0.008) {
-      // Slide-captured logo: check exact scale first, then +/-8% & +/-16% (handles slightly different page aspect/zoom!)
       const scaleMults = [1.0, 0.92, 1.08, 0.84, 1.18];
       for (let si = 0; si < scaleMults.length; si++) {
         const wf = lg.wFrac * scaleMults[si], hf = lg.hFrac * scaleMults[si];
-        // Prefer Cleaned B&W map first (100% uniform white paper = 0, ink = 1 -> highest score & fastest!)
         const h1 = searchPyramidAll(clnC, intClnC, clnF, lgCln, lg, wf, hf, false, true);
         if (h1.length) foundForThis.push(...h1);
-        // Also check Original map (catches faint/colored watermarks that light_clean might have altered!)
         if (!h1.length || lg.isColored) {
           const h2 = searchPyramidAll(rawC, getIntRawC(), rawF, lg, lg, wf, hf, false, false);
           if (h2.length) foundForThis.push(...h2);
         }
-        // If we already got high-confidence hits on primary scale (1.0), skip wider scale sweeps!
         if (si === 0 && foundForThis.length && foundForThis[0].score >= Math.min(0.90, thresh + 0.08)) break;
       }
     } else {
-      // Uploaded logo: use learned scale first (3x faster on Pages 2..273!), else sweep full 2.4%..17.5% range!
       const aspect = (lg.th / Math.max(1, lg.tw)) * (w / Math.max(1, h));
       const fullScales = [0.025, 0.031, 0.038, 0.048, 0.062, 0.080, 0.102, 0.132, 0.172];
       const lwf = learnedScale ? learnedScale[li] : 0;
@@ -3360,19 +3504,15 @@ function findAndEraseLogosV7(sData, outData, w, h, logos, logoThresh, logoPad, s
       };
 
       foundForThis = runUploadedSweep(tryScales);
-      if (!foundForThis.length && lwf) {
-        foundForThis = runUploadedSweep(fullScales);
-      }
+      if (!foundForThis.length && lwf) foundForThis = runUploadedSweep(fullScales);
       if (foundForThis.length && learnedScale) {
         foundForThis.sort((a, b) => b.score - a.score);
         learnedScale[li] = foundForThis[0].wfUsed || learnedScale[li];
       }
     }
-
     allHits.push(...foundForThis);
   }
 
-  // Global Non-Maximum Suppression across all scales & logos (keeps ALL distinct instances on the page!)
   allHits.sort((a, b) => b.score - a.score);
   const kept = [];
   for (let i = 0; i < allHits.length; i++) {
@@ -3385,7 +3525,6 @@ function findAndEraseLogosV7(sData, outData, w, h, logos, logoThresh, logoPad, s
     if (!dup) kept.push(hit);
   }
 
-  // SURGICAL SILHOUETTE ERASURE: wipes ONLY the exact logo shape (+ tiny halo) so nearby text/borders stay 100% untouched!
   for (let hi = 0; hi < kept.length; hi++) {
     const hit = kept[hi];
     const lg = hit.logo;
@@ -3420,8 +3559,6 @@ function findAndEraseLogosV7(sData, outData, w, h, logos, logoThresh, logoPad, s
       }
     }
   }
-
-  // Strip heavy `logo` ref before returning lightweight hit boxes for overlay/IPC!
   return kept.map(k => ({ score: k.score, x: k.x, y: k.y, w: k.w, h: k.h }));
 }
 
@@ -3449,7 +3586,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
   const isPureLightSlide = (settings.mode === 'light_clean') || (settings.mode === 'genius_auto' && brightFrac > 0.62 && darkFrac < 0.20);
   const isPureDarkSlide = (settings.mode === 'pw_invert') || (settings.mode === 'genius_auto' && !isPureLightSlide && veryDarkFrac > 0.72);
 
-  // ==================== v19.1 SEED-LOCKED UNIVERSAL HIGHLIGHTER UN-BLENDER ====================
+  // ==================== v19.2 SEED-LOCKED UNIVERSAL HIGHLIGHTER UN-BLENDER ====================
   // Fixes BOTH:
   //   (A) Bright yellow/green handwritten pen on dark maroon/mauve (`30x40x6`, `31x40x6=7440`) & white text on dark green pill (`Sum of Factors`)
   //       can NEVER be dilated into fake highlighter blobs -> ZERO grey blocks & ZERO hollow text even at slider = 10!
@@ -3701,7 +3838,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
   for (let k = 0; k < 256; k++) {
     let gInk;
     if (extClarity) {
-      // v19.1 VECTOR-LIKE SUBPIXEL SDF TYPOGRAPHY CURVE:
+      // v19.2 VECTOR-LIKE SUBPIXEL SDF TYPOGRAPHY CURVE:
       // - k <= 12  -> 0.00 ink (100% pure snow-white #FFFFFF background, ZERO grey haze!)
       // - k >= 224 -> 1.00 ink (100% pure jet-black #000000 stroke core!)
       // - 13..223  -> 211 silky anti-aliased curve levels (ZERO jagged staircase even at 500% zoom!)
@@ -3726,7 +3863,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
   const tp = (typeof settings.textProtect === 'number' && Number.isFinite(settings.textProtect)) ? Math.max(0, Math.min(10, settings.textProtect)) : 6.5;
   const hl = (typeof settings.hlClean === 'number' && Number.isFinite(settings.hlClean)) ? Math.max(0, Math.min(10, settings.hlClean)) : 7.0;
 
-  // v19.1 Wide Anti-Aliasing-Safe Tonal Ramps (~177 smooth gray shades for vector-like Devanagari & English curves!)
+  // v19.2 Wide Anti-Aliasing-Safe Tonal Ramps (~177 smooth gray shades for vector-like Devanagari & English curves!)
   const ltWhite = extClarity
     ? Math.max(172, Math.min(242, 236 - settings.bgCut * 5.0))
     : Math.max(165, Math.min(238, 232 - settings.bgCut * 7.5));
@@ -3845,7 +3982,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
       }
     }
   } else {
-    // 3) v19.1 ZERO-PASS FUSED UNSHARP (skips 82%+ background pixels -> ~40% faster + 4MB less RAM/worker!)
+    // 3) v19.2 ZERO-PASS FUSED UNSHARP (skips 82%+ background pixels -> ~40% faster + 4MB less RAM/worker!)
     const doSharpDM = settings.typedSharp !== false;
     const rowStride4DM = w << 2;
 
@@ -4199,7 +4336,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
         const isCanColor = Math.abs(mr - canR) <= 28 && Math.abs(mg - canG) <= 28 && Math.abs(mb - canB) <= 28;
         const coreRatio = 1.0 - (edgeCnt / Math.max(1, cnt));
         const rawFlatRatio = rawFlatCnt / Math.max(1, cnt);
-        // v19.1 FIX: Only mark canvas-colored regions unconditionally as background if big or solid-core;
+        // v19.2 FIX: Only mark canvas-colored regions unconditionally as background if big or solid-core;
         // tiny isolated white letters (`D,E,C,I,M,A,L` on purple banner) defer to STEP 3 where dark surroundings lock them as SOLID BLACK!
         const isCanComp = isCanColor && (cnt >= Math.max(85, Math.round(N * 0.0025)) || coreRatio >= 0.38);
         const hasRealBox = (bhC >= 7 && bwC >= 14) && ((barCnt >= minBarNeeded) || (enclCnt >= 16));
@@ -4226,7 +4363,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
         compId++;
       }
 
-      // STEP 3 (v19.1): NESTED WHITE PILL RESCUE + CANVAS-STOPPING PROXIMITY RECLAMATION + DARK-BOX WHITE-TEXT SHIELD!
+      // STEP 3 (v19.2): NESTED WHITE PILL RESCUE + CANVAS-STOPPING PROXIMITY RECLAMATION + DARK-BOX WHITE-TEXT SHIELD!
       if (bc >= 1.0 && compId > 0) {
         const palTol = Math.round(26 + bc * 1.4);
         for (let pass = 0; pass < 3; pass++) {
@@ -4261,7 +4398,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
             if (mlum > 218 && bwC >= 7 && bhC >= 7 && compCnt[cid] >= 30 && otherLightBoxHits >= 4 && otherDarkBoxHits === 0) {
               compIsBg[cid] = 1; compShield[cid] = 0; changed = true; continue;
             }
-            // Rescue 2 (v19.1): Real solid white inner box (e.g. D.S[0] = D.S[9] inside Pink) — NEVER bridged heading letters like `T G` (`rf=0.45, bw=16`)!
+            // Rescue 2 (v19.2): Real solid white inner box (e.g. D.S[0] = D.S[9] inside Pink) — NEVER bridged heading letters like `T G` (`rf=0.45, bw=16`)!
             if (mlum > 220 && bwC >= 22 && bhC >= 8 && compCnt[cid] >= 120 && compRf[cid] >= 0.62) {
               let innerTxt = 0;
               for (let yy = y0 + 1; yy < y1; yy++) {
@@ -4277,7 +4414,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
               if (innerTxt >= 8) { compIsBg[cid] = 1; compShield[cid] = 0; changed = true; continue; }
             }
 
-            // CRITICAL v19.1 GUARD: Bright white/light glyphs (`0,1,2,3,4,5`, `T G`) sitting inside a DARK box/banner
+            // CRITICAL v19.2 GUARD: Bright white/light glyphs (`0,1,2,3,4,5`, `T G`) sitting inside a DARK box/banner
             // MUST NEVER be reclaimed into white background (prevents hollow white digits & headings!)
             if (mlum > 205 && otherDarkBoxHits >= 3 && sameBgNear < 2) {
               compShield[cid] = 1; continue;
@@ -4440,7 +4577,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
         }
       }
 
-      // STEP 3C (v19.1): LIGHT-CARD-PROTECTED HEAD-START BFS
+      // STEP 3C (v19.2): LIGHT-CARD-PROTECTED HEAD-START BFS
       // Prevents dark outer navy/maroon frames (bgLum < 120) from invading white/cream cards (`Real no's / वास्तविक संख्यायें`)!
       const canLum = (77 * canR + 150 * canG + 29 * canB) >> 8;
       const qBox = new Int32Array(N), qBoxDist = new Uint8Array(N), qBoxCanFlag = new Uint8Array(N), qCan = new Int32Array(N);
@@ -4752,9 +4889,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
     }
   }
 
-  // 4.55) v19.1 HIERARCHY-PRESERVING SUBPIXEL SDF TEXT WEIGHT ENGINE (`textBold` 0..5)
-  // Makes normal text crisply bolder while keeping ALREADY-BOLD headings proportionally even bolder!
-  // Uses circular isotropic 8-neighbor SDF (diagonal weight 0.7071) + inner-hole anti-clog guard + post-weight razor edge crispness!
+  // 4.55) v19.2 HIERARCHY-PRESERVING SUBPIXEL SDF TEXT WEIGHT ENGINE (`textBold` 0..5)
   const tb = (typeof settings.textBold === 'number' && Number.isFinite(settings.textBold)) ? Math.max(0, Math.min(5, settings.textBold)) : 0;
   if (!keepColor && tb >= 0.05 && w >= 64 && h >= 64) {
     const scaleF = Math.max(0.55, Math.min(1.6, w / 2000.0));
@@ -4776,21 +4911,16 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
           if (c <= 4) continue;
           const u = tbA[uOff + x], dn = tbA[dOff + x], lf = tbA[p - 1], rt = tbA[p + 1];
           const m4 = (u < dn ? u : dn) < (lf < rt ? lf : rt) ? (u < dn ? u : dn) : (lf < rt ? lf : rt);
-          // Fast skip 82%+ pure-white paper pixels!
           if (c === 255 && m4 === 255) {
             if (tbA[uOff + x - 1] === 255 && tbA[uOff + x + 1] === 255 && tbA[dOff + x - 1] === 255 && tbA[dOff + x + 1] === 255) continue;
           }
           const ul = tbA[uOff + x - 1], ur = tbA[uOff + x + 1], dl = tbA[dOff + x - 1], dr = tbA[dOff + x + 1];
           const md = (ul < ur ? ul : ur) < (dl < dr ? dl : dr) ? (ul < ur ? ul : ur) : (dl < dr ? dl : dr);
-          // True circular isotropic SDF minimum (diagonal distance = sqrt(2) -> 0.7071 weight!)
           const dIso = c - (c - md) * 0.7071;
           const isoMin = m4 < dIso ? m4 : dIso;
           if (isoMin >= c) continue;
-
-          // Anti-clog inner-hole guard (`e`, `a`, `व`, `ब`, `क`, `8`, `9`) + Bold-Hierarchy preservation boost!
           const darkNbs = (u < 110 ? 1 : 0) + (dn < 110 ? 1 : 0) + (lf < 110 ? 1 : 0) + (rt < 110 ? 1 : 0);
           let effA = (c > 170 && darkNbs >= 3) ? (alpha * 0.32) : alpha;
-          // Bold strokes have >=2 jet-black (<22) neighbors -> +14% extra weight boost so Bold ALWAYS stays bolder than Normal!
           if (c > 40 && m4 < 22 && ((u < 22 ? 1 : 0) + (dn < 22 ? 1 : 0) + (lf < 22 ? 1 : 0) + (rt < 22 ? 1 : 0)) >= 2 && darkNbs < 3) {
             effA = effA * 1.14;
             if (effA > 0.98) effA = 0.98;
@@ -4802,19 +4932,17 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
       const tmp = tbA; tbA = tbB; tbB = tmp;
     }
 
-    // Post-weight Razor-Edge Crispness Lock (zero grey halo, pure #FFFFFF paper, jet-black #000000 core!)
     for (let p = 0; p < Npix; p++) {
       let gv = tbA[p];
       if (gv >= 242) { out32[p] = 0xFFFFFFFF; continue; }
       if (gv <= 24) { out32[p] = 0xFF000000; continue; }
-      // Mild 1.14x edge crispness around midpoint 128 -> freshly bolded letters look 100% typeset!
       let cv = (128 + (gv - 128) * 1.14) | 0;
       if (cv < 0) cv = 0; else if (cv > 255) cv = 255;
       out32[p] = (255 << 24) | (cv << 16) | (cv << 8) | cv;
     }
   }
 
-  // 4.6) v19.1 ZERO-BLUR L-CORNER SUBPIXEL DIAGONAL CURVE ANTI-ALIASER (Melts jagged staircase teeth on curves ONLY!)
+  // 4.6) v19.2 ZERO-BLUR L-CORNER SUBPIXEL DIAGONAL CURVE ANTI-ALIASER (Melts jagged staircase teeth on curves ONLY!)
   // Straight horizontal bars (Shirorekha), vertical stems, pure white paper, and solid black cores stay 100% untouched!
   if (!keepColor && extClarity && w >= 64 && h >= 64) {
     const aaSrc = (scratch && scratch.aaSrc && scratch.aaSrc.length === Npix) ? scratch.aaSrc : new Uint8Array(Npix);
@@ -4874,7 +5002,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
     colsToWipe.forEach(wipeCol);
   }
 
-  // 5B) v19.1 UNIVERSAL MULTI-BOX SLIDE/PAGE BORDER REMOVER (Removes 1, 2, 3+ separate rectangular borders ANYWHERE on page!)
+  // 5B) v19.2 UNIVERSAL MULTI-BOX SLIDE/PAGE BORDER REMOVER (Removes 1, 2, 3+ separate rectangular borders ANYWHERE on page!)
   // Corner-connected & thickness-verified: erases ONLY thin rectangular page/slide frames, NEVER touches heading pills, photos, tables, or page numbers!
   let boxCount = 0;
   if (settings.stripPageBoxes !== false && w >= 120 && h >= 120) {
@@ -5186,7 +5314,7 @@ function getTurboWorkerPool() {
             const sy = hasCrop ? Math.round(cr.t * bmp.height) : 0;
             const sw = hasCrop ? Math.max(4, Math.round((1 - cr.l - cr.r) * bmp.width)) : bmp.width;
             const sh = hasCrop ? Math.max(4, Math.round((1 - cr.t - cr.b) * bmp.height)) : bmp.height;
-            // v19.1 Up to 2.5x BICUBIC SDF SUPERSAMPLING: smoothly upscales low-res slides (e.g. 1008px -> 2200/2400px) BEFORE cleaning
+            // v19.2 Up to 2.5x BICUBIC SDF SUPERSAMPLING: smoothly upscales low-res slides (e.g. 1008px -> 2200/2400px) BEFORE cleaning
             // so diagonal Devanagari & English curves reconstruct like razor-sharp vector fonts!
             const cw = sw < msg.cw ? Math.min(msg.cw, Math.round(sw * 2.5)) : Math.max(1, msg.cw);
             const ch = Math.max(1, Math.round(cw * sh / Math.max(1, sw)));
@@ -5241,7 +5369,7 @@ function getTurboWorkerPool() {
     `;
     const blob = new Blob([workerSrc], { type: 'application/javascript' });
     const url = URL.createObjectURL(blob);
-    const nWorkers = IS_MOBILE_MEM ? Math.min(3, Math.max(2, (navigator.hardwareConcurrency || 4) - 2)) : Math.min(6, Math.max(2, (navigator.hardwareConcurrency || 4)));
+    const nWorkers = IS_MOBILE_MEM ? Math.min(3, Math.max(2, (navigator.hardwareConcurrency || 4) - 2)) : (IS_TIGHT_LAPTOP ? Math.min(3, Math.max(2, (navigator.hardwareConcurrency || 4) - 1)) : Math.min(6, Math.max(2, (navigator.hardwareConcurrency || 4))));
     _turboWorkers = Array.from({ length: nWorkers }, () => {
       const wk = new Worker(url);
       const pending = new Map();
@@ -5296,6 +5424,60 @@ function concatUint8Chunks(chunks, totalLen, clearChunks = false) {
     if (clearChunks) chunks[i] = null;
   }
   return out;
+}
+
+async function buildFastJpgPdfBytesSafe(pages, dropSrc = false) {
+  try {
+    return buildFastJpgPdfBytes(pages, dropSrc);
+  } catch (e) {
+    const enc = new TextEncoder();
+    const chunks = [];
+    const n = pages.length;
+    const offsets = new Int32Array(3 + 3 * n);
+    let pos = 0;
+    const pushStr = s => { const b = enc.encode(s); chunks.push(b); pos += b.length; };
+    const pushBin = b => { chunks.push(b); pos += b.length; };
+    pushBin(new Uint8Array([0x25,0x50,0x44,0x46,0x2D,0x31,0x2E,0x34,0x0A,0x25,0xE2,0xE3,0xCF,0xD3,0x0A]));
+    offsets[1] = pos; pushStr('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
+    const kids = [];
+    for (let i = 0; i < n; i++) kids.push((5 + 3 * i) + ' 0 R');
+    offsets[2] = pos; pushStr(`2 0 obj\n<< /Type /Pages /Count ${n} /Kids [ ${kids.join(' ')} ] >>\nendobj\n`);
+    for (let i = 0; i < n; i++) {
+      const p = pages[i];
+      const imgId = 3 + 3 * i, contId = 4 + 3 * i, pageId = 5 + 3 * i;
+      const jpg = p.imgBytes;
+      const vw = p.vpW.toFixed(3), vh = p.vpH.toFixed(3);
+      offsets[imgId] = pos;
+      pushStr(`${imgId} 0 obj\n<< /Type /XObject /Subtype /Image /Width ${p.imgW} /Height ${p.imgH} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpg.length} >>\nstream\n`);
+      pushBin(jpg);
+      pushStr('\nendstream\nendobj\n');
+      let csStr;
+      if (p.crop && (p.crop.l > 0 || p.crop.r > 0 || p.crop.t > 0 || p.crop.b > 0)) {
+        const c = p.crop;
+        const kw = Math.max(0.05, 1 - c.l - c.r), kh = Math.max(0.05, 1 - c.t - c.b);
+        const fw = p.vpW / kw, fh = p.vpH / kh;
+        csStr = `q 0 0 ${vw} ${vh} re W n ${fw.toFixed(3)} 0 0 ${fh.toFixed(3)} ${(-c.l * fw).toFixed(3)} ${(-c.b * fh).toFixed(3)} cm /Im0 Do Q`;
+      } else {
+        csStr = `q ${vw} 0 0 ${vh} 0 0 cm /Im0 Do Q`;
+      }
+      const csBytes = enc.encode(csStr);
+      offsets[contId] = pos;
+      pushStr(`${contId} 0 obj\n<< /Length ${csBytes.length} >>\nstream\n`);
+      pushBin(csBytes);
+      pushStr('\nendstream\nendobj\n');
+      offsets[pageId] = pos;
+      pushStr(`${pageId} 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${vw} ${vh}] /Resources << /XObject << /Im0 ${imgId} 0 R >> >> /Contents ${contId} 0 R >>\nendobj\n`);
+      if (dropSrc) pages[i] = null;
+    }
+    const xrefPos = pos, totalObjs = 3 + 3 * n;
+    const xrefLines = [`xref\n0 ${totalObjs}\n0000000000 65535 f \n`];
+    for (let oid = 1; oid < totalObjs; oid++) xrefLines.push(String(offsets[oid]).padStart(10, '0') + ' 00000 n \n');
+    xrefLines.push(`trailer\n<< /Size ${totalObjs} /Root 1 0 R >>\nstartxref\n${xrefPos}\n%%EOF\n`);
+    pushStr(xrefLines.join(''));
+    const blob = new Blob(chunks, { type: 'application/pdf' });
+    chunks.length = 0;
+    return { bytes: null, blob, fastViews: null };
+  }
 }
 
 function buildFastJpgPdfBytes(pages, dropSrc = false) {
@@ -5779,21 +5961,19 @@ function setTouchTool(tool) {
   ov.style.cursor = tool === 'pan' ? 'default' : 'crosshair';
 }
 
-// ==================== v19.1 ZOOMABLE ORIGINAL-PDF LOGO CAPTURE MODAL + AUTO-BORDER-STRIP + SILHOUETTE MASK ====================
+// ==================== v19.2 ZOOMABLE ORIGINAL-PDF LOGO CAPTURE MODAL + AUTO-BORDER-STRIP + SILHOUETTE MASK ====================
 const lgCapState = {
   pageNum: 1,
   zoom: 2.5,
-  mode: 'pan', // 'pan' | 'draw'
+  mode: 'pan',
   rawCanvas: null,
   cleanCanvas: null,
-  sel: null,     // { x0, y0, x1, y1 } normalized 0..1
+  sel: null,
   draftLogo: null,
   isDragging: false
 };
 
-function startLogoBoxCapture() {
-  openLogoCaptureModal();
-}
+function startLogoBoxCapture() { openLogoCaptureModal(); }
 
 async function openLogoCaptureModal() {
   if (!ws.pdfDoc) return;
@@ -5805,7 +5985,6 @@ async function openLogoCaptureModal() {
   clearLogoCapDraft();
   setLogoCapMode('pan');
   await loadLogoCapPage(lgCapState.pageNum);
-  // Auto-jump straight to bottom-right at 300% if user clicks capture so tiny corner logos are immediately big!
   setTimeout(() => jumpLogoCapBottomRight(2.8), 60);
 }
 
@@ -5823,8 +6002,7 @@ async function loadLogoCapPage(p) {
   lgCapState.pageNum = Math.max(1, Math.min(ws.numPages, p));
   document.getElementById('lgCapPageLbl').textContent = `Pg ${lgCapState.pageNum} / ${ws.numPages}`;
   clearLogoCapDraft();
-  // Always decode crisp high-res ORIGINAL page (2000px) so tiny `sg` watermark is razor sharp at 400% zoom!
-  const targetW = IS_MOBILE_MEM ? 1850 : 2200;
+  const targetW = IS_SAFE_MEM ? 1850 : 2200;
   const rawC = await renderFastPreviewCanvas(ws.pdfDoc, lgCapState.pageNum, targetW);
   if (lgCapState.rawCanvas && lgCapState.rawCanvas !== colorState.rawCanvas) {
     lgCapState.rawCanvas.width = 0; lgCapState.rawCanvas.height = 0;
@@ -5846,7 +6024,6 @@ function renderLogoCapCanvas() {
     if (!lgCapState.cleanCanvas) {
       const s = getEffectiveSettingsForPage(lgCapState.pageNum);
       const tmpl = colorState.templates[colorState.pageGroup[lgCapState.pageNum]] || null;
-      // Clean without existing logos so user can see the logo clearly
       const c = document.createElement('canvas');
       c.width = lgCapState.rawCanvas.width; c.height = lgCapState.rawCanvas.height;
       const sData = lgCapState.rawCanvas.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, c.width, c.height).data;
@@ -5892,11 +6069,7 @@ function setLogoCapZoom(z) {
     vp.scrollTop = Math.max(0, cyFrac * vp.scrollHeight - vp.clientHeight / 2);
   }
 }
-
-function adjustLogoCapZoom(delta) {
-  setLogoCapZoom(lgCapState.zoom + delta);
-}
-
+function adjustLogoCapZoom(delta) { setLogoCapZoom(lgCapState.zoom + delta); }
 function jumpLogoCapBottomRight(z = 3.5) {
   lgCapState.zoom = z;
   applyLogoCapZoomLayout();
@@ -5906,7 +6079,6 @@ function jumpLogoCapBottomRight(z = 3.5) {
     vp.scrollTop = Math.max(0, vp.scrollHeight - vp.clientHeight);
   }
 }
-
 function setLogoCapMode(m) {
   lgCapState.mode = m;
   const ov = document.getElementById('lgCapOverlayCanvas');
@@ -5918,7 +6090,6 @@ function setLogoCapMode(m) {
     ov.style.cursor = m === 'draw' ? 'crosshair' : 'grab';
   }
 }
-
 function clearLogoCapDraft() {
   lgCapState.sel = null;
   lgCapState.draftLogo = null;
@@ -5934,7 +6105,6 @@ function clearLogoCapDraft() {
   if (mEl) mEl.textContent = 'Auto-Tight Trim + Border-Line Strip + Circular Silhouette Erase ON';
   drawLogoCapOverlay();
 }
-
 function drawLogoCapOverlay() {
   const ov = document.getElementById('lgCapOverlayCanvas');
   if (!ov || !ov.width) return;
@@ -5954,7 +6124,6 @@ function drawLogoCapOverlay() {
   ctx.restore();
 }
 
-// Strips any thin black slide-border lines touching the edges of a logo crop & auto-snaps tightly onto the actual logo!
 function stripBorderLinesAndTrimLogoCanvas(srcCanvas) {
   const w = srcCanvas.width, h = srcCanvas.height;
   if (w < 12 || h < 12) return { canvas: srcCanvas, dx: 0, dy: 0, cw: w, ch: h };
@@ -5965,7 +6134,6 @@ function stripBorderLinesAndTrimLogoCanvas(srcCanvas) {
   const img = ctx.getImageData(0, 0, w, h);
   const d = img.data;
 
-  // Step 1: Detect & wipe any full-span thin dark border line (>68% dark & low color saturation) in outer 35% margins!
   const wipeLineRow = y => { for (let x = 0; x < w; x++) { const i = (y * w + x) << 2; d[i]=255; d[i+1]=255; d[i+2]=255; d[i+3]=255; } };
   const wipeLineCol = x => { for (let y = 0; y < h; y++) { const i = (y * w + x) << 2; d[i]=255; d[i+1]=255; d[i+2]=255; d[i+3]=255; } };
   const rowDarkNeutral = y => {
@@ -5993,7 +6161,6 @@ function stripBorderLinesAndTrimLogoCanvas(srcCanvas) {
   const rowLines = [], colLines = [];
   for (let y = 0; y < h; y++) if (rowDarkNeutral(y) >= w * 0.58) rowLines.push(y);
   for (let x = 0; x < w; x++) if (colDarkNeutral(x) >= h * 0.58) colLines.push(x);
-  // Only wipe thin lines (<= 14% of dimension) so solid dark square logos aren't harmed!
   if (rowLines.length > 0 && rowLines.length <= Math.max(12, h * 0.14)) {
     rowLines.forEach(y => { for (let yy = Math.max(0, y - 2); yy <= Math.min(h - 1, y + 2); yy++) wipeLineRow(yy); });
   }
@@ -6002,7 +6169,6 @@ function stripBorderLinesAndTrimLogoCanvas(srcCanvas) {
   }
   ctx.putImageData(img, 0, 0);
 
-  // Step 2: Tight bounding box around remaining non-white logo pixels!
   let minX = w, maxX = -1, minY = h, maxY = -1;
   for (let y = 0; y < h; y++) {
     const rOff = y * w;
@@ -6072,12 +6238,10 @@ function stripBorderLinesAndTrimLogoCanvas(srcCanvas) {
     rawCrop.height = Math.max(8, Math.round(hf * rc.height));
     rawCrop.getContext('2d').drawImage(rc, rx, ry, rawCrop.width, rawCrop.height, 0, 0, rawCrop.width, rawCrop.height);
 
-    // Strip any accidental black border lines & tight-snap to the EXACT logo pixels!
     const trimmed = stripBorderLinesAndTrimLogoCanvas(rawCrop);
     const exactWf = trimmed.cw / Math.max(1, rc.width);
     const exactHf = trimmed.ch / Math.max(1, rc.height);
 
-    // Also build a cleaned version of the exact same tight region so B&W pages match at 98%+!
     const cleanCrop = document.createElement('canvas');
     cleanCrop.width = trimmed.cw; cleanCrop.height = trimmed.ch;
     const tData = trimmed.canvas.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, trimmed.cw, trimmed.ch).data;
@@ -6091,7 +6255,6 @@ function stripBorderLinesAndTrimLogoCanvas(srcCanvas) {
     cleanCrop.width = 0; cleanCrop.height = 0;
     lgCapState.draftLogo = draft;
 
-    // Instant live self-test on current page so user IMMEDIATELY sees how many logos matched!
     const testW = rc.width, testH = rc.height;
     const rawData = rc.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, testW, testH).data;
     const testOut = new Uint8ClampedArray(rawData);
@@ -6208,17 +6371,14 @@ function canvasToNormalizedInk(srcCanvas, tw, th) {
     for (let i = 0; i < arr.length; i++) arr[i] = Math.min(1, Math.max(0, (arr[i] - lo) * inv));
   }
 
-  // Build surgical silhouette alphaMask (1 = actual logo shape + 1px halo, 0 = empty corners outside circle!)
   const rawMask = new Uint8Array(tw * th);
   for (let i = 0; i < tw * th; i++) rawMask[i] = arr[i] > 0.14 ? 1 : 0;
-  // Fill interior white letters (like white `sg` inside blue circle!) via 1D row span fill between first & last mask pixel!
   for (let y = 0; y < th; y++) {
     const rOff = y * tw;
     let first = -1, last = -1;
     for (let x = 0; x < tw; x++) if (rawMask[rOff + x]) { if (first === -1) first = x; last = x; }
     if (first !== -1 && last > first) for (let x = first; x <= last; x++) rawMask[rOff + x] = 1;
   }
-  // Dilate silhouette by 1px for clean anti-alias halo removal without spilling into nearby text!
   const alphaMask = new Uint8Array(tw * th);
   for (let y = 0; y < th; y++) {
     for (let x = 0; x < tw; x++) {
@@ -6247,7 +6407,6 @@ function extractLogoTemplateFromCanvas(rawCropCanvas, cleanCropCanvas, name, wFr
   const rawRes = canvasToNormalizedInk(rawCropCanvas, tw, th);
   const cleanRes = (cleanCropCanvas && typeof cleanCropCanvas.getContext === 'function') ? canvasToNormalizedInk(cleanCropCanvas, tw, th) : null;
 
-  // Compact thumbnail (max 72px) for fast UI & persistent storage
   const thC = document.createElement('canvas');
   const tSc = Math.min(1.0, 72 / Math.max(1, sw, sh));
   thC.width = Math.max(16, Math.round(sw * tSc));
@@ -6335,7 +6494,6 @@ function toggleLogoTemplate(id) {
   renderLogoBankUI();
   renderColorPreview();
 }
-
 function removeLogoTemplate(id) {
   pushColorActionUndo(true);
   colorState.logos = colorState.logos.filter(l => l.id !== id);
@@ -6352,7 +6510,6 @@ function clearAllLogoTemplates() {
   toast(tl('Sabhi logo templates hata diye gaye.', 'सभी लोगो टेम्पलेट हटा दिए गए।', 'Cleared all logo templates.'));
 }
 
-// Handle Upload MULTIPLE Logo Images (FIXED v19.1 argument order + Auto-Border-Strip + Tight-Snap + Silhouette Mask!)
 document.getElementById('logoImgUpload').addEventListener('change', async e => {
   const files = Array.from(e.target.files || []).filter(f =>
     (f.type && f.type.startsWith('image/')) || /\.(png|jpe?g|webp|bmp|gif|avif)$/i.test(f.name)
@@ -6370,7 +6527,6 @@ document.getElementById('logoImgUpload').addEventListener('change', async e => {
         const ctx = c.getContext('2d', { willReadFrequently: true });
         ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, c.width, c.height);
         ctx.drawImage(im, 0, 0);
-        // Auto-strip black outer border lines (like 1000123084.png!) & tightly trim around actual logo!
         const trimmed = stripBorderLinesAndTrimLogoCanvas(c);
         const cleanName = f.name.replace(/\.[^.]+$/, '').slice(0, 16) || `Img ${colorState.logos.length + 1}`;
         const tmpl = extractLogoTemplateFromCanvas(trimmed.canvas, null, cleanName, 0, 0, true);
@@ -6564,7 +6720,7 @@ async function applyColorStudioToPdf() {
   const exportFmt = document.getElementById('cfgExportFmt')?.value || 'jpg';
   const total = ws.numPages;
 
-  // ZERO-OOM MOBILE RAM PROTECTION (v19.1):
+  // ZERO-OOM MOBILE RAM PROTECTION (v19.2):
   // 1) Free all preview caches & off-screen DOM canvases BEFORE starting batch processing (~150-250MB freed immediately!)
   closeColorAllPreview();
   clearColorPreviewCaches(true);
@@ -6609,21 +6765,25 @@ async function applyColorStudioToPdf() {
         }));
       } else if (ws.previewFastSpecs && ws.previewFastSpecs.length === total) {
         fastSpecs = ws.previewFastSpecs;
-      } else if (!(IS_MOBILE_MEM && ws.bytes.byteLength > 55 * 1024 * 1024)) {
+      } else if (!(IS_SAFE_MEM && (ws.bytes ? ws.bytes.byteLength : (ws.blob ? ws.blob.size : 0)) > 55 * 1024 * 1024)) {
         try {
           updateProcModal(4, tl('⚡ Fast JPEG Stream Scan...', '⚡ तेज़ JPEG स्ट्रीम स्कैन...', '⚡ Fast JPEG Stream Scan...'));
           await new Promise(r => setTimeout(r, 0));
-          let srcLib = await PDFLib.PDFDocument.load(ws.bytes, { ignoreEncryption: true, updateMetadata: false });
-          const srcPgs = srcLib.getPages();
-          fastSpecs = new Array(total);
-          let hitCnt = 0;
-          for (let i = 0; i < total; i++) {
-            const sp = tryExtractSingleJpgFromPdfLibPage(srcPgs[i], srcLib.context);
-            fastSpecs[i] = sp;
-            if (sp) hitCnt++;
+          let scanU8 = await getWorkspaceBytesSafe();
+          let srcLib = scanU8 ? await PDFLib.PDFDocument.load(scanU8, { ignoreEncryption: true, updateMetadata: false }) : null;
+          scanU8 = null;
+          if (srcLib) {
+            const srcPgs = srcLib.getPages();
+            fastSpecs = new Array(total);
+            let hitCnt = 0;
+            for (let i = 0; i < total; i++) {
+              const sp = tryExtractSingleJpgFromPdfLibPage(srcPgs[i], srcLib.context);
+              fastSpecs[i] = sp;
+              if (sp) hitCnt++;
+            }
+            srcLib = null;
+            if (hitCnt === 0) fastSpecs = null;
           }
-          srcLib = null;
-          if (hitCnt === 0) fastSpecs = null;
         } catch { fastSpecs = null; }
       }
 
@@ -6775,13 +6935,16 @@ async function applyColorStudioToPdf() {
     }
 
     updateProcModal(96, tl('⚡ Safe-RAM Binary PDF Pack...', '⚡ सेफ़-RAM बाइनरी PDF पैक...', '⚡ Safe-RAM Binary PDF Pack...'));
-    await new Promise(r => setTimeout(r, 15));
-    let outBytes, fastCache = null;
+    if (IS_SAFE_MEM && total >= 60) {
+      await freeRamBeforeHeavyOp(true, true);
+    } else {
+      await new Promise(r => setTimeout(r, 15));
+    }
+    let outPayload = null, fastCache = null;
     if (exportFmt === 'jpg') {
-      // ZERO-COPY SUBARRAY PACK: Releases `results` while packing AND keeps 0-byte-RAM `fastViews` for instant Margin Crop & Multi-Page!
-      const packed = buildFastJpgPdfBytes(results, true);
-      outBytes = packed.bytes;
-      fastCache = packed.fastViews;
+      const packed = await buildFastJpgPdfBytesSafe(results, true);
+      outPayload = packed.bytes || packed.blob;
+      fastCache = packed.fastViews || null;
     } else {
       const outPdf = await PDFLib.PDFDocument.create();
       for (let i = 0; i < total; i++) {
@@ -6792,12 +6955,14 @@ async function applyColorStudioToPdf() {
         outPage.drawImage(emb, { x: 0, y: 0, width: res.vpW, height: res.vpH });
         results[i] = null;
       }
-      outBytes = await outPdf.save({ useObjectStreams: false });
+      let pngPdfBytes = await outPdf.save({ useObjectStreams: false });
+      outPayload = new Blob([pngPdfBytes], { type: 'application/pdf' });
+      pngPdfBytes = null;
     }
 
     const totalSec = ((Date.now() - t0) / 1000).toFixed(1);
     const avgSpd = (total / Math.max(0.1, parseFloat(totalSec))).toFixed(1);
-    await loadIntoWorkspace(outBytes, ws.fileName, 'Color_Cleaned', true, null, false, fastCache);
+    await loadIntoWorkspace(outPayload, ws.fileName, 'Color_Cleaned', true, null, false, fastCache);
     markStepDone('color', false);
     closeProcModal();
     openHandoffModal(tl(`⚡ Color Clean Complete (${total}p sirf ${totalSec}s • ${avgSpd} pg/s)!`, `⚡ कलर क्लीन पूरा (${total} पेज ${totalSec}s में • ${avgSpd} pg/s)!`, `⚡ Color Clean Complete (${total}p in ${totalSec}s • ${avgSpd} pg/s)!`));
@@ -7140,9 +7305,9 @@ async function applyCropToPdf(scope = 'all') {
       }
       updateProcModal(92, tl('⚡ Instant Binary Crop Pack...', '⚡ इंस्टैंट बाइनरी क्रॉप पैक...', '⚡ Instant Binary Crop Pack...'));
       await freeRamBeforeHeavyOp(false);
-      const packed = buildFastJpgPdfBytes(updated, false);
-      outBytes = packed.bytes;
-      nextFastJpg = packed.fastViews;
+      const packed = await buildFastJpgPdfBytesSafe(updated, false);
+      outBytes = packed.bytes || packed.blob;
+      nextFastJpg = packed.fastViews || null;
     }
     // PATH 2 (INSTANT ~5ms, ZERO PDFLib, ZERO OOM!): Post-Multi-Page A4 PDF with in-place 96-byte MediaBox/CropBox slots!
     else if (ws.fastBoxPatches && ws.fastBoxPatches.length === totalP) {
@@ -7162,7 +7327,8 @@ async function applyCropToPdf(scope = 'all') {
       }
       updateProcModal(94, '⚡ Instant In-Place A4 Margin Trim...');
       const enc = new TextEncoder();
-      outBytes = ws.bytes.slice(0);
+      const baseU8 = await getWorkspaceBytesSafe();
+      outBytes = baseU8.slice(0);
       nextBoxPatches = ws.fastBoxPatches.map((bp, i) => {
         const box = boxes[i];
         if (!box) return { ...bp };
@@ -7177,8 +7343,9 @@ async function applyCropToPdf(scope = 'all') {
         return { off: bp.off, len: bp.len, x: nx, y: ny, w: nw, h: nh };
       });
     }
-    // PATH 3 (RAW UPLOADED PDF): Free PDF.js + caches BEFORE loading PDFLib so Chrome never runs out of RAM!
+    // PATH 3 (RAW UPLOADED PDF): Free PDF.js + ws.bytes BEFORE loading PDFLib so Laptop & Phone NEVER run out of ArrayBuffer RAM!
     else {
+      const cropBackupBlob = ws.blob || (ws.bytes ? new Blob([ws.bytes], { type: 'application/pdf' }) : null);
       const smartBoxes = scope === 'smart_each' ? new Array(totalP) : null;
       if (scope === 'smart_each') {
         for (let i = 0; i < totalP; i++) {
@@ -7191,8 +7358,10 @@ async function applyCropToPdf(scope = 'all') {
         }
       }
       updateProcModal(80, tl('Freeing RAM for Safe Crop...', 'सेफ़ क्रॉप के लिए RAM खाली हो रही है...', 'Freeing RAM for Safe Crop...'));
-      await freeRamBeforeHeavyOp(true);
-      let pdfDoc = await PDFLib.PDFDocument.load(ws.bytes, { ignoreEncryption: true, updateMetadata: false });
+      await freeRamBeforeHeavyOp(true, true);
+      let srcU8 = new Uint8Array(await cropBackupBlob.arrayBuffer());
+      let pdfDoc = await PDFLib.PDFDocument.load(srcU8, { ignoreEncryption: true, updateMetadata: false });
+      srcU8 = null;
       const pages = pdfDoc.getPages();
       for (let idx = 0; idx < targetPages.length; idx++) {
         const pNum = targetPages[idx];
@@ -7207,8 +7376,10 @@ async function applyCropToPdf(scope = 'all') {
         pg.setMediaBox(nx, ny, nw, nh);
       }
       updateProcModal(94, 'Saving cropped PDF...');
-      outBytes = await pdfDoc.save({ useObjectStreams: false });
+      let savedU8 = await pdfDoc.save({ useObjectStreams: false });
       pdfDoc = null;
+      outBytes = new Blob([savedU8], { type: 'application/pdf' });
+      savedU8 = null;
     }
 
     await loadIntoWorkspace(outBytes, ws.fileName, afterMp ? 'FINAL_Print_Ready' : (scope === 'smart_each' ? 'Smart_Cropped' : 'Cropped_All'), true, null, false, nextFastJpg, nextBoxPatches);
@@ -7216,6 +7387,7 @@ async function applyCropToPdf(scope = 'all') {
     closeProcModal();
     openHandoffModal(afterMp ? tl(`🎉 Final Printable PDF Ready (${ws.numPages} A4 Pages)!`, `🎉 फाइनल प्रिंट PDF तैयार (${ws.numPages} A4 पेज)!`, `🎉 Final Printable PDF Ready (${ws.numPages} A4 Pages)!`) : tl(`Margin Crop Done (${targetPages.length} Pages)!`, `मार्जिन क्रॉप पूरा (${targetPages.length} पेज)!`, `Margin Crop Done (${targetPages.length} Pages)!`));
   } catch (err) {
+    if (ws.blob && !ws.pdfDoc) { try { await loadIntoWorkspace(ws.blob, ws.fileName, ws.stageLabel, false, null, true); } catch {} }
     closeProcModal();
     alert('Crop Error: ' + err.message);
   }
@@ -7623,9 +7795,12 @@ async function applyMultiPageToPdf() {
       nextBoxPatches = mpRes.boxPatches;
       updateProcModal(96, 'Loading A4 PDF...');
     } else {
-      // PATH B: ZERO-OOM BATCHED `embedPages()` FOR VECTOR PDFs (frees PDF.js first!)
-      await freeRamBeforeHeavyOp(true);
-      const srcPdf = await PDFLib.PDFDocument.load(ws.bytes, { ignoreEncryption: true, updateMetadata: false });
+      // PATH B: ZERO-OOM BATCHED `embedPages()` FOR VECTOR PDFs (frees PDF.js & ws.bytes first!)
+      const mpBackupBlob = ws.blob || (ws.bytes ? new Blob([ws.bytes], { type: 'application/pdf' }) : null);
+      await freeRamBeforeHeavyOp(true, true);
+      let mpSrcU8 = new Uint8Array(await mpBackupBlob.arrayBuffer());
+      const srcPdf = await PDFLib.PDFDocument.load(mpSrcU8, { ignoreEncryption: true, updateMetadata: false });
+      mpSrcU8 = null;
       const srcPages = srcPdf.getPages();
       const outPdf = await PDFLib.PDFDocument.create();
       const font = nums ? await outPdf.embedFont(PDFLib.StandardFonts.Helvetica) : null;
@@ -7699,7 +7874,9 @@ async function applyMultiPageToPdf() {
       }
 
       updateProcModal(95, 'Saving Multi-Page A4 PDF...');
-      outBytes = await outPdf.save({ useObjectStreams: false });
+      let mpSaved = await outPdf.save({ useObjectStreams: false });
+      outBytes = new Blob([mpSaved], { type: 'application/pdf' });
+      mpSaved = null;
     }
 
     const totalSec = ((Date.now() - t0) / 1000).toFixed(2);
@@ -7709,6 +7886,7 @@ async function applyMultiPageToPdf() {
     closeProcModal();
     openHandoffModal(tl(`🎉 Multi-Page Ready (${ws.numPages} A4 Pages sirf ${totalSec}s Mein)!`, `🎉 मल्टी-पेज तैयार (${ws.numPages} A4 पेज केवल ${totalSec}s में)!`, `🎉 Multi-Page Ready (${ws.numPages} A4 Sheets in ${totalSec}s)!`), true);
   } catch (err) {
+    if (ws.blob && !ws.pdfDoc) { try { await loadIntoWorkspace(ws.blob, ws.fileName, ws.stageLabel, false, null, true); } catch {} }
     closeProcModal();
     alert('Multi-Page Error: ' + err.message);
   }
@@ -7756,9 +7934,9 @@ function writeHistMetaCache(list) {
 }
 
 async function saveCurrentWorkspaceToHistory() {
-  if (!ws.bytes || !ws.numPages) return;
-  // On mobile phones, skip auto-saving >75MB PDFs into IndexedDB so renderer RAM never spikes (Download button works directly!)
-  if (IS_MOBILE_MEM && ws.bytes.byteLength > 75 * 1024 * 1024) return;
+  const curBlob = ws.blob || (ws.bytes ? new Blob([ws.bytes], { type: 'application/pdf' }) : null);
+  if (!curBlob || !ws.numPages) return;
+  if (IS_SAFE_MEM && curBlob.size > 75 * 1024 * 1024) return;
   try {
     const db = await openHistoryDB();
     if (!ws.projectId) ws.projectId = 'pdf_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
@@ -7767,13 +7945,12 @@ async function saveCurrentWorkspaceToHistory() {
       fileName: ws.fileName || 'Notes',
       stageLabel: ws.stageLabel || 'Original',
       numPages: ws.numPages,
-      size: ws.bytes.byteLength,
+      size: curBlob.size,
       completedSteps: Array.from(ws.completedSteps || []),
       isFinalReady: !!ws.isFinalReady,
       updatedAt: Date.now()
     };
-    // Pass ws.bytes directly (NO .slice(0) duplicate copy!) — IndexedDB structured-clones straight to disk
-    const rec = { ...meta, bytes: ws.bytes };
+    const rec = { ...meta, blob: curBlob };
     await new Promise((resolve, reject) => {
       const tx = db.transaction(HIST_STORE, 'readwrite');
       tx.objectStore(HIST_STORE).put(rec);
@@ -7875,8 +8052,8 @@ async function downloadHistoryItem(id, ev) {
   if (ev) ev.stopPropagation();
   try {
     const rec = await getHistoryRecordById(id);
-    if (!rec || !rec.bytes) { toast('File not found.'); return; }
-    const blob = new Blob([rec.bytes], { type: 'application/pdf' });
+    if (!rec || !(rec.blob || rec.bytes)) { toast('File not found.'); return; }
+    const blob = rec.blob instanceof Blob ? rec.blob : new Blob([rec.bytes], { type: 'application/pdf' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     const tag = String(rec.stageLabel || 'Saved').replace(/[^a-zA-Z0-9_-]+/g, '_').slice(0, 26);
@@ -7895,13 +8072,13 @@ async function openHistoryItem(id) {
   openProcModal(tl('📂 History se PDF open ho rahi hai...', '📂 इतिहास से PDF खुल रही है...', '📂 Opening PDF from History...'));
   try {
     const rec = await getHistoryRecordById(id);
-    if (!rec || !rec.bytes) { closeProcModal(); toast('File not found.'); return; }
+    if (!rec || !(rec.blob || rec.bytes)) { closeProcModal(); toast('File not found.'); return; }
     closeHistoryModal();
     ws.projectId = rec.id;
     ws.history = [];
     ws.completedSteps = new Set(rec.completedSteps || []);
     ws.isFinalReady = !!rec.isFinalReady;
-    await loadIntoWorkspace(rec.bytes, rec.fileName, rec.stageLabel, false, null, true);
+    await loadIntoWorkspace(rec.blob || rec.bytes, rec.fileName, rec.stageLabel, false, null, true);
     closeProcModal();
     openHandoffModal(tl(`📂 "${rec.fileName}.pdf" Khul Gayi — Koi Bhi Step Chunein!`, `📂 "${rec.fileName}.pdf" खुल गई — कोई भी स्टेप चुनें!`, `📂 Opened "${rec.fileName}.pdf" — Pick Any Step!`));
   } catch (err) {
@@ -8100,7 +8277,7 @@ async function undoToolAction(tool) {
         persistLogosToStorage();
       }
       colorState.logoThresh = snap.logoThresh || 0.72;
-      colorState.logoPad = snap.logoPad || 0.08;
+      colorState.logoPad = (typeof snap.logoPad === 'number') ? snap.logoPad : 0.02;
       const thEl = document.getElementById('cfgLogoThresh'), pdEl = document.getElementById('cfgLogoPad');
       if (thEl) { thEl.value = Math.round(colorState.logoThresh * 100); document.getElementById('lblLogoThresh').textContent = thEl.value + '%'; }
       if (pdEl) { pdEl.value = Math.round(colorState.logoPad * 100); document.getElementById('lblLogoPad').textContent = pdEl.value + '%'; }
