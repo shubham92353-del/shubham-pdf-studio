@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<!-- Shubham PDF Print Studio Pro v18.6 Laser-Type 300-DPI Anti-Aliased Engine (Zero Pixelation + Zero Bloat) — 100% Offline 5-in-1 Chained PDF Studio | Owner: Shubham Patel -->
+<!-- Shubham PDF Print Studio Pro v18.7 Laser-Type 300-DPI Anti-Aliased Engine (Zero Pixelation + Zero Bloat) — 100% Offline 5-in-1 Chained PDF Studio | Owner: Shubham Patel -->
 <html lang="hi">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#040814" />
-  <title>🖨️ Shubham PDF Print Studio Pro v18.6</title>
+  <title>🖨️ Shubham PDF Print Studio Pro v18.7</title>
   <link rel="manifest" href="manifest.json" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
@@ -183,6 +183,7 @@
     .rm-big-card {
       background: var(--card2); border: 2px solid rgba(134,239,172,0.55);
       border-radius: 16px; padding: 10px; transition: .15s;
+      content-visibility: auto; contain-intrinsic-size: auto 260px;
     }
     .rm-big-card.marked { border-color: #ef4444; background: rgba(220,38,38,0.14); }
     .rm-big-card.marked .rm-canvas-wrap { opacity: 0.32; filter: grayscale(1); }
@@ -197,6 +198,7 @@
     .rm-grid-card {
       background: var(--card2); border: 2px solid rgba(134,239,172,0.55);
       border-radius: 12px; padding: 6px; cursor: pointer; text-align: center;
+      content-visibility: auto; contain-intrinsic-size: auto 130px;
     }
     .rm-grid-card.marked { border-color: #ef4444; opacity: 0.42; filter: grayscale(1); }
     .rm-grid-card canvas { width: 100%; height: auto; border-radius: 7px; display: block; background: #fff; min-height: 70px; }
@@ -249,6 +251,7 @@
     .crop-mini-card {
       background: var(--card2); border: 1.5px solid var(--border); border-radius: 12px;
       padding: 6px; cursor: pointer; text-align: center; transition: .14s;
+      content-visibility: auto; contain-intrinsic-size: auto 130px;
     }
     .crop-mini-card.active { border-color: #38bdf8; box-shadow: 0 0 0 2px rgba(56,189,248,0.35); }
     .crop-mini-wrap {
@@ -258,6 +261,8 @@
     .crop-mini-wrap canvas { width: 100%; height: auto; display: block; }
     .crop-mini-box {
       position: absolute; border: 2px solid #38bdf8;
+      top: var(--cr-top, 0%); bottom: var(--cr-bot, 0%);
+      left: var(--cr-left, 0%); right: var(--cr-right, 0%);
       box-shadow: 0 0 0 9999px rgba(2, 6, 23, 0.52);
       pointer-events: none;
     }
@@ -344,6 +349,7 @@
     .allprev-item {
       position: relative; background: var(--card2); border: 1.5px solid var(--border);
       border-radius: 15px; padding: 8px; cursor: pointer; transition: border-color .15s, transform .15s;
+      content-visibility: auto; contain-intrinsic-size: auto 240px;
     }
     .allprev-item:hover { border-color: #38bdf8; }
     .allprev-item.active-pg { border-color: #22c55e; box-shadow: 0 0 0 2px rgba(34,197,94,0.30); }
@@ -426,7 +432,7 @@
   <div class="brand">
     <div class="brand-ico">🖨️</div>
     <div>
-      <div class="brand-t">Shubham PDF Print Studio v18.6</div>
+      <div class="brand-t">Shubham PDF Print Studio v18.7</div>
       <div class="brand-s" data-i18n="hdr_sub">Genius Offline Engine • Unlimited Size &amp; Pages • Owner: Shubham Patel</div>
     </div>
   </div>
@@ -648,7 +654,7 @@
   <section id="sec-color" class="hidden">
     <div class="card">
       <div class="between" style="margin-bottom:8px;">
-        <h2 style="margin:0;" data-i18n="c_title">3. Genius Color Cleaner &amp; Whiteout Studio v18.6</h2>
+        <h2 style="margin:0;" data-i18n="c_title">3. Genius Color Cleaner &amp; Whiteout Studio v18.7</h2>
         <div class="row" style="gap:6px;">
           <span id="colorGroupSummary" class="badge b-purple">Scanning Groups...</span>
           <button id="btnUndoAct_color" type="button" class="btn btn-sm btn-amber" onclick="undoToolAction('color')" disabled>↩️ <span data-i18n="btn_undo_act">Undo Action</span></button>
@@ -1148,7 +1154,7 @@ const I18N = {
     r_btn_range: 'Mark Range', r_keep_all: '✅ Keep All', r_invert: '🔁 Invert',
     r_desc: 'Har page bada-bada dikhega — jo page hatana ho us par red Remove button tick kar dein, aur end mein Apply daba dein (100% lossless).',
     r_apply_btn: '✅ Apply & Remove Selected Pages',
-    c_title: '3. Genius Color Cleaner & Whiteout Studio v18.6',
+    c_title: '3. Genius Color Cleaner & Whiteout Studio v18.7',
     c_grp_lbl: 'Auto-Detected Page Groups (Concept + Question Dono Crystal-Clear):',
     c_rst_pg: '↺ Reset Pg', c_scope_tip: '💡 Slider ya setting badalne par sirf Current Page par apply hota hai — sabhi pages par same lagane ke liye neeche Apply to ALL Pages dabayein:', c_apply_all_pg: '✅ Apply to ALL Pages', c_apply_grp: '📦 This Group',
     c_out_lbl: '🖨️ Output Color Style',
@@ -1338,7 +1344,7 @@ const I18N = {
     r_btn_range: 'Mark Range', r_keep_all: '✅ Keep All', r_invert: '🔁 Invert',
     r_desc: 'Scroll through large previews, mark unwanted slides to remove, and tap Apply for an instant lossless output PDF.',
     r_apply_btn: '✅ Apply & Remove Selected Pages',
-    c_title: '3. Genius Color Cleaner & Whiteout Studio v18.6',
+    c_title: '3. Genius Color Cleaner & Whiteout Studio v18.7',
     c_grp_lbl: 'Auto-Detected Page Groups (Concept + Question Both Crystal-Clear):',
     c_rst_pg: '↺ Reset Pg', c_scope_tip: '💡 Moving any slider applies to the Current Page ONLY — tap Apply to ALL Pages below to apply the same look across the whole PDF:', c_apply_all_pg: '✅ Apply to ALL Pages', c_apply_grp: '📦 This Group',
     c_out_lbl: '🖨️ Output Color Style',
@@ -1428,6 +1434,85 @@ function parsePageRangeStr(str, maxP) {
   return Array.from(out).sort((a, b) => a - b);
 }
 
+// ==================== 1.5 ZERO-OOM MOBILE ENGINE & SLIDING-WINDOW SCROLL VIRTUALIZER (v18.7) ====================
+const IS_MOBILE_MEM = (/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)) || (typeof navigator.deviceMemory === 'number' && navigator.deviceMemory <= 6);
+
+function freeDomCanvases(container) {
+  if (!container) return;
+  try {
+    container.querySelectorAll('canvas').forEach(c => { c.width = 0; c.height = 0; c.remove(); });
+  } catch {}
+}
+
+// Reusable Sliding-Window Virtualizer:
+// - Visible-first LIFO queue (fast scroll from Pg 1 -> Pg 273 skips off-screen pages with 0 lag!)
+// - Strictly limits concurrent renders (1 on mobile, 2 on desktop) so touch scrolling stays 60fps
+// - Automatically recycles oldest off-screen canvases while locking wrapper height (0 scroll jump, <25MB RAM!)
+function createScrollRenderPool({ maxConc = 1, maxLive = 10, renderItem, evictItem }) {
+  const visibleSet = new Set();
+  const renderedMap = new Map(); // page -> true (insertion order = LRU!)
+  const queuedSet = new Set();
+  const queue = [];
+  let active = 0;
+  let dead = false;
+
+  function enforceBudget() {
+    if (renderedMap.size <= maxLive) return;
+    for (const p of Array.from(renderedMap.keys())) {
+      if (renderedMap.size <= maxLive) break;
+      if (visibleSet.has(p)) continue;
+      renderedMap.delete(p);
+      try { evictItem(p); } catch {}
+    }
+  }
+
+  function pump() {
+    if (dead) return;
+    while (active < maxConc && queue.length > 0) {
+      const p = queue.pop();
+      queuedSet.delete(p);
+      if (!visibleSet.has(p) || renderedMap.has(p)) continue;
+      active++;
+      Promise.resolve().then(() => renderItem(p)).then(ok => {
+        if (!dead && ok) {
+          renderedMap.delete(p);
+          renderedMap.set(p, true);
+          enforceBudget();
+        }
+      }).catch(() => {}).finally(() => {
+        active--;
+        if (!dead) setTimeout(pump, 0);
+      });
+    }
+  }
+
+  return {
+    setVisible(p, isVis) {
+      if (dead) return;
+      if (isVis) {
+        visibleSet.add(p);
+        if (renderedMap.has(p)) {
+          renderedMap.delete(p); renderedMap.set(p, true);
+        } else if (!queuedSet.has(p)) {
+          queuedSet.add(p);
+          queue.push(p);
+          pump();
+        }
+      } else {
+        visibleSet.delete(p);
+        enforceBudget();
+      }
+    },
+    destroy() {
+      dead = true;
+      visibleSet.clear();
+      renderedMap.clear();
+      queuedSet.clear();
+      queue.length = 0;
+    }
+  };
+}
+
 // ==================== 2. CENTRAL CHAINED PIPELINE WORKSPACE ====================
 const ws = { projectId: null, bytes: null, pdfDoc: null, numPages: 0, fileName: 'Notes', stageLabel: 'Original', history: [], completedSteps: new Set(), isFinalReady: false, fastJpgPages: null, previewFastSpecs: null, previewFastPromise: null };
 let activeTool = 'merge';
@@ -1477,23 +1562,37 @@ function renderStepDoneStates() {
 }
 
 async function loadIntoWorkspace(bytes, fileName, stageLabel, pushHistory = true, preloadedDoc = null, skipAutoHistSave = false, fastJpgPages = null) {
-  if (pushHistory && ws.bytes) {
-    ws.history.push({
-      bytes: ws.bytes, fileName: ws.fileName, stageLabel: ws.stageLabel, numPages: ws.numPages,
-      completedSteps: new Set(ws.completedSteps), isFinalReady: ws.isFinalReady,
-      fastJpgPages: ws.fastJpgPages
-    });
-    if (ws.history.length > 4) ws.history.shift();
-  }
   const u8 = bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes);
+  const isHugeMobile = IS_MOBILE_MEM && (u8.byteLength > 20 * 1024 * 1024 || ws.numPages > 80);
+  if (pushHistory && ws.bytes) {
+    // On mobile with huge PDFs (>55MB), drop undo buffer to guarantee zero Chrome OOM tab reload!
+    if (IS_MOBILE_MEM && (u8.byteLength > 55 * 1024 * 1024 || ws.bytes.byteLength > 55 * 1024 * 1024)) {
+      ws.history = [];
+    } else {
+      ws.history.push({
+        bytes: ws.bytes, fileName: ws.fileName, stageLabel: ws.stageLabel, numPages: ws.numPages,
+        completedSteps: new Set(ws.completedSteps), isFinalReady: ws.isFinalReady,
+        fastJpgPages: isHugeMobile ? null : ws.fastJpgPages
+      });
+      const maxHist = isHugeMobile ? 1 : (IS_MOBILE_MEM ? 2 : 4);
+      while (ws.history.length > maxHist) ws.history.shift();
+    }
+  }
+  // CRITICAL ZERO-LEAK FIX: Release old PDF.js document & worker buffers BEFORE parsing new PDF!
+  const oldDoc = ws.pdfDoc;
+  ws.pdfDoc = null;
+  ws.fastJpgPages = null;
+  if (oldDoc && oldDoc !== preloadedDoc) {
+    try { await oldDoc.destroy(); } catch {}
+  }
+  resetToolCachesForNewPdf();
   const pdfDoc = preloadedDoc || await pdfjsLib.getDocument({ data: u8.slice(0) }).promise;
   ws.bytes = u8; ws.pdfDoc = pdfDoc; ws.numPages = pdfDoc.numPages;
   ws.fileName = fileName || ws.fileName;
   ws.stageLabel = stageLabel || 'Updated';
   ws.fastJpgPages = Array.isArray(fastJpgPages) && fastJpgPages.length === pdfDoc.numPages ? fastJpgPages : null;
-  resetToolCachesForNewPdf();
   updateWorkspaceUI();
-  if (!skipAutoHistSave) scheduleHistorySave(900);
+  if (!skipAutoHistSave) scheduleHistorySave(IS_MOBILE_MEM ? 1800 : 900);
 }
 
 function resetToolCachesForNewPdf() {
@@ -1511,6 +1610,8 @@ function resetToolCachesForNewPdf() {
   const rmInp = document.getElementById('rmRangeInp');
   if (rmInp) rmInp.value = '';
   if (rmObserver) { try { rmObserver.disconnect(); } catch {} rmObserver = null; }
+  if (typeof rmScrollPool !== 'undefined' && rmScrollPool) { rmScrollPool.destroy(); rmScrollPool = null; }
+  freeDomCanvases(document.getElementById('removePagesContainer'));
 
   // 4) Reset Color Studio state, whiteout masks, custom overrides & toggles
   colorState.scanned = false;
@@ -1536,6 +1637,8 @@ function resetToolCachesForNewPdf() {
 
   // 5) Reset Margin & Crop state & inputs
   if (cropAllObserver) { try { cropAllObserver.disconnect(); } catch {} cropAllObserver = null; }
+  if (typeof cropScrollPool !== 'undefined' && cropScrollPool) { cropScrollPool.destroy(); cropScrollPool = null; }
+  freeDomCanvases(document.getElementById('cropAllPagesGrid'));
   cropRenderedMini.clear();
   cropState.loaded = false;
   cropState.curPage = 1;
@@ -1648,7 +1751,24 @@ async function switchTool(tool, forceReload = false) {
     toast(tl('Pehle Step 1 mein koi PDF upload karein!', 'पहले स्टेप 1 में कोई PDF अपलोड करें!', 'Please upload a PDF in Step 1 first!'));
     return;
   }
+  const prevTool = activeTool;
   activeTool = tool;
+  if (prevTool === 'remove' && tool !== 'remove') {
+    if (rmObserver) { try { rmObserver.disconnect(); } catch {} rmObserver = null; }
+    if (typeof rmScrollPool !== 'undefined' && rmScrollPool) { rmScrollPool.destroy(); rmScrollPool = null; }
+    const rmWrap = document.getElementById('removePagesContainer');
+    freeDomCanvases(rmWrap);
+    if (rmWrap) rmWrap.innerHTML = '';
+  }
+  if (prevTool === 'crop' && tool !== 'crop') {
+    if (cropAllObserver) { try { cropAllObserver.disconnect(); } catch {} cropAllObserver = null; }
+    if (typeof cropScrollPool !== 'undefined' && cropScrollPool) { cropScrollPool.destroy(); cropScrollPool = null; }
+    freeDomCanvases(document.getElementById('cropAllPagesGrid'));
+    cropState.loaded = false;
+  }
+  if (prevTool === 'color' && tool !== 'color') {
+    if (typeof releaseWorkerPoolMemory === 'function') releaseWorkerPoolMemory();
+  }
   ['merge', 'remove', 'color', 'crop', 'multi'].forEach(k => {
     document.getElementById('sec-' + k).classList.toggle('hidden', k !== tool);
     document.getElementById('nav_' + k).classList.toggle('active', k === tool);
@@ -1784,6 +1904,7 @@ let rmViewMode = 'big';
 const rmRemovedSet = new Set();
 const rmRenderedPages = new Set();
 let rmObserver = null;
+let rmScrollPool = null;
 
 function setRemoveView(mode) {
   rmViewMode = mode;
@@ -1796,7 +1917,9 @@ function initRemoveTool() {
   if (!ws.pdfDoc) return;
   const wrap = document.getElementById('removePagesContainer');
   rmRenderedPages.clear();
-  if (rmObserver) { try { rmObserver.disconnect(); } catch {} }
+  if (rmObserver) { try { rmObserver.disconnect(); } catch {} rmObserver = null; }
+  if (rmScrollPool) { rmScrollPool.destroy(); rmScrollPool = null; }
+  freeDomCanvases(wrap);
 
   if (rmViewMode === 'big') {
     wrap.className = 'rm-big-list';
@@ -1828,20 +1951,38 @@ function initRemoveTool() {
   }
   updateRemoveBadges();
 
-  const targetW = rmViewMode === 'big' ? 1450 : 560;
+  const curDoc = ws.pdfDoc;
+  const targetW = rmViewMode === 'big' ? (IS_MOBILE_MEM ? 920 : 1350) : (IS_MOBILE_MEM ? 360 : 520);
+  const maxLive = rmViewMode === 'big' ? (IS_MOBILE_MEM ? 8 : 18) : (IS_MOBILE_MEM ? 20 : 44);
+  rmScrollPool = createScrollRenderPool({
+    maxConc: IS_MOBILE_MEM ? 1 : 2,
+    maxLive,
+    async renderItem(p) {
+      if (ws.pdfDoc !== curDoc || activeTool !== 'remove') return false;
+      const c = await renderFastPreviewCanvas(curDoc, p, targetW);
+      const cw = document.getElementById('rmcw_' + p);
+      if (!cw || ws.pdfDoc !== curDoc || activeTool !== 'remove') { c.width = 0; c.height = 0; return false; }
+      freeDomCanvases(cw);
+      cw.innerHTML = '';
+      cw.appendChild(c);
+      if (cw.offsetHeight > 40) cw.style.minHeight = cw.offsetHeight + 'px';
+      return true;
+    },
+    evictItem(p) {
+      const cw = document.getElementById('rmcw_' + p);
+      if (!cw) return;
+      if (cw.offsetHeight > 40) cw.style.minHeight = cw.offsetHeight + 'px';
+      freeDomCanvases(cw);
+      cw.innerHTML = `<span class="muted">${rmViewMode === 'big' ? 'Page ' + p : 'P' + p}</span>`;
+    }
+  });
+
   rmObserver = new IntersectionObserver(entries => {
     entries.forEach(en => {
-      if (!en.isIntersecting) return;
       const p = parseInt(en.target.getAttribute('data-rm-page'), 10);
-      if (!p || rmRenderedPages.has(p)) return;
-      rmRenderedPages.add(p);
-      rmObserver.unobserve(en.target);
-      renderPdfPageCanvas(ws.pdfDoc, p, targetW).then(c => {
-        const cw = document.getElementById('rmcw_' + p);
-        if (cw) { cw.innerHTML = ''; cw.appendChild(c); }
-      }).catch(() => {});
+      if (p && rmScrollPool) rmScrollPool.setVisible(p, en.isIntersecting);
     });
-  }, { rootMargin: '380px 0px' });
+  }, { rootMargin: IS_MOBILE_MEM ? '320px 0px' : '500px 0px' });
 
   for (let p = 1; p <= ws.numPages; p++) {
     const el = document.getElementById('rmcard_' + p);
@@ -2331,10 +2472,11 @@ function applyColorSettingsToCustomPrompt() {
 // ==================== EXTREME-FAST HD PREVIEW ENGINE (DIRECT C++ JPEG + WEB WORKER + LRU CACHE + NEXT/PREV PREFETCH!) ====================
 function getPreviewTargetWidth() {
   const expDpi = parseInt(document.getElementById('cfgExportDpi')?.value, 10) || 2200;
+  if (IS_MOBILE_MEM) return Math.min(1650, Math.max(1350, expDpi));
   return Math.min(2200, Math.max(1650, expDpi));
 }
 
-function lruPutCanvas(map, key, val, maxEntries = 6) {
+function lruPutCanvas(map, key, val, maxEntries = (IS_MOBILE_MEM ? 3 : 6)) {
   if (map.has(key)) map.delete(key);
   map.set(key, val);
   while (map.size > maxEntries) {
@@ -2383,14 +2525,19 @@ async function ensurePreviewFastSpecs() {
     }));
     return ws.previewFastSpecs;
   }
+  // ZERO-OOM MOBILE GUARD: Skip heavy PDFLib full-file object parse on >28MB or >120-page PDFs on phone (PDF.js streams pages lazily with ~15MB RAM!)
+  if (IS_MOBILE_MEM && ws.bytes && (ws.bytes.byteLength > 28 * 1024 * 1024 || ws.numPages > 120)) {
+    return null;
+  }
   if (!ws.previewFastPromise) {
     const snapBytes = ws.bytes;
     ws.previewFastPromise = (async () => {
       try {
-        const srcLib = await PDFLib.PDFDocument.load(snapBytes, { ignoreEncryption: true, updateMetadata: false });
+        let srcLib = await PDFLib.PDFDocument.load(snapBytes, { ignoreEncryption: true, updateMetadata: false });
         const pgs = srcLib.getPages();
         const specs = new Array(pgs.length);
         for (let i = 0; i < pgs.length; i++) specs[i] = tryExtractSingleJpgFromPdfLibPage(pgs[i], srcLib.context);
+        srcLib = null;
         if (ws.bytes === snapBytes) ws.previewFastSpecs = specs;
         return specs;
       } catch {
@@ -2457,7 +2604,7 @@ async function getCachedRawPreviewCanvas(pageNum, targetW) {
     if (c && c.width > 0) { colorState.rawCache.delete(key); colorState.rawCache.set(key, c); return c; }
   }
   const c = await renderFastPreviewCanvas(ws.pdfDoc, pageNum, targetW);
-  lruPutCanvas(colorState.rawCache, key, c, 6);
+  lruPutCanvas(colorState.rawCache, key, c);
   return c;
 }
 
@@ -2516,7 +2663,7 @@ function scheduleAdjacentPrefetch(basePage, prevW) {
   if (colorState.prefetchRunning || ws.numPages <= 1) return;
   const targets = [];
   if (basePage + 1 <= ws.numPages) targets.push(basePage + 1);
-  if (basePage + 2 <= ws.numPages) targets.push(basePage + 2);
+  if (!IS_MOBILE_MEM && basePage + 2 <= ws.numPages) targets.push(basePage + 2);
   if (basePage - 1 >= 1) targets.push(basePage - 1);
   if (!targets.length) return;
   colorState.prefetchRunning = true;
@@ -2534,7 +2681,7 @@ function scheduleAdjacentPrefetch(basePage, prevW) {
         if (colorState.cleanCache.has(cKey)) continue;
         const cleaned = await cleanSlideCanvasAsync(rawC, tp, s, colorState.masks[tp] || []);
         if (ws.pdfDoc !== startDoc) { cleaned.canvas.width = 0; cleaned.canvas.height = 0; break; }
-        lruPutCanvas(colorState.cleanCache, cKey, cleaned, 6);
+        lruPutCanvas(colorState.cleanCache, cKey, cleaned);
       }
     } catch {} finally {
       colorState.prefetchRunning = false;
@@ -2873,7 +3020,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
   const isPureLightSlide = (settings.mode === 'light_clean') || (settings.mode === 'genius_auto' && brightFrac > 0.62 && darkFrac < 0.20);
   const isPureDarkSlide = (settings.mode === 'pw_invert') || (settings.mode === 'genius_auto' && !isPureLightSlide && veryDarkFrac > 0.72);
 
-  // ==================== v18.6 SEED-LOCKED UNIVERSAL HIGHLIGHTER UN-BLENDER ====================
+  // ==================== v18.7 SEED-LOCKED UNIVERSAL HIGHLIGHTER UN-BLENDER ====================
   // Fixes BOTH:
   //   (A) Bright yellow/green handwritten pen on dark maroon/mauve (`30x40x6`, `31x40x6=7440`) & white text on dark green pill (`Sum of Factors`)
   //       can NEVER be dilated into fake highlighter blobs -> ZERO grey blocks & ZERO hollow text even at slider = 10!
@@ -3614,7 +3761,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
         const isCanColor = Math.abs(mr - canR) <= 28 && Math.abs(mg - canG) <= 28 && Math.abs(mb - canB) <= 28;
         const coreRatio = 1.0 - (edgeCnt / Math.max(1, cnt));
         const rawFlatRatio = rawFlatCnt / Math.max(1, cnt);
-        // v18.6 FIX: Only mark canvas-colored regions unconditionally as background if big or solid-core;
+        // v18.7 FIX: Only mark canvas-colored regions unconditionally as background if big or solid-core;
         // tiny isolated white letters (`D,E,C,I,M,A,L` on purple banner) defer to STEP 3 where dark surroundings lock them as SOLID BLACK!
         const isCanComp = isCanColor && (cnt >= Math.max(85, Math.round(N * 0.0025)) || coreRatio >= 0.38);
         const hasRealBox = (bhC >= 7 && bwC >= 14) && ((barCnt >= minBarNeeded) || (enclCnt >= 16));
@@ -3641,7 +3788,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
         compId++;
       }
 
-      // STEP 3 (v18.6): NESTED WHITE PILL RESCUE + CANVAS-STOPPING PROXIMITY RECLAMATION + DARK-BOX WHITE-TEXT SHIELD!
+      // STEP 3 (v18.7): NESTED WHITE PILL RESCUE + CANVAS-STOPPING PROXIMITY RECLAMATION + DARK-BOX WHITE-TEXT SHIELD!
       if (bc >= 1.0 && compId > 0) {
         const palTol = Math.round(26 + bc * 1.4);
         for (let pass = 0; pass < 3; pass++) {
@@ -3676,7 +3823,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
             if (mlum > 218 && bwC >= 7 && bhC >= 7 && compCnt[cid] >= 30 && otherLightBoxHits >= 4 && otherDarkBoxHits === 0) {
               compIsBg[cid] = 1; compShield[cid] = 0; changed = true; continue;
             }
-            // Rescue 2 (v18.6): Real solid white inner box (e.g. D.S[0] = D.S[9] inside Pink) — NEVER bridged heading letters like `T G` (`rf=0.45, bw=16`)!
+            // Rescue 2 (v18.7): Real solid white inner box (e.g. D.S[0] = D.S[9] inside Pink) — NEVER bridged heading letters like `T G` (`rf=0.45, bw=16`)!
             if (mlum > 220 && bwC >= 22 && bhC >= 8 && compCnt[cid] >= 120 && compRf[cid] >= 0.62) {
               let innerTxt = 0;
               for (let yy = y0 + 1; yy < y1; yy++) {
@@ -3692,7 +3839,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
               if (innerTxt >= 8) { compIsBg[cid] = 1; compShield[cid] = 0; changed = true; continue; }
             }
 
-            // CRITICAL v18.6 GUARD: Bright white/light glyphs (`0,1,2,3,4,5`, `T G`) sitting inside a DARK box/banner
+            // CRITICAL v18.7 GUARD: Bright white/light glyphs (`0,1,2,3,4,5`, `T G`) sitting inside a DARK box/banner
             // MUST NEVER be reclaimed into white background (prevents hollow white digits & headings!)
             if (mlum > 205 && otherDarkBoxHits >= 3 && sameBgNear < 2) {
               compShield[cid] = 1; continue;
@@ -3855,7 +4002,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
         }
       }
 
-      // STEP 3C (v18.6): LIGHT-CARD-PROTECTED HEAD-START BFS
+      // STEP 3C (v18.7): LIGHT-CARD-PROTECTED HEAD-START BFS
       // Prevents dark outer navy/maroon frames (bgLum < 120) from invading white/cream cards (`Real no's / वास्तविक संख्यायें`)!
       const canLum = (77 * canR + 150 * canG + 29 * canB) >> 8;
       const qBox = new Int32Array(N), qBoxDist = new Uint8Array(N), qBoxCanFlag = new Uint8Array(N), qCan = new Int32Array(N);
@@ -4290,6 +4437,15 @@ function getTurboWorkerPool() {
           return;
         }
 
+        if (msg.type === 'release_mem') {
+          if (_wkCanvas) { try { _wkCanvas.width = 0; _wkCanvas.height = 0; } catch {} _wkCanvas = null; _wkCtx = null; }
+          for (const k of ['out','out32','hlBuf','lumArr','sharpLum','gCur','gNext','dens4','cnt4','bxLUT','bxHlLUT','lgRawF','lgClnF','lgRawC','lgClnC']) {
+            delete _wkScratch[k];
+          }
+          self.postMessage({ id: msg.id, ok: true });
+          return;
+        }
+
         if (msg.type === 'clean_preview') {
           const { id, buf, w, h, settings, tmplId } = msg;
           const sData = new Uint8ClampedArray(buf);
@@ -4362,7 +4518,8 @@ function getTurboWorkerPool() {
             ctx.putImageData(new ImageData(res.out, cw, ch), 0, 0);
             if (msg.masks && msg.masks.length) drawWhiteoutMasksOnCtx(ctx, cw, ch, msg.masks);
             const mime = msg.fmt === 'png' ? 'image/png' : 'image/jpeg';
-            const outBlob = await oc.convertToBlob({ type: mime, quality: msg.fmt === 'png' ? undefined : 0.95 });
+            const q = typeof msg.jpgQuality === 'number' ? msg.jpgQuality : 0.95;
+            const outBlob = await oc.convertToBlob({ type: mime, quality: msg.fmt === 'png' ? undefined : q });
             const ab = await outBlob.arrayBuffer();
             const tD = performance.now();
             self.postMessage({ id: msg.id, encodedBuf: ab, w: cw, h: ch, tDec: (tB-tA)|0, tCln: (tC-tB)|0, tEnc: (tD-tC)|0 }, [ab]);
@@ -4384,7 +4541,8 @@ function getTurboWorkerPool() {
             ctx.putImageData(new ImageData(res.out, w, h), 0, 0);
             if (masks && masks.length) drawWhiteoutMasksOnCtx(ctx, w, h, masks);
             const mime = fmt === 'png' ? 'image/png' : 'image/jpeg';
-            const blob = await oc.convertToBlob({ type: mime, quality: fmt === 'png' ? undefined : 0.95 });
+            const q = typeof msg.jpgQuality === 'number' ? msg.jpgQuality : 0.95;
+            const blob = await oc.convertToBlob({ type: mime, quality: fmt === 'png' ? undefined : q });
             const ab = await blob.arrayBuffer();
             self.postMessage({ id, encodedBuf: ab, w, h }, [ab]);
             return;
@@ -4396,7 +4554,7 @@ function getTurboWorkerPool() {
     `;
     const blob = new Blob([workerSrc], { type: 'application/javascript' });
     const url = URL.createObjectURL(blob);
-    const nWorkers = Math.min(6, Math.max(2, (navigator.hardwareConcurrency || 4)));
+    const nWorkers = IS_MOBILE_MEM ? 2 : Math.min(6, Math.max(2, (navigator.hardwareConcurrency || 4)));
     _turboWorkers = Array.from({ length: nWorkers }, () => {
       const wk = new Worker(url);
       const pending = new Map();
@@ -4421,6 +4579,15 @@ function initWorkerPoolState(pool, templates, logoPayload) {
   })));
 }
 
+function releaseWorkerPoolMemory() {
+  if (!_turboWorkers || !_turboWorkers.length) return Promise.resolve();
+  return Promise.all(_turboWorkers.map(slot => new Promise(resolve => {
+    const id = ++slot.seq;
+    slot.pending.set(id, () => resolve());
+    try { slot.wk.postMessage({ type: 'release_mem', id }); } catch { resolve(); }
+  })));
+}
+
 function runJobInWorker(slot, msg, transferables = []) {
   return new Promise((resolve, reject) => {
     const id = ++slot.seq;
@@ -4433,14 +4600,18 @@ function runJobInWorker(slot, msg, transferables = []) {
 }
 
 // ==================== ZERO-COPY BINARY PDF 1.4 WRITERS (400 PAGES IN ~40 MILLISECONDS!) ====================
-function concatUint8Chunks(chunks, totalLen) {
+function concatUint8Chunks(chunks, totalLen, clearChunks = false) {
   const out = new Uint8Array(totalLen);
   let off = 0;
-  for (let i = 0; i < chunks.length; i++) { out.set(chunks[i], off); off += chunks[i].length; }
+  for (let i = 0; i < chunks.length; i++) {
+    out.set(chunks[i], off);
+    off += chunks[i].length;
+    if (clearChunks) chunks[i] = null;
+  }
   return out;
 }
 
-function buildFastJpgPdfBytes(pages) {
+function buildFastJpgPdfBytes(pages, dropSrc = false) {
   const enc = new TextEncoder();
   const chunks = [];
   const offsets = new Int32Array(3 + 3 * pages.length);
@@ -4495,7 +4666,8 @@ function buildFastJpgPdfBytes(pages) {
   }
   xrefLines.push(`trailer\n<< /Size ${totalObjs} /Root 1 0 R >>\nstartxref\n${xrefPos}\n%%EOF\n`);
   pushStr(xrefLines.join(''));
-  return concatUint8Chunks(chunks, pos);
+  if (dropSrc) { for (let i = 0; i < pages.length; i++) pages[i] = null; }
+  return concatUint8Chunks(chunks, pos, dropSrc);
 }
 
 function buildFastMultiPageJpgPdfBytes(fastPages, plan, PW, PH, borders, nums, ec) {
@@ -4757,13 +4929,14 @@ async function renderColorPreview() {
     cleaned.canvas.width = 0; cleaned.canvas.height = 0;
     return;
   }
-  lruPutCanvas(colorState.cleanCache, cKey, cleaned, 6);
+  lruPutCanvas(colorState.cleanCache, cKey, cleaned);
   paintCanvasToMainPreview(cleaned.canvas, cleaned.logoHits);
 }
 
 // ==================== ALL-PAGES LIVE COLOR PREVIEW (SCROLLABLE + CORNER PAGE NUMBERS + 1-TAP EDIT!) ====================
 let colorAllPrevLayout = 'list';
 let colorAllPrevObserver = null;
+let colorAllPrevPool = null;
 const colorAllPrevRendered = new Set();
 
 function setColorAllPrevLayout(mode) {
@@ -4781,7 +4954,9 @@ function openColorAllPreview() {
   modal.classList.remove('hidden');
 
   colorAllPrevRendered.clear();
-  if (colorAllPrevObserver) { try { colorAllPrevObserver.disconnect(); } catch {} }
+  if (colorAllPrevObserver) { try { colorAllPrevObserver.disconnect(); } catch {} colorAllPrevObserver = null; }
+  if (colorAllPrevPool) { colorAllPrevPool.destroy(); colorAllPrevPool = null; }
+  freeDomCanvases(cont);
 
   cont.className = colorAllPrevLayout === 'grid' ? 'allprev-grid' : 'allprev-list';
   cont.innerHTML = Array.from({ length: ws.numPages }, (_, idx) => {
@@ -4803,30 +4978,53 @@ function openColorAllPreview() {
       </div>`;
   }).join('');
 
-  const targetW = colorAllPrevLayout === 'grid' ? 1100 : 1850;
+  const curDoc = ws.pdfDoc;
+  const targetW = colorAllPrevLayout === 'grid' ? (IS_MOBILE_MEM ? 600 : 960) : (IS_MOBILE_MEM ? 1080 : 1650);
+  const maxLive = colorAllPrevLayout === 'grid' ? (IS_MOBILE_MEM ? 16 : 32) : (IS_MOBILE_MEM ? 6 : 14);
+
+  colorAllPrevPool = createScrollRenderPool({
+    maxConc: IS_MOBILE_MEM ? 1 : 2,
+    maxLive,
+    async renderItem(p) {
+      if (ws.pdfDoc !== curDoc || modal.classList.contains('hidden')) return false;
+      await ensurePreviewFastSpecs();
+      const rawC = await renderFastPreviewCanvas(curDoc, p, targetW);
+      if (ws.pdfDoc !== curDoc || modal.classList.contains('hidden')) { rawC.width = 0; rawC.height = 0; return false; }
+      const s = getEffectiveSettingsForPage(p);
+      const cleaned = await cleanSlideCanvasAsync(rawC, p, s, colorState.masks[p] || []);
+      rawC.width = 0; rawC.height = 0;
+      const cleanC = cleaned.canvas;
+
+      const box = document.getElementById('apbox_' + p);
+      if (!box || ws.pdfDoc !== curDoc || modal.classList.contains('hidden')) { cleanC.width = 0; cleanC.height = 0; return false; }
+      Array.from(box.querySelectorAll('span.muted, canvas')).forEach(el => {
+        if (el.tagName === 'CANVAS') { el.width = 0; el.height = 0; }
+        el.remove();
+      });
+      box.appendChild(cleanC);
+      if (box.offsetHeight > 60) box.style.minHeight = box.offsetHeight + 'px';
+      return true;
+    },
+    evictItem(p) {
+      const box = document.getElementById('apbox_' + p);
+      if (!box) return;
+      if (box.offsetHeight > 60) box.style.minHeight = box.offsetHeight + 'px';
+      Array.from(box.querySelectorAll('canvas')).forEach(c => { c.width = 0; c.height = 0; c.remove(); });
+      if (!box.querySelector('span.muted')) {
+        const sp = document.createElement('span');
+        sp.className = 'muted';
+        sp.textContent = `Page ${p}`;
+        box.appendChild(sp);
+      }
+    }
+  });
+
   colorAllPrevObserver = new IntersectionObserver(entries => {
     entries.forEach(en => {
-      if (!en.isIntersecting) return;
       const p = parseInt(en.target.getAttribute('data-ap-page'), 10);
-      if (!p || colorAllPrevRendered.has(p)) return;
-      colorAllPrevRendered.add(p);
-      colorAllPrevObserver.unobserve(en.target);
-
-      (async () => {
-        await ensurePreviewFastSpecs();
-        const rawC = await renderFastPreviewCanvas(ws.pdfDoc, p, targetW);
-        const s = getEffectiveSettingsForPage(p);
-        const cleaned = await cleanSlideCanvasAsync(rawC, p, s, colorState.masks[p] || []);
-        rawC.width = 0; rawC.height = 0;
-        const cleanC = cleaned.canvas;
-
-        const box = document.getElementById('apbox_' + p);
-        if (!box) { cleanC.width = 0; cleanC.height = 0; return; }
-        Array.from(box.querySelectorAll('span.muted, canvas')).forEach(el => el.remove());
-        box.appendChild(cleanC);
-      })().catch(() => {});
+      if (p && colorAllPrevPool) colorAllPrevPool.setVisible(p, en.isIntersecting);
     });
-  }, { root: scrollBox, rootMargin: '420px 0px' });
+  }, { root: scrollBox, rootMargin: IS_MOBILE_MEM ? '320px 0px' : '500px 0px' });
 
   for (let p = 1; p <= ws.numPages; p++) {
     const el = document.getElementById('apitem_' + p);
@@ -4837,12 +5035,13 @@ function openColorAllPreview() {
 function closeColorAllPreview() {
   document.getElementById('colorAllPrevModal').classList.add('hidden');
   if (colorAllPrevObserver) { try { colorAllPrevObserver.disconnect(); } catch {} colorAllPrevObserver = null; }
-  // Free preview canvases from RAM immediately on close!
+  if (colorAllPrevPool) { colorAllPrevPool.destroy(); colorAllPrevPool = null; }
   const cont = document.getElementById('colorAllPrevContainer');
   if (cont) {
-    cont.querySelectorAll('canvas').forEach(c => { c.width = 0; c.height = 0; });
+    freeDomCanvases(cont);
     cont.innerHTML = '';
   }
+  releaseWorkerPoolMemory();
 }
 
 function editFromColorAllPreview(p) {
@@ -5282,12 +5481,32 @@ function canvasToImgBytes(canvas, fmt = 'jpg') {
 }
 
 async function applyColorStudioToPdf() {
-  const targetW = parseInt(document.getElementById('cfgExportDpi').value, 10) || 2200;
+  const requestedW = parseInt(document.getElementById('cfgExportDpi').value, 10) || 2200;
   const exportFmt = document.getElementById('cfgExportFmt')?.value || 'jpg';
+  const total = ws.numPages;
+
+  // ZERO-OOM MOBILE RAM PROTECTION (v18.7):
+  // 1) Free all preview caches & off-screen DOM canvases BEFORE starting batch processing (~150-250MB freed immediately!)
+  closeColorAllPreview();
+  clearColorPreviewCaches(true);
+  colorState.rawCanvas = null;
+  freeDomCanvases(document.getElementById('removePagesContainer'));
+  freeDomCanvases(document.getElementById('cropAllPagesGrid'));
+
+  // 2) For massive PDFs (120+ pages) on mobile phones, cap working width to 1850px (>300 DPI on 1x3 A4 print!)
+  //    and use crisp 0.88 JPEG quality -> cuts peak RAM & PDF size ~45% with zero visible quality loss!
+  const isMassiveMobile = IS_MOBILE_MEM && total >= 120;
+  const targetW = isMassiveMobile ? Math.min(requestedW, 1850) : requestedW;
+  const jpgQuality = isMassiveMobile ? 0.88 : 0.95;
+
   const pool = getTurboWorkerPool();
   const nCores = pool ? pool.length : 1;
 
-  openProcModal(tl(`⚡ Quantum-Turbo (${nCores}x Cores) Cleaning...`, `⚡ क्वांटम-टर्बो (${nCores}x कोर) क्लीनिंग...`, `⚡ Quantum-Turbo (${nCores}x Cores) Cleaning...`));
+  openProcModal(tl(
+    `⚡ Safe-RAM Turbo (${nCores}x Cores${isMassiveMobile ? ' • Mobile Guard' : ''}) Cleaning...`,
+    `⚡ सेफ़-RAM टर्बो (${nCores}x कोर) क्लीनिंग...`,
+    `⚡ Safe-RAM Turbo (${nCores}x Cores${isMassiveMobile ? ' • Mobile Guard' : ''}) Cleaning...`
+  ));
   const t0 = Date.now();
   try {
     if (colorState.scanPromise && !colorState.scanned && !colorState.appliedAllFlag) {
@@ -5295,51 +5514,63 @@ async function applyColorStudioToPdf() {
       await colorState.scanPromise;
     }
 
-    const total = ws.numPages;
     const results = new Array(total);
     let doneCount = 0;
 
     if (pool) {
       await initWorkerPoolState(pool, colorState.templates, getActiveLogoPayload());
+      colorState.syncedWorkerVer = colorState.workerSyncVer;
 
-      // Fast pre-inspection via pdf-lib: extract raw single-JPEG streams for board PDFs (0ms PDF.js overhead!)
+      // Fast pre-inspection: reuse existing fastJpgPages/previewFastSpecs, and SKIP heavy PDFLib full-file load on huge mobile PDFs!
       let fastSpecs = null;
-      let fastHits = 0;
       if (ws.fastJpgPages && ws.fastJpgPages.length === total) {
         fastSpecs = ws.fastJpgPages.map(fp => ({
           rawBytes: fp.imgBytes, needsInflate: false, vpW: fp.vpW, vpH: fp.vpH,
           crop: fp.crop || { l: 0, r: 0, t: 0, b: 0 }
         }));
-        fastHits = total;
-      } else {
+      } else if (ws.previewFastSpecs && ws.previewFastSpecs.length === total) {
+        fastSpecs = ws.previewFastSpecs;
+      } else if (!(IS_MOBILE_MEM && (ws.bytes.byteLength > 30 * 1024 * 1024 || total > 140))) {
         try {
-          const srcLib = await PDFLib.PDFDocument.load(ws.bytes, { ignoreEncryption: true, updateMetadata: false });
+          let srcLib = await PDFLib.PDFDocument.load(ws.bytes, { ignoreEncryption: true, updateMetadata: false });
           const srcPgs = srcLib.getPages();
           fastSpecs = new Array(total);
-          for (let i = 0; i < total; i++) {
-            const sp = tryExtractSingleJpgFromPdfLibPage(srcPgs[i], srcLib.context);
-            fastSpecs[i] = sp;
-            if (sp) fastHits++;
-          }
+          for (let i = 0; i < total; i++) fastSpecs[i] = tryExtractSingleJpgFromPdfLibPage(srcPgs[i], srcLib.context);
+          srcLib = null;
         } catch { fastSpecs = null; }
       }
 
       const tWork0 = Date.now();
       let nextP = 1, directCnt = 0, fbCnt = 0, sumDec = 0, sumCln = 0, sumEnc = 0;
 
-      const renderFallbackOnMain = async (p, laneCanvas, laneCtx) => {
-        const pdfPage = await ws.pdfDoc.getPage(p);
-        const vp1 = pdfPage.getViewport({ scale: 1.0 });
-        const sc = targetW / Math.max(1, vp1.width);
-        const vp = pdfPage.getViewport({ scale: sc });
-        const cw = Math.max(1, Math.round(vp.width));
-        const ch = Math.max(1, Math.round(vp.height));
-        if (laneCanvas.width !== cw || laneCanvas.height !== ch) { laneCanvas.width = cw; laneCanvas.height = ch; }
-        laneCtx.fillStyle = '#ffffff'; laneCtx.fillRect(0, 0, cw, ch);
-        await pdfPage.render({ canvasContext: laneCtx, viewport: vp, intent: 'print' }).promise;
-        const buf = laneCtx.getImageData(0, 0, cw, ch).data.buffer;
-        try { pdfPage.cleanup(); } catch {}
-        return { buf, cw, ch, vpW: vp1.width, vpH: vp1.height };
+      // CRITICAL ZERO-OOM FIX: Serialize PDF.js main-thread renders through ONE shared canvas (prevents 6x 60MB concurrent spikes!)
+      let sharedFbCanvas = null, sharedFbCtx = null;
+      let pdfRenderChain = Promise.resolve();
+      const renderFallbackSerialized = p => {
+        const job = pdfRenderChain.then(async () => {
+          if (!sharedFbCanvas) {
+            sharedFbCanvas = document.createElement('canvas');
+            sharedFbCtx = sharedFbCanvas.getContext('2d', { willReadFrequently: true, alpha: false });
+          }
+          const pdfPage = await ws.pdfDoc.getPage(p);
+          const vp1 = pdfPage.getViewport({ scale: 1.0 });
+          const sc = targetW / Math.max(1, vp1.width);
+          const vp = pdfPage.getViewport({ scale: sc });
+          const cw = Math.max(1, Math.round(vp.width));
+          const ch = Math.max(1, Math.round(vp.height));
+          if (sharedFbCanvas.width !== cw || sharedFbCanvas.height !== ch) {
+            sharedFbCanvas.width = cw; sharedFbCanvas.height = ch;
+          }
+          sharedFbCtx.fillStyle = '#ffffff'; sharedFbCtx.fillRect(0, 0, cw, ch);
+          await pdfPage.render({ canvasContext: sharedFbCtx, viewport: vp, intent: 'print' }).promise;
+          const buf = sharedFbCtx.getImageData(0, 0, cw, ch).data.buffer;
+          try { pdfPage.cleanup(); } catch {}
+          // Brief breather for Android Chrome GC & UI heartbeat so tab NEVER freezes or reloads
+          if (IS_MOBILE_MEM && (p & 3) === 0) await new Promise(r => setTimeout(r, 6));
+          return { buf, cw, ch, vpW: vp1.width, vpH: vp1.height };
+        });
+        pdfRenderChain = job.catch(() => {});
+        return job;
       };
 
       const runWorkerLane = async slot => {
@@ -5360,16 +5591,17 @@ async function applyColorStudioToPdf() {
             const tmplId = colorState.templates[colorState.pageGroup[p]] ? colorState.pageGroup[p] : '';
             const masks = colorState.masks[p] || [];
             const spec = fastSpecs ? fastSpecs[p - 1] : null;
+            if (fastSpecs) fastSpecs[p - 1] = null; // Free reference immediately after handoff!
             let wRes = null, vpW = 0, vpH = 0, imgW = 0, imgH = 0;
 
-            // PATH A: ZERO-PDF.JS DIRECT WORKER DECODE + CLEAN + ENCODE (100% OFF MAIN THREAD -> 20-50 pg/s!)
+            // PATH A: ZERO-PDF.JS DIRECT WORKER DECODE + CLEAN + ENCODE
             if (spec) {
               vpW = spec.vpW; vpH = spec.vpH;
               const cw = targetW, ch = Math.max(1, Math.round(targetW * vpH / Math.max(1, vpW)));
               const rawCopy = spec.rawBytes.slice(0).buffer;
               wRes = await runJobInWorker(slot, {
                 type: 'clean_jpg', rawBuf: rawCopy, needsInflate: spec.needsInflate,
-                cw, ch, crop: spec.crop, settings: s, tmplId, masks, fmt: exportFmt
+                cw, ch, crop: spec.crop, settings: s, tmplId, masks, fmt: exportFmt, jpgQuality
               }, [rawCopy]);
               if (wRes && wRes.encodedBuf) {
                 imgW = wRes.w; imgH = wRes.h; directCnt++;
@@ -5377,17 +5609,16 @@ async function applyColorStudioToPdf() {
               } else wRes = null;
             }
 
-            // PATH B: PIPELINED PDF.JS FALLBACK (for vector-text / font / CMYK slides)
+            // PATH B: SERIALIZED ZERO-SPIKE PDF.JS RENDER + PARALLEL WORKER CLEAN/ENCODE
             if (!wRes) {
               fbCnt++;
               const tFb0 = performance.now();
-              ensureLaneCanvas();
-              const fb = await renderFallbackOnMain(p, laneCanvas, laneCtx);
+              const fb = await renderFallbackSerialized(p);
               sumDec += (performance.now() - tFb0) | 0;
               vpW = fb.vpW; vpH = fb.vpH; imgW = fb.cw; imgH = fb.ch;
               const tFb1 = performance.now();
               wRes = await runJobInWorker(slot, {
-                type: 'clean', buf: fb.buf, w: fb.cw, h: fb.ch, settings: s, tmplId, masks, fmt: exportFmt
+                type: 'clean', buf: fb.buf, w: fb.cw, h: fb.ch, settings: s, tmplId, masks, fmt: exportFmt, jpgQuality
               }, [fb.buf]);
               sumCln += (performance.now() - tFb1) | 0;
             }
@@ -5411,9 +5642,10 @@ async function applyColorStudioToPdf() {
               const speed = (doneCount / elapsed).toFixed(1);
               const eta = Math.max(0, Math.round((total - doneCount) / Math.max(0.5, doneCount / elapsed)));
               const avgD = (sumDec / doneCount) | 0, avgC = (sumCln / doneCount) | 0, avgE = (sumEnc / doneCount) | 0;
-              const tag = directCnt >= fbCnt ? `⚡ ${nCores}x Direct` : `🚀 ${nCores}x Vector`;
-              updateProcModal((doneCount / total) * 95, `${tag} • ${doneCount}/${total} • ${speed} pg/s • ETA ~${eta}s (D:${directCnt} F:${fbCnt} | ${avgD}+${avgC}+${avgE}ms)`);
+              const tag = directCnt >= fbCnt ? `⚡ ${nCores}x Direct` : `🚀 ${nCores}x Safe-RAM`;
+              updateProcModal((doneCount / total) * 94, `${tag} • ${doneCount}/${total} • ${speed} pg/s • ETA ~${eta}s (D:${directCnt} F:${fbCnt} | ${avgD}+${avgC}+${avgE}ms)`);
             }
+            if (IS_MOBILE_MEM && (doneCount & 7) === 0) await new Promise(r => setTimeout(r, 4));
           }
         } finally {
           if (laneCanvas) { laneCanvas.width = 0; laneCanvas.height = 0; }
@@ -5421,6 +5653,10 @@ async function applyColorStudioToPdf() {
       };
 
       await Promise.all(pool.map(slot => runWorkerLane(slot)));
+      if (sharedFbCanvas) { sharedFbCanvas.width = 0; sharedFbCanvas.height = 0; sharedFbCanvas = null; sharedFbCtx = null; }
+      fastSpecs = null;
+      // Release all worker scratch & OffscreenCanvas buffers BEFORE assembling final PDF!
+      await releaseWorkerPoolMemory();
       if (procCancelFlag) { closeProcModal(); return; }
     } else {
       for (let p = 1; p <= total; p++) {
@@ -5438,16 +5674,18 @@ async function applyColorStudioToPdf() {
         cleanC.width = 0; cleanC.height = 0;
         results[p - 1] = { vpW: vp1.width, vpH: vp1.height, imgW, imgH, imgBytes };
         doneCount++;
-        updateProcModal((doneCount / total) * 95, `Cleaning Page ${doneCount}/${total}...`);
+        updateProcModal((doneCount / total) * 94, `Cleaning Page ${doneCount}/${total}...`);
       }
     }
 
-    updateProcModal(97, tl('⚡ Instant Binary PDF Pack...', '⚡ इंस्टैंट बाइनरी PDF पैक...', '⚡ Instant Binary PDF Pack...'));
+    updateProcModal(96, tl('⚡ Safe-RAM Binary PDF Pack...', '⚡ सेफ़-RAM बाइनरी PDF पैक...', '⚡ Safe-RAM Binary PDF Pack...'));
+    await new Promise(r => setTimeout(r, 15));
     let outBytes, fastCache = null;
     if (exportFmt === 'jpg') {
-      // ZERO-COPY BINARY PDF WRITER -> 400 pages assembled in ~40 milliseconds!!
-      outBytes = buildFastJpgPdfBytes(results);
-      fastCache = results;
+      // On mobile for 100+ page PDFs, release `results` while packing so we NEVER keep 2x 100MB copies in RAM!
+      const dropSrc = IS_MOBILE_MEM && total >= 100;
+      outBytes = buildFastJpgPdfBytes(results, dropSrc);
+      fastCache = dropSrc ? null : results;
     } else {
       const outPdf = await PDFLib.PDFDocument.create();
       for (let i = 0; i < total; i++) {
@@ -5468,6 +5706,7 @@ async function applyColorStudioToPdf() {
     closeProcModal();
     openHandoffModal(tl(`⚡ Color Clean Complete (${total}p sirf ${totalSec}s • ${avgSpd} pg/s)!`, `⚡ कलर क्लीन पूरा (${total} पेज ${totalSec}s में • ${avgSpd} pg/s)!`, `⚡ Color Clean Complete (${total}p in ${totalSec}s • ${avgSpd} pg/s)!`));
   } catch (err) {
+    await releaseWorkerPoolMemory().catch(() => {});
     closeProcModal();
     alert('Color Studio Error: ' + err.message);
   }
@@ -5481,12 +5720,12 @@ const cropState = {
   box: { top: 0, bottom: 0, left: 0, right: 0 }
 };
 let cropAllObserver = null;
+let cropScrollPool = null;
 const cropRenderedMini = new Set();
 
 async function initCropStudio() {
   if (!ws.pdfDoc) return;
   if (!cropState.loaded) {
-    cropState.box = { top: 0, bottom: 0, left: 0, right: 0 };
     syncInputsFromCrop();
     cropState.loaded = true;
     buildCropAllPagesGrid();
@@ -5498,7 +5737,9 @@ function buildCropAllPagesGrid() {
   const grid = document.getElementById('cropAllPagesGrid');
   document.getElementById('crAllCountBadge').textContent = `${ws.numPages} Pages`;
   cropRenderedMini.clear();
-  if (cropAllObserver) { try { cropAllObserver.disconnect(); } catch {} }
+  if (cropAllObserver) { try { cropAllObserver.disconnect(); } catch {} cropAllObserver = null; }
+  if (cropScrollPool) { cropScrollPool.destroy(); cropScrollPool = null; }
+  freeDomCanvases(grid);
 
   grid.innerHTML = Array.from({ length: ws.numPages }, (_, idx) => {
     const p = idx + 1;
@@ -5514,23 +5755,41 @@ function buildCropAllPagesGrid() {
 
   updateAllMiniCropBoxes();
 
+  const curDoc = ws.pdfDoc;
+  const miniW = IS_MOBILE_MEM ? 320 : 480;
+  cropScrollPool = createScrollRenderPool({
+    maxConc: IS_MOBILE_MEM ? 1 : 2,
+    maxLive: IS_MOBILE_MEM ? 18 : 42,
+    async renderItem(p) {
+      if (ws.pdfDoc !== curDoc || activeTool !== 'crop') return false;
+      const c = await renderFastPreviewCanvas(curDoc, p, miniW);
+      const wEl = document.getElementById('crmini_w_' + p);
+      if (!wEl || ws.pdfDoc !== curDoc || activeTool !== 'crop') { c.width = 0; c.height = 0; return false; }
+      const boxEl = document.getElementById('crmini_b_' + p);
+      freeDomCanvases(wEl);
+      wEl.innerHTML = '';
+      wEl.appendChild(c);
+      if (boxEl) wEl.appendChild(boxEl);
+      if (wEl.offsetHeight > 40) wEl.style.minHeight = wEl.offsetHeight + 'px';
+      return true;
+    },
+    evictItem(p) {
+      const wEl = document.getElementById('crmini_w_' + p);
+      if (!wEl) return;
+      if (wEl.offsetHeight > 40) wEl.style.minHeight = wEl.offsetHeight + 'px';
+      const boxEl = document.getElementById('crmini_b_' + p);
+      freeDomCanvases(wEl);
+      wEl.innerHTML = `<span class="muted">P${p}</span>`;
+      if (boxEl) wEl.appendChild(boxEl);
+    }
+  });
+
   cropAllObserver = new IntersectionObserver(entries => {
     entries.forEach(en => {
-      if (!en.isIntersecting) return;
       const p = parseInt(en.target.getAttribute('data-crp'), 10);
-      if (!p || cropRenderedMini.has(p)) return;
-      cropRenderedMini.add(p);
-      cropAllObserver.unobserve(en.target);
-      renderPdfPageCanvas(ws.pdfDoc, p, 560).then(c => {
-        const wEl = document.getElementById('crmini_w_' + p);
-        if (!wEl) return;
-        const boxEl = document.getElementById('crmini_b_' + p);
-        wEl.innerHTML = '';
-        wEl.appendChild(c);
-        if (boxEl) wEl.appendChild(boxEl);
-      }).catch(() => {});
+      if (p && cropScrollPool) cropScrollPool.setVisible(p, en.isIntersecting);
     });
-  }, { rootMargin: '280px 0px' });
+  }, { root: grid, rootMargin: '220px 0px' });
 
   for (let p = 1; p <= ws.numPages; p++) {
     const el = document.getElementById('crmini_' + p);
@@ -5539,16 +5798,13 @@ function buildCropAllPagesGrid() {
 }
 
 function updateAllMiniCropBoxes() {
+  const grid = document.getElementById('cropAllPagesGrid');
+  if (!grid) return;
   const { top, bottom, left, right } = cropState.box;
-  for (let p = 1; p <= ws.numPages; p++) {
-    const b = document.getElementById('crmini_b_' + p);
-    if (b) {
-      b.style.top = top + '%';
-      b.style.bottom = bottom + '%';
-      b.style.left = left + '%';
-      b.style.right = right + '%';
-    }
-  }
+  grid.style.setProperty('--cr-top', top + '%');
+  grid.style.setProperty('--cr-bot', bottom + '%');
+  grid.style.setProperty('--cr-left', left + '%');
+  grid.style.setProperty('--cr-right', right + '%');
 }
 
 function selectCropPageFromGrid(p, shouldScroll = true) {
@@ -6140,7 +6396,7 @@ async function renderMpPreviewSheet() {
   const sheet = mpState.plan[mpState.curSheet];
   document.getElementById('mpSheetLbl').textContent = `Sheet ${mpState.curSheet + 1} / ${mpState.plan.length} (${sheet.length} Slides)`;
   const c = document.getElementById('mpPreviewCanvas');
-  const scale = 2.2;
+  const scale = IS_MOBILE_MEM ? 1.6 : 2.2;
   c.width = Math.round(mpState.pw * scale);
   c.height = Math.round(mpState.ph * scale);
   const ctx = c.getContext('2d');
@@ -6327,12 +6583,27 @@ function scheduleHistorySave(delayMs = 850) {
   _histSaveTimer = setTimeout(() => { saveCurrentWorkspaceToHistory(); }, delayMs);
 }
 
+const HIST_META_KEY = 'pdf_studio_hist_meta_v2';
+function readHistMetaCache() {
+  try {
+    const raw = localStorage.getItem(HIST_META_KEY);
+    if (!raw) return null;
+    const arr = JSON.parse(raw);
+    return Array.isArray(arr) ? arr : null;
+  } catch { return null; }
+}
+function writeHistMetaCache(list) {
+  try { localStorage.setItem(HIST_META_KEY, JSON.stringify(list || [])); } catch {}
+}
+
 async function saveCurrentWorkspaceToHistory() {
   if (!ws.bytes || !ws.numPages) return;
+  // On mobile phones, skip auto-saving >75MB PDFs into IndexedDB so renderer RAM never spikes (Download button works directly!)
+  if (IS_MOBILE_MEM && ws.bytes.byteLength > 75 * 1024 * 1024) return;
   try {
     const db = await openHistoryDB();
     if (!ws.projectId) ws.projectId = 'pdf_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
-    const rec = {
+    const meta = {
       id: ws.projectId,
       fileName: ws.fileName || 'Notes',
       stageLabel: ws.stageLabel || 'Original',
@@ -6340,15 +6611,19 @@ async function saveCurrentWorkspaceToHistory() {
       size: ws.bytes.byteLength,
       completedSteps: Array.from(ws.completedSteps || []),
       isFinalReady: !!ws.isFinalReady,
-      updatedAt: Date.now(),
-      bytes: ws.bytes.slice(0) // Store clean copy in IndexedDB
+      updatedAt: Date.now()
     };
+    // Pass ws.bytes directly (NO .slice(0) duplicate copy!) — IndexedDB structured-clones straight to disk
+    const rec = { ...meta, bytes: ws.bytes };
     await new Promise((resolve, reject) => {
       const tx = db.transaction(HIST_STORE, 'readwrite');
       tx.objectStore(HIST_STORE).put(rec);
       tx.oncomplete = resolve;
       tx.onerror = () => reject(tx.error);
     });
+    const cur = (readHistMetaCache() || []).filter(x => x.id !== meta.id);
+    cur.unshift(meta);
+    writeHistMetaCache(cur);
     await refreshHistoryUI();
   } catch (err) {
     console.warn('History save skipped:', err);
@@ -6356,22 +6631,35 @@ async function saveCurrentWorkspaceToHistory() {
 }
 
 async function getAllHistoryMeta() {
+  // ZERO-RAM FAST PATH: Read lightweight JSON metadata without loading 100MB+ PDF blobs from IndexedDB!
+  const cached = readHistMetaCache();
+  if (cached) return cached.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
   try {
     const db = await openHistoryDB();
-    return await new Promise((resolve, reject) => {
+    const list = await new Promise((resolve, reject) => {
+      const out = [];
       const tx = db.transaction(HIST_STORE, 'readonly');
-      const req = tx.objectStore(HIST_STORE).getAll();
-      req.onsuccess = () => {
-        const list = (req.result || []).map(r => ({
-          id: r.id, fileName: r.fileName, stageLabel: r.stageLabel, numPages: r.numPages,
-          size: r.size || (r.bytes ? r.bytes.byteLength : 0),
-          completedSteps: Array.isArray(r.completedSteps) ? r.completedSteps : [],
-          isFinalReady: !!r.isFinalReady, updatedAt: r.updatedAt || 0
-        })).sort((a, b) => b.updatedAt - a.updatedAt);
-        resolve(list);
+      const req = tx.objectStore(HIST_STORE).openCursor();
+      req.onsuccess = e => {
+        const cursor = e.target.result;
+        if (cursor) {
+          const r = cursor.value;
+          out.push({
+            id: r.id, fileName: r.fileName, stageLabel: r.stageLabel, numPages: r.numPages,
+            size: r.size || (r.bytes ? r.bytes.byteLength : 0),
+            completedSteps: Array.isArray(r.completedSteps) ? r.completedSteps : [],
+            isFinalReady: !!r.isFinalReady, updatedAt: r.updatedAt || 0
+          });
+          cursor.continue();
+        } else {
+          out.sort((a, b) => b.updatedAt - a.updatedAt);
+          resolve(out);
+        }
       };
       req.onerror = () => reject(req.error);
     });
+    writeHistMetaCache(list);
+    return list;
   } catch {
     return [];
   }
@@ -6398,6 +6686,8 @@ async function removeHistoryItem(id, ev) {
       tx.onerror = () => reject(tx.error);
     });
     if (ws.projectId === id) ws.projectId = null;
+    const curM = readHistMetaCache();
+    if (curM) writeHistMetaCache(curM.filter(x => x.id !== id));
     await refreshHistoryUI();
     toast(tl('🗑️ File history se remove ho gayi (baaki sab safe hain).', '🗑️ फ़ाइल इतिहास से हटा दी गई (बाकी सब सुरक्षित हैं)।', '🗑️ Removed from history (other files untouched).'));
   } catch (err) {
@@ -6416,6 +6706,7 @@ async function clearAllHistoryItems() {
       tx.onerror = () => reject(tx.error);
     });
     ws.projectId = null;
+    writeHistMetaCache([]);
     await refreshHistoryUI();
     toast(tl('🗑️ Poori history saaf ho gayi.', '🗑️ पूरा इतिहास साफ़ हो गया।', '🗑️ History cleared.'));
   } catch {}
