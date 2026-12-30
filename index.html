@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<!-- Shubham PDF Print Studio Pro v20.5 Laser-Type 300-DPI Anti-Aliased Engine (Zero Pixelation + Zero Bloat) — 100% Offline 5-in-1 Chained PDF Studio | Owner: Shubham Patel -->
+<!-- Shubham PDF Print Studio Pro v20.6 Laser-Type 300-DPI Anti-Aliased Engine (Zero Pixelation + Zero Bloat) — 100% Offline 5-in-1 Chained PDF Studio | Owner: Shubham Patel -->
 <html lang="hi">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#040814" />
-  <title>🖨️ Shubham PDF Print Studio Pro v20.5</title>
+  <title>🖨️ Shubham PDF Print Studio Pro v20.6</title>
   <link rel="manifest" href="manifest.json" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
@@ -452,6 +452,58 @@
       width: 56px; height: 56px; object-fit: contain; border-radius: 8px;
       background: #fff; border: 1.5px solid #38bdf8; padding: 3px; flex-shrink: 0;
     }
+    .a4calc-modal-card {
+      background: var(--glass); border: 1px solid var(--border); border-radius: 22px;
+      padding: 12px; width: 100%; max-width: 1020px; height: 95vh;
+      display: flex; flex-direction: column;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.75);
+    }
+    .a4calc-bar {
+      display: flex; gap: 6px; flex-wrap: wrap; align-items: center;
+      padding: 7px 9px; border-radius: 13px; margin: 6px 0;
+      background: var(--card2); border: 1px solid var(--border-soft);
+    }
+    .a4calc-viewport {
+      flex: 1; overflow: auto; background: #0f172a;
+      border: 1.5px solid var(--border); border-radius: 14px; padding: 14px;
+      -webkit-overflow-scrolling: touch; position: relative; text-align: center;
+      min-height: 220px;
+    }
+    .a4calc-empty {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      min-height: 260px; height: 100%; padding: 24px; text-align: center;
+      border: 2px dashed rgba(125,211,252,0.45); border-radius: 16px;
+      background: rgba(56,189,248,0.06); cursor: pointer;
+    }
+    .a4calc-stack {
+      position: relative; display: inline-block; line-height: 0;
+      background: #ffffff; border-radius: 2px;
+      box-shadow: 0 12px 34px rgba(0,0,0,0.62);
+    }
+    .a4calc-stack canvas { display: block; }
+    .a4calc-overlay { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .a4calc-results {
+      margin-top: 7px; padding: 9px 11px; border-radius: 14px;
+      background: var(--card2); border: 1.5px solid rgba(56,189,248,0.45);
+      max-height: 27vh; overflow-y: auto;
+    }
+    .a4calc-readout-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 7px;
+      margin-top: 6px;
+    }
+    .a4calc-pill-card {
+      padding: 7px 9px; border-radius: 11px;
+      background: rgba(15,23,42,0.52); border: 1px solid var(--border-soft);
+      font-size: 0.74rem; line-height: 1.38;
+    }
+    body[data-theme="light"] .a4calc-pill-card { background: rgba(255,255,255,0.88); }
+    .a4calc-pill-card.active-side { border-color: #38bdf8; box-shadow: 0 0 0 1.5px rgba(56,189,248,0.35); }
+    .a4calc-pill-card.box-card { border-color: rgba(192,132,252,0.72); background: rgba(147,51,234,0.14); }
+    .a4-mm-panel {
+      padding: 10px 11px; border-radius: 14px; margin-bottom: 10px;
+      background: linear-gradient(135deg, rgba(245,158,11,0.12), rgba(56,189,248,0.10));
+      border: 1.5px solid rgba(252,211,77,0.44);
+    }
     @media (max-width: 768px) {
       header, .sticky-foot {
         backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
@@ -473,7 +525,7 @@
   <div class="brand">
     <div class="brand-ico">🖨️</div>
     <div>
-      <div class="brand-t">Shubham PDF Print Studio v20.5</div>
+      <div class="brand-t">Shubham PDF Print Studio v20.6</div>
       <div class="brand-s" data-i18n="hdr_sub">Genius Offline Engine • Unlimited Size &amp; Pages • Owner: Shubham Patel</div>
     </div>
   </div>
@@ -484,6 +536,7 @@
       <option value="en">🌐 English</option>
     </select>
     <span id="hdrOfflineBadge" class="badge b-green hidden" title="Data OFF karke bhi chalega">📴 Offline Ready</span>
+    <button id="btnHdrA4Calc" type="button" class="btn btn-sm btn-amber" onclick="openA4CalcModal(false)" title="Standalone A4 Margin & Box Ruler Calculator">📏 <span data-i18n="btn_a4_calc">A4 Ruler</span></button>
     <button id="btnHdrHistory" type="button" class="btn btn-sm btn-purple" onclick="openHistoryModal()">🕘 <span data-i18n="btn_hist">History</span> <span id="hdrHistCnt" class="badge b-blue" style="padding:1px 6px;font-size:0.66rem;">0</span></button>
     <button id="btnTheme" type="button" class="btn btn-sm btn-outline" onclick="toggleTheme()" title="Switch Theme">🌙</button>
     <button id="btnHdrDownload" type="button" class="btn btn-sm btn-green hidden" onclick="downloadCurrentWorkspace()" data-i18n="btn_dl_now">⬇️ Download</button>
@@ -569,7 +622,7 @@
   </div>
 </div>
 
-<!-- DEDICATED ZOOMABLE ORIGINAL-PDF WATERMARK / LOGO CAPTURE MODAL (v20.5) -->
+<!-- DEDICATED ZOOMABLE ORIGINAL-PDF WATERMARK / LOGO CAPTURE MODAL (v20.6) -->
 <div id="logoCaptureModal" class="modal-bg hidden" onclick="if(event.target===this) closeLogoCaptureModal()">
   <div class="lgcap-modal-card">
     <div class="between" style="padding-bottom:7px; border-bottom:1px solid var(--border-soft);">
@@ -632,6 +685,102 @@
       </div>
     </div>
     <div id="historyModalList" class="hist-list"></div>
+  </div>
+</div>
+
+<!-- STANDALONE A4 MARGIN & BOX RULER CALCULATOR MODAL (SEPARATE FROM 6-STEP PIPELINE • v20.6) -->
+<div id="a4CalcModal" class="modal-bg hidden" onclick="if(event.target===this) closeA4CalcModal()">
+  <div class="a4calc-modal-card">
+    <div class="between" style="padding-bottom:7px; border-bottom:1px solid var(--border-soft);">
+      <div>
+        <strong style="font-size:0.96rem; color:#fde68a;">📏 A4 Print Margin &amp; Box Ruler Calculator (0.01 mm Exact)</strong>
+        <div class="muted" style="font-size:0.70rem;">Koi bhi PDF ya Image upload karein — auto A4 (210×297 mm) print sheet par fit hogi; seedhi line ya rectangle box khinch kar exact <strong>mm</strong> aur <strong>%</strong> naapein!</div>
+      </div>
+      <div class="row" style="gap:5px;">
+        <button type="button" class="btn btn-sm btn-amber" onclick="document.getElementById('a4CalcUpload').click()">📤 Upload PDF / Image</button>
+        <input type="file" id="a4CalcUpload" accept="application/pdf,image/*,.pdf,.png,.jpg,.jpeg,.webp,.bmp" class="hidden" />
+        <button id="btnA4LoadWs" type="button" class="btn btn-sm btn-purple hidden" onclick="loadWorkspaceIntoA4Calc()">📄 Current PDF</button>
+        <button type="button" class="btn btn-sm btn-red" onclick="closeA4CalcModal()">✕</button>
+      </div>
+    </div>
+
+    <!-- A4 FIT, ORIENTATION, PRINTER MARGIN & PAGE NAV BAR -->
+    <div class="a4calc-bar">
+      <div id="a4CalcPageNav" class="row hidden" style="gap:4px;">
+        <button type="button" class="btn btn-sm btn-outline" onclick="stepA4CalcPage(-1)">←</button>
+        <span id="a4CalcPageLbl" class="badge b-blue">Pg 1 / 1</span>
+        <button type="button" class="btn btn-sm btn-outline" onclick="stepA4CalcPage(1)">→</button>
+        <input type="number" id="a4CalcPageJump" min="1" style="width:54px; padding:4px 6px; font-size:0.74rem;" placeholder="Pg#" onchange="jumpA4CalcPage(this.value)" />
+      </div>
+      <select id="cfgA4CalcOrient" style="width:auto; padding:4px 8px; font-size:0.73rem;" onchange="onA4CalcConfigChanged()">
+        <option value="auto" selected>📐 Auto A4 Fit</option>
+        <option value="portrait">📄 A4 Portrait (210×297 mm)</option>
+        <option value="landscape">🖼️ A4 Landscape (297×210 mm)</option>
+      </select>
+      <select id="cfgA4CalcPrintPreset" style="width:auto; padding:4px 8px; font-size:0.73rem;" onchange="onA4CalcPrintPresetChanged()">
+        <option value="0" selected>🖨️ Pure A4 Fit (0 mm Margin)</option>
+        <option value="4.5">🏪 Shop Print Fit (4.5 mm Margin)</option>
+        <option value="custom">⚙️ Custom Printer Margin</option>
+      </select>
+      <div id="a4CalcCustomPmWrap" class="row hidden" style="gap:4px;">
+        <span class="muted" style="font-size:0.70rem;">Printer:</span>
+        <input type="number" id="cfgA4CalcPmMm" min="0" max="20" step="0.5" value="4.5" style="width:58px; padding:4px 6px; font-size:0.74rem;" onchange="onA4CalcConfigChanged()" />
+        <span class="muted" style="font-size:0.70rem;">mm</span>
+      </div>
+      <label class="chk-row" style="font-size:0.71rem;"><input type="checkbox" id="chkA4CalcRuler" checked onchange="drawA4CalcOverlay()" /> <span>📏 mm Ruler</span></label>
+      <label class="chk-row" style="font-size:0.71rem;"><input type="checkbox" id="chkA4CalcSpiral" checked onchange="drawA4CalcOverlay()" /> <span>🕳️ Spiral Guide (9.8mm)</span></label>
+      <span id="a4CalcFitBadge" class="badge b-green" style="margin-left:auto; font-size:0.68rem;">A4: 210 × 297 mm</span>
+    </div>
+
+    <!-- STRAIGHT LINE + RECTANGLE BOX + ZOOM + FINE NUDGE TOOLBAR -->
+    <div class="a4calc-bar" style="margin-top:0;">
+      <button id="a4Mode_pan" type="button" class="tool-btn" onclick="setA4CalcMode('pan')">🖐️ Move</button>
+      <button id="a4Mode_left" type="button" class="tool-btn active" onclick="setA4CalcMode('left')">┃ Left Line</button>
+      <button id="a4Mode_right" type="button" class="tool-btn" onclick="setA4CalcMode('right')">┃ Right Line</button>
+      <button id="a4Mode_top" type="button" class="tool-btn" onclick="setA4CalcMode('top')">━ Top Line</button>
+      <button id="a4Mode_bottom" type="button" class="tool-btn" onclick="setA4CalcMode('bottom')">━ Bottom Line</button>
+      <button id="a4Mode_box" type="button" class="tool-btn" onclick="setA4CalcMode('box')">▭ Box Ruler (mm)</button>
+      <span style="width:1px; height:20px; background:var(--border-soft); margin:0 2px;"></span>
+      <button type="button" class="btn btn-sm btn-outline" onclick="adjustA4CalcZoom(-0.5)">➖</button>
+      <span id="a4CalcZoomLbl" class="badge b-purple">100%</span>
+      <button type="button" class="btn btn-sm btn-outline" onclick="adjustA4CalcZoom(0.5)">➕</button>
+      <button type="button" class="btn btn-sm btn-outline" onclick="setA4CalcZoom(1)">100%</button>
+      <button type="button" class="btn btn-sm btn-outline" onclick="setA4CalcZoom(2.5)">250%</button>
+      <button type="button" class="btn btn-sm btn-outline" onclick="setA4CalcZoom(4)">400%</button>
+      <div id="a4CalcNudgeWrap" class="row hidden" style="gap:4px; margin-left:auto;">
+        <span class="muted" style="font-size:0.69rem; font-weight:800;">Nudge:</span>
+        <button type="button" class="btn btn-sm btn-outline" style="padding:3px 7px;" onclick="nudgeActiveA4Line(-0.5)">−0.5</button>
+        <button type="button" class="btn btn-sm btn-outline" style="padding:3px 7px;" onclick="nudgeActiveA4Line(-0.1)">−0.1</button>
+        <button type="button" class="btn btn-sm btn-outline" style="padding:3px 7px;" onclick="nudgeActiveA4Line(0.1)">+0.1</button>
+        <button type="button" class="btn btn-sm btn-outline" style="padding:3px 7px;" onclick="nudgeActiveA4Line(0.5)">+0.5</button>
+      </div>
+      <button type="button" class="btn btn-sm btn-red" onclick="clearA4CalcMarks()">🗑️ Clear</button>
+    </div>
+
+    <!-- INTERACTIVE ZOOMABLE A4 SHEET STAGE -->
+    <div id="a4CalcViewport" class="a4calc-viewport">
+      <div id="a4CalcEmpty" class="a4calc-empty" onclick="document.getElementById('a4CalcUpload').click()">
+        <div style="font-size:2.1rem; margin-bottom:6px;">📏📄🖼️</div>
+        <div style="font-weight:900; font-size:0.95rem; margin-bottom:4px;">Koi bhi PDF ya Image Upload Karein (Auto A4 Print Fit)</div>
+        <div class="muted" style="max-width:440px;">Image ya PDF chahe kisi bhi size ki ho, ye automatic exact A4 (210×297 mm) sheet par fit karke dikhayega — phir kisi bhi side se seedhi line ya rectangle box khinch kar exact <strong>0.01 mm</strong> aur <strong>%</strong> calculate kar sakte hain!</div>
+      </div>
+      <div id="a4CalcStack" class="a4calc-stack hidden">
+        <canvas id="a4CalcBaseCanvas"></canvas>
+        <canvas id="a4CalcOverlayCanvas" class="a4calc-overlay"></canvas>
+      </div>
+    </div>
+
+    <!-- EXACT LIVE MM & % READOUT PANEL -->
+    <div class="a4calc-results">
+      <div class="between" style="gap:6px;">
+        <div id="a4CalcSummaryTitle" style="font-size:0.80rem; font-weight:900; color:#7dd3fc;">📏 Kisi bhi side button (Left / Right / Top / Bottom) ya Box Ruler ko chun kar A4 page par drag karein</div>
+        <div class="row" style="gap:5px;">
+          <button id="btnA4CopyVals" type="button" class="btn btn-sm btn-outline hidden" onclick="copyA4CalcResults()">📋 Copy mm &amp; %</button>
+          <button id="btnA4SendToCrop" type="button" class="btn btn-sm btn-green hidden" onclick="sendA4CalcToMarginEditor()">✂️ Send to Margin Editor</button>
+        </div>
+      </div>
+      <div id="a4CalcReadoutGrid" class="a4calc-readout-grid"></div>
+    </div>
   </div>
 </div>
 
@@ -754,7 +903,7 @@
   <section id="sec-color" class="hidden">
     <div class="card">
       <div class="between" style="margin-bottom:8px;">
-        <h2 style="margin:0;" data-i18n="c_title">3. Genius Color Cleaner &amp; Whiteout Studio v20.5</h2>
+        <h2 style="margin:0;" data-i18n="c_title">3. Genius Color Cleaner &amp; Whiteout Studio v20.6</h2>
         <div class="row" style="gap:6px;">
           <span id="colorGroupSummary" class="badge b-purple">Scanning Groups...</span>
           <button id="btnUndoAct_color" type="button" class="btn btn-sm btn-amber" onclick="undoToolAction('color')" disabled>↩️ <span data-i18n="btn_undo_act">Undo Action</span></button>
@@ -840,7 +989,7 @@
           </div>
         </div>
 
-        <!-- SLIDER 2.5 (v20.5): NORMAL TEXT BOLDNESS SLIDER (HIERARCHY-PRESERVING — BOLD STAYS STRICTLY BOLDER THAN NORMAL!) -->
+        <!-- SLIDER 2.5 (v20.6): NORMAL TEXT BOLDNESS SLIDER (HIERARCHY-PRESERVING — BOLD STAYS STRICTLY BOLDER THAN NORMAL!) -->
         <div style="padding:8px 10px; border-radius:12px; background:rgba(59,130,246,0.11); border:1.5px solid rgba(96,165,250,0.45); margin-top:10px;">
           <div class="between" style="margin-bottom:4px;">
             <label style="margin:0;"><span>🅱️ Normal Text Boldness (Bold vs Normal Fark Safe!):</span> <strong id="lblTextBold" style="color:#93c5fd;">0.00</strong></label>
@@ -900,7 +1049,7 @@
         <label class="chk-row"><input type="checkbox" id="chkShowOrig" onchange="renderColorPreview()" /> <span data-i18n="c_show_orig">👁️ Show Original</span></label>
       </div>
 
-      <!-- DEDICATED 1-CLICK CONTROLS: MULTI-BOX PAGE BORDER REMOVER + EXTREME LASER CLARITY (v20.5) -->
+      <!-- DEDICATED 1-CLICK CONTROLS: MULTI-BOX PAGE BORDER REMOVER + EXTREME LASER CLARITY (v20.6) -->
       <div style="padding:10px 12px; border-radius:15px; margin-bottom:10px; background:linear-gradient(135deg, rgba(16,185,129,0.14), rgba(59,130,246,0.12)); border:1.5px solid rgba(134,239,172,0.48);">
         <div class="between" style="margin-bottom:7px;">
           <strong style="font-size:0.83rem; color:#86efac;">⚡ 1-Click Page Box Border Remover &amp; Extreme Laser Clarity</strong>
@@ -1049,11 +1198,33 @@
         <button type="button" class="btn btn-sm btn-outline" onclick="stepCropPage(1)">Next →</button>
       </div>
 
-      <div class="grid4" style="margin-bottom:10px;">
-        <div><label>Top %</label><input type="number" id="crTop" min="0" max="45" step="0.5" value="0" onchange="syncCropFromInputs()" /></div>
-        <div><label>Bottom %</label><input type="number" id="crBot" min="0" max="75" step="0.5" value="0" onchange="syncCropFromInputs()" /></div>
-        <div><label>Left %</label><input type="number" id="crLeft" min="0" max="40" step="0.5" value="0" onchange="syncCropFromInputs()" /></div>
-        <div><label>Right %</label><input type="number" id="crRight" min="0" max="40" step="0.5" value="0" onchange="syncCropFromInputs()" /></div>
+      <div class="grid4" style="margin-bottom:8px;">
+        <div><label>Top %</label><input type="number" id="crTop" min="0" max="45" step="0.1" value="0" onchange="syncCropFromInputs()" /></div>
+        <div><label>Bottom %</label><input type="number" id="crBot" min="0" max="75" step="0.1" value="0" onchange="syncCropFromInputs()" /></div>
+        <div><label>Left %</label><input type="number" id="crLeft" min="0" max="45" step="0.1" value="0" onchange="syncCropFromInputs()" /></div>
+        <div><label>Right %</label><input type="number" id="crRight" min="0" max="45" step="0.1" value="0" onchange="syncCropFromInputs()" /></div>
+      </div>
+
+      <!-- EXACT A4 MILLIMETER (mm) BIDIRECTIONAL CROP INPUTS (SYNCED 1:1 WITH % AND A4 RULER CALCULATOR!) -->
+      <div class="a4-mm-panel">
+        <div class="between" style="margin-bottom:7px; gap:6px;">
+          <strong style="font-size:0.80rem; color:#fde68a;">📏 Exact A4 Crop Size (mm) — % ke saath Auto-Sync</strong>
+          <div class="row" style="gap:5px;">
+            <select id="cfgCropA4Orient" style="width:auto; padding:3px 8px; font-size:0.71rem;" onchange="syncInputsFromCrop()">
+              <option value="auto" selected>Auto A4 Fit</option>
+              <option value="portrait">A4 Portrait (210×297 mm)</option>
+              <option value="landscape">A4 Landscape (297×210 mm)</option>
+            </select>
+            <button type="button" class="btn btn-sm btn-amber" style="padding:3px 9px; font-size:0.71rem;" onclick="openA4CalcModal(true)">📏 Measure in A4 Ruler</button>
+          </div>
+        </div>
+        <div class="grid4" style="gap:8px;">
+          <div><label>Top (mm)</label><input type="number" id="crTopMm" min="0" max="140" step="0.1" value="0" onchange="syncCropFromMmInputs()" /></div>
+          <div><label>Bottom (mm)</label><input type="number" id="crBotMm" min="0" max="220" step="0.1" value="0" onchange="syncCropFromMmInputs()" /></div>
+          <div><label>Left (mm)</label><input type="number" id="crLeftMm" min="0" max="120" step="0.1" value="0" onchange="syncCropFromMmInputs()" /></div>
+          <div><label>Right (mm)</label><input type="number" id="crRightMm" min="0" max="120" step="0.1" value="0" onchange="syncCropFromMmInputs()" /></div>
+        </div>
+        <div id="crA4LiveInfo" class="muted" style="font-size:0.70rem; margin-top:6px;">A4 Fit: 210.00 × 297.00 mm • Kept Print Area: 210.00 × 297.00 mm</div>
       </div>
 
       <div class="row" style="margin-bottom:10px;">
@@ -1345,6 +1516,7 @@ const I18N = {
     mp_pk_title: '🚀 Smart Auto-Pack Active (Zero Wasted Space)',
     mp_pk_desc: 'Concept aur full-solution slides exact 3/page safe rahengi — jin question slides ke niche khali white jagah hai, unka blank space apne aap trim hokar usi A4 page par 5–7 slides same bade font mein fit ho jayengi!',
     mp_pk_pad: '🌬️ Breathing Space Between Slides:', mp_pk_cap: '📐 Max Concept Slide Size (per A4):',
+    btn_a4_calc: 'A4 Ruler',
     btn_hist: 'History',
     hist_title: '🕘 Saved PDF History (Offline)',
     hist_sub: 'Kisi bhi file par tap karein — turant khul kar sabhi 5 steps ready ho jayenge! Side ke 🗑️ se sirf wahi file hatayein.',
@@ -1398,7 +1570,7 @@ const I18N = {
     r_btn_range: 'Mark Range', r_keep_all: '✅ Keep All', r_invert: '🔁 Invert',
     r_desc: 'Har page bada-bada dikhega — jo page hatana ho us par red Remove button tick kar dein, aur end mein Apply daba dein (100% lossless).',
     r_apply_btn: '✅ Apply & Remove Selected Pages',
-    c_title: '3. Genius Color Cleaner & Whiteout Studio v20.5',
+    c_title: '3. Genius Color Cleaner & Whiteout Studio v20.6',
     c_grp_lbl: 'Auto-Detected Page Groups (Concept + Question Dono Crystal-Clear):',
     c_rst_pg: '↺ Reset Pg', c_scope_tip: '💡 Slider ya setting badalne par sirf Current Page par apply hota hai — sabhi pages par same lagane ke liye neeche Apply to ALL Pages dabayein:', c_apply_all_pg: '✅ Apply to ALL Pages', c_apply_grp: '📦 This Group',
     c_out_lbl: '🖨️ Output Color Style',
@@ -1456,6 +1628,7 @@ const I18N = {
     mp_pk_title: '🚀 स्मार्ट ऑटो-पैक सक्रिय (शून्य बर्बाद जगह)',
     mp_pk_desc: 'कॉन्सेप्ट व फुल-सॉल्यूशन स्लाइड्स 3/पेज सुरक्षित रहेंगी — जिन प्रश्न स्लाइड्स के नीचे खाली सफेद जगह है, वह स्वतः कटकर उसी A4 पेज पर 5–7 स्लाइड्स उसी बड़े फ़ॉन्ट में फिट हो जाएँगी!',
     mp_pk_pad: '🌬️ स्लाइड्स के बीच खाली सांस की जगह:', mp_pk_cap: '📐 कॉन्सेप्ट स्लाइड साइज (प्रति A4):',
+    btn_a4_calc: 'A4 रूलर',
     btn_hist: 'इतिहास',
     hist_title: '🕘 सेव की गई PDF इतिहास (ऑफ़लाइन)',
     hist_sub: 'किसी भी फ़ाइल पर टैप करें — तुरंत खुलकर सभी 5 स्टेप तैयार हो जाएँगे! साइड के 🗑️ से केवल वही फ़ाइल हटाएँ।',
@@ -1567,6 +1740,7 @@ const I18N = {
     mp_pk_title: '🚀 Smart Auto-Pack Active (Zero Wasted Space)',
     mp_pk_desc: 'Concept and full-solution slides stay at crisp 3/page — question slides with blank space at the bottom are auto-trimmed so 5–7 questions pack onto the same A4 sheet at the exact same font size!',
     mp_pk_pad: '🌬️ Breathing Space Between Slides:', mp_pk_cap: '📐 Max Concept Slide Size (per A4):',
+    btn_a4_calc: 'A4 Ruler',
     btn_hist: 'History',
     hist_title: '🕘 Saved PDF History (Offline)',
     hist_sub: 'Tap any saved PDF to open it immediately with all 5 steps ready! Use the 🗑️ button beside any file to remove only that file.',
@@ -1620,7 +1794,7 @@ const I18N = {
     r_btn_range: 'Mark Range', r_keep_all: '✅ Keep All', r_invert: '🔁 Invert',
     r_desc: 'Scroll through large previews, mark unwanted slides to remove, and tap Apply for an instant lossless output PDF.',
     r_apply_btn: '✅ Apply & Remove Selected Pages',
-    c_title: '3. Genius Color Cleaner & Whiteout Studio v20.5',
+    c_title: '3. Genius Color Cleaner & Whiteout Studio v20.6',
     c_grp_lbl: 'Auto-Detected Page Groups (Concept + Question Both Crystal-Clear):',
     c_rst_pg: '↺ Reset Pg', c_scope_tip: '💡 Moving any slider applies to the Current Page ONLY — tap Apply to ALL Pages below to apply the same look across the whole PDF:', c_apply_all_pg: '✅ Apply to ALL Pages', c_apply_grp: '📦 This Group',
     c_out_lbl: '🖨️ Output Color Style',
@@ -1716,7 +1890,7 @@ function parsePageRangeStr(str, maxP) {
   return Array.from(out).sort((a, b) => a - b);
 }
 
-// ==================== 1.5 ZERO-OOM MOBILE ENGINE & SLIDING-WINDOW SCROLL VIRTUALIZER (v20.5) ====================
+// ==================== 1.5 ZERO-OOM MOBILE ENGINE & SLIDING-WINDOW SCROLL VIRTUALIZER (v20.6) ====================
 const IS_MOBILE_MEM = (/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)) || (typeof navigator.deviceMemory === 'number' && navigator.deviceMemory <= 6);
 const IS_TIGHT_LAPTOP = !IS_MOBILE_MEM && (
   (typeof navigator.deviceMemory === 'number' && navigator.deviceMemory <= 8) ||
@@ -1730,7 +1904,7 @@ const IS_ULTRA_TIGHT_LAPTOP = IS_TIGHT_LAPTOP && (
 );
 const IS_SAFE_MEM = IS_MOBILE_MEM || IS_TIGHT_LAPTOP;
 
-// v20.5 ZERO-COPY BLOB-URL PDF.JS OPENER:
+// v20.6 ZERO-COPY BLOB-URL PDF.JS OPENER:
 // Streams directly from native C++ Blob storage -> ZERO `u8.slice(0)` 100MB+ contiguous ArrayBuffer duplication on Laptop & Mobile!
 async function openPdfJsFromBlobOrBytes(blobOrBytes) {
   const blob = blobOrBytes instanceof Blob
@@ -1758,7 +1932,7 @@ async function openPdfJsFromBlobOrBytes(blobOrBytes) {
   }
 }
 
-// v20.5 MARK-AND-SWEEP PDF-LIB GARBAGE COLLECTOR:
+// v20.6 MARK-AND-SWEEP PDF-LIB GARBAGE COLLECTOR:
 // After in-place `src.removePage(i)`, sweeps ONLY unreachable objects (deleted pages' images/streams)
 // without EVER cloning kept pages into a 2nd PDFDocument -> 60% less peak RAM + zero `Array buffer allocation failed`!
 function pruneUnusedPdfLibObjects(pdfDoc) {
@@ -3165,7 +3339,7 @@ async function renderFastPreviewCanvas(pdfDoc, pageNum, targetW) {
           const sy = hasCrop ? Math.round(cr.t * bmp.height) : 0;
           const sw = hasCrop ? Math.max(4, Math.round((1 - cr.l - cr.r) * bmp.width)) : bmp.width;
           const sh = hasCrop ? Math.max(4, Math.round((1 - cr.t - cr.b) * bmp.height)) : bmp.height;
-          // v20.5 Up to 2.5x Bicubic SDF Supersampling for low-res raster slides -> 300-DPI smooth typeset curves!
+          // v20.6 Up to 2.5x Bicubic SDF Supersampling for low-res raster slides -> 300-DPI smooth typeset curves!
           const cw = sw < targetW ? Math.min(targetW, Math.round(sw * 2.8)) : Math.max(1, targetW);
           const ch = Math.max(1, Math.round(cw * sh / Math.max(1, sw)));
           const c = document.createElement('canvas');
@@ -3382,7 +3556,7 @@ function jumpColorPage(v) { const n = parseInt(v, 10); if (!isNaN(n)) loadColorP
 // Finds uploaded OR slide-captured coaching logos ANYWHERE on any page (top, bottom, left, right, corners) and erases them cleanly to #FFFFFF!
 function findAndEraseLogosV7(sData, outData, w, h, logos, logoThresh, logoPad, scratch) {
   if (!logos || !logos.length) return [];
-  // v20.5 GENIUS ORIGINAL-PAGE-FIRST + COLOR-CHANNEL + OCCLUSION-TOLERANT + POSITION-MEMORY WATERMARK ENGINE
+  // v20.6 GENIUS ORIGINAL-PAGE-FIRST + COLOR-CHANNEL + OCCLUSION-TOLERANT + POSITION-MEMORY WATERMARK ENGINE
   // Self-contained (runs identically on Main Thread AND inside Multi-Core Web Workers!)
   const activeLogos = [];
   let minWf = 0.08;
@@ -3946,7 +4120,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
   const isPureLightSlide = (settings.mode === 'light_clean') || (settings.mode === 'genius_auto' && brightFrac > 0.62 && darkFrac < 0.20);
   const isPureDarkSlide = (settings.mode === 'pw_invert') || (settings.mode === 'genius_auto' && !isPureLightSlide && veryDarkFrac > 0.72);
 
-  // ==================== v20.5 SEED-LOCKED UNIVERSAL HIGHLIGHTER UN-BLENDER ====================
+  // ==================== v20.6 SEED-LOCKED UNIVERSAL HIGHLIGHTER UN-BLENDER ====================
   // Fixes BOTH:
   //   (A) Bright yellow/green handwritten pen on dark maroon/mauve (`30x40x6`, `31x40x6=7440`) & white text on dark green pill (`Sum of Factors`)
   //       can NEVER be dilated into fake highlighter blobs -> ZERO grey blocks & ZERO hollow text even at slider = 10!
@@ -4198,7 +4372,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
   for (let k = 0; k < 256; k++) {
     let gInk;
     if (extClarity) {
-      // v20.5 SILKY-SMOOTH ZERO-STAIRCASE VECTOR-LIKE SDF CURVE:
+      // v20.6 SILKY-SMOOTH ZERO-STAIRCASE VECTOR-LIKE SDF CURVE:
       // - k <= 24  -> 0.00 ink (100% snow-white #FFFFFF paper, zero haze!)
       // - k >= 204 -> 1.00 ink (100% jet-black #000000 stroke core!)
       // - 25..203  -> 179 silky anti-aliased subpixel levels (ZERO 1-bit jagged teeth, preserves fine serifs & matras!)
@@ -4223,7 +4397,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
   const tp = (typeof settings.textProtect === 'number' && Number.isFinite(settings.textProtect)) ? Math.max(0, Math.min(10, settings.textProtect)) : 6.5;
   const hl = (typeof settings.hlClean === 'number' && Number.isFinite(settings.hlClean)) ? Math.max(0, Math.min(10, settings.hlClean)) : 7.0;
 
-  // v20.5 Wide Anti-Aliasing-Safe Tonal Ramps (~177 smooth gray shades for vector-like Devanagari & English curves!)
+  // v20.6 Wide Anti-Aliasing-Safe Tonal Ramps (~177 smooth gray shades for vector-like Devanagari & English curves!)
   const ltWhite = extClarity
     ? Math.max(176, Math.min(244, 239 - settings.bgCut * 5.0))
     : Math.max(165, Math.min(238, 232 - settings.bgCut * 7.5));
@@ -4301,7 +4475,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
           continue;
         }
 
-        // v20.5 DUAL-SCALE BICUBIC LASER DECONVOLUTION (Radius-2 + Radius-1 -> kills dhundhlapan without ringing!)
+        // v20.6 DUAL-SCALE BICUBIC LASER DECONVOLUTION (Radius-2 + Radius-1 -> kills dhundhlapan without ringing!)
         let sLum = lum;
         if (canSharpY && x > 0 && x < w - 1) {
           const lL = (77*workData[idx-4] + 150*workData[idx-3] + 29*workData[idx-2]) >> 8;
@@ -4356,7 +4530,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
       }
     }
   } else {
-    // 3) v20.5 ZERO-PASS FUSED UNSHARP (skips 82%+ background pixels -> ~40% faster + 4MB less RAM/worker!)
+    // 3) v20.6 ZERO-PASS FUSED UNSHARP (skips 82%+ background pixels -> ~40% faster + 4MB less RAM/worker!)
     const doSharpDM = settings.typedSharp !== false;
     const rowStride4DM = w << 2;
 
@@ -4724,7 +4898,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
         const isCanColor = Math.abs(mr - canR) <= 28 && Math.abs(mg - canG) <= 28 && Math.abs(mb - canB) <= 28;
         const coreRatio = 1.0 - (edgeCnt / Math.max(1, cnt));
         const rawFlatRatio = rawFlatCnt / Math.max(1, cnt);
-        // v20.5 FIX: Only mark canvas-colored regions unconditionally as background if big or solid-core;
+        // v20.6 FIX: Only mark canvas-colored regions unconditionally as background if big or solid-core;
         // tiny isolated white letters (`D,E,C,I,M,A,L` on purple banner) defer to STEP 3 where dark surroundings lock them as SOLID BLACK!
         const isCanComp = isCanColor && (cnt >= Math.max(85, Math.round(N * 0.0025)) || coreRatio >= 0.38);
         const hasRealBox = (bhC >= 7 && bwC >= 14) && ((barCnt >= minBarNeeded) || (enclCnt >= 16));
@@ -4751,7 +4925,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
         compId++;
       }
 
-      // STEP 3 (v20.5): NESTED WHITE PILL RESCUE + CANVAS-STOPPING PROXIMITY RECLAMATION + DARK-BOX WHITE-TEXT SHIELD!
+      // STEP 3 (v20.6): NESTED WHITE PILL RESCUE + CANVAS-STOPPING PROXIMITY RECLAMATION + DARK-BOX WHITE-TEXT SHIELD!
       if (bc >= 1.0 && compId > 0) {
         const palTol = Math.round(26 + bc * 1.4);
         for (let pass = 0; pass < 3; pass++) {
@@ -4786,7 +4960,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
             if (mlum > 218 && bwC >= 7 && bhC >= 7 && compCnt[cid] >= 30 && otherLightBoxHits >= 4 && otherDarkBoxHits === 0) {
               compIsBg[cid] = 1; compShield[cid] = 0; changed = true; continue;
             }
-            // Rescue 2 (v20.5): Real solid white inner box (e.g. D.S[0] = D.S[9] inside Pink) — NEVER bridged heading letters like `T G` (`rf=0.45, bw=16`)!
+            // Rescue 2 (v20.6): Real solid white inner box (e.g. D.S[0] = D.S[9] inside Pink) — NEVER bridged heading letters like `T G` (`rf=0.45, bw=16`)!
             if (mlum > 220 && bwC >= 22 && bhC >= 8 && compCnt[cid] >= 120 && compRf[cid] >= 0.62) {
               let innerTxt = 0;
               for (let yy = y0 + 1; yy < y1; yy++) {
@@ -4802,7 +4976,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
               if (innerTxt >= 8) { compIsBg[cid] = 1; compShield[cid] = 0; changed = true; continue; }
             }
 
-            // CRITICAL v20.5 GUARD: Bright white/light glyphs (`0,1,2,3,4,5`, `T G`) sitting inside a DARK box/banner
+            // CRITICAL v20.6 GUARD: Bright white/light glyphs (`0,1,2,3,4,5`, `T G`) sitting inside a DARK box/banner
             // MUST NEVER be reclaimed into white background (prevents hollow white digits & headings!)
             if (mlum > 205 && otherDarkBoxHits >= 3 && sameBgNear < 2) {
               compShield[cid] = 1; continue;
@@ -4965,7 +5139,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
         }
       }
 
-      // STEP 3C (v20.5): LIGHT-CARD-PROTECTED HEAD-START BFS
+      // STEP 3C (v20.6): LIGHT-CARD-PROTECTED HEAD-START BFS
       // Prevents dark outer navy/maroon frames (bgLum < 120) from invading white/cream cards (`Real no's / वास्तविक संख्यायें`)!
       const canLum = (77 * canR + 150 * canG + 29 * canB) >> 8;
       const qBox = new Int32Array(N), qBoxDist = new Uint8Array(N), qBoxCanFlag = new Uint8Array(N), qCan = new Int32Array(N);
@@ -5291,7 +5465,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
     }
   }
 
-  // 4.55) v20.5 HIERARCHY-PRESERVING SUBPIXEL SDF TEXT WEIGHT ENGINE (`textBold` 0..5)
+  // 4.55) v20.6 HIERARCHY-PRESERVING SUBPIXEL SDF TEXT WEIGHT ENGINE (`textBold` 0..5)
   const tb = (typeof settings.textBold === 'number' && Number.isFinite(settings.textBold)) ? Math.max(0, Math.min(5, settings.textBold)) : 0;
   if (!keepColor && tb >= 0.05 && w >= 64 && h >= 64) {
     const scaleF = Math.max(0.55, Math.min(1.6, w / 2000.0));
@@ -5344,7 +5518,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
     }
   }
 
-  // 4.6) v20.5 ZERO-BLUR L-CORNER SUBPIXEL DIAGONAL CURVE ANTI-ALIASER (Melts jagged staircase teeth on curves ONLY!)
+  // 4.6) v20.6 ZERO-BLUR L-CORNER SUBPIXEL DIAGONAL CURVE ANTI-ALIASER (Melts jagged staircase teeth on curves ONLY!)
   // Straight horizontal bars (Shirorekha), vertical stems, pure white paper, and solid black cores stay 100% untouched!
   if (!keepColor && extClarity && w >= 64 && h >= 64) {
     const aaSrc = (scratch && scratch.aaSrc && scratch.aaSrc.length === Npix) ? scratch.aaSrc : new Uint8Array(Npix);
@@ -5404,7 +5578,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
     colsToWipe.forEach(wipeCol);
   }
 
-  // 5B) v20.5 UNIVERSAL MULTI-BOX SLIDE/PAGE BORDER REMOVER (Removes 1, 2, 3+ separate rectangular borders ANYWHERE on page!)
+  // 5B) v20.6 UNIVERSAL MULTI-BOX SLIDE/PAGE BORDER REMOVER (Removes 1, 2, 3+ separate rectangular borders ANYWHERE on page!)
   // Corner-connected & thickness-verified: erases ONLY thin rectangular page/slide frames, NEVER touches heading pills, photos, tables, or page numbers!
   let boxCount = 0;
   if (settings.stripPageBoxes === true && w >= 120 && h >= 120) {
@@ -5720,7 +5894,7 @@ function getTurboWorkerPool() {
             const sy = hasCrop ? Math.round(cr.t * bmp.height) : 0;
             const sw = hasCrop ? Math.max(4, Math.round((1 - cr.l - cr.r) * bmp.width)) : bmp.width;
             const sh = hasCrop ? Math.max(4, Math.round((1 - cr.t - cr.b) * bmp.height)) : bmp.height;
-            // v20.5 Up to 2.5x BICUBIC SDF SUPERSAMPLING: smoothly upscales low-res slides (e.g. 1008px -> 2200/2400px) BEFORE cleaning
+            // v20.6 Up to 2.5x BICUBIC SDF SUPERSAMPLING: smoothly upscales low-res slides (e.g. 1008px -> 2200/2400px) BEFORE cleaning
             // so diagonal Devanagari & English curves reconstruct like razor-sharp vector fonts!
             const cw = sw < msg.cw ? Math.min(msg.cw, Math.round(sw * 2.8)) : Math.max(1, msg.cw);
             const ch = Math.max(1, Math.round(cw * sh / Math.max(1, sw)));
@@ -5849,7 +6023,7 @@ async function buildFastJpgPdfBytesSafe(pages, dropSrc = false, forceBlob = fals
       return buildFastJpgPdfBytes(pages, dropSrc);
     } catch {}
   }
-  // v20.5 ZERO-ARRAYBUFFER-HEAP NATIVE BLOB PDF 1.4 PACKER:
+  // v20.6 ZERO-ARRAYBUFFER-HEAP NATIVE BLOB PDF 1.4 PACKER:
   // Streams per-page native Blobs straight into `new Blob(chunks)` -> 0 MB contiguous ArrayBuffer allocation even for 500 pages!
   const enc = new TextEncoder();
   const chunks = [];
@@ -6428,7 +6602,7 @@ function setTouchTool(tool) {
   ov.style.cursor = tool === 'pan' ? 'default' : 'crosshair';
 }
 
-// ==================== v20.5 ZOOMABLE ORIGINAL-PDF LOGO CAPTURE MODAL + AUTO-BORDER-STRIP + SILHOUETTE MASK ====================
+// ==================== v20.6 ZOOMABLE ORIGINAL-PDF LOGO CAPTURE MODAL + AUTO-BORDER-STRIP + SILHOUETTE MASK ====================
 const lgCapState = {
   pageNum: 1,
   zoom: 2.5,
@@ -7188,7 +7362,7 @@ function canvasToImgBytes(canvas, fmt = 'jpg') {
 }
 
 
-// ==================== v20.5 EXTREME ZERO-COLOR B&W + INFINITE-ZOOM TRUE VECTOR ENGINE ====================
+// ==================== v20.6 EXTREME ZERO-COLOR B&W + INFINITE-ZOOM TRUE VECTOR ENGINE ====================
 function u8ToLatin1(u8) {
   const CHUNK = 32768;
   let out = '';
@@ -7379,7 +7553,7 @@ function getExtGStateAlphas(resources, ctx) {
   return map;
 }
 
-// ==================== v20.5 ZERO-COLOR EMBEDDED IMAGE -> CRISP B&W MONOCHROME CONVERTER ====================
+// ==================== v20.6 ZERO-COLOR EMBEDDED IMAGE -> CRISP B&W MONOCHROME CONVERTER ====================
 // Converts EVERY colored JPEG, PNG/FlateDecode RGB/CMYK/ICCBased, and Indexed palette image inside vector PDFs
 // into 100% pure B&W monochrome (zero color!) while keeping SMask transparency & detecting dark heading-pill images!
 function undoPdfImagePredictor(raw, w, h, comps, predictor) {
@@ -7854,7 +8028,7 @@ function inspectVectorPageCapability(pdfLibPage, ctx) {
 }
 
 // Rewrites a PDF Page (and all Form XObjects & Embedded Images) directly in PURE ZERO-COLOR B&W VECTOR (INFINITE 10,000% ZOOM!)
-// v20.5: ZERO image loss + 100% preserved curved diagram connectors (Vedatrayi) + snow-white cream tables (18 Puranas)!
+// v20.6: ZERO image loss + 100% preserved curved diagram connectors (Vedatrayi) + snow-white cream tables (18 Puranas)!
 async function cleanVectorPdfPageInPlace(pdfDoc, pdfLibPage, settings, masksArr, logoHits, logoPad, imgMetaCache) {
   const ctx = pdfDoc.context;
   const cb = pdfLibPage.getCropBox();
@@ -7990,7 +8164,7 @@ async function cleanVectorPdfPageInPlace(pdfDoc, pdfLibPage, settings, masksArr,
   };
 
   const whitenDarkPills = pageIsDarkSlide || boxClean >= 8.0;
-  // v20.5 PAINTER'S-ORDER SURFACE STACK: topmost painted surface (white pill OR dark banner OR B&W image) always wins!
+  // v20.6 PAINTER'S-ORDER SURFACE STACK: topmost painted surface (white pill OR dark banner OR B&W image) always wins!
   // Prevents blurred drop-shadows UNDER a white pill bar from ever making text on the white pill turn invisible white!
   const paintedSurfaces = [];
   const pushDarkSurface = (box) => {
@@ -8324,7 +8498,7 @@ async function cleanVectorPdfPageInPlace(pdfDoc, pdfLibPage, settings, masksArr,
         emitOp('sh'); ops.length = 0; continue;
       }
 
-      // ==================== v20.5 SMART DIAGRAM-SAFE VECTOR PATH HANDLER ====================
+      // ==================== v20.6 SMART DIAGRAM-SAFE VECTOR PATH HANDLER ====================
       // Preserves 100% of curved connector rings (Vedatrayi), arrows, circles, and diagrams while converting ALL colors to crisp B&W!
       if (!isOrig && (op === 'f' || op === 'F' || op === 'f*' || op === 'S' || op === 's' || op === 'B' || op === 'B*' || op === 'b' || op === 'b*')) {
         const box = getPathPageBox();
@@ -8795,7 +8969,7 @@ async function applyColorStudioToPdf() {
   const exportFmt = document.getElementById('cfgExportFmt')?.value || 'jpg';
   const total = ws.numPages;
 
-  // ZERO-OOM MOBILE RAM PROTECTION (v20.5):
+  // ZERO-OOM MOBILE RAM PROTECTION (v20.6):
   // 1) Free all preview caches & off-screen DOM canvases BEFORE starting batch processing (~150-250MB freed immediately!)
   closeColorAllPreview();
   clearColorPreviewCaches(true);
@@ -8803,7 +8977,7 @@ async function applyColorStudioToPdf() {
   freeDomCanvases(document.getElementById('removePagesContainer'));
   freeDomCanvases(document.getElementById('cropAllPagesGrid'));
 
-  // 2) DUAL-PROFILE RAM + LASER CLARITY ENGINE (v20.5):
+  // 2) DUAL-PROFILE RAM + LASER CLARITY ENGINE (v20.6):
   //    - MOBILE (`IS_MOBILE_MEM`): 100% full multi-core speed (ZERO laptop throttling!)
   //    - LAPTOP (`!IS_MOBILE_MEM`): Native Disk-Backed Blob per-page storage + bounded workers + 24-page GC sweep
   //      -> NEVER crashes/ends at Page 80-90 even at full 2800px Laser 300-DPI!
@@ -8831,7 +9005,7 @@ async function applyColorStudioToPdf() {
       await colorState.scanPromise;
     }
 
-    // v20.5 TRUE VECTOR-FIRST PATH: preserves 100% native PDF vector fonts (infinite 10,000% zoom, zero pixelation!)
+    // v20.6 TRUE VECTOR-FIRST PATH: preserves 100% native PDF vector fonts (infinite 10,000% zoom, zero pixelation!)
     const exportEngine = document.getElementById('cfgExportEngine')?.value || 'auto_vector';
     if (exportEngine === 'auto_vector') {
       const vecHandled = await tryRunTrueVectorColorClean(total, targetW, exportFmt, jpgQuality, t0);
@@ -9266,6 +9440,7 @@ async function renderCropBasePreview() {
 
   ovC.width = baseC.width;
   ovC.height = baseC.height;
+  syncInputsFromCrop();
   drawCropOverlay();
 }
 
@@ -9299,18 +9474,69 @@ function drawCropOverlay() {
   updateAllMiniCropBoxes();
 }
 
+function getCropA4FitDims() {
+  const baseC = document.getElementById('cropBaseCanvas');
+  const pw = (baseC && baseC.width > 10) ? baseC.width : 210;
+  const ph = (baseC && baseC.height > 10) ? baseC.height : 297;
+  const orientSel = document.getElementById('cfgCropA4Orient')?.value || 'auto';
+  const isLand = orientSel === 'landscape' || (orientSel === 'auto' && pw > ph * 1.05);
+  const a4W = isLand ? 297.0 : 210.0;
+  const a4H = isLand ? 210.0 : 297.0;
+  const sc = Math.min(a4W / Math.max(1, pw), a4H / Math.max(1, ph));
+  const fitW = pw * sc;
+  const fitH = ph * sc;
+  return { a4W, a4H, fitW, fitH, isLand };
+}
+
+function updateCropA4LiveInfo(dims) {
+  const el = document.getElementById('crA4LiveInfo');
+  if (!el) return;
+  const d = dims || getCropA4FitDims();
+  const b = cropState.box;
+  const keptW = Math.max(1, d.fitW * (1 - (b.left + b.right) / 100));
+  const keptH = Math.max(1, d.fitH * (1 - (b.top + b.bottom) / 100));
+  const isExactA4 = Math.abs(d.fitW - d.a4W) < 1.2 && Math.abs(d.fitH - d.a4H) < 1.2;
+  const oriTag = d.isLand ? 'A4 Landscape (297×210 mm)' : 'A4 Portrait (210×297 mm)';
+  el.textContent = `${oriTag} • ${isExactA4 ? 'Exact A4' : 'Auto-Fitted Page: ' + d.fitW.toFixed(2) + ' × ' + d.fitH.toFixed(2) + ' mm'} • Kept Area: ${keptW.toFixed(2)} × ${keptH.toFixed(2)} mm`;
+}
+
 function syncInputsFromCrop() {
-  document.getElementById('crTop').value = cropState.box.top.toFixed(1);
-  document.getElementById('crBot').value = cropState.box.bottom.toFixed(1);
-  document.getElementById('crLeft').value = cropState.box.left.toFixed(1);
-  document.getElementById('crRight').value = cropState.box.right.toFixed(1);
+  const d = getCropA4FitDims();
+  const b = cropState.box;
+  document.getElementById('crTop').value = b.top.toFixed(2);
+  document.getElementById('crBot').value = b.bottom.toFixed(2);
+  document.getElementById('crLeft').value = b.left.toFixed(2);
+  document.getElementById('crRight').value = b.right.toFixed(2);
+  const tMm = document.getElementById('crTopMm');
+  if (tMm) {
+    tMm.value = ((b.top / 100) * d.fitH).toFixed(2);
+    document.getElementById('crBotMm').value = ((b.bottom / 100) * d.fitH).toFixed(2);
+    document.getElementById('crLeftMm').value = ((b.left / 100) * d.fitW).toFixed(2);
+    document.getElementById('crRightMm').value = ((b.right / 100) * d.fitW).toFixed(2);
+  }
+  updateCropA4LiveInfo(d);
 }
 function syncCropFromInputs() {
   pushToolActionUndo('crop');
   cropState.box.top = Math.max(0, Math.min(45, parseFloat(document.getElementById('crTop').value) || 0));
   cropState.box.bottom = Math.max(0, Math.min(75, parseFloat(document.getElementById('crBot').value) || 0));
-  cropState.box.left = Math.max(0, Math.min(40, parseFloat(document.getElementById('crLeft').value) || 0));
-  cropState.box.right = Math.max(0, Math.min(40, parseFloat(document.getElementById('crRight').value) || 0));
+  cropState.box.left = Math.max(0, Math.min(45, parseFloat(document.getElementById('crLeft').value) || 0));
+  cropState.box.right = Math.max(0, Math.min(45, parseFloat(document.getElementById('crRight').value) || 0));
+  syncInputsFromCrop();
+  drawCropOverlay();
+}
+function syncCropFromMmInputs() {
+  pushToolActionUndo('crop');
+  const d = getCropA4FitDims();
+  const tMm = Math.max(0, parseFloat(document.getElementById('crTopMm').value) || 0);
+  const bMm = Math.max(0, parseFloat(document.getElementById('crBotMm').value) || 0);
+  const lMm = Math.max(0, parseFloat(document.getElementById('crLeftMm').value) || 0);
+  const rMm = Math.max(0, parseFloat(document.getElementById('crRightMm').value) || 0);
+  cropState.box.top = Math.max(0, Math.min(45, (tMm / Math.max(1, d.fitH)) * 100));
+  cropState.box.bottom = Math.max(0, Math.min(75, (bMm / Math.max(1, d.fitH)) * 100));
+  cropState.box.left = Math.max(0, Math.min(45, (lMm / Math.max(1, d.fitW)) * 100));
+  cropState.box.right = Math.max(0, Math.min(45, (rMm / Math.max(1, d.fitW)) * 100));
+  syncInputsFromCrop();
   drawCropOverlay();
 }
 function resetCropBox() {
@@ -10911,6 +11137,711 @@ async function undoToolAction(tool) {
     _isRestoringToolUndo = false;
   }
 }
+
+// ==================== STANDALONE A4 PRINT MARGIN & BOX RULER CALCULATOR (v20.6) ====================
+const a4CalcState = {
+  sourceType: null,   // 'pdf' | 'image' | 'workspace'
+  sourceName: '',
+  pdfDoc: null,       // Only owns standalone uploaded PDF (never destroys ws.pdfDoc!)
+  blobUrl: null,
+  numPages: 0,
+  curPage: 1,
+  srcCanvas: null,    // Rendered uploaded image or current PDF page
+  zoom: 1.0,
+  mode: 'left',       // 'pan' | 'left' | 'right' | 'top' | 'bottom' | 'box'
+  activeSide: 'left', // Last active line side for ±0.1/0.5mm nudge
+  // Sheet geometry in mm (recomputed on every render/config change)
+  a4W: 210.0,
+  a4H: 297.0,
+  pmMm: 0.0,          // Printer margin (0 mm Pure A4 or 4.5 mm Shop Print)
+  imgX0: 0.0,         // Fitted image/PDF rect inside A4 sheet (mm)
+  imgY0: 0.0,
+  imgW: 210.0,
+  imgH: 297.0,
+  pureFitW: 210.0,    // Fitted size on pure 0-margin A4 (matches Margin Editor 1:1!)
+  pureFitH: 297.0,
+  // Measured straight lines (stored in mm from that A4 edge, null = not placed)
+  lines: { left: null, right: null, top: null, bottom: null },
+  // Measured rectangle box (stored in A4 mm coords: { x0, y0, x1, y1 })
+  box: null,
+  isDragging: false
+};
+
+async function openA4CalcModal(autoLoadWs = false) {
+  document.getElementById('a4CalcModal').classList.remove('hidden');
+  const hasWs = !!(ws.pdfDoc && ws.numPages > 0);
+  const wsBtn = document.getElementById('btnA4LoadWs');
+  if (wsBtn) wsBtn.classList.toggle('hidden', !hasWs);
+  setA4CalcMode(a4CalcState.mode || 'left');
+  if (autoLoadWs && hasWs) {
+    await loadWorkspaceIntoA4Calc();
+  } else if (!a4CalcState.srcCanvas && hasWs) {
+    await loadWorkspaceIntoA4Calc();
+  } else if (a4CalcState.srcCanvas) {
+    applyA4CalcZoomLayout();
+    drawA4CalcOverlay();
+    renderA4CalcReadouts();
+  }
+}
+
+function closeA4CalcModal() {
+  document.getElementById('a4CalcModal').classList.add('hidden');
+}
+
+async function releaseA4CalcOwnedPdf() {
+  if (a4CalcState.sourceType === 'pdf' && a4CalcState.pdfDoc) {
+    const d = a4CalcState.pdfDoc;
+    a4CalcState.pdfDoc = null;
+    try { await d.destroy(); } catch {}
+  } else {
+    a4CalcState.pdfDoc = null;
+  }
+  if (a4CalcState.blobUrl) {
+    try { URL.revokeObjectURL(a4CalcState.blobUrl); } catch {}
+    a4CalcState.blobUrl = null;
+  }
+}
+
+async function loadWorkspaceIntoA4Calc() {
+  if (!ws.pdfDoc) { toast(tl('Workspace mein koi PDF open nahi hai.', 'वर्कस्पेस में कोई PDF खुली नहीं है।', 'No active PDF in workspace.')); return; }
+  await releaseA4CalcOwnedPdf();
+  a4CalcState.sourceType = 'workspace';
+  a4CalcState.sourceName = ws.fileName + '.pdf';
+  a4CalcState.pdfDoc = ws.pdfDoc;
+  a4CalcState.numPages = ws.numPages;
+  a4CalcState.curPage = activeTool === 'crop' ? (cropState.curPage || 1) : (activeTool === 'color' ? (colorState.curPage || 1) : 1);
+  a4CalcState.lines = { left: null, right: null, top: null, bottom: null };
+  a4CalcState.box = null;
+  await renderA4CalcCurrentSource();
+  toast(tl(`📏 "${ws.fileName}.pdf" A4 Ruler mein load ho gayi!`, `📏 "${ws.fileName}.pdf" A4 रूलर में लोड हो गई!`, `📏 Loaded "${ws.fileName}.pdf" into A4 Ruler!`));
+}
+
+document.getElementById('a4CalcUpload')?.addEventListener('change', async e => {
+  const f = e.target.files?.[0];
+  e.target.value = '';
+  if (!f) return;
+  await loadA4CalcFile(f);
+});
+
+async function loadA4CalcFile(file) {
+  const isPdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name);
+  try {
+    await releaseA4CalcOwnedPdf();
+    a4CalcState.lines = { left: null, right: null, top: null, bottom: null };
+    a4CalcState.box = null;
+    if (isPdf) {
+      const opened = await openPdfJsFromBlobOrBytes(file);
+      a4CalcState.sourceType = 'pdf';
+      a4CalcState.sourceName = file.name;
+      a4CalcState.pdfDoc = opened.doc;
+      a4CalcState.blobUrl = opened.blobUrl;
+      a4CalcState.numPages = opened.doc.numPages;
+      a4CalcState.curPage = 1;
+      await renderA4CalcCurrentSource();
+    } else {
+      const url = URL.createObjectURL(file);
+      const img = await new Promise((res, rej) => {
+        const im = new Image();
+        im.onload = () => res(im);
+        im.onerror = () => rej(new Error('Image load failed'));
+        im.src = url;
+      });
+      URL.revokeObjectURL(url);
+      const maxS = IS_SAFE_MEM ? 2000 : 2400;
+      const sc = Math.min(1.0, maxS / Math.max(1, img.naturalWidth, img.naturalHeight));
+      const c = document.createElement('canvas');
+      c.width = Math.max(2, Math.round(img.naturalWidth * sc));
+      c.height = Math.max(2, Math.round(img.naturalHeight * sc));
+      const ctx = c.getContext('2d', { alpha: false });
+      ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, c.width, c.height);
+      ctx.drawImage(img, 0, 0, c.width, c.height);
+      if (a4CalcState.srcCanvas) { a4CalcState.srcCanvas.width = 0; a4CalcState.srcCanvas.height = 0; }
+      a4CalcState.srcCanvas = c;
+      a4CalcState.sourceType = 'image';
+      a4CalcState.sourceName = file.name;
+      a4CalcState.numPages = 1;
+      a4CalcState.curPage = 1;
+      renderA4CalcSheetCanvas();
+    }
+    toast(tl(`📏 "${file.name}" A4 Sheet par exact fit ho gayi!`, `📏 "${file.name}" A4 शीट पर फिट हो गई!`, `📏 Fitted "${file.name}" onto exact A4 sheet!`));
+  } catch (err) {
+    toast('Load Error: ' + err.message);
+  }
+}
+
+async function renderA4CalcCurrentSource() {
+  if (!a4CalcState.pdfDoc) return;
+  const p = Math.max(1, Math.min(a4CalcState.numPages, a4CalcState.curPage));
+  a4CalcState.curPage = p;
+  const targetW = IS_SAFE_MEM ? 1500 : 1850;
+  const c = (a4CalcState.sourceType === 'workspace')
+    ? await renderFastPreviewCanvas(a4CalcState.pdfDoc, p, targetW)
+    : await renderPdfPageCanvas(a4CalcState.pdfDoc, p, targetW);
+  if (a4CalcState.srcCanvas) { a4CalcState.srcCanvas.width = 0; a4CalcState.srcCanvas.height = 0; }
+  a4CalcState.srcCanvas = c;
+  renderA4CalcSheetCanvas();
+}
+
+function stepA4CalcPage(d) {
+  if (!a4CalcState.pdfDoc || a4CalcState.numPages <= 1) return;
+  a4CalcState.curPage = ((a4CalcState.curPage - 1 + d + a4CalcState.numPages) % a4CalcState.numPages) + 1;
+  renderA4CalcCurrentSource();
+}
+function jumpA4CalcPage(v) {
+  if (!a4CalcState.pdfDoc) return;
+  const n = parseInt(v, 10);
+  if (!isNaN(n) && n >= 1 && n <= a4CalcState.numPages) {
+    a4CalcState.curPage = n;
+    renderA4CalcCurrentSource();
+  }
+}
+
+function onA4CalcPrintPresetChanged() {
+  const val = document.getElementById('cfgA4CalcPrintPreset').value;
+  const custWrap = document.getElementById('a4CalcCustomPmWrap');
+  if (custWrap) custWrap.classList.toggle('hidden', val !== 'custom');
+  if (val !== 'custom') {
+    const pmInp = document.getElementById('cfgA4CalcPmMm');
+    if (pmInp) pmInp.value = val;
+  }
+  onA4CalcConfigChanged();
+}
+
+function onA4CalcConfigChanged() {
+  if (a4CalcState.srcCanvas) renderA4CalcSheetCanvas();
+  else renderA4CalcReadouts();
+}
+
+// Renders the exact physical A4 sheet (`210 x 297 mm` or `297 x 210 mm`) with the uploaded PDF/image proportionally fitted & centered!
+function renderA4CalcSheetCanvas() {
+  const srcC = a4CalcState.srcCanvas;
+  if (!srcC || !srcC.width) return;
+
+  const isMulti = (a4CalcState.sourceType === 'pdf' || a4CalcState.sourceType === 'workspace') && a4CalcState.numPages > 1;
+  const navEl = document.getElementById('a4CalcPageNav');
+  if (navEl) navEl.classList.toggle('hidden', !isMulti);
+  const lblEl = document.getElementById('a4CalcPageLbl');
+  if (lblEl) lblEl.textContent = `Pg ${a4CalcState.curPage} / ${a4CalcState.numPages}`;
+  const jmpEl = document.getElementById('a4CalcPageJump');
+  if (jmpEl) jmpEl.value = a4CalcState.curPage;
+
+  const orientMode = document.getElementById('cfgA4CalcOrient')?.value || 'auto';
+  const isLand = orientMode === 'landscape' || (orientMode === 'auto' && srcC.width > srcC.height * 1.05);
+  const a4W = isLand ? 297.0 : 210.0;
+  const a4H = isLand ? 210.0 : 297.0;
+
+  const preset = document.getElementById('cfgA4CalcPrintPreset')?.value || '0';
+  const pmMm = preset === 'custom'
+    ? Math.max(0, Math.min(20, parseFloat(document.getElementById('cfgA4CalcPmMm')?.value) || 0))
+    : Math.max(0, parseFloat(preset) || 0);
+
+  // Printable area on A4 sheet
+  const availW = Math.max(20, a4W - 2 * pmMm);
+  const availH = Math.max(20, a4H - 2 * pmMm);
+  const scPrint = Math.min(availW / srcC.width, availH / srcC.height);
+  const imgW = srcC.width * scPrint;
+  const imgH = srcC.height * scPrint;
+  const imgX0 = (a4W - imgW) / 2.0;
+  const imgY0 = (a4H - imgH) / 2.0;
+
+  // Pure 0-margin A4 fit (matches Tool 4 Margin Editor mm inputs 1:1!)
+  const scPure = Math.min(a4W / srcC.width, a4H / srcC.height);
+  const pureFitW = srcC.width * scPure;
+  const pureFitH = srcC.height * scPure;
+
+  a4CalcState.a4W = a4W;
+  a4CalcState.a4H = a4H;
+  a4CalcState.pmMm = pmMm;
+  a4CalcState.imgX0 = imgX0;
+  a4CalcState.imgY0 = imgY0;
+  a4CalcState.imgW = imgW;
+  a4CalcState.imgH = imgH;
+  a4CalcState.pureFitW = pureFitW;
+  a4CalcState.pureFitH = pureFitH;
+
+  // High-resolution A4 canvas (~8 px/mm -> 1680 x 2376 px crisp text!)
+  const pxPerMm = IS_SAFE_MEM ? 7.0 : 8.5;
+  const cw = Math.round(a4W * pxPerMm);
+  const ch = Math.round(a4H * pxPerMm);
+
+  const baseC = document.getElementById('a4CalcBaseCanvas');
+  const ovC = document.getElementById('a4CalcOverlayCanvas');
+  baseC.width = cw; baseC.height = ch;
+  ovC.width = cw; ovC.height = ch;
+
+  const ctx = baseC.getContext('2d', { alpha: false });
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0, 0, cw, ch);
+
+  const dx = imgX0 * pxPerMm, dy = imgY0 * pxPerMm;
+  const dw = imgW * pxPerMm, dh = imgH * pxPerMm;
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = 'high';
+  ctx.drawImage(srcC, dx, dy, dw, dh);
+
+  // Subtle dashed guide if content doesn't fill 100% of A4 paper (shows exact fitted page boundary on A4!)
+  if (imgX0 > 0.4 || imgY0 > 0.4) {
+    ctx.save();
+    ctx.strokeStyle = 'rgba(100, 116, 139, 0.48)';
+    ctx.lineWidth = Math.max(1.2, cw / 900);
+    ctx.setLineDash([8, 6]);
+    ctx.strokeRect(dx, dy, dw, dh);
+    ctx.restore();
+  }
+
+  document.getElementById('a4CalcEmpty').classList.add('hidden');
+  document.getElementById('a4CalcStack').classList.remove('hidden');
+
+  const fitBadge = document.getElementById('a4CalcFitBadge');
+  if (fitBadge) {
+    const oriTxt = isLand ? 'A4 Landscape 297×210' : 'A4 Portrait 210×297';
+    fitBadge.textContent = `${oriTxt} • Content: ${imgW.toFixed(1)}×${imgH.toFixed(1)} mm${pmMm > 0 ? ' (Shop +' + pmMm + 'mm)' : ''}`;
+  }
+
+  applyA4CalcZoomLayout();
+  drawA4CalcOverlay();
+  renderA4CalcReadouts();
+}
+
+function applyA4CalcZoomLayout() {
+  const vp = document.getElementById('a4CalcViewport');
+  const stack = document.getElementById('a4CalcStack');
+  const base = document.getElementById('a4CalcBaseCanvas');
+  if (!vp || !stack || !base || !base.width) return;
+  const maxFitW = Math.max(240, vp.clientWidth - 34);
+  const maxFitH = Math.max(220, vp.clientHeight - 28);
+  const fitScale = Math.min(maxFitW / base.width, maxFitH / base.height);
+  const baseCssW = Math.max(200, Math.round(base.width * fitScale));
+  const cssW = Math.round(baseCssW * a4CalcState.zoom);
+  const cssH = Math.round(cssW * base.height / Math.max(1, base.width));
+  stack.style.width = cssW + 'px';
+  stack.style.height = cssH + 'px';
+  base.style.width = cssW + 'px';
+  base.style.height = cssH + 'px';
+  document.getElementById('a4CalcZoomLbl').textContent = Math.round(a4CalcState.zoom * 100) + '%';
+}
+
+function setA4CalcZoom(z) {
+  const vp = document.getElementById('a4CalcViewport');
+  const oldZ = a4CalcState.zoom;
+  const cxF = vp ? (vp.scrollLeft + vp.clientWidth / 2) / Math.max(1, vp.scrollWidth) : 0.5;
+  const cyF = vp ? (vp.scrollTop + vp.clientHeight / 2) / Math.max(1, vp.scrollHeight) : 0.5;
+  a4CalcState.zoom = Math.max(1.0, Math.min(6.0, z));
+  applyA4CalcZoomLayout();
+  if (vp && oldZ !== a4CalcState.zoom) {
+    vp.scrollLeft = Math.max(0, cxF * vp.scrollWidth - vp.clientWidth / 2);
+    vp.scrollTop = Math.max(0, cyF * vp.scrollHeight - vp.clientHeight / 2);
+  }
+}
+function adjustA4CalcZoom(d) { setA4CalcZoom(a4CalcState.zoom + d); }
+
+function setA4CalcMode(mode) {
+  a4CalcState.mode = mode;
+  if (mode === 'left' || mode === 'right' || mode === 'top' || mode === 'bottom') a4CalcState.activeSide = mode;
+  ['pan', 'left', 'right', 'top', 'bottom', 'box'].forEach(m => {
+    const b = document.getElementById('a4Mode_' + m);
+    if (b) b.classList.toggle('active', m === mode);
+  });
+  const ov = document.getElementById('a4CalcOverlayCanvas');
+  if (ov) {
+    ov.style.pointerEvents = mode === 'pan' ? 'none' : 'auto';
+    ov.style.touchAction = mode === 'pan' ? 'auto' : 'none';
+    ov.style.cursor = mode === 'pan' ? 'grab' : (mode === 'left' || mode === 'right' ? 'ew-resize' : (mode === 'top' || mode === 'bottom' ? 'ns-resize' : 'crosshair'));
+  }
+  updateA4CalcNudgeVisibility();
+  renderA4CalcReadouts();
+}
+
+function updateA4CalcNudgeVisibility() {
+  const wrap = document.getElementById('a4CalcNudgeWrap');
+  if (!wrap) return;
+  const s = a4CalcState.activeSide;
+  const canNudge = (a4CalcState.mode !== 'box' && a4CalcState.mode !== 'pan') && (a4CalcState.lines[s] !== null);
+  wrap.classList.toggle('hidden', !canNudge);
+}
+
+function nudgeActiveA4Line(deltaMm) {
+  const s = a4CalcState.activeSide;
+  if (a4CalcState.lines[s] === null) return;
+  const maxDim = (s === 'left' || s === 'right') ? a4CalcState.a4W : a4CalcState.a4H;
+  a4CalcState.lines[s] = Math.max(0, Math.min(maxDim, a4CalcState.lines[s] + deltaMm));
+  drawA4CalcOverlay();
+  renderA4CalcReadouts();
+}
+
+function clearA4CalcMarks() {
+  a4CalcState.lines = { left: null, right: null, top: null, bottom: null };
+  a4CalcState.box = null;
+  updateA4CalcNudgeVisibility();
+  drawA4CalcOverlay();
+  renderA4CalcReadouts();
+}
+
+function clearSingleA4Line(side) {
+  if (side === 'box') a4CalcState.box = null;
+  else a4CalcState.lines[side] = null;
+  updateA4CalcNudgeVisibility();
+  drawA4CalcOverlay();
+  renderA4CalcReadouts();
+}
+
+// Compute exact A4 mm, A4 %, Margin-Editor Crop mm & Crop % for a straight edge line
+function computeA4LineMetrics(side, mmFromA4Edge) {
+  const { a4W, a4H, imgX0, imgY0, imgW, imgH, pureFitW, pureFitH } = a4CalcState;
+  const isHorizMeasure = (side === 'left' || side === 'right');
+  const a4Total = isHorizMeasure ? a4W : a4H;
+  const a4Pct = (mmFromA4Edge / a4Total) * 100.0;
+
+  let imgLead = 0, imgSpan = 1, pureSpan = 1;
+  if (side === 'left') { imgLead = imgX0; imgSpan = imgW; pureSpan = pureFitW; }
+  else if (side === 'right') { imgLead = a4W - (imgX0 + imgW); imgSpan = imgW; pureSpan = pureFitW; }
+  else if (side === 'top') { imgLead = imgY0; imgSpan = imgH; pureSpan = pureFitH; }
+  else { imgLead = a4H - (imgY0 + imgH); imgSpan = imgH; pureSpan = pureFitH; }
+
+  const insideImgMm = mmFromA4Edge - imgLead;
+  const cropPct = Math.max(0, Math.min(95, (insideImgMm / Math.max(1, imgSpan)) * 100.0));
+  const editorMm = (cropPct / 100.0) * pureSpan;
+  const outsidePage = insideImgMm < -0.05;
+  return { a4Mm: mmFromA4Edge, a4Pct, insideImgMm, cropPct, editorMm, outsidePage };
+}
+
+function drawA4CalcOverlay() {
+  const ov = document.getElementById('a4CalcOverlayCanvas');
+  if (!ov || !ov.width || !a4CalcState.srcCanvas) return;
+  const ctx = ov.getContext('2d');
+  const cw = ov.width, ch = ov.height;
+  const { a4W, a4H, lines, box } = a4CalcState;
+  const sx = cw / a4W, sy = ch / a4H;
+  ctx.clearRect(0, 0, cw, ch);
+
+  const showSpiral = !!document.getElementById('chkA4CalcSpiral')?.checked;
+  const showRuler = !!document.getElementById('chkA4CalcRuler')?.checked;
+
+  // 1) Optional Spiral Punch Hole Guide on Left Edge (4.4 mm .. 9.8 mm from A4 edge!)
+  if (showSpiral) {
+    const h0 = 4.4 * sx, h1 = 9.8 * sx;
+    ctx.save();
+    ctx.fillStyle = 'rgba(239, 68, 68, 0.16)';
+    ctx.fillRect(0, 0, h1, ch);
+    ctx.fillStyle = 'rgba(239, 68, 68, 0.34)';
+    ctx.fillRect(h0, 0, h1 - h0, ch);
+    ctx.strokeStyle = 'rgba(239, 68, 68, 0.85)';
+    ctx.lineWidth = Math.max(1.5, cw / 950);
+    ctx.setLineDash([7, 5]);
+    ctx.beginPath(); ctx.moveTo(h1, 0); ctx.lineTo(h1, ch); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = 'rgba(185, 28, 28, 0.42)';
+    const holeR = 2.0 * sx;
+    for (let ymm = 10; ymm < a4H - 6; ymm += 12.7) {
+      ctx.beginPath(); ctx.arc(7.1 * sx, ymm * sy, holeR, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  // 2) Optional A4 Millimeter Ruler Ticks along Top & Left edges
+  if (showRuler) {
+    ctx.save();
+    const tickBg = Math.round(cw * 0.019);
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.72)';
+    ctx.fillRect(0, 0, cw, tickBg);
+    ctx.fillRect(0, 0, tickBg, ch);
+    ctx.strokeStyle = 'rgba(248, 250, 252, 0.85)';
+    ctx.fillStyle = '#f8fafc';
+    ctx.lineWidth = Math.max(1, cw / 1400);
+    const fSz = Math.max(11, Math.round(cw * 0.0095));
+    ctx.font = `700 ${fSz}px sans-serif`;
+    ctx.textBaseline = 'top';
+    for (let mm = 0; mm <= a4W; mm += 5) {
+      const px = mm * sx;
+      const isMajor = (mm % 10 === 0);
+      ctx.beginPath(); ctx.moveTo(px, 0); ctx.lineTo(px, isMajor ? tickBg * 0.62 : tickBg * 0.35); ctx.stroke();
+      if (isMajor && mm > 0 && mm < a4W - 6) ctx.fillText(String(mm), px + 2, 2);
+    }
+    for (let mm = 0; mm <= a4H; mm += 5) {
+      const py = mm * sy;
+      const isMajor = (mm % 10 === 0);
+      ctx.beginPath(); ctx.moveTo(0, py); ctx.lineTo(isMajor ? tickBg * 0.62 : tickBg * 0.35, py); ctx.stroke();
+      if (isMajor && mm > 0 && mm < a4H - 6) ctx.fillText(String(mm), 2, py + 2);
+    }
+    ctx.restore();
+  }
+
+  const drawTag = (x, y, text, bgColor) => {
+    ctx.save();
+    const fs = Math.max(15, Math.round(cw * 0.0145));
+    ctx.font = `800 ${fs}px sans-serif`;
+    const tw = ctx.measureText(text).width;
+    const padX = Math.round(fs * 0.55), padY = Math.round(fs * 0.35);
+    const bw = tw + padX * 2, bh = fs + padY * 2;
+    const bx = Math.max(4, Math.min(cw - bw - 4, x));
+    const by = Math.max(4, Math.min(ch - bh - 4, y));
+    ctx.fillStyle = bgColor;
+    ctx.beginPath();
+    if (ctx.roundRect) ctx.roundRect(bx, by, bw, bh, 6);
+    else ctx.rect(bx, by, bw, bh);
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,0.85)';
+    ctx.lineWidth = Math.max(1.5, cw / 1000);
+    ctx.stroke();
+    ctx.fillStyle = '#ffffff';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(text, bx + padX, by + bh / 2);
+    ctx.restore();
+  };
+
+  // 3) Draw Straight Edge Lines (100% perfectly vertical/horizontal + shaded measured span from A4 edge!)
+  const sideColors = {
+    left:   { stroke: '#0ea5e9', fill: 'rgba(14,165,233,0.16)', tag: 'rgba(2,132,199,0.94)' },
+    right:  { stroke: '#22c55e', fill: 'rgba(34,197,94,0.16)',  tag: 'rgba(21,128,61,0.94)' },
+    top:    { stroke: '#f59e0b', fill: 'rgba(245,158,11,0.16)', tag: 'rgba(180,83,9,0.94)' },
+    bottom: { stroke: '#ec4899', fill: 'rgba(236,72,153,0.16)', tag: 'rgba(190,24,93,0.94)' }
+  };
+  const lw = Math.max(2.5, cw / 520);
+
+  if (lines.left !== null) {
+    const px = lines.left * sx;
+    const m = computeA4LineMetrics('left', lines.left);
+    ctx.fillStyle = sideColors.left.fill; ctx.fillRect(0, 0, px, ch);
+    ctx.strokeStyle = sideColors.left.stroke; ctx.lineWidth = lw;
+    ctx.beginPath(); ctx.moveTo(px, 0); ctx.lineTo(px, ch); ctx.stroke();
+    drawTag(px + 8, ch * 0.12, `L: ${m.a4Mm.toFixed(2)} mm (${m.cropPct.toFixed(2)}%)`, sideColors.left.tag);
+  }
+  if (lines.right !== null) {
+    const px = (a4W - lines.right) * sx;
+    const m = computeA4LineMetrics('right', lines.right);
+    ctx.fillStyle = sideColors.right.fill; ctx.fillRect(px, 0, cw - px, ch);
+    ctx.strokeStyle = sideColors.right.stroke; ctx.lineWidth = lw;
+    ctx.beginPath(); ctx.moveTo(px, 0); ctx.lineTo(px, ch); ctx.stroke();
+    drawTag(px - cw * 0.24, ch * 0.20, `R: ${m.a4Mm.toFixed(2)} mm (${m.cropPct.toFixed(2)}%)`, sideColors.right.tag);
+  }
+  if (lines.top !== null) {
+    const py = lines.top * sy;
+    const m = computeA4LineMetrics('top', lines.top);
+    ctx.fillStyle = sideColors.top.fill; ctx.fillRect(0, 0, cw, py);
+    ctx.strokeStyle = sideColors.top.stroke; ctx.lineWidth = lw;
+    ctx.beginPath(); ctx.moveTo(0, py); ctx.lineTo(cw, py); ctx.stroke();
+    drawTag(cw * 0.28, py + 8, `T: ${m.a4Mm.toFixed(2)} mm (${m.cropPct.toFixed(2)}%)`, sideColors.top.tag);
+  }
+  if (lines.bottom !== null) {
+    const py = (a4H - lines.bottom) * sy;
+    const m = computeA4LineMetrics('bottom', lines.bottom);
+    ctx.fillStyle = sideColors.bottom.fill; ctx.fillRect(0, py, cw, ch - py);
+    ctx.strokeStyle = sideColors.bottom.stroke; ctx.lineWidth = lw;
+    ctx.beginPath(); ctx.moveTo(0, py); ctx.lineTo(cw, py); ctx.stroke();
+    drawTag(cw * 0.28, py - cw * 0.045, `B: ${m.a4Mm.toFixed(2)} mm (${m.cropPct.toFixed(2)}%)`, sideColors.bottom.tag);
+  }
+
+  // 4) Draw Rectangle Box Span Ruler with exact Width (mm) & Height (mm) callouts!
+  if (box) {
+    const bx0 = Math.min(box.x0, box.x1), bx1 = Math.max(box.x0, box.x1);
+    const by0 = Math.min(box.y0, box.y1), by1 = Math.max(box.y0, box.y1);
+    const wMm = bx1 - bx0, hMm = by1 - by0;
+    const px0 = bx0 * sx, py0 = by0 * sy, pw = wMm * sx, ph = hMm * sy;
+    ctx.save();
+    ctx.fillStyle = 'rgba(168, 85, 247, 0.17)';
+    ctx.strokeStyle = '#a855f7';
+    ctx.lineWidth = Math.max(2.5, cw / 500);
+    ctx.fillRect(px0, py0, pw, ph);
+    ctx.strokeRect(px0, py0, pw, ph);
+    ctx.setLineDash([6, 4]);
+    ctx.strokeStyle = 'rgba(126, 34, 206, 0.85)';
+    ctx.lineWidth = Math.max(1.5, cw / 850);
+    ctx.beginPath();
+    ctx.moveTo(px0, py0 + ph / 2); ctx.lineTo(px0 + pw, py0 + ph / 2);
+    ctx.moveTo(px0 + pw / 2, py0); ctx.lineTo(px0 + pw / 2, py0 + ph);
+    ctx.stroke();
+    ctx.restore();
+    if (wMm >= 0.2 || hMm >= 0.2) {
+      drawTag(px0 + Math.max(0, pw / 2 - cw * 0.08), py0 - cw * 0.042, `↔ ${wMm.toFixed(2)} mm`, 'rgba(126,34,206,0.95)');
+      drawTag(px0 + pw + 8, py0 + ph / 2 - cw * 0.018, `↕ ${hMm.toFixed(2)} mm`, 'rgba(126,34,206,0.95)');
+    }
+  }
+}
+
+function renderA4CalcReadouts() {
+  const grid = document.getElementById('a4CalcReadoutGrid');
+  const titleEl = document.getElementById('a4CalcSummaryTitle');
+  const btnCopy = document.getElementById('btnA4CopyVals');
+  const btnSend = document.getElementById('btnA4SendToCrop');
+  if (!grid || !titleEl) return;
+
+  const { a4W, a4H, lines, box } = a4CalcState;
+  const sides = [
+    { key: 'left',   lbl: '┃ Left Margin',   col: '#38bdf8' },
+    { key: 'right',  lbl: '┃ Right Margin',  col: '#4ade80' },
+    { key: 'top',    lbl: '━ Top Margin',    col: '#fbbf24' },
+    { key: 'bottom', lbl: '━ Bottom Margin', col: '#f472b6' }
+  ];
+
+  const cards = [];
+  let anyPlaced = false;
+  for (const s of sides) {
+    const val = lines[s.key];
+    if (val === null) continue;
+    anyPlaced = true;
+    const m = computeA4LineMetrics(s.key, val);
+    let spiralHtml = '';
+    if (s.key === 'left' || s.key === 'right') {
+      const diff = m.a4Mm - 9.8;
+      spiralHtml = diff >= 0.7
+        ? `<div style="color:#86efac; font-size:0.68rem; font-weight:800;">✅ Spiral Safe (+${diff.toFixed(2)} mm clear of 9.8mm hole)</div>`
+        : (diff >= -0.3
+          ? `<div style="color:#fde68a; font-size:0.68rem; font-weight:800;">🎯 Exact Hole Edge (${m.a4Mm.toFixed(2)} mm vs 9.8mm)</div>`
+          : `<div style="color:#fca5a5; font-size:0.68rem; font-weight:800;">⚠️ Hole Danger (${Math.abs(diff).toFixed(2)} mm inside 9.8mm punch!)</div>`);
+    }
+    cards.push(`
+      <div class="a4calc-pill-card ${a4CalcState.activeSide === s.key ? 'active-side' : ''}" onclick="setA4CalcMode('${s.key}')">
+        <div class="between" style="margin-bottom:3px;">
+          <strong style="color:${s.col};">${s.lbl}</strong>
+          <button type="button" class="btn btn-sm btn-outline" style="padding:1px 6px; font-size:0.65rem;" onclick="event.stopPropagation(); clearSingleA4Line('${s.key}')">✕</button>
+        </div>
+        <div><strong>A4 Edge → Line:</strong> <span style="color:#fff; font-weight:900;">${m.a4Mm.toFixed(2)} mm</span> <span class="muted">(${(m.a4Mm/10).toFixed(2)} cm • ${m.a4Pct.toFixed(2)}% of A4)</span></div>
+        <div><strong>Margin Editor Crop:</strong> <span style="color:#fde68a; font-weight:900;">${m.editorMm.toFixed(2)} mm</span> | <span style="color:#86efac; font-weight:900;">${m.cropPct.toFixed(2)}%</span></div>
+        ${spiralHtml}
+      </div>
+    `);
+  }
+
+  if (box) {
+    const bx0 = Math.min(box.x0, box.x1), bx1 = Math.max(box.x0, box.x1);
+    const by0 = Math.min(box.y0, box.y1), by1 = Math.max(box.y0, box.y1);
+    const wMm = bx1 - bx0, hMm = by1 - by0;
+    const diagMm = Math.hypot(wMm, hMm);
+    const rMm = a4W - bx1, bMm = a4H - by1;
+    if (wMm > 0.05 || hMm > 0.05) {
+      anyPlaced = true;
+      cards.push(`
+        <div class="a4calc-pill-card box-card" style="grid-column: 1 / -1;">
+          <div class="between" style="margin-bottom:3px;">
+            <strong style="color:#e9d5ff;">▭ Box Ruler (Dono Sides Ke Beech Ka Exact A4 Distance)</strong>
+            <button type="button" class="btn btn-sm btn-outline" style="padding:1px 6px; font-size:0.65rem;" onclick="clearSingleA4Line('box')">✕</button>
+          </div>
+          <div class="row" style="gap:14px;">
+            <div><strong>↔ Width (Left–Right):</strong> <span style="color:#fff; font-weight:900;">${wMm.toFixed(2)} mm</span> <span class="muted">(${(wMm/10).toFixed(2)} cm • ${(wMm/a4W*100).toFixed(2)}%)</span></div>
+            <div><strong>↕ Height (Top–Bottom):</strong> <span style="color:#fff; font-weight:900;">${hMm.toFixed(2)} mm</span> <span class="muted">(${(hMm/10).toFixed(2)} cm • ${(hMm/a4H*100).toFixed(2)}%)</span></div>
+            <div><strong>⤢ Diagonal:</strong> <span style="color:#fde68a; font-weight:900;">${diagMm.toFixed(2)} mm</span></div>
+          </div>
+          <div class="muted" style="font-size:0.69rem; margin-top:3px;">
+            From A4 Edges → L: <strong>${bx0.toFixed(2)} mm</strong> | R: <strong>${rMm.toFixed(2)} mm</strong> | T: <strong>${by0.toFixed(2)} mm</strong> | B: <strong>${bMm.toFixed(2)} mm</strong>
+          </div>
+        </div>
+      `);
+    }
+  }
+
+  grid.innerHTML = cards.join('');
+  if (btnCopy) btnCopy.classList.toggle('hidden', !anyPlaced);
+  const canSend = anyPlaced && !!(ws.pdfDoc && ws.numPages > 0);
+  if (btnSend) btnSend.classList.toggle('hidden', !canSend);
+
+  if (!a4CalcState.srcCanvas) {
+    titleEl.textContent = '📏 Pehle koi PDF ya Image upload karein (ya Current PDF dabayein)';
+  } else if (!anyPlaced) {
+    titleEl.textContent = `📏 Active Tool: ${a4CalcState.mode.toUpperCase()} — A4 Sheet par tap/drag karein (line 100% seedhi banegi!)`;
+  } else {
+    titleEl.textContent = `✅ Live A4 Measurement (${a4W}×${a4H} mm) — Nudge (±0.1mm) se aur fine-tune kar sakte hain`;
+  }
+}
+
+function copyA4CalcResults() {
+  const out = [`A4 Print Sheet (${a4CalcState.a4W} x ${a4CalcState.a4H} mm, Printer Margin: ${a4CalcState.pmMm} mm)`];
+  ['left', 'right', 'top', 'bottom'].forEach(s => {
+    if (a4CalcState.lines[s] !== null) {
+      const m = computeA4LineMetrics(s, a4CalcState.lines[s]);
+      out.push(`${s.toUpperCase()}: A4=${m.a4Mm.toFixed(2)}mm (${m.a4Pct.toFixed(2)}%) | MarginEditor=${m.editorMm.toFixed(2)}mm (${m.cropPct.toFixed(2)}%)`);
+    }
+  });
+  if (a4CalcState.box) {
+    const b = a4CalcState.box;
+    const wMm = Math.abs(b.x1 - b.x0), hMm = Math.abs(b.y1 - b.y0);
+    out.push(`BOX: Width=${wMm.toFixed(2)}mm (${(wMm/10).toFixed(2)}cm), Height=${hMm.toFixed(2)}mm (${(hMm/10).toFixed(2)}cm), Diag=${Math.hypot(wMm, hMm).toFixed(2)}mm`);
+  }
+  const txt = out.join('\n');
+  if (navigator.clipboard?.writeText) navigator.clipboard.writeText(txt).then(() => toast('📋 Exact mm & % values copied!')).catch(() => toast(txt));
+  else toast(txt);
+}
+
+async function sendA4CalcToMarginEditor() {
+  if (!ws.pdfDoc) { toast('Workspace mein koi PDF nahi hai.'); return; }
+  const { lines, box, a4W, a4H } = a4CalcState;
+  const hasLines = lines.left !== null || lines.right !== null || lines.top !== null || lines.bottom !== null;
+  if (!hasLines && !box) return;
+
+  const nextBox = { ...cropState.box };
+  if (hasLines) {
+    if (lines.left !== null) nextBox.left = Math.min(45, computeA4LineMetrics('left', lines.left).cropPct);
+    if (lines.right !== null) nextBox.right = Math.min(45, computeA4LineMetrics('right', lines.right).cropPct);
+    if (lines.top !== null) nextBox.top = Math.min(45, computeA4LineMetrics('top', lines.top).cropPct);
+    if (lines.bottom !== null) nextBox.bottom = Math.min(75, computeA4LineMetrics('bottom', lines.bottom).cropPct);
+  } else if (box) {
+    const bx0 = Math.min(box.x0, box.x1), bx1 = Math.max(box.x0, box.x1);
+    const by0 = Math.min(box.y0, box.y1), by1 = Math.max(box.y0, box.y1);
+    nextBox.left = Math.min(45, computeA4LineMetrics('left', bx0).cropPct);
+    nextBox.right = Math.min(45, computeA4LineMetrics('right', a4W - bx1).cropPct);
+    nextBox.top = Math.min(45, computeA4LineMetrics('top', by0).cropPct);
+    nextBox.bottom = Math.min(75, computeA4LineMetrics('bottom', a4H - by1).cropPct);
+  }
+
+  closeA4CalcModal();
+  if (activeTool !== 'crop') await switchTool('crop');
+  pushToolActionUndo('crop');
+  cropState.box = nextBox;
+  syncInputsFromCrop();
+  drawCropOverlay();
+  toast(tl('✅ Exact A4 mm & % values Margin Editor mein set ho gayi! Ab 1-Click Apply daba dein.', '✅ सटीक A4 mm व % मान मार्जिन एडिटर में सेट हो गए!', '✅ Exact A4 mm & % values transferred to Margin Editor!'));
+}
+
+(function bindA4CalcPointerEvents() {
+  const ov = document.getElementById('a4CalcOverlayCanvas');
+  if (!ov) return;
+  const getMmPt = e => {
+    const r = ov.getBoundingClientRect();
+    const nx = Math.max(0, Math.min(1, (e.clientX - r.left) / Math.max(1, r.width)));
+    const ny = Math.max(0, Math.min(1, (e.clientY - r.top) / Math.max(1, r.height)));
+    return { x: nx * a4CalcState.a4W, y: ny * a4CalcState.a4H };
+  };
+  const applyLineFromPt = pt => {
+    const m = a4CalcState.mode;
+    if (m === 'left') a4CalcState.lines.left = pt.x;
+    else if (m === 'right') a4CalcState.lines.right = a4CalcState.a4W - pt.x;
+    else if (m === 'top') a4CalcState.lines.top = pt.y;
+    else if (m === 'bottom') a4CalcState.lines.bottom = a4CalcState.a4H - pt.y;
+    updateA4CalcNudgeVisibility();
+    drawA4CalcOverlay();
+    renderA4CalcReadouts();
+  };
+
+  ov.addEventListener('pointerdown', e => {
+    if (!a4CalcState.srcCanvas || a4CalcState.mode === 'pan') return;
+    e.preventDefault();
+    ov.setPointerCapture(e.pointerId);
+    const pt = getMmPt(e);
+    a4CalcState.isDragging = true;
+    if (a4CalcState.mode === 'box') {
+      a4CalcState.box = { x0: pt.x, y0: pt.y, x1: pt.x, y1: pt.y };
+      drawA4CalcOverlay();
+      renderA4CalcReadouts();
+    } else {
+      applyLineFromPt(pt);
+    }
+  });
+  ov.addEventListener('pointermove', e => {
+    if (!a4CalcState.isDragging) return;
+    e.preventDefault();
+    const pt = getMmPt(e);
+    if (a4CalcState.mode === 'box' && a4CalcState.box) {
+      a4CalcState.box.x1 = pt.x;
+      a4CalcState.box.y1 = pt.y;
+      drawA4CalcOverlay();
+      renderA4CalcReadouts();
+    } else {
+      applyLineFromPt(pt);
+    }
+  });
+  const endAct = () => { a4CalcState.isDragging = false; };
+  ov.addEventListener('pointerup', endAct);
+  ov.addEventListener('pointercancel', endAct);
+})();
 
 // ==================== INIT & TRUE 100% DATA-OFF OFFLINE PWA SW ====================
 applyTheme(localStorage.getItem('pdf_studio_theme') || 'dark');
