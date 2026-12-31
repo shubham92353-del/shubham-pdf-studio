@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<!-- Shubham PDF Print Studio Pro v20.13 Laser-Type 300-DPI Anti-Aliased Engine (Zero Pixelation + Zero Bloat) — 100% Offline 5-in-1 Chained PDF Studio | Owner: Shubham Patel -->
+<!-- Shubham PDF Print Studio Pro v20.14 Laser-Type 300-DPI Anti-Aliased Engine (Zero Pixelation + Zero Bloat) — 100% Offline 5-in-1 Chained PDF Studio | Owner: Shubham Patel -->
 <html lang="hi">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#040814" />
-  <title>🖨️ Shubham PDF Print Studio Pro v20.13</title>
+  <title>🖨️ Shubham PDF Print Studio Pro v20.14</title>
   <link rel="manifest" href="manifest.json" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
@@ -452,6 +452,17 @@
       width: 56px; height: 56px; object-fit: contain; border-radius: 8px;
       background: #fff; border: 1.5px solid #38bdf8; padding: 3px; flex-shrink: 0;
     }
+    .smart-rm-card {
+      padding: 11px 12px; border-radius: 15px; margin: 9px 0;
+      background: linear-gradient(135deg, rgba(168,85,247,0.14), rgba(16,185,129,0.11));
+      border: 1.5px solid rgba(192,132,252,0.52);
+    }
+    .sr-ba-wrap { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .sr-ba-thumb {
+      width: 58px; height: 58px; object-fit: contain; border-radius: 8px;
+      background: #fff; border: 1.5px solid #c084fc; padding: 2px;
+    }
+    .sr-ba-thumb.after { border-color: #22c55e; }
     .a4calc-modal-card {
       background: var(--glass); border: 1px solid var(--border); border-radius: 22px;
       padding: 12px; width: 100%; max-width: 1020px; height: 95vh;
@@ -525,7 +536,7 @@
   <div class="brand">
     <div class="brand-ico">🖨️</div>
     <div>
-      <div class="brand-t">Shubham PDF Print Studio v20.13</div>
+      <div class="brand-t">Shubham PDF Print Studio v20.14</div>
       <div class="brand-s" data-i18n="hdr_sub">Genius Offline Engine • Unlimited Size &amp; Pages • Owner: Shubham Patel</div>
     </div>
   </div>
@@ -622,7 +633,7 @@
   </div>
 </div>
 
-<!-- DEDICATED ZOOMABLE ORIGINAL-PDF WATERMARK / LOGO CAPTURE MODAL (v20.13) -->
+<!-- DEDICATED ZOOMABLE ORIGINAL-PDF WATERMARK / LOGO CAPTURE MODAL (v20.14) -->
 <div id="logoCaptureModal" class="modal-bg hidden" onclick="if(event.target===this) closeLogoCaptureModal()">
   <div class="lgcap-modal-card">
     <div class="between" style="padding-bottom:7px; border-bottom:1px solid var(--border-soft);">
@@ -671,6 +682,61 @@
   </div>
 </div>
 
+<!-- DEDICATED ZOOMABLE SMART BOX-SAFE IMAGE / STICKER REMOVER MODAL (v20.14) -->
+<div id="smartRemoveModal" class="modal-bg hidden" onclick="if(event.target===this) closeSmartRemoveModal()">
+  <div class="lgcap-modal-card">
+    <div class="between" style="padding-bottom:7px; border-bottom:1px solid var(--border-soft);">
+      <div>
+        <strong style="font-size:0.95rem; color:#e9d5ff;">🧹 Zoom &amp; Remove Image / Sticker (Box-Safe Auto-Repair)</strong>
+        <div class="muted" style="font-size:0.70rem;">Pehle <strong>Zoom</strong> karke image paas layein, phir <strong>✂️ Select Image</strong> daba kar box drag karein — image hategi aur peeche ka box 100% bina tute / auto-repair hokar ban jayega!</div>
+      </div>
+      <div class="row" style="gap:5px;">
+        <button type="button" class="btn btn-sm btn-outline" onclick="stepSrCapPage(-1)">←</button>
+        <span id="srCapPageLbl" class="badge b-blue">Pg 1</span>
+        <button type="button" class="btn btn-sm btn-outline" onclick="stepSrCapPage(1)">→</button>
+        <button type="button" class="btn btn-sm btn-red" onclick="closeSmartRemoveModal()">✕</button>
+      </div>
+    </div>
+    <div class="row" style="gap:6px; margin:7px 0; align-items:center;">
+      <button id="btnSrCapPan" type="button" class="btn btn-sm btn-blue" onclick="setSrCapMode('pan')">🖐️ Move / Scroll</button>
+      <button id="btnSrCapDraw" type="button" class="btn btn-sm btn-purple" onclick="setSrCapMode('draw')">✂️ Select Image</button>
+      <button type="button" class="btn btn-sm btn-outline" onclick="adjustSrCapZoom(-0.5)">➖</button>
+      <span id="srCapZoomLbl" class="badge b-purple">200%</span>
+      <button type="button" class="btn btn-sm btn-outline" onclick="adjustSrCapZoom(0.5)">➕</button>
+      <button type="button" class="btn btn-sm btn-outline" onclick="setSrCapZoom(1)">100%</button>
+      <button type="button" class="btn btn-sm btn-outline" onclick="setSrCapZoom(2)">200%</button>
+      <button type="button" class="btn btn-sm btn-outline" onclick="setSrCapZoom(3)">300%</button>
+      <button type="button" class="btn btn-sm btn-outline" onclick="setSrCapZoom(4)">400%</button>
+      <label class="chk-row" style="font-size:0.72rem; margin-left:auto;"><input type="checkbox" id="chkSrCapOrig" checked onchange="renderSrCapCanvas()" /> <span>👁️ Original Color</span></label>
+      <label class="chk-row" style="font-size:0.72rem;"><input type="checkbox" id="chkSrCapRepair" checked onchange="retestSrCapDraft()" /> <span>🔧 Auto-Repair Box</span></label>
+    </div>
+    <div id="srCapViewport" class="lgcap-viewport">
+      <div id="srCapStack" class="lgcap-stack">
+        <canvas id="srCapBaseCanvas"></canvas>
+        <canvas id="srCapOverlayCanvas" class="lgcap-overlay"></canvas>
+      </div>
+    </div>
+    <div class="lgcap-preview-strip" style="border-color:rgba(192,132,252,0.55);">
+      <div class="row" style="gap:9px; flex:1; min-width:210px;">
+        <div id="srCapBaWrap" class="sr-ba-wrap hidden">
+          <img id="srCapBeforeThumb" class="sr-ba-thumb" alt="Before" title="Before" />
+          <span style="font-weight:900; color:#86efac;">→</span>
+          <img id="srCapAfterThumb" class="sr-ba-thumb after" alt="After Box Repaired" title="After (Box-Safe!)" />
+        </div>
+        <div>
+          <div id="srCapSelTitle" style="font-size:0.80rem; font-weight:900; color:#e9d5ff;">Zoom karke image paas layein, phir ✂️ Select Image daba kar uske chaaro taraf drag karein</div>
+          <div id="srCapMatchInfo" class="muted" style="font-size:0.71rem;">Vector Layer Delete + Smart L-Corner &amp; Straight Border Auto-Repair ON</div>
+        </div>
+      </div>
+      <div class="row" style="gap:6px;">
+        <button id="btnSrCapRetry" type="button" class="btn btn-sm btn-outline hidden" onclick="clearSrCapDraft()">↺ Reselect</button>
+        <button id="btnSrCapSavePage" type="button" class="btn btn-sm btn-blue" disabled onclick="confirmSaveSmartRemoval('page')">✅ Only This Page</button>
+        <button id="btnSrCapSaveAll" type="button" class="btn btn-sm btn-green" disabled onclick="confirmSaveSmartRemoval('all')">🌐 Apply ALL Pages</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- OFFLINE SAVED PDF HISTORY MODAL -->
 <div id="historyModal" class="modal-bg hidden" onclick="if(event.target===this) closeHistoryModal()">
   <div class="modal-card" style="max-width:620px;">
@@ -688,7 +754,7 @@
   </div>
 </div>
 
-<!-- STANDALONE A4 MARGIN & BOX RULER CALCULATOR MODAL (SEPARATE FROM 6-STEP PIPELINE • v20.13) -->
+<!-- STANDALONE A4 MARGIN & BOX RULER CALCULATOR MODAL (SEPARATE FROM 6-STEP PIPELINE • v20.14) -->
 <div id="a4CalcModal" class="modal-bg hidden" onclick="if(event.target===this) closeA4CalcModal()">
   <div class="a4calc-modal-card">
     <div class="between" style="padding-bottom:7px; border-bottom:1px solid var(--border-soft);">
@@ -903,7 +969,7 @@
   <section id="sec-color" class="hidden">
     <div class="card">
       <div class="between" style="margin-bottom:8px;">
-        <h2 style="margin:0;" data-i18n="c_title">3. Genius Color Cleaner &amp; Whiteout Studio v20.13</h2>
+        <h2 style="margin:0;" data-i18n="c_title">3. Genius Color Cleaner &amp; Whiteout Studio v20.14</h2>
         <div class="row" style="gap:6px;">
           <span id="colorGroupSummary" class="badge b-purple">Scanning Groups...</span>
           <button id="btnUndoAct_color" type="button" class="btn btn-sm btn-amber" onclick="undoToolAction('color')" disabled>↩️ <span data-i18n="btn_undo_act">Undo Action</span></button>
@@ -989,7 +1055,7 @@
           </div>
         </div>
 
-        <!-- SLIDER 2.5 (v20.13): NORMAL TEXT BOLDNESS SLIDER (HIERARCHY-PRESERVING — BOLD STAYS STRICTLY BOLDER THAN NORMAL!) -->
+        <!-- SLIDER 2.5 (v20.14): NORMAL TEXT BOLDNESS SLIDER (HIERARCHY-PRESERVING — BOLD STAYS STRICTLY BOLDER THAN NORMAL!) -->
         <div style="padding:8px 10px; border-radius:12px; background:rgba(59,130,246,0.11); border:1.5px solid rgba(96,165,250,0.45); margin-top:10px;">
           <div class="between" style="margin-bottom:4px;">
             <label style="margin:0;"><span>🅱️ Normal Text Boldness (Bold vs Normal Fark Safe!):</span> <strong id="lblTextBold" style="color:#93c5fd;">0.00</strong></label>
@@ -1049,7 +1115,7 @@
         <label class="chk-row"><input type="checkbox" id="chkShowOrig" onchange="renderColorPreview()" /> <span data-i18n="c_show_orig">👁️ Show Original</span></label>
       </div>
 
-      <!-- DEDICATED 1-CLICK CONTROLS: MULTI-BOX PAGE BORDER REMOVER + EXTREME LASER CLARITY (v20.13) -->
+      <!-- DEDICATED 1-CLICK CONTROLS: MULTI-BOX PAGE BORDER REMOVER + EXTREME LASER CLARITY (v20.14) -->
       <div style="padding:10px 12px; border-radius:15px; margin-bottom:10px; background:linear-gradient(135deg, rgba(16,185,129,0.14), rgba(59,130,246,0.12)); border:1.5px solid rgba(134,239,172,0.48);">
         <div class="between" style="margin-bottom:7px;">
           <strong style="font-size:0.83rem; color:#86efac;">⚡ 1-Click Page Box Border Remover &amp; Extreme Laser Clarity</strong>
@@ -1101,6 +1167,33 @@
         </div>
       </div>
 
+      <!-- SMART BOX-SAFE IMAGE / STICKER REMOVER (REMOVES CARTOON/STICKER WITHOUT BREAKING BOX BEHIND IT + APPLY ALL PAGES!) -->
+      <div class="smart-rm-card">
+        <div class="between" style="margin-bottom:6px;">
+          <strong style="font-size:0.84rem; color:#e9d5ff;">🧹 Smart Image / Sticker Remover (Box-Safe Auto-Repair)</strong>
+          <span id="smartRmMatchBadge" class="badge b-green hidden">0 Removed</span>
+        </div>
+        <p class="muted" style="font-size:0.72rem; margin-bottom:8px;">
+          Kisi bhi cartoon / teacher avatar / sticker ko <strong>Zoom</strong> karke select karein — image hategi aur uske peeche ka box bilkul nahi tutega (agar tute to same waisa auto-repair ho jayega)!
+        </p>
+        <div class="row" style="gap:6px; margin-bottom:6px;">
+          <button type="button" class="btn btn-sm btn-purple" onclick="openSmartRemoveModal()">🧹 + Zoom &amp; Select Image</button>
+          <span id="smartRmCountBadge" class="badge b-blue">0 Images</span>
+          <button id="btnSmartApplyAll" type="button" class="btn btn-sm btn-green hidden" onclick="applyAllSmartRemovalsToWholePdf()">🌐 Apply ALL Pages</button>
+          <button id="btnClearSmartRm" type="button" class="btn btn-sm btn-red hidden" onclick="clearAllSmartRemovals()">🗑️ Clear All</button>
+        </div>
+        <div id="smartRmBankList" class="logo-chips"></div>
+        <div id="smartRmControlsRow" class="grid2 hidden" style="margin-top:6px; padding-top:8px; border-top:1px dashed var(--border-soft);">
+          <div>
+            <label style="font-size:0.71rem;">🎯 Auto-Find Accuracy (All Pages): <strong id="lblSmartThresh" style="color:#e9d5ff;">66%</strong></label>
+            <input type="range" id="cfgSmartThresh" min="48" max="88" step="2" value="66" oninput="onSmartRmCfgChanged()" />
+          </div>
+          <div class="row" style="align-items:center; justify-content:space-between;">
+            <label class="chk-row" style="font-size:0.73rem;"><input type="checkbox" id="chkSmartShowBox" onchange="drawLogoHitIndicatorsOnOverlay()" /> <span>👁️ Preview mein purple box dikhayein</span></label>
+          </div>
+        </div>
+      </div>
+
       <!-- MANUAL WHITEOUT TOUCH-UP TOOLBAR (BRUSH + CLOSED SHAPE LASSO + BOX -> 1-CLICK APPLY ALL!) -->
       <div class="touch-toolbar">
         <button id="tbtn_pan" type="button" class="tool-btn active" onclick="setTouchTool('pan')" data-i18n="tb_pan">👀 View</button>
@@ -1108,6 +1201,7 @@
         <button id="tbtn_lasso" type="button" class="tool-btn" onclick="setTouchTool('lasso')" data-i18n="tb_lasso">⭕ Closed Shape (Lasso)</button>
         <button id="tbtn_rect" type="button" class="tool-btn" onclick="setTouchTool('rect')" data-i18n="tb_rect">▭ Box Whiteout</button>
         <button id="tbtn_logo_pick" type="button" class="tool-btn" onclick="openLogoCaptureModal()" data-i18n="tb_logo_pick">🎯 Capture Logo (Zoom)</button>
+        <button id="tbtn_smart_rm" type="button" class="tool-btn" onclick="openSmartRemoveModal()">🧹 Box-Safe Image Erase</button>
         <div id="brushSizeWrap" class="row hidden" style="gap:5px; min-width:135px;">
           <span class="muted" style="font-size:0.71rem;" data-i18n="tb_size">Size:</span>
           <input type="range" id="cfgBrushSize" min="6" max="140" value="34" style="width:82px;" oninput="document.getElementById('lblBrushSz').textContent=this.value+'px'" />
@@ -1570,7 +1664,7 @@ const I18N = {
     r_btn_range: 'Mark Range', r_keep_all: '✅ Keep All', r_invert: '🔁 Invert',
     r_desc: 'Har page bada-bada dikhega — jo page hatana ho us par red Remove button tick kar dein, aur end mein Apply daba dein (100% lossless).',
     r_apply_btn: '✅ Apply & Remove Selected Pages',
-    c_title: '3. Genius Color Cleaner & Whiteout Studio v20.13',
+    c_title: '3. Genius Color Cleaner & Whiteout Studio v20.14',
     c_grp_lbl: 'Auto-Detected Page Groups (Concept + Question Dono Crystal-Clear):',
     c_rst_pg: '↺ Reset Pg', c_scope_tip: '💡 Slider ya setting badalne par sirf Current Page par apply hota hai — sabhi pages par same lagane ke liye neeche Apply to ALL Pages dabayein:', c_apply_all_pg: '✅ Apply to ALL Pages', c_apply_grp: '📦 This Group',
     c_out_lbl: '🖨️ Output Color Style',
@@ -1794,7 +1888,7 @@ const I18N = {
     r_btn_range: 'Mark Range', r_keep_all: '✅ Keep All', r_invert: '🔁 Invert',
     r_desc: 'Scroll through large previews, mark unwanted slides to remove, and tap Apply for an instant lossless output PDF.',
     r_apply_btn: '✅ Apply & Remove Selected Pages',
-    c_title: '3. Genius Color Cleaner & Whiteout Studio v20.13',
+    c_title: '3. Genius Color Cleaner & Whiteout Studio v20.14',
     c_grp_lbl: 'Auto-Detected Page Groups (Concept + Question Both Crystal-Clear):',
     c_rst_pg: '↺ Reset Pg', c_scope_tip: '💡 Moving any slider applies to the Current Page ONLY — tap Apply to ALL Pages below to apply the same look across the whole PDF:', c_apply_all_pg: '✅ Apply to ALL Pages', c_apply_grp: '📦 This Group',
     c_out_lbl: '🖨️ Output Color Style',
@@ -1890,7 +1984,7 @@ function parsePageRangeStr(str, maxP) {
   return Array.from(out).sort((a, b) => a - b);
 }
 
-// ==================== 1.5 ZERO-OOM MOBILE ENGINE & SLIDING-WINDOW SCROLL VIRTUALIZER (v20.13) ====================
+// ==================== 1.5 ZERO-OOM MOBILE ENGINE & SLIDING-WINDOW SCROLL VIRTUALIZER (v20.14) ====================
 const IS_MOBILE_MEM = (/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)) || (typeof navigator.deviceMemory === 'number' && navigator.deviceMemory <= 6);
 const IS_TIGHT_LAPTOP = !IS_MOBILE_MEM && (
   (typeof navigator.deviceMemory === 'number' && navigator.deviceMemory <= 8) ||
@@ -1904,7 +1998,7 @@ const IS_ULTRA_TIGHT_LAPTOP = IS_TIGHT_LAPTOP && (
 );
 const IS_SAFE_MEM = IS_MOBILE_MEM || IS_TIGHT_LAPTOP;
 
-// v20.13 ZERO-COPY BLOB-URL PDF.JS OPENER:
+// v20.14 ZERO-COPY BLOB-URL PDF.JS OPENER:
 // Streams directly from native C++ Blob storage -> ZERO `u8.slice(0)` 100MB+ contiguous ArrayBuffer duplication on Laptop & Mobile!
 async function openPdfJsFromBlobOrBytes(blobOrBytes) {
   const blob = blobOrBytes instanceof Blob
@@ -1932,7 +2026,7 @@ async function openPdfJsFromBlobOrBytes(blobOrBytes) {
   }
 }
 
-// v20.13 MARK-AND-SWEEP PDF-LIB GARBAGE COLLECTOR:
+// v20.14 MARK-AND-SWEEP PDF-LIB GARBAGE COLLECTOR:
 // After in-place `src.removePage(i)`, sweeps ONLY unreachable objects (deleted pages' images/streams)
 // without EVER cloning kept pages into a 2nd PDFDocument -> 60% less peak RAM + zero `Array buffer allocation failed`!
 function pruneUnusedPdfLibObjects(pdfDoc) {
@@ -2235,6 +2329,8 @@ function resetToolCachesForNewPdf() {
   colorState.redoMasks = {};
   colorState.templates = {};
   colorState.lastLogoHits = [];
+  colorState.smartRemovals = [];
+  colorState.lastSmartHits = [];
   ws.previewFastSpecs = null;
   ws.previewFastPromise = null;
   if (typeof clearColorPreviewCaches === 'function') clearColorPreviewCaches(true);
@@ -2721,6 +2817,9 @@ const colorState = {
   logoThresh: 0.68,
   logoPad: 0.03,
   lastLogoHits: [],
+  smartRemovals: [],
+  smartThresh: 0.66,
+  lastSmartHits: [],
   lastBoxCount: 0,
   curPage: 1,
   activeTool: 'pan',
@@ -2769,6 +2868,7 @@ function defaultSettingsForSlideType(medRgb, darkFrac) {
 async function initColorStudio() {
   if (!ws.pdfDoc) return;
   renderLogoBankUI();
+  renderSmartRemoveBankUI();
 
   if (!colorState.scanned) {
     // INSTANT OPEN (< 0.15s): Classify ONLY Page 1 immediately so UI + Preview appear with ZERO waiting modal!
@@ -3342,7 +3442,7 @@ async function renderFastPreviewCanvas(pdfDoc, pageNum, targetW) {
           const sy = hasCrop ? Math.round(cr.t * bmp.height) : 0;
           const sw = hasCrop ? Math.max(4, Math.round((1 - cr.l - cr.r) * bmp.width)) : bmp.width;
           const sh = hasCrop ? Math.max(4, Math.round((1 - cr.t - cr.b) * bmp.height)) : bmp.height;
-          // v20.13 Up to 2.5x Bicubic SDF Supersampling for low-res raster slides -> 300-DPI smooth typeset curves!
+          // v20.14 Up to 2.5x Bicubic SDF Supersampling for low-res raster slides -> 300-DPI smooth typeset curves!
           const cw = sw < targetW ? Math.min(targetW, Math.round(sw * 2.8)) : Math.max(1, targetW);
           const ch = Math.max(1, Math.round(cw * sh / Math.max(1, sw)));
           const c = document.createElement('canvas');
@@ -3380,7 +3480,7 @@ let _wkRoundRobin = 0;
 async function ensurePreviewWorkersSynced(pool) {
   if (!pool || colorState.syncedWorkerVer === colorState.workerSyncVer) return;
   const ver = colorState.workerSyncVer;
-  await initWorkerPoolState(pool, colorState.templates, getActiveLogoPayload());
+  await initWorkerPoolState(pool, colorState.templates, getActiveLogoPayload(), getActiveSmartRemovalPayload());
   colorState.syncedWorkerVer = ver;
 }
 
@@ -3398,21 +3498,21 @@ async function cleanSlideCanvasAsync(srcCanvas, pageNum, settings, masksArr) {
       if (!slot) slot = pool[(_wkRoundRobin++) % pool.length];
       const sData = srcCanvas.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, w, h).data;
       const copyBuf = sData.slice(0).buffer;
-      const wRes = await runJobInWorker(slot, { type: 'clean_preview', buf: copyBuf, w, h, settings, tmplId }, [copyBuf]);
+      const wRes = await runJobInWorker(slot, { type: 'clean_preview', buf: copyBuf, w, h, settings, tmplId, pageNum }, [copyBuf]);
       octx.putImageData(new ImageData(new Uint8ClampedArray(wRes.outBuf), w, h), 0, 0);
       drawWhiteoutMasksOnCtx(octx, w, h, masksArr);
-      return { canvas: outC, logoHits: wRes.logoHits || [], boxCount: wRes.boxCount || 0 };
+      return { canvas: outC, logoHits: wRes.logoHits || [], smartHits: wRes.smartHits || [], boxCount: wRes.boxCount || 0 };
     } catch {}
   }
   const tmplObj = tmplId ? colorState.templates[tmplId] : null;
   const sData = srcCanvas.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, w, h).data;
-  const res = coreCleanPixelsV4(sData, w, h, settings, tmplObj, getActiveLogoPayload());
+  const res = coreCleanPixelsV4(sData, w, h, settings, tmplObj, getActiveLogoPayload(), null, getActiveSmartRemovalPayload(), pageNum);
   octx.putImageData(new ImageData(res.out, w, h), 0, 0);
   drawWhiteoutMasksOnCtx(octx, w, h, masksArr);
-  return { canvas: outC, logoHits: res.logoHits || [], boxCount: res.boxCount || 0 };
+  return { canvas: outC, logoHits: res.logoHits || [], smartHits: res.smartHits || [], boxCount: res.boxCount || 0 };
 }
 
-function paintCanvasToMainPreview(srcC, logoHits, boxCount = 0, applyPageMasks = true) {
+function paintCanvasToMainPreview(srcC, logoHits, boxCount = 0, applyPageMasks = true, smartHits = null) {
   const prevC = document.getElementById('colorPreviewCanvas');
   const ovC = document.getElementById('colorDrawOverlay');
   if (!prevC || !ovC || !srcC || !srcC.width) return;
@@ -3433,6 +3533,7 @@ function paintCanvasToMainPreview(srcC, logoHits, boxCount = 0, applyPageMasks =
     ovC.height = prevC.height;
   }
   colorState.lastLogoHits = logoHits || [];
+  if (smartHits !== null) colorState.lastSmartHits = smartHits || [];
   colorState.lastBoxCount = boxCount || 0;
   drawLogoHitIndicatorsOnOverlay();
   if (sizeChanged) updateColorZoom();
@@ -3449,7 +3550,7 @@ function repaintCurrentMasksInstant() {
   }
   const base = colorState.baseCleanCanvas;
   if (base && base.page === p && base.canvas && base.canvas.width > 0) {
-    paintCanvasToMainPreview(base.canvas, base.logoHits, base.boxCount, true);
+    paintCanvasToMainPreview(base.canvas, base.logoHits, base.boxCount, true, base.smartHits || []);
     return true;
   }
   return false;
@@ -3533,9 +3634,9 @@ async function loadColorPage(p) {
     // 1) 0ms INSTANT PATH: Already prefetched & cleaned at HD!
     if (!showOrig && colorState.cleanCache.has(cKey)) {
       const hit = colorState.cleanCache.get(cKey);
-      colorState.baseCleanCanvas = { page: curP, canvas: hit.canvas, logoHits: hit.logoHits || [], boxCount: hit.boxCount || 0 };
+      colorState.baseCleanCanvas = { page: curP, canvas: hit.canvas, logoHits: hit.logoHits || [], smartHits: hit.smartHits || [], boxCount: hit.boxCount || 0 };
       if (prevC) prevC.classList.remove('is-loading');
-      paintCanvasToMainPreview(hit.canvas, hit.logoHits, hit.boxCount || 0, true);
+      paintCanvasToMainPreview(hit.canvas, hit.logoHits, hit.boxCount || 0, true, hit.smartHits || []);
       const rKey = `${curP}|${prevW}`;
       if (colorState.rawCache.has(rKey)) {
         colorState.rawCanvas = colorState.rawCache.get(rKey);
@@ -3557,8 +3658,8 @@ async function loadColorPage(p) {
       if (colorState.loadSeq !== mySeq) return;
       if (prevC) prevC.classList.remove('is-loading');
       if (cleaned) {
-        colorState.baseCleanCanvas = { page: curP, canvas: cleaned.canvas, logoHits: cleaned.logoHits || [], boxCount: cleaned.boxCount || 0 };
-        paintCanvasToMainPreview(cleaned.canvas, cleaned.logoHits, cleaned.boxCount || 0, true);
+        colorState.baseCleanCanvas = { page: curP, canvas: cleaned.canvas, logoHits: cleaned.logoHits || [], smartHits: cleaned.smartHits || [], boxCount: cleaned.boxCount || 0 };
+        paintCanvasToMainPreview(cleaned.canvas, cleaned.logoHits, cleaned.boxCount || 0, true, cleaned.smartHits || []);
       }
       const rKey = `${curP}|${prevW}`;
       colorState.rawCanvas = colorState.rawCache.get(rKey) || null;
@@ -3588,9 +3689,9 @@ function jumpColorPage(v) { const n = parseInt(v, 10); if (!isNaN(n)) loadColorP
 // Shared pure-JS core function — runs identically inside Multi-Core Web Workers (fast batch export) AND on Main Thread (instant live preview)!
 // ==================== v7.0 FAST MULTI-SCALE VISUAL LOGO FINDER & ERASER (MAIN THREAD + WEB WORKERS) ====================
 // Finds uploaded OR slide-captured coaching logos ANYWHERE on any page (top, bottom, left, right, corners) and erases them cleanly to #FFFFFF!
-function findAndEraseLogosV7(sData, outData, w, h, logos, logoThresh, logoPad, scratch) {
+function findAndEraseLogosV7(sData, outData, w, h, logos, logoThresh, logoPad, scratch, noErase = false) {
   if (!logos || !logos.length) return [];
-  // v20.13 GENIUS ORIGINAL-PAGE-FIRST + COLOR-CHANNEL + OCCLUSION-TOLERANT + POSITION-MEMORY WATERMARK ENGINE
+  // v20.14 GENIUS ORIGINAL-PAGE-FIRST + COLOR-CHANNEL + OCCLUSION-TOLERANT + POSITION-MEMORY WATERMARK ENGINE
   // Self-contained (runs identically on Main Thread AND inside Multi-Core Web Workers!)
   const activeLogos = [];
   let minWf = 0.08;
@@ -3883,7 +3984,7 @@ function findAndEraseLogosV7(sData, outData, w, h, logos, logoThresh, logoPad, s
     const maxY = Hc - thC, maxX = Wc - twC;
     const coarseCut = Math.max(0.36, thresh * 0.68);
     const tZm = tC.zm, invTN = 1.0 / tC.norm;
-    const stride = (twC >= 12 && thC >= 12) ? 2 : 1;
+    const stride = (twC >= 26 && thC >= 26) ? 3 : ((twC >= 12 && thC >= 12) ? 2 : 1);
 
     const peaks = [];
     for (let y = 0; y <= maxY; y += stride) {
@@ -4094,7 +4195,7 @@ function findAndEraseLogosV7(sData, outData, w, h, logos, logoThresh, logoPad, s
     if (!dup) kept.push(hit);
   }
 
-  for (let hi = 0; hi < kept.length; hi++) {
+  if (!noErase) for (let hi = 0; hi < kept.length; hi++) {
     const hit = kept[hi];
     const lg = hit.logo;
     const px = hit.w * padFrac, py = hit.h * padFrac;
@@ -4130,14 +4231,309 @@ function findAndEraseLogosV7(sData, outData, w, h, logos, logoThresh, logoPad, s
   }
   return kept.map(k => ({ score: k.score, x: k.x, y: k.y, w: k.w, h: k.h }));
 }
-function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch) {
+
+// ==================== v20.14 SMART BOX-SAFE IMAGE REMOVER & BORDER AUTO-REPAIR ENGINE ====================
+// Erases an image/sticker box `(bx0..bx1, by0..by1)` to pure white AND seamlessly detects & repairs:
+//   1) Straight Horizontal & Vertical Through-Lines entering & exiting opposite sides of the erased region
+//   2) Missing L-Corners (e.g. a cartoon overlapping the corner of a "DID YOU KNOW?" speech-bubble / box!)
+// Runs identically on Main Thread, Live Preview, Modal Before/After, Multi-Core Web Workers, and Vector PDF Export!
+function eraseAndRepairBoxLinesRGBA(outData, w, h, bx0, by0, bx1, by1, repairBox = true) {
+  bx0 = Math.max(0, Math.min(w - 1, bx0 | 0));
+  by0 = Math.max(0, Math.min(h - 1, by0 | 0));
+  bx1 = Math.max(bx0, Math.min(w - 1, bx1 | 0));
+  by1 = Math.max(by0, Math.min(h - 1, by1 | 0));
+  const bw = bx1 - bx0 + 1, bh = by1 - by0 + 1;
+  if (bw < 4 || bh < 4) return { repairedCount: 0, cornerCount: 0, throughCount: 0, rects: [] };
+
+  const probe = Math.max(12, Math.min(44, Math.round(Math.min(w, h) * 0.032)));
+  const maxThick = Math.max(10, Math.round(Math.min(w, h) * 0.024));
+  const darkThresh = 178;
+
+  const scanHorizCollar = (cx0, cx1) => {
+    cx0 = Math.max(0, cx0); cx1 = Math.min(w - 1, cx1);
+    const span = cx1 - cx0 + 1;
+    if (span < 7) return [];
+    const need = Math.ceil(span * 0.70);
+    const yStart = Math.max(0, by0 - 2), yEnd = Math.min(h - 1, by1 + 2);
+    const bands = [];
+    let cur = null;
+    for (let y = yStart; y <= yEnd; y++) {
+      const rOff = y * w;
+      let darkCnt = 0, sr = 0, sg = 0, sb = 0;
+      for (let x = cx0; x <= cx1; x++) {
+        const idx = (rOff + x) << 2;
+        const r = outData[idx], g = outData[idx + 1], b = outData[idx + 2];
+        if (((77 * r + 150 * g + 29 * b) >> 8) < darkThresh) {
+          darkCnt++; sr += r; sg += g; sb += b;
+        }
+      }
+      if (darkCnt >= need) {
+        const avgR = (sr / darkCnt) | 0, avgG = (sg / darkCnt) | 0, avgB = (sb / darkCnt) | 0;
+        if (cur && y === cur.c1 + 1) {
+          cur.c1 = y; cur.sr += avgR; cur.sg += avgG; cur.sb += avgB; cur.n++;
+        } else {
+          cur = { c0: y, c1: y, sr: avgR, sg: avgG, sb: avgB, n: 1 };
+          bands.push(cur);
+        }
+      } else { cur = null; }
+    }
+    const stubs = [];
+    const stepX = Math.max(1, (span / 12) | 0);
+    for (let i = 0; i < bands.length; i++) {
+      const b = bands[i];
+      const th = b.c1 - b.c0 + 1;
+      if (th < 1 || th > maxThick) continue;
+      // Verify clean white/bright margin on at least one side of the band (never mistakes solid photo for a line!)
+      let aboveOk = (b.c0 - 2 < 0), belowOk = (b.c1 + 2 >= h);
+      if (!aboveOk) {
+        let sumL = 0, cnt = 0, rOff = (b.c0 - 2) * w;
+        for (let x = cx0; x <= cx1; x += stepX) { const ii = (rOff + x) << 2; sumL += (77*outData[ii]+150*outData[ii+1]+29*outData[ii+2])>>8; cnt++; }
+        aboveOk = cnt > 0 && (sumL / cnt) > 196;
+      }
+      if (!belowOk) {
+        let sumL = 0, cnt = 0, rOff = (b.c1 + 2) * w;
+        for (let x = cx0; x <= cx1; x += stepX) { const ii = (rOff + x) << 2; sumL += (77*outData[ii]+150*outData[ii+1]+29*outData[ii+2])>>8; cnt++; }
+        belowOk = cnt > 0 && (sumL / cnt) > 196;
+      }
+      if (aboveOk || belowOk) {
+        const rgb = [(b.sr / b.n) | 0, (b.sg / b.n) | 0, (b.sb / b.n) | 0];
+        stubs.push({ c0: b.c0, c1: b.c1, mid: 0.5 * (b.c0 + b.c1), th, rgb, lum: (77*rgb[0]+150*rgb[1]+29*rgb[2])>>8, used: false });
+      }
+    }
+    return stubs;
+  };
+
+  const scanVertCollar = (cy0, cy1) => {
+    cy0 = Math.max(0, cy0); cy1 = Math.min(h - 1, cy1);
+    const span = cy1 - cy0 + 1;
+    if (span < 7) return [];
+    const need = Math.ceil(span * 0.70);
+    const xStart = Math.max(0, bx0 - 2), xEnd = Math.min(w - 1, bx1 + 2);
+    const bands = [];
+    let cur = null;
+    for (let x = xStart; x <= xEnd; x++) {
+      let darkCnt = 0, sr = 0, sg = 0, sb = 0;
+      for (let y = cy0; y <= cy1; y++) {
+        const idx = (y * w + x) << 2;
+        const r = outData[idx], g = outData[idx + 1], b = outData[idx + 2];
+        if (((77 * r + 150 * g + 29 * b) >> 8) < darkThresh) {
+          darkCnt++; sr += r; sg += g; sb += b;
+        }
+      }
+      if (darkCnt >= need) {
+        const avgR = (sr / darkCnt) | 0, avgG = (sg / darkCnt) | 0, avgB = (sb / darkCnt) | 0;
+        if (cur && x === cur.c1 + 1) {
+          cur.c1 = x; cur.sr += avgR; cur.sg += avgG; cur.sb += avgB; cur.n++;
+        } else {
+          cur = { c0: x, c1: x, sr: avgR, sg: avgG, sb: avgB, n: 1 };
+          bands.push(cur);
+        }
+      } else { cur = null; }
+    }
+    const stubs = [];
+    const stepY = Math.max(1, (span / 12) | 0);
+    for (let i = 0; i < bands.length; i++) {
+      const b = bands[i];
+      const th = b.c1 - b.c0 + 1;
+      if (th < 1 || th > maxThick) continue;
+      let leftOk = (b.c0 - 2 < 0), rightOk = (b.c1 + 2 >= w);
+      if (!leftOk) {
+        let sumL = 0, cnt = 0;
+        for (let y = cy0; y <= cy1; y += stepY) { const ii = (y * w + b.c0 - 2) << 2; sumL += (77*outData[ii]+150*outData[ii+1]+29*outData[ii+2])>>8; cnt++; }
+        leftOk = cnt > 0 && (sumL / cnt) > 196;
+      }
+      if (!rightOk) {
+        let sumL = 0, cnt = 0;
+        for (let y = cy0; y <= cy1; y += stepY) { const ii = (y * w + b.c1 + 2) << 2; sumL += (77*outData[ii]+150*outData[ii+1]+29*outData[ii+2])>>8; cnt++; }
+        rightOk = cnt > 0 && (sumL / cnt) > 196;
+      }
+      if (leftOk || rightOk) {
+        const rgb = [(b.sr / b.n) | 0, (b.sg / b.n) | 0, (b.sb / b.n) | 0];
+        stubs.push({ c0: b.c0, c1: b.c1, mid: 0.5 * (b.c0 + b.c1), th, rgb, lum: (77*rgb[0]+150*rgb[1]+29*rgb[2])>>8, used: false });
+      }
+    }
+    return stubs;
+  };
+
+  let leftS = [], rightS = [], topS = [], botS = [];
+  if (repairBox) {
+    leftS = scanHorizCollar(bx0 - probe - 2, bx0 - 2);
+    rightS = scanHorizCollar(bx1 + 2, bx1 + probe + 2);
+    topS = scanVertCollar(by0 - probe - 2, by0 - 2);
+    botS = scanVertCollar(by1 + 2, by1 + probe + 2);
+  }
+
+  // Step 1: Erase the image/sticker interior cleanly to pure white #FFFFFF
+  for (let y = by0; y <= by1; y++) {
+    const rOff = y * w;
+    for (let x = bx0; x <= bx1; x++) {
+      const idx = (rOff + x) << 2;
+      outData[idx] = 255; outData[idx + 1] = 255; outData[idx + 2] = 255; outData[idx + 3] = 255;
+    }
+  }
+  if (!repairBox) return { repairedCount: 0, cornerCount: 0, throughCount: 0, rects: [] };
+
+  const rects = [];
+  let throughCount = 0, cornerCount = 0;
+  const paintRect = (rx0, ry0, rx1, ry1, rgb) => {
+    const ax0 = Math.max(0, Math.min(w - 1, rx0 | 0)), ax1 = Math.max(ax0, Math.min(w - 1, rx1 | 0));
+    const ay0 = Math.max(0, Math.min(h - 1, ry0 | 0)), ay1 = Math.max(ay0, Math.min(h - 1, ry1 | 0));
+    const rr = rgb[0], gg = rgb[1], bb = rgb[2];
+    for (let y = ay0; y <= ay1; y++) {
+      const rOff = y * w;
+      for (let x = ax0; x <= ax1; x++) {
+        const idx = (rOff + x) << 2;
+        outData[idx] = rr; outData[idx + 1] = gg; outData[idx + 2] = bb; outData[idx + 3] = 255;
+      }
+    }
+    rects.push({ x0: ax0, y0: ay0, x1: ax1, y1: ay1, rgb: [rr, gg, bb] });
+  };
+
+  // Step 2: Reconnect ALL Straight Horizontal Through-Lines (Left <-> Right)
+  for (let i = 0; i < leftS.length; i++) {
+    const ls = leftS[i];
+    for (let j = 0; j < rightS.length; j++) {
+      const rs = rightS[j];
+      if (rs.used) continue;
+      const mTh = Math.max(ls.th, rs.th);
+      if (Math.abs(ls.mid - rs.mid) <= Math.max(4, mTh) && Math.abs(ls.th - rs.th) <= Math.max(3, mTh * 0.7)) {
+        const col = [(ls.rgb[0] + rs.rgb[0]) >> 1, (ls.rgb[1] + rs.rgb[1]) >> 1, (ls.rgb[2] + rs.rgb[2]) >> 1];
+        paintRect(bx0 - 2, Math.min(ls.c0, rs.c0), bx1 + 2, Math.max(ls.c1, rs.c1), col);
+        ls.used = rs.used = true;
+        throughCount++;
+        break;
+      }
+    }
+  }
+
+  // Step 3: Reconnect ALL Straight Vertical Through-Lines (Top <-> Bottom)
+  for (let i = 0; i < topS.length; i++) {
+    const ts = topS[i];
+    for (let j = 0; j < botS.length; j++) {
+      const bs = botS[j];
+      if (bs.used) continue;
+      const mTh = Math.max(ts.th, bs.th);
+      if (Math.abs(ts.mid - bs.mid) <= Math.max(4, mTh) && Math.abs(ts.th - bs.th) <= Math.max(3, mTh * 0.7)) {
+        const col = [(ts.rgb[0] + bs.rgb[0]) >> 1, (ts.rgb[1] + bs.rgb[1]) >> 1, (ts.rgb[2] + bs.rgb[2]) >> 1];
+        paintRect(Math.min(ts.c0, bs.c0), by0 - 2, Math.max(ts.c1, bs.c1), by1 + 2, col);
+        ts.used = bs.used = true;
+        throughCount++;
+        break;
+      }
+    }
+  }
+
+  // Step 4: Reconstruct ALL Missing Box L-Corners (e.g. Top vertical + Left horizontal -> exact 90-deg corner!)
+  const vFree = [];
+  for (let i = 0; i < topS.length; i++) if (!topS[i].used) vFree.push({ s: topS[i], side: 'top' });
+  for (let i = 0; i < botS.length; i++) if (!botS[i].used) vFree.push({ s: botS[i], side: 'bot' });
+  const hFree = [];
+  for (let i = 0; i < leftS.length; i++) if (!leftS[i].used) hFree.push({ s: leftS[i], side: 'left' });
+  for (let i = 0; i < rightS.length; i++) if (!rightS[i].used) hFree.push({ s: rightS[i], side: 'right' });
+
+  for (let vi = 0; vi < vFree.length; vi++) {
+    const vObj = vFree[vi], vs = vObj.s;
+    let bestH = null, bestDiff = 1e9;
+    for (let hi = 0; hi < hFree.length; hi++) {
+      const hObj = hFree[hi], hs = hObj.s;
+      if (hs.used) continue;
+      const mTh = Math.max(vs.th, hs.th);
+      const dTh = Math.abs(vs.th - hs.th);
+      const dLum = Math.abs(vs.lum - hs.lum);
+      if (dTh <= Math.max(3, mTh * 0.65) && dLum <= 75 && dTh < bestDiff) {
+        bestDiff = dTh; bestH = hObj;
+      }
+    }
+    if (bestH) {
+      const hs = bestH.s;
+      vs.used = hs.used = true;
+      const col = [(vs.rgb[0] + hs.rgb[0]) >> 1, (vs.rgb[1] + hs.rgb[1]) >> 1, (vs.rgb[2] + hs.rgb[2]) >> 1];
+      const vyA = vObj.side === 'top' ? (by0 - 2) : hs.c0;
+      const vyB = vObj.side === 'top' ? hs.c1 : (by1 + 2);
+      const hxA = bestH.side === 'left' ? (bx0 - 2) : vs.c0;
+      const hxB = bestH.side === 'left' ? vs.c1 : (bx1 + 2);
+      paintRect(vs.c0, vyA, vs.c1, vyB, col);
+      paintRect(hxA, hs.c0, hxB, hs.c1, col);
+      cornerCount++;
+    }
+  }
+  return { repairedCount: throughCount + cornerCount, cornerCount, throughCount, rects };
+}
+
+function applySmartRemovalsV14(sData, outData, w, h, smartPayload, pageNum, scratch) {
+  if (!smartPayload || !smartPayload.items || !smartPayload.items.length) return [];
+  const items = smartPayload.items;
+  const thresh = Math.max(0.46, Math.min(0.92, Number(smartPayload.thresh) || 0.66));
+  const allTargets = [];
+
+  // 1) Collect exact page-pinned boxes (`scope === 'page'` OR `sourcePage === pageNum`)
+  const searchTemplates = [];
+  for (let i = 0; i < items.length; i++) {
+    const it = items[i];
+    if (!it || it.enabled === false) continue;
+    if (it.scope === 'page') {
+      if (pageNum > 0 && it.sourcePage === pageNum) {
+        allTargets.push({ x: it.x, y: it.y, w: it.w, h: it.h, repairBox: it.repairBox !== false, score: 1.0 });
+      }
+    } else if (it.scope === 'all') {
+      if (pageNum > 0 && it.sourcePage === pageNum) {
+        allTargets.push({ x: it.x, y: it.y, w: it.w, h: it.h, repairBox: it.repairBox !== false, score: 1.0 });
+      }
+      if (it.inkData && it.tw && it.th) searchTemplates.push(it);
+    }
+  }
+
+  // 2) For `scope === 'all'` templates, run fast multi-scale visual search on Original + Cleaned maps (with noErase=true!)
+  if (searchTemplates.length) {
+    const found = findAndEraseLogosV7(sData, outData, w, h, searchTemplates, thresh, 0.0, scratch, true);
+    for (let fi = 0; fi < found.length; fi++) {
+      const f = found[fi];
+      let dup = false;
+      for (let ti = 0; ti < allTargets.length; ti++) {
+        const t = allTargets[ti];
+        const ox = Math.max(0, Math.min(f.x + f.w, t.x + t.w) - Math.max(f.x, t.x));
+        const oy = Math.max(0, Math.min(f.y + f.h, t.y + t.h) - Math.max(f.y, t.y));
+        const inter = ox * oy;
+        const minA = Math.max(1e-6, Math.min(f.w * f.h, t.w * t.h));
+        if (inter / minA >= 0.45) { dup = true; break; }
+      }
+      if (!dup) {
+        // Tiny 0.6% tight pad around visual match so sticker outline vanishes cleanly
+        const px = Math.min(0.008, f.w * 0.03), py = Math.min(0.008, f.h * 0.03);
+        const nx = Math.max(0, f.x - px), ny = Math.max(0, f.y - py);
+        const nw = Math.min(1 - nx, f.w + px * 2), nh = Math.min(1 - ny, f.h + py * 2);
+        allTargets.push({ x: nx, y: ny, w: nw, h: nh, repairBox: true, score: f.score });
+      }
+    }
+  }
+
+  // 3) Erase every target & seamlessly repair any box border lines / corners behind it!
+  const hitsOut = [];
+  for (let i = 0; i < allTargets.length; i++) {
+    const tg = allTargets[i];
+    const bx0 = Math.max(0, Math.floor(tg.x * w));
+    const by0 = Math.max(0, Math.floor(tg.y * h));
+    const bx1 = Math.min(w - 1, Math.ceil((tg.x + tg.w) * w));
+    const by1 = Math.min(h - 1, Math.ceil((tg.y + tg.h) * h));
+    const rep = eraseAndRepairBoxLinesRGBA(outData, w, h, bx0, by0, bx1, by1, tg.repairBox);
+    const normRects = rep.rects.map(r => ({
+      x0: r.x0 / w, y0: r.y0 / h, x1: (r.x1 + 1) / w, y1: (r.y1 + 1) / h, rgb: r.rgb
+    }));
+    hitsOut.push({ x: tg.x, y: tg.y, w: tg.w, h: tg.h, score: tg.score, repairBox: tg.repairBox, repairedCount: rep.repairedCount, cornerCount: rep.cornerCount, throughCount: rep.throughCount, repairedRects: normRects });
+  }
+  return hitsOut;
+}
+
+function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch, smartPayload = null, pageNum = 0) {
   const Npix = w * h;
   const out = (scratch && scratch.out && scratch.out.length === Npix * 4) ? scratch.out : new Uint8ClampedArray(Npix * 4);
   const out32 = (scratch && scratch.out32 && scratch.out32.length === Npix) ? scratch.out32 : new Uint32Array(out.buffer);
   if (scratch) { scratch.out = out; scratch.out32 = out32; }
   if (settings.mode === 'original') {
     out.set(sData);
-    return { out, logoHits: [] };
+    const smartHitsOrig = (smartPayload && smartPayload.items && smartPayload.items.length)
+      ? applySmartRemovalsV14(sData, out, w, h, smartPayload, pageNum, scratch) : [];
+    return { out, logoHits: [], smartHits: smartHitsOrig };
   }
 
   // 1) Ultra-fast integer slide luminance profile (auto-detects Light, Pure-Black Board, and Dark-Navy Concept Slides!)
@@ -4154,7 +4550,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
   const isPureLightSlide = (settings.mode === 'light_clean') || (settings.mode === 'genius_auto' && brightFrac > 0.62 && darkFrac < 0.20);
   const isPureDarkSlide = (settings.mode === 'pw_invert') || (settings.mode === 'genius_auto' && !isPureLightSlide && veryDarkFrac > 0.72);
 
-  // ==================== v20.13 SEED-LOCKED UNIVERSAL HIGHLIGHTER UN-BLENDER ====================
+  // ==================== v20.14 SEED-LOCKED UNIVERSAL HIGHLIGHTER UN-BLENDER ====================
   // Fixes BOTH:
   //   (A) Bright yellow/green handwritten pen on dark maroon/mauve (`30x40x6`, `31x40x6=7440`) & white text on dark green pill (`Sum of Factors`)
   //       can NEVER be dilated into fake highlighter blobs -> ZERO grey blocks & ZERO hollow text even at slider = 10!
@@ -4406,7 +4802,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
   for (let k = 0; k < 256; k++) {
     let gInk;
     if (extClarity) {
-      // v20.13 SILKY-SMOOTH ZERO-STAIRCASE VECTOR-LIKE SDF CURVE:
+      // v20.14 SILKY-SMOOTH ZERO-STAIRCASE VECTOR-LIKE SDF CURVE:
       // - k <= 24  -> 0.00 ink (100% snow-white #FFFFFF paper, zero haze!)
       // - k >= 204 -> 1.00 ink (100% jet-black #000000 stroke core!)
       // - 25..203  -> 179 silky anti-aliased subpixel levels (ZERO 1-bit jagged teeth, preserves fine serifs & matras!)
@@ -4431,7 +4827,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
   const tp = (typeof settings.textProtect === 'number' && Number.isFinite(settings.textProtect)) ? Math.max(0, Math.min(10, settings.textProtect)) : 6.5;
   const hl = (typeof settings.hlClean === 'number' && Number.isFinite(settings.hlClean)) ? Math.max(0, Math.min(10, settings.hlClean)) : 7.0;
 
-  // v20.13 Wide Anti-Aliasing-Safe Tonal Ramps (~177 smooth gray shades for vector-like Devanagari & English curves!)
+  // v20.14 Wide Anti-Aliasing-Safe Tonal Ramps (~177 smooth gray shades for vector-like Devanagari & English curves!)
   const ltWhite = extClarity
     ? Math.max(176, Math.min(244, 239 - settings.bgCut * 5.0))
     : Math.max(165, Math.min(238, 232 - settings.bgCut * 7.5));
@@ -4509,7 +4905,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
           continue;
         }
 
-        // v20.13 DUAL-SCALE BICUBIC LASER DECONVOLUTION (Radius-2 + Radius-1 -> kills dhundhlapan without ringing!)
+        // v20.14 DUAL-SCALE BICUBIC LASER DECONVOLUTION (Radius-2 + Radius-1 -> kills dhundhlapan without ringing!)
         let sLum = lum;
         if (canSharpY && x > 0 && x < w - 1) {
           const lL = (77*workData[idx-4] + 150*workData[idx-3] + 29*workData[idx-2]) >> 8;
@@ -4564,7 +4960,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
       }
     }
   } else {
-    // 3) v20.13 ZERO-PASS FUSED UNSHARP (skips 82%+ background pixels -> ~40% faster + 4MB less RAM/worker!)
+    // 3) v20.14 ZERO-PASS FUSED UNSHARP (skips 82%+ background pixels -> ~40% faster + 4MB less RAM/worker!)
     const doSharpDM = settings.typedSharp !== false;
     const rowStride4DM = w << 2;
 
@@ -4932,7 +5328,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
         const isCanColor = Math.abs(mr - canR) <= 28 && Math.abs(mg - canG) <= 28 && Math.abs(mb - canB) <= 28;
         const coreRatio = 1.0 - (edgeCnt / Math.max(1, cnt));
         const rawFlatRatio = rawFlatCnt / Math.max(1, cnt);
-        // v20.13 FIX: Only mark canvas-colored regions unconditionally as background if big or solid-core;
+        // v20.14 FIX: Only mark canvas-colored regions unconditionally as background if big or solid-core;
         // tiny isolated white letters (`D,E,C,I,M,A,L` on purple banner) defer to STEP 3 where dark surroundings lock them as SOLID BLACK!
         const isCanComp = isCanColor && (cnt >= Math.max(85, Math.round(N * 0.0025)) || coreRatio >= 0.38);
         const hasRealBox = (bhC >= 7 && bwC >= 14) && ((barCnt >= minBarNeeded) || (enclCnt >= 16));
@@ -4959,7 +5355,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
         compId++;
       }
 
-      // STEP 3 (v20.13): NESTED WHITE PILL RESCUE + CANVAS-STOPPING PROXIMITY RECLAMATION + DARK-BOX WHITE-TEXT SHIELD!
+      // STEP 3 (v20.14): NESTED WHITE PILL RESCUE + CANVAS-STOPPING PROXIMITY RECLAMATION + DARK-BOX WHITE-TEXT SHIELD!
       if (bc >= 1.0 && compId > 0) {
         const palTol = Math.round(26 + bc * 1.4);
         for (let pass = 0; pass < 3; pass++) {
@@ -4994,7 +5390,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
             if (mlum > 218 && bwC >= 7 && bhC >= 7 && compCnt[cid] >= 30 && otherLightBoxHits >= 4 && otherDarkBoxHits === 0) {
               compIsBg[cid] = 1; compShield[cid] = 0; changed = true; continue;
             }
-            // Rescue 2 (v20.13): Real solid white inner box (e.g. D.S[0] = D.S[9] inside Pink) — NEVER bridged heading letters like `T G` (`rf=0.45, bw=16`)!
+            // Rescue 2 (v20.14): Real solid white inner box (e.g. D.S[0] = D.S[9] inside Pink) — NEVER bridged heading letters like `T G` (`rf=0.45, bw=16`)!
             if (mlum > 220 && bwC >= 22 && bhC >= 8 && compCnt[cid] >= 120 && compRf[cid] >= 0.62) {
               let innerTxt = 0;
               for (let yy = y0 + 1; yy < y1; yy++) {
@@ -5010,7 +5406,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
               if (innerTxt >= 8) { compIsBg[cid] = 1; compShield[cid] = 0; changed = true; continue; }
             }
 
-            // CRITICAL v20.13 GUARD: Bright white/light glyphs (`0,1,2,3,4,5`, `T G`) sitting inside a DARK box/banner
+            // CRITICAL v20.14 GUARD: Bright white/light glyphs (`0,1,2,3,4,5`, `T G`) sitting inside a DARK box/banner
             // MUST NEVER be reclaimed into white background (prevents hollow white digits & headings!)
             if (mlum > 205 && otherDarkBoxHits >= 3 && sameBgNear < 2) {
               compShield[cid] = 1; continue;
@@ -5173,7 +5569,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
         }
       }
 
-      // STEP 3C (v20.13): LIGHT-CARD-PROTECTED HEAD-START BFS
+      // STEP 3C (v20.14): LIGHT-CARD-PROTECTED HEAD-START BFS
       // Prevents dark outer navy/maroon frames (bgLum < 120) from invading white/cream cards (`Real no's / वास्तविक संख्यायें`)!
       const canLum = (77 * canR + 150 * canG + 29 * canB) >> 8;
       const qBox = new Int32Array(N), qBoxDist = new Uint8Array(N), qBoxCanFlag = new Uint8Array(N), qCan = new Int32Array(N);
@@ -5499,7 +5895,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
     }
   }
 
-  // 4.55) v20.13 HIERARCHY-PRESERVING SUBPIXEL SDF TEXT WEIGHT ENGINE (`textBold` 0..5)
+  // 4.55) v20.14 HIERARCHY-PRESERVING SUBPIXEL SDF TEXT WEIGHT ENGINE (`textBold` 0..5)
   const tb = (typeof settings.textBold === 'number' && Number.isFinite(settings.textBold)) ? Math.max(0, Math.min(5, settings.textBold)) : 0;
   if (!keepColor && tb >= 0.05 && w >= 64 && h >= 64) {
     const scaleF = Math.max(0.55, Math.min(1.6, w / 2000.0));
@@ -5552,7 +5948,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
     }
   }
 
-  // 4.6) v20.13 ZERO-BLUR L-CORNER SUBPIXEL DIAGONAL CURVE ANTI-ALIASER (Melts jagged staircase teeth on curves ONLY!)
+  // 4.6) v20.14 ZERO-BLUR L-CORNER SUBPIXEL DIAGONAL CURVE ANTI-ALIASER (Melts jagged staircase teeth on curves ONLY!)
   // Straight horizontal bars (Shirorekha), vertical stems, pure white paper, and solid black cores stay 100% untouched!
   if (!keepColor && extClarity && w >= 64 && h >= 64) {
     const aaSrc = (scratch && scratch.aaSrc && scratch.aaSrc.length === Npix) ? scratch.aaSrc : new Uint8Array(Npix);
@@ -5612,7 +6008,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
     colsToWipe.forEach(wipeCol);
   }
 
-  // 5B) v20.13 UNIVERSAL MULTI-BOX SLIDE/PAGE BORDER REMOVER (Removes 1, 2, 3+ separate rectangular borders ANYWHERE on page!)
+  // 5B) v20.14 UNIVERSAL MULTI-BOX SLIDE/PAGE BORDER REMOVER (Removes 1, 2, 3+ separate rectangular borders ANYWHERE on page!)
   // Corner-connected & thickness-verified: erases ONLY thin rectangular page/slide frames, NEVER touches heading pills, photos, tables, or page numbers!
   let boxCount = 0;
   if (settings.stripPageBoxes === true && w >= 120 && h >= 120) {
@@ -5755,7 +6151,11 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch)
   if (logoPayload && logoPayload.logos && logoPayload.logos.length) {
     logoHits = findAndEraseLogosV7(sData, out, w, h, logoPayload.logos, logoPayload.thresh, logoPayload.pad, scratch);
   }
-  return { out, logoHits, boxCount };
+  let smartHits = [];
+  if (smartPayload && smartPayload.items && smartPayload.items.length) {
+    smartHits = applySmartRemovalsV14(sData, out, w, h, smartPayload, pageNum, scratch);
+  }
+  return { out, logoHits, smartHits, boxCount };
 }
 
 function getActiveLogoPayload() {
@@ -5776,14 +6176,32 @@ function getActiveLogoPayload() {
   };
 }
 
+function getActiveSmartRemovalPayload() {
+  const active = (colorState.smartRemovals || []).filter(r => r && r.enabled !== false);
+  if (!active.length) return null;
+  return {
+    thresh: colorState.smartThresh,
+    items: active.map(r => ({
+      id: r.id, scope: r.scope || 'page', sourcePage: r.sourcePage || 1,
+      x: r.x, y: r.y, w: r.w, h: r.h, repairBox: r.repairBox !== false, enabled: true,
+      wFrac: r.wFrac, hFrac: r.hFrac, srcX: r.srcX, srcY: r.srcY,
+      isUploaded: false, isColored: !!r.isColored, colorRgb: r.colorRgb || null,
+      tw: r.tw, th: r.th, inkData: r.inkData, cleanInkData: r.cleanInkData || null
+    }))
+  };
+}
+
 function processSlideCanvas(srcCanvas, pageNum, settings, tmplObj, masksArr, captureHits = false) {
   const w = srcCanvas.width, h = srcCanvas.height;
   const outC = document.createElement('canvas');
   outC.width = w; outC.height = h;
   const octx = outC.getContext('2d', { willReadFrequently: true });
   const sData = srcCanvas.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, w, h).data;
-  const res = coreCleanPixelsV4(sData, w, h, settings, tmplObj, getActiveLogoPayload());
-  if (captureHits) colorState.lastLogoHits = res.logoHits || [];
+  const res = coreCleanPixelsV4(sData, w, h, settings, tmplObj, getActiveLogoPayload(), null, getActiveSmartRemovalPayload(), pageNum);
+  if (captureHits) {
+    colorState.lastLogoHits = res.logoHits || [];
+    colorState.lastSmartHits = res.smartHits || [];
+  }
   octx.putImageData(new ImageData(res.out, w, h), 0, 0);
   drawWhiteoutMasksOnCtx(octx, w, h, masksArr);
   return outC;
@@ -5796,9 +6214,12 @@ function getTurboWorkerPool() {
   try {
     const workerSrc = `
       ${findAndEraseLogosV7.toString()}
+      ${eraseAndRepairBoxLinesRGBA.toString()}
+      ${applySmartRemovalsV14.toString()}
       ${coreCleanPixelsV4.toString()}
       ${drawWhiteoutMasksOnCtx.toString()}
       let cachedLogos = null;
+      let cachedSmartRemovals = null;
       let cachedTmpls = {};
       const _wkScratch = {};
       let _wkCanvas = null, _wkCtx = null;
@@ -5857,6 +6278,7 @@ function getTurboWorkerPool() {
         const msg = e.data;
         if (msg.type === 'init') {
           cachedLogos = msg.logoPayload || null;
+          cachedSmartRemovals = msg.smartPayload || null;
           cachedTmpls = msg.templates || {};
           _wkScratch.logoHints = {};
           _wkScratch.logoLearnedScale = {};
@@ -5875,12 +6297,12 @@ function getTurboWorkerPool() {
         }
 
         if (msg.type === 'clean_preview') {
-          const { id, buf, w, h, settings, tmplId } = msg;
+          const { id, buf, w, h, settings, tmplId, pageNum } = msg;
           const sData = new Uint8ClampedArray(buf);
           const tmpl = tmplId ? (cachedTmpls[tmplId] || null) : null;
-          const res = coreCleanPixelsV4(sData, w, h, settings, tmpl, cachedLogos, _wkScratch);
+          const res = coreCleanPixelsV4(sData, w, h, settings, tmpl, cachedLogos, _wkScratch, cachedSmartRemovals, pageNum || 0);
           const outCopy = res.out.slice(0);
-          self.postMessage({ id, outBuf: outCopy.buffer, logoHits: res.logoHits || [], boxCount: res.boxCount || 0, w, h }, [outCopy.buffer]);
+          self.postMessage({ id, outBuf: outCopy.buffer, logoHits: res.logoHits || [], smartHits: res.smartHits || [], boxCount: res.boxCount || 0, w, h }, [outCopy.buffer]);
           return;
         }
 
@@ -5928,7 +6350,7 @@ function getTurboWorkerPool() {
             const sy = hasCrop ? Math.round(cr.t * bmp.height) : 0;
             const sw = hasCrop ? Math.max(4, Math.round((1 - cr.l - cr.r) * bmp.width)) : bmp.width;
             const sh = hasCrop ? Math.max(4, Math.round((1 - cr.t - cr.b) * bmp.height)) : bmp.height;
-            // v20.13 Up to 2.5x BICUBIC SDF SUPERSAMPLING: smoothly upscales low-res slides (e.g. 1008px -> 2200/2400px) BEFORE cleaning
+            // v20.14 Up to 2.5x BICUBIC SDF SUPERSAMPLING: smoothly upscales low-res slides (e.g. 1008px -> 2200/2400px) BEFORE cleaning
             // so diagonal Devanagari & English curves reconstruct like razor-sharp vector fonts!
             const cw = sw < msg.cw ? Math.min(msg.cw, Math.round(sw * 2.8)) : Math.max(1, msg.cw);
             const ch = Math.max(1, Math.round(cw * sh / Math.max(1, sw)));
@@ -5942,7 +6364,7 @@ function getTurboWorkerPool() {
             const sData = ctx.getImageData(0, 0, cw, ch).data;
             const tB = performance.now();
             const tmpl = msg.tmplId ? (cachedTmpls[msg.tmplId] || null) : null;
-            const res = coreCleanPixelsV4(sData, cw, ch, msg.settings, tmpl, cachedLogos, _wkScratch);
+            const res = coreCleanPixelsV4(sData, cw, ch, msg.settings, tmpl, cachedLogos, _wkScratch, cachedSmartRemovals, msg.pageNum || 0);
             const tC = performance.now();
             ctx.putImageData(new ImageData(res.out, cw, ch), 0, 0);
             if (msg.masks && msg.masks.length) drawWhiteoutMasksOnCtx(ctx, cw, ch, msg.masks);
@@ -5963,7 +6385,7 @@ function getTurboWorkerPool() {
           const { id, buf, w, h, settings, tmplId, masks, fmt } = msg;
           const sData = new Uint8ClampedArray(buf);
           const tmpl = tmplId ? (cachedTmpls[tmplId] || null) : null;
-          const res = coreCleanPixelsV4(sData, w, h, settings, tmpl, cachedLogos, _wkScratch);
+          const res = coreCleanPixelsV4(sData, w, h, settings, tmpl, cachedLogos, _wkScratch, cachedSmartRemovals, msg.pageNum || 0);
 
           if (typeof OffscreenCanvas !== 'undefined') {
             try {
@@ -6010,11 +6432,11 @@ function getTurboWorkerPool() {
   }
 }
 
-function initWorkerPoolState(pool, templates, logoPayload) {
+function initWorkerPoolState(pool, templates, logoPayload, smartPayload = null) {
   return Promise.all(pool.map(slot => new Promise(resolve => {
     const id = ++slot.seq;
     slot.pending.set(id, () => resolve());
-    slot.wk.postMessage({ type: 'init', id, templates: templates || {}, logoPayload: logoPayload || null });
+    slot.wk.postMessage({ type: 'init', id, templates: templates || {}, logoPayload: logoPayload || null, smartPayload: smartPayload || null });
   })));
 }
 
@@ -6057,7 +6479,7 @@ async function buildFastJpgPdfBytesSafe(pages, dropSrc = false, forceBlob = fals
       return buildFastJpgPdfBytes(pages, dropSrc);
     } catch {}
   }
-  // v20.13 ZERO-ARRAYBUFFER-HEAP NATIVE BLOB PDF 1.4 PACKER:
+  // v20.14 ZERO-ARRAYBUFFER-HEAP NATIVE BLOB PDF 1.4 PACKER:
   // Streams per-page native Blobs straight into `new Blob(chunks)` -> 0 MB contiguous ArrayBuffer allocation even for 500 pages!
   const enc = new TextEncoder();
   const chunks = [];
@@ -6489,8 +6911,8 @@ async function renderColorPreview() {
   const cKey = makePreviewCleanKey(p, prevW, s);
   if (colorState.cleanCache.has(cKey)) {
     const hit = colorState.cleanCache.get(cKey);
-    colorState.baseCleanCanvas = { page: p, canvas: hit.canvas, logoHits: hit.logoHits || [], boxCount: hit.boxCount || 0 };
-    if (colorState.prevSeq === myPrevSeq) paintCanvasToMainPreview(hit.canvas, hit.logoHits, hit.boxCount || 0, true);
+    colorState.baseCleanCanvas = { page: p, canvas: hit.canvas, logoHits: hit.logoHits || [], smartHits: hit.smartHits || [], boxCount: hit.boxCount || 0 };
+    if (colorState.prevSeq === myPrevSeq) paintCanvasToMainPreview(hit.canvas, hit.logoHits, hit.boxCount || 0, true, hit.smartHits || []);
     return;
   }
 
@@ -6507,9 +6929,9 @@ async function renderColorPreview() {
     cleaned.canvas.width = 0; cleaned.canvas.height = 0;
     return;
   }
-  colorState.baseCleanCanvas = { page: p, canvas: cleaned.canvas, logoHits: cleaned.logoHits || [], boxCount: cleaned.boxCount || 0 };
+  colorState.baseCleanCanvas = { page: p, canvas: cleaned.canvas, logoHits: cleaned.logoHits || [], smartHits: cleaned.smartHits || [], boxCount: cleaned.boxCount || 0 };
   lruPutCanvas(colorState.cleanCache, cKey, cleaned);
-  paintCanvasToMainPreview(cleaned.canvas, cleaned.logoHits, cleaned.boxCount || 0, true);
+  paintCanvasToMainPreview(cleaned.canvas, cleaned.logoHits, cleaned.boxCount || 0, true, cleaned.smartHits || []);
 }
 
 // ==================== ALL-PAGES LIVE COLOR PREVIEW (SCROLLABLE + CORNER PAGE NUMBERS + 1-TAP EDIT!) ====================
@@ -6652,7 +7074,7 @@ function setTouchTool(tool) {
   if (typeof drawLogoHitIndicatorsOnOverlay === 'function') drawLogoHitIndicatorsOnOverlay();
 }
 
-// ==================== v20.13 ZOOMABLE ORIGINAL-PDF LOGO CAPTURE MODAL + AUTO-BORDER-STRIP + SILHOUETTE MASK ====================
+// ==================== v20.14 ZOOMABLE ORIGINAL-PDF LOGO CAPTURE MODAL + AUTO-BORDER-STRIP + SILHOUETTE MASK ====================
 const lgCapState = {
   pageNum: 1,
   zoom: 2.5,
@@ -6971,6 +7393,395 @@ function stripBorderLinesAndTrimLogoCanvas(srcCanvas) {
   ov.addEventListener('pointercancel', finishSel);
 })();
 
+
+// ==================== v20.14 ZOOMABLE SMART BOX-SAFE IMAGE / STICKER REMOVER MODAL & BANK ====================
+const srCapState = {
+  pageNum: 1,
+  zoom: 2.0,
+  mode: 'pan',
+  rawCanvas: null,
+  cleanCanvas: null,
+  sel: null,
+  draftItem: null,
+  isDragging: false
+};
+
+async function openSmartRemoveModal() {
+  if (!ws.pdfDoc) return;
+  srCapState.pageNum = colorState.curPage || 1;
+  srCapState.zoom = 1.8;
+  srCapState.sel = null;
+  srCapState.draftItem = null;
+  document.getElementById('smartRemoveModal').classList.remove('hidden');
+  clearSrCapDraft();
+  setSrCapMode('pan');
+  await loadSrCapPage(srCapState.pageNum);
+}
+
+function closeSmartRemoveModal() {
+  document.getElementById('smartRemoveModal').classList.add('hidden');
+  if (srCapState.rawCanvas && srCapState.rawCanvas !== colorState.rawCanvas) {
+    srCapState.rawCanvas.width = 0; srCapState.rawCanvas.height = 0;
+  }
+  if (srCapState.cleanCanvas) { srCapState.cleanCanvas.width = 0; srCapState.cleanCanvas.height = 0; }
+  srCapState.rawCanvas = null; srCapState.cleanCanvas = null;
+  srCapState.draftItem = null;
+}
+
+async function loadSrCapPage(p) {
+  srCapState.pageNum = Math.max(1, Math.min(ws.numPages, p));
+  document.getElementById('srCapPageLbl').textContent = `Pg ${srCapState.pageNum} / ${ws.numPages}`;
+  clearSrCapDraft();
+  const targetW = IS_SAFE_MEM ? 1750 : 2100;
+  const rawC = await renderFastPreviewCanvas(ws.pdfDoc, srCapState.pageNum, targetW);
+  if (srCapState.rawCanvas && srCapState.rawCanvas !== colorState.rawCanvas) {
+    srCapState.rawCanvas.width = 0; srCapState.rawCanvas.height = 0;
+  }
+  srCapState.rawCanvas = rawC;
+  if (srCapState.cleanCanvas) { srCapState.cleanCanvas.width = 0; srCapState.cleanCanvas.height = 0; srCapState.cleanCanvas = null; }
+  renderSrCapCanvas();
+}
+
+function stepSrCapPage(d) {
+  loadSrCapPage(((srCapState.pageNum - 1 + d + ws.numPages) % ws.numPages) + 1);
+}
+
+function ensureSrCapCleanCanvas() {
+  if (srCapState.cleanCanvas && srCapState.cleanCanvas.width > 0) return srCapState.cleanCanvas;
+  if (!srCapState.rawCanvas) return null;
+  const s = getEffectiveSettingsForPage(srCapState.pageNum);
+  const tmpl = colorState.templates[colorState.pageGroup[srCapState.pageNum]] || null;
+  const c = document.createElement('canvas');
+  c.width = srCapState.rawCanvas.width; c.height = srCapState.rawCanvas.height;
+  const sData = srCapState.rawCanvas.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, c.width, c.height).data;
+  const res = coreCleanPixelsV4(sData, c.width, c.height, s, tmpl, getActiveLogoPayload(), null, null, 0);
+  c.getContext('2d').putImageData(new ImageData(res.out, c.width, c.height), 0, 0);
+  srCapState.cleanCanvas = c;
+  return c;
+}
+
+function renderSrCapCanvas() {
+  if (!srCapState.rawCanvas) return;
+  const useOrig = !!document.getElementById('chkSrCapOrig')?.checked;
+  const dispC = useOrig ? srCapState.rawCanvas : (ensureSrCapCleanCanvas() || srCapState.rawCanvas);
+  const base = document.getElementById('srCapBaseCanvas');
+  const ov = document.getElementById('srCapOverlayCanvas');
+  base.width = dispC.width; base.height = dispC.height;
+  base.getContext('2d').drawImage(dispC, 0, 0);
+  ov.width = base.width; ov.height = base.height;
+  applySrCapZoomLayout();
+  drawSrCapOverlay();
+}
+
+function applySrCapZoomLayout() {
+  const vp = document.getElementById('srCapViewport');
+  const stack = document.getElementById('srCapStack');
+  const base = document.getElementById('srCapBaseCanvas');
+  if (!vp || !stack || !base || !base.width) return;
+  const fitW = Math.max(260, vp.clientWidth - 24);
+  const cssW = Math.round(fitW * srCapState.zoom);
+  const cssH = Math.round(cssW * base.height / Math.max(1, base.width));
+  stack.style.width = cssW + 'px';
+  stack.style.height = cssH + 'px';
+  base.style.width = cssW + 'px';
+  base.style.height = cssH + 'px';
+  document.getElementById('srCapZoomLbl').textContent = Math.round(srCapState.zoom * 100) + '%';
+}
+
+function setSrCapZoom(z) {
+  const vp = document.getElementById('srCapViewport');
+  const oldZ = srCapState.zoom;
+  const cxFrac = vp ? (vp.scrollLeft + vp.clientWidth / 2) / Math.max(1, vp.scrollWidth) : 0.5;
+  const cyFrac = vp ? (vp.scrollTop + vp.clientHeight / 2) / Math.max(1, vp.scrollHeight) : 0.5;
+  srCapState.zoom = Math.max(1.0, Math.min(5.0, z));
+  applySrCapZoomLayout();
+  if (vp && oldZ !== srCapState.zoom) {
+    vp.scrollLeft = Math.max(0, cxFrac * vp.scrollWidth - vp.clientWidth / 2);
+    vp.scrollTop = Math.max(0, cyFrac * vp.scrollHeight - vp.clientHeight / 2);
+  }
+}
+function adjustSrCapZoom(delta) { setSrCapZoom(srCapState.zoom + delta); }
+function setSrCapMode(m) {
+  srCapState.mode = m;
+  const ov = document.getElementById('srCapOverlayCanvas');
+  document.getElementById('btnSrCapPan').className = m === 'pan' ? 'btn btn-sm btn-blue' : 'btn btn-sm btn-outline';
+  document.getElementById('btnSrCapDraw').className = m === 'draw' ? 'btn btn-sm btn-purple' : 'btn btn-sm btn-outline';
+  if (ov) {
+    ov.style.pointerEvents = m === 'draw' ? 'auto' : 'none';
+    ov.style.touchAction = m === 'draw' ? 'none' : 'auto';
+    ov.style.cursor = m === 'draw' ? 'crosshair' : 'grab';
+  }
+}
+function clearSrCapDraft() {
+  srCapState.sel = null;
+  srCapState.draftItem = null;
+  const wrap = document.getElementById('srCapBaWrap');
+  if (wrap) wrap.classList.add('hidden');
+  document.getElementById('btnSrCapSavePage').disabled = true;
+  document.getElementById('btnSrCapSaveAll').disabled = true;
+  document.getElementById('btnSrCapRetry').classList.add('hidden');
+  document.getElementById('srCapSelTitle').textContent = tl(
+    'Zoom karke image paas layein, phir ✂️ Select Image daba kar uske chaaro taraf drag karein',
+    'ज़ूम कर इमेज पास लाएँ, फिर ✂️ Select Image दबा कर उसके चारों तरफ ड्रैग करें',
+    'Zoom to the image/sticker, tap ✂️ Select Image, then drag a box around it'
+  );
+  document.getElementById('srCapMatchInfo').textContent = 'Vector Layer Delete + Smart L-Corner & Straight Border Auto-Repair ON';
+  drawSrCapOverlay();
+}
+function drawSrCapOverlay() {
+  const ov = document.getElementById('srCapOverlayCanvas');
+  if (!ov || !ov.width) return;
+  const ctx = ov.getContext('2d');
+  ctx.clearRect(0, 0, ov.width, ov.height);
+  if (!srCapState.sel) return;
+  const s = srCapState.sel;
+  const x0 = Math.min(s.x0, s.x1) * ov.width, y0 = Math.min(s.y0, s.y1) * ov.height;
+  const rw = Math.abs(s.x1 - s.x0) * ov.width, rh = Math.abs(s.y1 - s.y0) * ov.height;
+  ctx.save();
+  ctx.fillStyle = 'rgba(192,132,252,0.20)';
+  ctx.strokeStyle = '#c084fc';
+  ctx.lineWidth = Math.max(2, ov.width / 420);
+  ctx.setLineDash([8, 5]);
+  ctx.fillRect(x0, y0, rw, rh);
+  ctx.strokeRect(x0, y0, rw, rh);
+  ctx.restore();
+}
+
+function evaluateSrCapSelection() {
+  if (!srCapState.sel || !srCapState.rawCanvas) return;
+  const s = srCapState.sel;
+  const x0 = Math.min(s.x0, s.x1), y0 = Math.min(s.y0, s.y1);
+  const wf = Math.abs(s.x1 - s.x0), hf = Math.abs(s.y1 - s.y0);
+  if (wf < 0.012 || hf < 0.012) {
+    toast(tl('Thoda bada box drag karein image ke chaaro taraf.', 'इमेज के चारों तरफ थोड़ा बड़ा बॉक्स खींचें।', 'Drag a slightly larger box around the image.'));
+    return;
+  }
+  const repairBox = !!document.getElementById('chkSrCapRepair')?.checked;
+  const rc = srCapState.rawCanvas;
+  const clnFull = ensureSrCapCleanCanvas() || rc;
+  const W = clnFull.width, H = clnFull.height;
+  const rx = Math.round(x0 * rc.width), ry = Math.round(y0 * rc.height);
+  const rw = Math.max(10, Math.round(wf * rc.width)), rh = Math.max(10, Math.round(hf * rc.height));
+
+  // Build visual template from original + cleaned crop (for accurate 'Apply ALL Pages' auto-find!)
+  const rawCrop = document.createElement('canvas');
+  rawCrop.width = rw; rawCrop.height = rh;
+  rawCrop.getContext('2d').drawImage(rc, rx, ry, rw, rh, 0, 0, rw, rh);
+
+  const clnCrop = document.createElement('canvas');
+  clnCrop.width = rw; clnCrop.height = rh;
+  clnCrop.getContext('2d').drawImage(clnFull, rx, ry, rw, rh, 0, 0, rw, rh);
+
+  const tmpl = extractLogoTemplateFromCanvas(rawCrop, clnCrop, `Image ${(colorState.smartRemovals || []).length + 1} (Pg ${srCapState.pageNum})`, wf, hf, false, x0, y0);
+  rawCrop.width = 0; rawCrop.height = 0;
+  clnCrop.width = 0; clnCrop.height = 0;
+
+  // Build live Before -> After (Box-Repaired!) crop preview with generous outer collar so user clearly sees the repaired box!
+  const padX = Math.max(24, Math.round(rw * 0.25)), padY = Math.max(24, Math.round(rh * 0.25));
+  const cx0 = Math.max(0, rx - padX), cy0 = Math.max(0, ry - padY);
+  const cx1 = Math.min(W, rx + rw + padX), cy1 = Math.min(H, ry + rh + padY);
+  const cw = Math.max(16, cx1 - cx0), ch = Math.max(16, cy1 - cy0);
+
+  const beforeC = document.createElement('canvas');
+  beforeC.width = cw; beforeC.height = ch;
+  beforeC.getContext('2d').drawImage(clnFull, cx0, cy0, cw, ch, 0, 0, cw, ch);
+
+  const afterC = document.createElement('canvas');
+  afterC.width = cw; afterC.height = ch;
+  const actx = afterC.getContext('2d', { willReadFrequently: true });
+  actx.drawImage(beforeC, 0, 0);
+  const aImg = actx.getImageData(0, 0, cw, ch);
+  const rep = eraseAndRepairBoxLinesRGBA(aImg.data, cw, ch, rx - cx0, ry - cy0, rx - cx0 + rw - 1, ry - cy0 + rh - 1, repairBox);
+  actx.putImageData(aImg, 0, 0);
+
+  const bThumb = document.getElementById('srCapBeforeThumb');
+  const aThumb = document.getElementById('srCapAfterThumb');
+  if (bThumb) bThumb.src = beforeC.toDataURL('image/png');
+  if (aThumb) aThumb.src = afterC.toDataURL('image/png');
+  document.getElementById('srCapBaWrap').classList.remove('hidden');
+  beforeC.width = 0; beforeC.height = 0;
+  afterC.width = 0; afterC.height = 0;
+
+  srCapState.draftItem = {
+    id: 'sr_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+    name: `Image ${(colorState.smartRemovals || []).length + 1} (Pg ${srCapState.pageNum})`,
+    thumbUrl: tmpl.thumbUrl,
+    scope: 'all',
+    sourcePage: srCapState.pageNum,
+    enabled: true,
+    repairBox,
+    x: x0, y: y0, w: wf, h: hf,
+    wFrac: wf, hFrac: hf, srcX: x0, srcY: y0,
+    isColored: !!tmpl.isColored, colorRgb: tmpl.colorRgb || null,
+    tw: tmpl.tw, th: tmpl.th, inkData: tmpl.inkData, cleanInkData: tmpl.cleanInkData || null
+  };
+
+  document.getElementById('btnSrCapSavePage').disabled = false;
+  document.getElementById('btnSrCapSaveAll').disabled = false;
+  document.getElementById('btnSrCapRetry').classList.remove('hidden');
+  document.getElementById('srCapSelTitle').textContent = tl(
+    `✅ Image Selected (${(wf * 100).toFixed(1)}% × ${(hf * 100).toFixed(1)}%) — Box-Safe Preview Ready!`,
+    `✅ इमेज सेलेक्ट हो गई (${(wf * 100).toFixed(1)}% × ${(hf * 100).toFixed(1)}%) — बॉक्स-सेफ़ प्रीव्यू तैयार!`,
+    `✅ Image Selected (${(wf * 100).toFixed(1)}% × ${(hf * 100).toFixed(1)}%) — Box-Safe Preview Ready!`
+  );
+  const repMsg = rep.repairedCount > 0
+    ? tl(
+        `🔧 Auto-Repair: ${rep.cornerCount ? rep.cornerCount + ' Box Corner' : ''}${rep.cornerCount && rep.throughCount ? ' + ' : ''}${rep.throughCount ? rep.throughCount + ' Border Line' : ''} bilkul pehle jaisa jud gaya! (Vector mode mein original box bhi 100% safe rahega)`,
+        `🔧 ऑटो-रिपेयर: ${rep.repairedCount} बॉक्स बॉर्डर/कोना बिल्कुल पहले जैसा जुड़ गया!`,
+        `🔧 Auto-Repaired ${rep.cornerCount} corner(s) & ${rep.throughCount} border line(s)! (Vector mode keeps original box 100% intact)`
+      )
+    : tl(
+        '✨ Clean Erase: Koi border cut nahi hua — Vector PDF mein image layer directly delete hogi!',
+        '✨ क्लीन इरेज़: कोई बॉर्डर नहीं टूटा — वेक्टर PDF में इमेज लेयर सीधे हट जाएगी!',
+        '✨ Clean Erase: No border interrupted — Vector PDF removes image layer directly!'
+      );
+  document.getElementById('srCapMatchInfo').textContent = repMsg;
+}
+
+function retestSrCapDraft() {
+  if (srCapState.sel) evaluateSrCapSelection();
+}
+
+(function bindSrCapEvents() {
+  const ov = document.getElementById('srCapOverlayCanvas');
+  if (!ov) return;
+  const getPt = e => {
+    const r = ov.getBoundingClientRect();
+    return {
+      x: Math.min(1, Math.max(0, (e.clientX - r.left) / Math.max(1, r.width))),
+      y: Math.min(1, Math.max(0, (e.clientY - r.top) / Math.max(1, r.height)))
+    };
+  };
+  ov.addEventListener('pointerdown', e => {
+    if (srCapState.mode !== 'draw') return;
+    e.preventDefault();
+    try { ov.setPointerCapture(e.pointerId); } catch {}
+    const pt = getPt(e);
+    srCapState.isDragging = true;
+    srCapState.sel = { x0: pt.x, y0: pt.y, x1: pt.x, y1: pt.y };
+    drawSrCapOverlay();
+  });
+  ov.addEventListener('pointermove', e => {
+    if (!srCapState.isDragging || !srCapState.sel) return;
+    e.preventDefault();
+    const pt = getPt(e);
+    srCapState.sel.x1 = pt.x; srCapState.sel.y1 = pt.y;
+    drawSrCapOverlay();
+  });
+  const finishSel = () => {
+    if (!srCapState.isDragging || !srCapState.sel) return;
+    srCapState.isDragging = false;
+    evaluateSrCapSelection();
+  };
+  ov.addEventListener('pointerup', finishSel);
+  ov.addEventListener('pointercancel', finishSel);
+})();
+
+function confirmSaveSmartRemoval(scope) {
+  if (!srCapState.draftItem) return;
+  pushColorActionUndo(true);
+  const item = { ...srCapState.draftItem, scope: scope === 'all' ? 'all' : 'page' };
+  if (!colorState.smartRemovals) colorState.smartRemovals = [];
+  colorState.smartRemovals.push(item);
+  closeSmartRemoveModal();
+  setTouchTool('pan');
+  invalidateCleanPreviewCache(true);
+  renderSmartRemoveBankUI();
+  renderColorPreview();
+  toast(scope === 'all'
+    ? tl('🌐 Box-Safe Image Remover ALL Pages par apply ho gaya! Puri PDF mein jaha ye image hogi hatkar box safe/repair ho jayega.', '🌐 बॉक्स-सेफ़ इमेज रिमूवर सभी पेजों पर लागू हो गया!', '🌐 Applied Box-Safe Image Remover to ALL pages!')
+    : tl(`✅ Page ${item.sourcePage} se image box-safe remove ho gayi! Chahein to chip par "🌐 Apply All" daba kar puri PDF par laga dein.`, `✅ पेज ${item.sourcePage} से इमेज बॉक्स-सेफ़ हट गई!`, `✅ Removed image box-safely on Page ${item.sourcePage}!`));
+}
+
+function renderSmartRemoveBankUI() {
+  const listEl = document.getElementById('smartRmBankList');
+  const cntBadge = document.getElementById('smartRmCountBadge');
+  const clrBtn = document.getElementById('btnClearSmartRm');
+  const allBtn = document.getElementById('btnSmartApplyAll');
+  const ctrlRow = document.getElementById('smartRmControlsRow');
+  const items = colorState.smartRemovals || [];
+  if (cntBadge) cntBadge.textContent = `${items.length} Image${items.length === 1 ? '' : 's'}`;
+  if (clrBtn) clrBtn.classList.toggle('hidden', !items.length);
+  if (allBtn) allBtn.classList.toggle('hidden', !items.length || items.every(x => x.scope === 'all'));
+  if (ctrlRow) ctrlRow.classList.toggle('hidden', !items.length);
+  if (!listEl) return;
+  listEl.innerHTML = items.map(r => {
+    const isOn = r.enabled !== false;
+    const isAll = r.scope === 'all';
+    return `
+      <div class="logo-chip ${isOn ? '' : 'logo-off'}" style="border-color:${isAll ? 'rgba(74,222,128,0.65)' : 'rgba(192,132,252,0.55)'};">
+        <input type="checkbox" ${isOn ? 'checked' : ''} onchange="toggleSmartRemovalEnabled('${r.id}', this.checked)" title="Enable / Disable" style="width:15px;height:15px;accent-color:#22c55e;cursor:pointer;" />
+        <img src="${r.thumbUrl}" alt="${esc(r.name)}" />
+        <div style="display:flex;flex-direction:column;gap:2px;">
+          <span>${esc(r.name)}</span>
+          <button type="button" class="btn btn-sm ${isAll ? 'btn-green' : 'btn-purple'}" style="padding:1px 7px;font-size:0.65rem;" onclick="toggleSmartRemovalScope('${r.id}')">
+            ${isAll ? '🌐 ALL Pages' : '🌐 Apply All Pages'}
+          </button>
+        </div>
+        <button type="button" class="btn btn-sm btn-red" style="padding:2px 6px;font-size:0.68rem;" onclick="removeSmartRemovalItem('${r.id}')">✕</button>
+      </div>`;
+  }).join('');
+}
+
+function toggleSmartRemovalEnabled(id, checked) {
+  pushColorActionUndo(true);
+  const it = (colorState.smartRemovals || []).find(x => x.id === id);
+  if (it) it.enabled = !!checked;
+  invalidateCleanPreviewCache(true);
+  renderSmartRemoveBankUI();
+  renderColorPreview();
+}
+
+function toggleSmartRemovalScope(id) {
+  pushColorActionUndo(true);
+  const it = (colorState.smartRemovals || []).find(x => x.id === id);
+  if (!it) return;
+  it.scope = (it.scope === 'all') ? 'page' : 'all';
+  invalidateCleanPreviewCache(true);
+  renderSmartRemoveBankUI();
+  renderColorPreview();
+  toast(it.scope === 'all'
+    ? tl(`🌐 "${it.name}" ab poori PDF ke ALL Pages par auto-find hokar box-safe remove hoga!`, `🌐 "${it.name}" अब सभी पेजों पर लागू हो गया!`, `🌐 "${it.name}" now active on ALL pages!`)
+    : tl(`📄 "${it.name}" ab sirf Page ${it.sourcePage} par active hai.`, `📄 "${it.name}" अब केवल पेज ${it.sourcePage} पर सक्रिय है।`, `📄 "${it.name}" set to Page ${it.sourcePage} only.`));
+}
+
+function applyAllSmartRemovalsToWholePdf() {
+  if (!(colorState.smartRemovals || []).length) return;
+  pushColorActionUndo(true);
+  colorState.smartRemovals.forEach(it => { it.scope = 'all'; it.enabled = true; });
+  invalidateCleanPreviewCache(true);
+  renderSmartRemoveBankUI();
+  renderColorPreview();
+  toast(tl(`🌐 Sabhi ${colorState.smartRemovals.length} Box-Safe Image Rules poori PDF ke ALL Pages par apply ho gaye!`, `🌐 सभी ${colorState.smartRemovals.length} इमेज नियम सभी पेजों पर लागू हो गए!`, `🌐 Applied all ${colorState.smartRemovals.length} Box-Safe Image rules to ALL pages!`));
+}
+
+function removeSmartRemovalItem(id) {
+  pushColorActionUndo(true);
+  colorState.smartRemovals = (colorState.smartRemovals || []).filter(x => x.id !== id);
+  invalidateCleanPreviewCache(true);
+  renderSmartRemoveBankUI();
+  renderColorPreview();
+}
+
+function clearAllSmartRemovals() {
+  if ((colorState.smartRemovals || []).length) pushColorActionUndo(true);
+  colorState.smartRemovals = [];
+  colorState.lastSmartHits = [];
+  invalidateCleanPreviewCache(true);
+  renderSmartRemoveBankUI();
+  renderColorPreview();
+}
+
+function onSmartRmCfgChanged() {
+  pushColorActionUndo(false);
+  const th = parseInt(document.getElementById('cfgSmartThresh').value, 10) || 66;
+  colorState.smartThresh = th / 100;
+  document.getElementById('lblSmartThresh').textContent = th + '%';
+  invalidateCleanPreviewCache(true);
+  clearTimeout(window._srDeb);
+  window._srDeb = setTimeout(renderColorPreview, 80);
+}
+
 function confirmSaveCapturedLogo() {
   if (!lgCapState.draftLogo) return;
   pushColorActionUndo(true);
@@ -6999,7 +7810,23 @@ function onLogoCfgChanged() {
 function drawLogoHitIndicatorsOnOverlay() {
   const badge = document.getElementById('logoMatchStatusBadge');
   const inBadge = document.getElementById('logoMatchInlineBadge');
+  const srBadge = document.getElementById('smartRmMatchBadge');
   const hits = colorState.lastLogoHits || [];
+  const srHits = colorState.lastSmartHits || [];
+  const activeSrCnt = (colorState.smartRemovals || []).filter(r => r.enabled !== false).length;
+  if (srBadge) {
+    srBadge.classList.toggle('hidden', activeSrCnt === 0);
+    if (srHits.length) {
+      const repTot = srHits.reduce((a, b) => a + (b.repairedCount || 0), 0);
+      srBadge.className = 'badge b-green';
+      srBadge.textContent = repTot > 0
+        ? `✅ ${srHits.length} Erased • 🔧 ${repTot} Box Fixed (Pg ${colorState.curPage})`
+        : `✅ ${srHits.length} Image Removed (Pg ${colorState.curPage})`;
+    } else {
+      srBadge.className = 'badge b-amber';
+      srBadge.textContent = `0 Matched on Pg ${colorState.curPage}`;
+    }
+  }
   const activeCnt = colorState.logos.filter(l => l.enabled !== false).length;
   const txt = hits.length
     ? tl(`✅ ${hits.length} Logo Erased (Pg ${colorState.curPage})`, `✅ ${hits.length} लोगो हटाए (पेज ${colorState.curPage})`, `✅ ${hits.length} Logo Erased (Pg ${colorState.curPage})`)
@@ -7023,6 +7850,19 @@ function drawLogoHitIndicatorsOnOverlay() {
     ctx.lineWidth = Math.max(2, ov.width / 650);
     ctx.setLineDash([5, 4]);
     for (const h of hits) {
+      const x = h.x * ov.width, y = h.y * ov.height, rw = h.w * ov.width, rh = h.h * ov.height;
+      ctx.fillRect(x, y, rw, rh);
+      ctx.strokeRect(x, y, rw, rh);
+    }
+    ctx.restore();
+  }
+  if (srHits.length && document.getElementById('chkSmartShowBox')?.checked) {
+    ctx.save();
+    ctx.strokeStyle = '#c084fc';
+    ctx.fillStyle = 'rgba(192, 132, 252, 0.12)';
+    ctx.lineWidth = Math.max(2, ov.width / 620);
+    ctx.setLineDash([6, 4]);
+    for (const h of srHits) {
       const x = h.x * ov.width, y = h.y * ov.height, rw = h.w * ov.width, rh = h.h * ov.height;
       ctx.fillRect(x, y, rw, rh);
       ctx.strokeRect(x, y, rw, rh);
@@ -7485,7 +8325,7 @@ function canvasToImgBytes(canvas, fmt = 'jpg') {
 }
 
 
-// ==================== v20.13 EXTREME ZERO-COLOR B&W + INFINITE-ZOOM TRUE VECTOR ENGINE ====================
+// ==================== v20.14 EXTREME ZERO-COLOR B&W + INFINITE-ZOOM TRUE VECTOR ENGINE ====================
 function u8ToLatin1(u8) {
   const CHUNK = 32768;
   let out = '';
@@ -7676,7 +8516,7 @@ function getExtGStateAlphas(resources, ctx) {
   return map;
 }
 
-// ==================== v20.13 ZERO-COLOR EMBEDDED IMAGE -> CRISP B&W MONOCHROME CONVERTER ====================
+// ==================== v20.14 ZERO-COLOR EMBEDDED IMAGE -> CRISP B&W MONOCHROME CONVERTER ====================
 // Converts EVERY colored JPEG, PNG/FlateDecode RGB/CMYK/ICCBased, and Indexed palette image inside vector PDFs
 // into 100% pure B&W monochrome (zero color!) while keeping SMask transparency & detecting dark heading-pill images!
 function undoPdfImagePredictor(raw, w, h, comps, predictor) {
@@ -7903,7 +8743,7 @@ function analyzeAndBwPixels(buf, w, h, stride, isCmyk, whitenPill, outGrayOrRgba
       // Lift thick chocolate/wood-grain frame smoothly to clean dark greyscale (104..148) instead of near-black!
       gv = lum > 225 ? _VEC_PHOTO_BW_LUT[lum] : Math.max(96, Math.min(168, Math.round(98 + (lum / 255.0) * 84)));
     } else if (docLUT) {
-      // ZERO-DISTORTION Document Table / Diagram Image Converter (v20.13):
+      // ZERO-DISTORTION Document Table / Diagram Image Converter (v20.14):
       // - Dominant canvas tone snaps uniformly via `dBg <= 24`:
       //     * Off-white JPEG canvas (e.g. Islam 5 Pillars `mSat=15`) -> 100% uniform pure snow-white 255 (ZERO grey blotches!)
       //     * Yellowish/cream table canvas (e.g. 18 Puranas `mSat=46`) -> 100% uniform clean light greyscale 232!
@@ -8231,8 +9071,8 @@ function inspectVectorPageCapability(pdfLibPage, ctx) {
 }
 
 // Rewrites a PDF Page (and all Form XObjects & Embedded Images) directly in PURE ZERO-COLOR B&W VECTOR (INFINITE 10,000% ZOOM!)
-// v20.13: ZERO image loss + 100% preserved curved diagram connectors (Vedatrayi) + snow-white cream tables (18 Puranas)!
-async function cleanVectorPdfPageInPlace(pdfDoc, pdfLibPage, settings, masksArr, logoHits, logoPad, imgMetaCache) {
+// v20.14: ZERO image loss + 100% preserved curved diagram connectors (Vedatrayi) + snow-white cream tables (18 Puranas)!
+async function cleanVectorPdfPageInPlace(pdfDoc, pdfLibPage, settings, masksArr, logoHits, logoPad, imgMetaCache, smartHits = []) {
   const ctx = pdfDoc.context;
   const cb = pdfLibPage.getCropBox();
   const pageX = cb.x, pageY = cb.y, pageW = Math.max(1, cb.width), pageH = Math.max(1, cb.height);
@@ -8255,6 +9095,21 @@ async function cleanVectorPdfPageInPlace(pdfDoc, pdfLibPage, settings, masksArr,
     const y1 = pageY + (1 - Math.max(0, h.y - py)) * pageH;
     const y0 = pageY + (1 - Math.min(1, h.y + h.h + py)) * pageH;
     return { x0, y0, x1, y1, erasedByImgDelete: false };
+  });
+
+  const smartBoxesPdf = (smartHits || []).map(h => {
+    const x0 = pageX + Math.max(0, h.x) * pageW;
+    const x1 = pageX + Math.min(1, h.x + h.w) * pageW;
+    const y1 = pageY + (1 - Math.max(0, h.y)) * pageH;
+    const y0 = pageY + (1 - Math.min(1, h.y + h.h)) * pageH;
+    const repairedRectsPdf = (h.repairedRects || []).map(r => ({
+      x0: pageX + r.x0 * pageW,
+      x1: pageX + r.x1 * pageW,
+      y1: pageY + (1 - r.y0) * pageH,
+      y0: pageY + (1 - r.y1) * pageH,
+      rgb: r.rgb || [0, 0, 0]
+    }));
+    return { x0, y0, x1, y1, erasedByImgDelete: false, repairBox: h.repairBox !== false, repairedRectsPdf };
   });
 
   const rgbLum = rgb => 0.299 * rgb[0] + 0.587 * rgb[1] + 0.114 * rgb[2];
@@ -8471,7 +9326,7 @@ async function cleanVectorPdfPageInPlace(pdfDoc, pdfLibPage, settings, masksArr,
   };
 
   const whitenDarkPills = pageIsDarkSlide || boxClean >= 8.0;
-  // v20.13 PAINTER'S-ORDER SURFACE STACK: topmost painted surface (white pill OR dark banner OR B&W image) always wins!
+  // v20.14 PAINTER'S-ORDER SURFACE STACK: topmost painted surface (white pill OR dark banner OR B&W image) always wins!
   // Prevents blurred drop-shadows UNDER a white pill bar from ever making text on the white pill turn invisible white!
   const paintedSurfaces = [];
   const pushDarkSurface = (box) => {
@@ -9209,7 +10064,7 @@ async function cleanVectorPdfPageInPlace(pdfDoc, pdfLibPage, settings, masksArr,
         emitOp('sh'); ops.length = 0; continue;
       }
 
-      // ==================== v20.13 SMART DIAGRAM-SAFE VECTOR PATH HANDLER ====================
+      // ==================== v20.14 SMART DIAGRAM-SAFE VECTOR PATH HANDLER ====================
       // Preserves 100% of curved connector rings (Vedatrayi), arrows, circles, and diagrams while converting ALL colors to crisp B&W!
       if (!isOrig && (op === 'f' || op === 'F' || op === 'f*' || op === 'S' || op === 's' || op === 'B' || op === 'B*' || op === 'b' || op === 'b*')) {
         const box = getPathPageBox();
@@ -9270,7 +10125,7 @@ async function cleanVectorPdfPageInPlace(pdfDoc, pdfLibPage, settings, masksArr,
           curPath = newPath(); ops.length = 0; continue;
         }
 
-        // 3-Tier Print-Ready Greyscale Highlight & Column-Tint Classifier (v20.13):
+        // 3-Tier Print-Ready Greyscale Highlight & Column-Tint Classifier (v20.14):
         // Handles Solid, Translucent (`ca < 1`), Translucent `/Form`, AND Pattern-Gradient fills identically!
         //   - Pure white / off-white paper & full/half-slide backdrops -> null (stays 100% pure snow-white `1 g`)
         //   - Vivid highlights (Yellow #FFFF00, Yellow gradients, Gold, Bright Green/Cyan/Pink: effSat >= 0.30) -> '0.84'
@@ -9553,6 +10408,27 @@ async function cleanVectorPdfPageInPlace(pdfDoc, pdfLibPage, settings, masksArr,
             }
             if (isLogoImg) { ops.length = 0; continue; }
 
+            // SMART BOX-SAFE IMAGE / STICKER XOBJECT DELETION (up to 48% of page area):
+            // Surgically removes the cartoon/avatar `/Image Do` layer so the vector box underneath NEVER breaks!
+            let isSmartImg = false;
+            if (smartBoxesPdf.length && iArea < pageW * pageH * 0.48) {
+              for (let si = 0; si < smartBoxesPdf.length; si++) {
+                const sb = smartBoxesPdf[si];
+                const sW = Math.max(1, sb.x1 - sb.x0), sH = Math.max(1, sb.y1 - sb.y0);
+                const sArea = sW * sH;
+                const ox = Math.max(0, Math.min(ix1, sb.x1) - Math.max(ix0, sb.x0));
+                const oy = Math.max(0, Math.min(iy1, sb.y1) - Math.max(iy0, sb.y0));
+                const inter = ox * oy;
+                if (inter <= 0) continue;
+                const union = Math.max(1, iArea + sArea - inter);
+                if ((inter / union >= 0.34) || (inter / iArea >= 0.62 && iArea <= sArea * 2.15)) {
+                  isSmartImg = true;
+                  sb.erasedByImgDelete = true;
+                }
+              }
+            }
+            if (isSmartImg) { ops.length = 0; continue; }
+
             // Record drawn content image so no subsequent rect can ever overwrite it!
             drawnImages.push({ x0: ix0, y0: iy0, x1: ix1, y1: iy1, area: iArea });
 
@@ -9640,6 +10516,26 @@ async function cleanVectorPdfPageInPlace(pdfDoc, pdfLibPage, settings, masksArr,
         const lb = logoBoxesPdf[li];
         if (!lb.erasedByImgDelete) {
           extraOps.push(`q 1 g ${lb.x0.toFixed(2)} ${lb.y0.toFixed(2)} ${(lb.x1 - lb.x0).toFixed(2)} ${(lb.y1 - lb.y0).toFixed(2)} re f Q`);
+        }
+      }
+      for (let si = 0; si < smartBoxesPdf.length; si++) {
+        const sb = smartBoxesPdf[si];
+        if (!sb.erasedByImgDelete) {
+          const opqSrGs = getOpaqueGsName();
+          const opqSrPref = opqSrGs ? `${opqSrGs} gs ` : '';
+          extraOps.push(`q ${opqSrPref}1 g ${sb.x0.toFixed(2)} ${sb.y0.toFixed(2)} ${(sb.x1 - sb.x0).toFixed(2)} ${(sb.y1 - sb.y0).toFixed(2)} re f`);
+          if (sb.repairBox && sb.repairedRectsPdf && sb.repairedRectsPdf.length) {
+            for (let ri = 0; ri < sb.repairedRectsPdf.length; ri++) {
+              const rr = sb.repairedRectsPdf[ri];
+              const rw = Math.max(0.5, rr.x1 - rr.x0), rh = Math.max(0.5, rr.y1 - rr.y0);
+              const rgb01 = [rr.rgb[0] / 255, rr.rgb[1] / 255, rr.rgb[2] / 255];
+              const colOp = isBw
+                ? `${Math.min(0.65, rgbLum(rgb01)).toFixed(3)} g`
+                : `${rgb01[0].toFixed(3)} ${rgb01[1].toFixed(3)} ${rgb01[2].toFixed(3)} rg`;
+              extraOps.push(`${colOp} ${rr.x0.toFixed(2)} ${rr.y0.toFixed(2)} ${rw.toFixed(2)} ${rh.toFixed(2)} re f`);
+            }
+          }
+          extraOps.push('Q');
         }
       }
       if (masksArr && masksArr.length) {
@@ -9739,6 +10635,8 @@ async function tryRunTrueVectorColorClean(total, targetW, exportFmt, jpgQuality,
   if (vecCount === 0) { vecDoc = null; return false; }
 
   const activeLogos = getActiveLogoPayload();
+  const activeSmart = getActiveSmartRemovalPayload();
+  const vecSmartScratch = {};
   const imgMetaCache = new Map();
   let rasDone = 0;
   let sharedC = null, sharedCtx = null;
@@ -9755,7 +10653,12 @@ async function tryRunTrueVectorColorClean(total, targetW, exportFmt, jpgQuality,
 
     if (isVecPage[i]) {
       let logoHits = [];
-      if (activeLogos && activeLogos.logos && activeLogos.logos.length && s.mode !== 'original') {
+      let smartHits = [];
+      const needLogoScan = !!(activeLogos && activeLogos.logos && activeLogos.logos.length && s.mode !== 'original');
+      const needSmartScan = !!(activeSmart && activeSmart.items && activeSmart.items.length && (
+        activeSmart.items.some(it => it.scope === 'all' || (it.scope === 'page' && it.sourcePage === p))
+      ));
+      if (needLogoScan || needSmartScan) {
         try {
           const pdfPage = await ws.pdfDoc.getPage(p);
           const vp1 = pdfPage.getViewport({ scale: 1.0 });
@@ -9768,11 +10671,16 @@ async function tryRunTrueVectorColorClean(total, targetW, exportFmt, jpgQuality,
           await pdfPage.render({ canvasContext: sharedCtx, viewport: vp, intent: 'display' }).promise;
           const rawD = sharedCtx.getImageData(0, 0, lw, lh).data;
           const tmpOut = new Uint8ClampedArray(rawD);
-          logoHits = findAndEraseLogosV7(rawD, tmpOut, lw, lh, activeLogos.logos, activeLogos.thresh, activeLogos.pad, null);
+          if (needLogoScan) {
+            logoHits = findAndEraseLogosV7(rawD, tmpOut, lw, lh, activeLogos.logos, activeLogos.thresh, activeLogos.pad, null);
+          }
+          if (needSmartScan) {
+            smartHits = applySmartRemovalsV14(rawD, tmpOut, lw, lh, activeSmart, p, vecSmartScratch);
+          }
           try { pdfPage.cleanup(); } catch {}
-        } catch { logoHits = []; }
+        } catch { logoHits = []; smartHits = []; }
       }
-      await cleanVectorPdfPageInPlace(vecDoc, pdfPages[i], s, masks, logoHits, colorState.logoPad, imgMetaCache);
+      await cleanVectorPdfPageInPlace(vecDoc, pdfPages[i], s, masks, logoHits, colorState.logoPad, imgMetaCache, smartHits);
     } else {
       const rawC = await renderPdfPageCanvas(ws.pdfDoc, p, targetW);
       const tmpl = colorState.templates[colorState.pageGroup[p]] || null;
@@ -9819,7 +10727,7 @@ async function applyColorStudioToPdf() {
   const exportFmt = document.getElementById('cfgExportFmt')?.value || 'jpg';
   const total = ws.numPages;
 
-  // ZERO-OOM MOBILE RAM PROTECTION (v20.13):
+  // ZERO-OOM MOBILE RAM PROTECTION (v20.14):
   // 1) Free all preview caches & off-screen DOM canvases BEFORE starting batch processing (~150-250MB freed immediately!)
   closeColorAllPreview();
   clearColorPreviewCaches(true);
@@ -9827,7 +10735,7 @@ async function applyColorStudioToPdf() {
   freeDomCanvases(document.getElementById('removePagesContainer'));
   freeDomCanvases(document.getElementById('cropAllPagesGrid'));
 
-  // 2) DUAL-PROFILE RAM + LASER CLARITY ENGINE (v20.13):
+  // 2) DUAL-PROFILE RAM + LASER CLARITY ENGINE (v20.14):
   //    - MOBILE (`IS_MOBILE_MEM`): 100% full multi-core speed (ZERO laptop throttling!)
   //    - LAPTOP (`!IS_MOBILE_MEM`): Native Disk-Backed Blob per-page storage + bounded workers + 24-page GC sweep
   //      -> NEVER crashes/ends at Page 80-90 even at full 2800px Laser 300-DPI!
@@ -9855,7 +10763,7 @@ async function applyColorStudioToPdf() {
       await colorState.scanPromise;
     }
 
-    // v20.13 TRUE VECTOR-FIRST PATH: preserves 100% native PDF vector fonts (infinite 10,000% zoom, zero pixelation!)
+    // v20.14 TRUE VECTOR-FIRST PATH: preserves 100% native PDF vector fonts (infinite 10,000% zoom, zero pixelation!)
     const exportEngine = document.getElementById('cfgExportEngine')?.value || 'auto_vector';
     if (exportEngine === 'auto_vector') {
       const vecHandled = await tryRunTrueVectorColorClean(total, targetW, exportFmt, jpgQuality, t0);
@@ -9866,7 +10774,7 @@ async function applyColorStudioToPdf() {
     let doneCount = 0;
 
     if (activePool && activePool.length) {
-      await initWorkerPoolState(activePool, colorState.templates, getActiveLogoPayload());
+      await initWorkerPoolState(activePool, colorState.templates, getActiveLogoPayload(), getActiveSmartRemovalPayload());
       colorState.syncedWorkerVer = colorState.workerSyncVer;
 
       let fastSpecs = null;
@@ -9970,7 +10878,7 @@ async function applyColorStudioToPdf() {
                 const rawCopy = spec.rawBlob instanceof Blob ? await spec.rawBlob.arrayBuffer() : spec.rawBytes.slice(0).buffer;
                 wRes = await runJobInWorker(slot, {
                   type: 'clean_jpg', rawBuf: rawCopy, needsInflate: spec.needsInflate,
-                  cw, ch, crop: spec.crop, settings: s, tmplId, masks, fmt: exportFmt, jpgQuality
+                  cw, ch, crop: spec.crop, settings: s, tmplId, masks, fmt: exportFmt, jpgQuality, pageNum: p
                 }, [rawCopy]);
                 if (wRes && wRes.encodedBuf && !wRes.error) {
                   imgW = wRes.w; imgH = wRes.h; directCnt++;
@@ -9988,7 +10896,7 @@ async function applyColorStudioToPdf() {
               vpW = fb.vpW; vpH = fb.vpH; imgW = fb.cw; imgH = fb.ch;
               const tFb1 = performance.now();
               wRes = await runJobInWorker(slot, {
-                type: 'clean', buf: fb.buf, w: fb.cw, h: fb.ch, settings: s, tmplId, masks, fmt: exportFmt, jpgQuality
+                type: 'clean', buf: fb.buf, w: fb.cw, h: fb.ch, settings: s, tmplId, masks, fmt: exportFmt, jpgQuality, pageNum: p
               }, [fb.buf]);
               sumCln += (performance.now() - tFb1) | 0;
             }
@@ -11826,7 +12734,9 @@ function captureColorSnap() {
     appliedAllFlag: !!colorState.appliedAllFlag,
     logosRef: colorState.logos.map(l => ({ ...l })),
     logoThresh: colorState.logoThresh,
-    logoPad: colorState.logoPad
+    logoPad: colorState.logoPad,
+    smartRef: (colorState.smartRemovals || []).map(r => ({ ...r })),
+    smartThresh: colorState.smartThresh
   };
 }
 function captureMpSnap() {
@@ -11942,7 +12852,15 @@ async function undoToolAction(tool) {
       const thEl = document.getElementById('cfgLogoThresh'), pdEl = document.getElementById('cfgLogoPad');
       if (thEl) { thEl.value = Math.round(colorState.logoThresh * 100); document.getElementById('lblLogoThresh').textContent = thEl.value + '%'; }
       if (pdEl) { pdEl.value = Math.round(colorState.logoPad * 100); document.getElementById('lblLogoPad').textContent = pdEl.value + '%'; }
+      if (Array.isArray(snap.smartRef)) {
+        colorState.smartRemovals = snap.smartRef.map(r => ({ ...r }));
+      }
+      colorState.smartThresh = snap.smartThresh || 0.66;
+      const srThEl = document.getElementById('cfgSmartThresh');
+      if (srThEl) { srThEl.value = Math.round(colorState.smartThresh * 100); document.getElementById('lblSmartThresh').textContent = srThEl.value + '%'; }
+      invalidateCleanPreviewCache(true);
       renderLogoBankUI();
+      renderSmartRemoveBankUI();
       renderColorGroupPills();
       syncColorControlsFromCurrentPage();
       colorState._lastSnap = captureColorSnap();
@@ -11988,7 +12906,7 @@ async function undoToolAction(tool) {
   }
 }
 
-// ==================== STANDALONE A4 PRINT MARGIN & BOX RULER CALCULATOR (v20.13) ====================
+// ==================== STANDALONE A4 PRINT MARGIN & BOX RULER CALCULATOR (v20.14) ====================
 const a4CalcState = {
   sourceType: null,   // 'pdf' | 'image' | 'workspace'
   sourceName: '',
