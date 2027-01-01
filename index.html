@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<!-- Shubham PDF Print Studio Pro v20.16 Laser-Type 300-DPI Anti-Aliased Engine (Zero Pixelation + Zero Bloat) — 100% Offline 5-in-1 Chained PDF Studio | Owner: Shubham Patel -->
+<!-- Shubham PDF Print Studio Pro v20.17 Laser-Type 300-DPI Anti-Aliased Engine (Zero Pixelation + Zero Bloat) — 100% Offline 5-in-1 Chained PDF Studio | Owner: Shubham Patel -->
 <html lang="hi">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#040814" />
-  <title>🖨️ Shubham PDF Print Studio Pro v20.16</title>
+  <title>🖨️ Shubham PDF Print Studio Pro v20.17</title>
   <link rel="manifest" href="manifest.json" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
@@ -98,6 +98,44 @@
       border: 1px solid rgba(125,211,252,0.35);
     }
     body[data-theme="light"] .hdr-stage-tag { color: #1d4ed8; background: rgba(59,130,246,0.12); }
+    .hdr-stage-pills {
+      display: inline-flex; align-items: center; gap: 3px; flex-wrap: nowrap;
+    }
+    .hdr-sp {
+      border: 1px solid var(--border); background: rgba(255,255,255,0.08); color: var(--muted);
+      border-radius: 7px; padding: 2px 6px; font-size: 0.67rem; font-weight: 900; cursor: pointer;
+      line-height: 1.25; transition: .12s; white-space: nowrap;
+    }
+    .hdr-sp.done {
+      background: linear-gradient(180deg, rgba(52,211,153,0.92), rgba(21,128,61,0.92));
+      color: #ffffff; border-color: rgba(187,247,208,0.85);
+    }
+    .hdr-sp.active {
+      background: linear-gradient(180deg, #60a5fa, #2563eb);
+      color: #ffffff; border-color: rgba(255,255,255,0.75);
+    }
+    .hdr-sp.done.active {
+      background: linear-gradient(180deg, #34d399, #15803d);
+      outline: 1.5px solid #93c5fd; outline-offset: 1px;
+    }
+    body[data-theme="light"] .hdr-sp:not(.done):not(.active) { background: rgba(241,245,249,0.92); color: #334155; }
+    .replay-banner {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+      padding: 8px 12px; border-radius: 14px; margin-bottom: 10px;
+      background: linear-gradient(135deg, rgba(245,158,11,0.22), rgba(168,85,247,0.18));
+      border: 1.5px solid rgba(251,191,36,0.72); font-size: 0.78rem; font-weight: 800;
+    }
+    .stage-opt-btn {
+      width: 100%; text-align: left; padding: 11px 12px; border-radius: 14px; cursor: pointer;
+      border: 1.5px solid var(--border); background: var(--card2); color: var(--text);
+      margin-bottom: 8px; transition: transform .12s, border-color .14s;
+    }
+    .stage-opt-btn:hover { transform: translateY(-1px); border-color: #60a5fa; }
+    .stage-opt-btn strong { display: block; font-size: 0.85rem; margin-bottom: 3px; }
+    .stage-opt-btn span { display: block; font-size: 0.72rem; color: var(--muted); line-height: 1.38; }
+    .stage-opt-btn.opt-skip { border-color: rgba(192,132,252,0.75); background: linear-gradient(135deg, rgba(168,85,247,0.18), rgba(16,185,129,0.12)); }
+    .stage-opt-btn.opt-reedit { border-color: rgba(56,189,248,0.78); background: linear-gradient(135deg, rgba(56,189,248,0.18), rgba(59,130,246,0.12)); }
+    .stage-opt-btn.opt-rewind { border-color: rgba(251,191,36,0.72); background: linear-gradient(135deg, rgba(245,158,11,0.16), rgba(239,68,68,0.10)); }
 
     .wrap { max-width: 1060px; margin: 0 auto; padding: 12px; }
     .card {
@@ -485,25 +523,45 @@
     }
     .sr-ba-thumb.after { border-color: #22c55e; }
     .a4calc-modal-card {
-      background: var(--glass); border: 1px solid var(--border); border-radius: 22px;
-      padding: 12px; width: 100%; max-width: 1020px; height: 95vh;
-      display: flex; flex-direction: column;
+      background: var(--glass); border: 1px solid var(--border); border-radius: 20px;
+      padding: 11px; width: 100%; max-width: 1020px; max-height: 95vh; max-height: 95dvh;
+      display: flex; flex-direction: column; overflow-y: auto; -webkit-overflow-scrolling: touch;
       box-shadow: 0 24px 60px rgba(0,0,0,0.75);
     }
     .a4calc-bar {
-      display: flex; gap: 6px; flex-wrap: wrap; align-items: center;
-      padding: 7px 9px; border-radius: 13px; margin: 6px 0;
+      display: flex; gap: 5px; flex-wrap: wrap; align-items: center; flex-shrink: 0;
+      padding: 6px 8px; border-radius: 12px; margin: 5px 0;
       background: var(--card2); border: 1px solid var(--border-soft);
     }
+    .a4calc-audit-box {
+      flex-shrink: 0; padding: 8px 10px; border-radius: 12px; margin: 4px 0 6px;
+      background: linear-gradient(135deg, rgba(16,185,129,0.14), rgba(56,189,248,0.10));
+      border: 1.5px solid rgba(134,239,172,0.52); font-size: 0.74rem; line-height: 1.42;
+    }
+    .a4calc-audit-box.non-a4 {
+      background: linear-gradient(135deg, rgba(245,158,11,0.18), rgba(239,68,68,0.12));
+      border-color: rgba(251,191,36,0.72);
+    }
+    .a4calc-audit-group {
+      margin-top: 6px; padding: 6px 8px; border-radius: 9px;
+      background: rgba(15,23,42,0.50); border: 1px solid var(--border-soft);
+    }
+    body[data-theme="light"] .a4calc-audit-group { background: rgba(255,255,255,0.85); }
+    .a4calc-pg-chip {
+      display: inline-block; padding: 2px 7px; margin: 2px 3px 2px 0; border-radius: 999px;
+      background: rgba(245,158,11,0.22); color: #fde68a; border: 1px solid rgba(251,191,36,0.55);
+      font-size: 0.68rem; font-weight: 800; cursor: pointer;
+    }
+    body[data-theme="light"] .a4calc-pg-chip { color: #92400e; background: rgba(251,191,36,0.22); }
     .a4calc-viewport {
-      flex: 1; overflow: auto; background: #0f172a;
-      border: 1.5px solid var(--border); border-radius: 14px; padding: 14px;
+      flex: 1 0 auto; overflow: auto; background: #0f172a;
+      border: 1.5px solid var(--border); border-radius: 14px; padding: 10px;
       -webkit-overflow-scrolling: touch; position: relative; text-align: center;
-      min-height: 220px;
+      min-height: 320px; height: 52vh;
     }
     .a4calc-empty {
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      min-height: 260px; height: 100%; padding: 24px; text-align: center;
+      min-height: 240px; height: 100%; padding: 18px; text-align: center;
       border: 2px dashed rgba(125,211,252,0.45); border-radius: 16px;
       background: rgba(56,189,248,0.06); cursor: pointer;
     }
@@ -515,9 +573,17 @@
     .a4calc-stack canvas { display: block; }
     .a4calc-overlay { position: absolute; inset: 0; width: 100%; height: 100%; }
     .a4calc-results {
-      margin-top: 7px; padding: 9px 11px; border-radius: 14px;
+      flex-shrink: 0; margin-top: 7px; padding: 9px 11px; border-radius: 14px;
       background: var(--card2); border: 1.5px solid rgba(56,189,248,0.45);
-      max-height: 27vh; overflow-y: auto;
+      max-height: 28vh; overflow-y: auto;
+    }
+    @media (max-width: 768px) {
+      #a4CalcModal { padding: 6px !important; align-items: flex-start !important; }
+      .a4calc-modal-card { padding: 9px; border-radius: 16px; max-height: 97dvh; height: 97dvh; }
+      .a4calc-viewport { min-height: 290px; height: 50dvh; padding: 6px; }
+      .a4calc-results { max-height: none; overflow-y: visible; }
+      .a4calc-bar { padding: 5px 6px; gap: 4px; }
+      .a4calc-bar .tool-btn, .a4calc-bar .btn-sm { padding: 4px 7px; font-size: 0.70rem; }
     }
     .a4calc-readout-grid {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 7px;
@@ -557,7 +623,7 @@
   <div class="brand">
     <div class="brand-ico">🖨️</div>
     <div>
-      <div class="brand-t">Shubham PDF Print Studio v20.16</div>
+      <div class="brand-t">Shubham PDF Print Studio v20.17</div>
       <div class="brand-s" data-i18n="hdr_sub">Genius Offline Engine • Unlimited Size &amp; Pages • Owner: Shubham Patel</div>
     </div>
   </div>
@@ -573,9 +639,19 @@
     <button id="btnTheme" type="button" class="btn btn-sm btn-outline" onclick="toggleTheme()" title="Switch Theme">🌙</button>
     <button id="btnHdrDownload" type="button" class="btn btn-sm btn-green hidden" onclick="downloadCurrentWorkspace()" data-i18n="btn_dl_now">⬇️ Download</button>
   </div>
-  <!-- ALWAYS-VISIBLE STICKY COMPACT UNDO BAR (ALL 6 STAGES — ZERO SCROLLING!) -->
+  <!-- ALWAYS-VISIBLE STICKY COMPACT UNDO + CLICKABLE 6-STAGE BAR (ALL 6 STAGES — ZERO SCROLLING!) -->
   <div id="topUndoBar" class="hdr-undo-bar">
-    <span id="hdrStageTag" class="hdr-stage-tag">Step 1/6 • Merge</span>
+    <div class="row" style="gap:5px; align-items:center;">
+      <span id="hdrStageTag" class="hdr-stage-tag hidden">Step 1/6</span>
+      <div id="hdrStagePills" class="hdr-stage-pills" title="Kisi bhi green stage par tap karke usko skip/re-edit ya rewind karein">
+        <button id="hdrPill_merge" type="button" class="hdr-sp active" onclick="onStageNavClick('merge')">1</button>
+        <button id="hdrPill_remove" type="button" class="hdr-sp" onclick="onStageNavClick('remove')">2</button>
+        <button id="hdrPill_color" type="button" class="hdr-sp" onclick="onStageNavClick('color')">3</button>
+        <button id="hdrPill_crop" type="button" class="hdr-sp" onclick="onStageNavClick('crop')">4</button>
+        <button id="hdrPill_multi" type="button" class="hdr-sp" onclick="onStageNavClick('multi')">5</button>
+        <button id="hdrPill_add" type="button" class="hdr-sp" onclick="onStageNavClick('add')">6</button>
+      </div>
+    </div>
     <div class="row" style="gap:5px;">
       <button id="btnTopUndoAct" type="button" class="btn btn-sm btn-amber hdr-undo-btn" onclick="undoToolAction(activeTool)" disabled>↩️ Undo Action</button>
       <button id="btnTopUndoStage" type="button" class="btn btn-sm btn-purple hdr-undo-btn" onclick="undoLastStage()" disabled>⏪ Undo Stage</button>
@@ -642,6 +718,21 @@
   </div>
 </div>
 
+<!-- SMART STAGE JUMP / SELECTIVE SKIP-OR-REWIND CONFIRMATION MODAL (v20.17) -->
+<div id="stageJumpModal" class="modal-bg hidden" onclick="if(event.target===this) closeStageJumpModal()">
+  <div class="modal-card" style="max-width:540px;">
+    <div class="between" style="margin-bottom:8px; padding-bottom:8px; border-bottom:1px solid var(--border-soft);">
+      <div>
+        <strong id="stageJumpTitle" style="font-size:0.98rem; color:#fde68a;">⚡ Stage Control</strong>
+        <div id="stageJumpChain" class="muted" style="font-size:0.72rem; margin-top:2px;"></div>
+      </div>
+      <button type="button" class="btn btn-sm btn-outline" onclick="closeStageJumpModal()">✕</button>
+    </div>
+    <p id="stageJumpPrompt" class="muted" style="font-size:0.77rem; margin-bottom:10px; color:var(--text);"></p>
+    <div id="stageJumpOptions"></div>
+  </div>
+</div>
+
 <!-- ALL-PAGES LIVE COLOR PREVIEW MODAL (Scrollable, Corner Page Numbers, Direct Tap to Edit!) -->
 <div id="colorAllPrevModal" class="modal-bg hidden" onclick="if(event.target===this) closeColorAllPreview()">
   <div class="allprev-modal-card">
@@ -662,7 +753,7 @@
   </div>
 </div>
 
-<!-- DEDICATED ZOOMABLE ORIGINAL-PDF WATERMARK / LOGO CAPTURE MODAL (v20.16) -->
+<!-- DEDICATED ZOOMABLE ORIGINAL-PDF WATERMARK / LOGO CAPTURE MODAL (v20.17) -->
 <div id="logoCaptureModal" class="modal-bg hidden" onclick="if(event.target===this) closeLogoCaptureModal()">
   <div class="lgcap-modal-card">
     <div class="between" style="padding-bottom:7px; border-bottom:1px solid var(--border-soft);">
@@ -711,7 +802,7 @@
   </div>
 </div>
 
-<!-- DEDICATED ZOOMABLE SMART BOX-SAFE IMAGE / STICKER REMOVER MODAL (v20.16) -->
+<!-- DEDICATED ZOOMABLE SMART BOX-SAFE IMAGE / STICKER REMOVER MODAL (v20.17) -->
 <div id="smartRemoveModal" class="modal-bg hidden" onclick="if(event.target===this) closeSmartRemoveModal()">
   <div class="lgcap-modal-card">
     <div class="between" style="padding-bottom:7px; border-bottom:1px solid var(--border-soft);">
@@ -784,7 +875,7 @@
   </div>
 </div>
 
-<!-- STANDALONE A4 MARGIN & BOX RULER CALCULATOR MODAL (SEPARATE FROM 6-STEP PIPELINE • v20.16) -->
+<!-- STANDALONE A4 MARGIN & BOX RULER CALCULATOR MODAL (SEPARATE FROM 6-STEP PIPELINE • v20.17) -->
 <div id="a4CalcModal" class="modal-bg hidden" onclick="if(event.target===this) closeA4CalcModal()">
   <div class="a4calc-modal-card">
     <div class="between" style="padding-bottom:7px; border-bottom:1px solid var(--border-soft);">
@@ -853,8 +944,12 @@
       <button type="button" class="btn btn-sm btn-red" onclick="clearA4CalcMarks()">🗑️ Clear</button>
     </div>
 
+    <!-- AUTO A4 SIZE CHECKER & NON-A4 PAGE AUDIT REPORT (PDF ALL PAGES + IMAGE!) -->
+    <div id="a4CalcAuditBox" class="a4calc-audit-box hidden"></div>
+
     <!-- INTERACTIVE ZOOMABLE A4 SHEET STAGE -->
     <div id="a4CalcViewport" class="a4calc-viewport">
+      <div id="a4CalcLoading" class="muted hidden" style="padding:26px 10px; font-weight:800; color:#7dd3fc;">⏳ A4 Sheet &amp; Pages Check ho rahe hain...</div>
       <div id="a4CalcEmpty" class="a4calc-empty" onclick="document.getElementById('a4CalcUpload').click()">
         <div style="font-size:2.1rem; margin-bottom:6px;">📏📄🖼️</div>
         <div style="font-weight:900; font-size:0.95rem; margin-bottom:4px;">Koi bhi PDF ya Image Upload Karein (Auto A4 Print Fit)</div>
@@ -903,13 +998,19 @@
   </div>
 
   <!-- TOP 5-TOOL PIPELINE NAVIGATION (USE IN ANY ORDER, REPEAT ANY STEP!) -->
+  <!-- AUTO-REPLAY ARMED BANNER (Shows when re-editing an earlier stage with later stages queued to auto-reapply!) -->
+  <div id="autoReplayBanner" class="replay-banner hidden">
+    <span id="autoReplayText">🔄 Auto-Reapply ON</span>
+    <button type="button" class="btn btn-sm btn-red" style="padding:3px 9px; font-size:0.70rem;" onclick="cancelPendingAutoReplay()">✕ Cancel Auto-Reapply</button>
+  </div>
+
   <div class="pipe-bar">
-    <button id="nav_merge" type="button" class="step-btn active" onclick="switchTool('merge')" data-i18n="nav_1">1. ➕ Merge / Open</button>
-    <button id="nav_remove" type="button" class="step-btn" onclick="switchTool('remove')" data-i18n="nav_2">2. 🗑️ Remove Pages</button>
-    <button id="nav_color" type="button" class="step-btn" onclick="switchTool('color')" data-i18n="nav_3">3. 🎨 Color &amp; Brush</button>
-    <button id="nav_crop" type="button" class="step-btn" onclick="switchTool('crop')" data-i18n="nav_4">4. ✂️ Margin Crop</button>
-    <button id="nav_multi" type="button" class="step-btn" onclick="switchTool('multi')" data-i18n="nav_5">5. 📄 Multi-Page</button>
-    <button id="nav_add" type="button" class="step-btn" onclick="switchTool('add')" data-i18n="nav_6">6. ➕ Add Pages / Cover</button>
+    <button id="nav_merge" type="button" class="step-btn active" onclick="onStageNavClick('merge')" data-i18n="nav_1">1. ➕ Merge / Open</button>
+    <button id="nav_remove" type="button" class="step-btn" onclick="onStageNavClick('remove')" data-i18n="nav_2">2. 🗑️ Remove Pages</button>
+    <button id="nav_color" type="button" class="step-btn" onclick="onStageNavClick('color')" data-i18n="nav_3">3. 🎨 Color &amp; Brush</button>
+    <button id="nav_crop" type="button" class="step-btn" onclick="onStageNavClick('crop')" data-i18n="nav_4">4. ✂️ Margin Crop</button>
+    <button id="nav_multi" type="button" class="step-btn" onclick="onStageNavClick('multi')" data-i18n="nav_5">5. 📄 Multi-Page</button>
+    <button id="nav_add" type="button" class="step-btn" onclick="onStageNavClick('add')" data-i18n="nav_6">6. ➕ Add Pages / Cover</button>
   </div>
 
   <!-- ==================== TOOL 1: MERGE / UPLOAD ==================== -->
@@ -999,7 +1100,7 @@
   <section id="sec-color" class="hidden">
     <div class="card">
       <div class="between" style="margin-bottom:8px;">
-        <h2 style="margin:0;" data-i18n="c_title">3. Genius Color Cleaner &amp; Whiteout Studio v20.16</h2>
+        <h2 style="margin:0;" data-i18n="c_title">3. Genius Color Cleaner &amp; Whiteout Studio v20.17</h2>
         <div class="row" style="gap:6px;">
           <span id="colorGroupSummary" class="badge b-purple">Scanning Groups...</span>
           <button id="btnUndoAct_color" type="button" class="btn btn-sm btn-amber" onclick="undoToolAction('color')" disabled>↩️ <span data-i18n="btn_undo_act">Undo Action</span></button>
@@ -1085,7 +1186,7 @@
           </div>
         </div>
 
-        <!-- SLIDER 2.5 (v20.16): NORMAL TEXT BOLDNESS SLIDER (HIERARCHY-PRESERVING — BOLD STAYS STRICTLY BOLDER THAN NORMAL!) -->
+        <!-- SLIDER 2.5 (v20.17): NORMAL TEXT BOLDNESS SLIDER (HIERARCHY-PRESERVING — BOLD STAYS STRICTLY BOLDER THAN NORMAL!) -->
         <div style="padding:8px 10px; border-radius:12px; background:rgba(59,130,246,0.11); border:1.5px solid rgba(96,165,250,0.45); margin-top:10px;">
           <div class="between" style="margin-bottom:4px;">
             <label style="margin:0;"><span>🅱️ Normal Text Boldness (Bold vs Normal Fark Safe!):</span> <strong id="lblTextBold" style="color:#93c5fd;">0.00</strong></label>
@@ -1145,7 +1246,7 @@
         <label class="chk-row"><input type="checkbox" id="chkShowOrig" onchange="renderColorPreview()" /> <span data-i18n="c_show_orig">👁️ Show Original</span></label>
       </div>
 
-      <!-- DEDICATED 1-CLICK CONTROLS: MULTI-BOX PAGE BORDER REMOVER + EXTREME LASER CLARITY (v20.16) -->
+      <!-- DEDICATED 1-CLICK CONTROLS: MULTI-BOX PAGE BORDER REMOVER + EXTREME LASER CLARITY (v20.17) -->
       <div style="padding:10px 12px; border-radius:15px; margin-bottom:10px; background:linear-gradient(135deg, rgba(16,185,129,0.14), rgba(59,130,246,0.12)); border:1.5px solid rgba(134,239,172,0.48);">
         <div class="between" style="margin-bottom:7px;">
           <strong style="font-size:0.83rem; color:#86efac;">⚡ 1-Click Page Box Border Remover &amp; Extreme Laser Clarity</strong>
@@ -1557,6 +1658,10 @@
           <button type="button" class="btn btn-sm btn-outline" onclick="stepMpPreview(-1)">← Prev Sheet</button>
           <span id="mpSheetLbl" class="badge b-blue">Sheet 1 / 1</span>
           <button type="button" class="btn btn-sm btn-outline" onclick="stepMpPreview(1)">Next Sheet →</button>
+          <div class="row" style="gap:4px;">
+            <input type="number" id="mpSheetJumpInp" min="1" style="width:72px; padding:4px 7px; font-size:0.78rem;" placeholder="Sheet#" onkeydown="if(event.key==='Enter'){ event.preventDefault(); jumpMpPreview(this.value); }" onchange="jumpMpPreview(this.value)" />
+            <button type="button" class="btn btn-sm btn-blue" onclick="jumpMpPreview(document.getElementById('mpSheetJumpInp').value)">Go</button>
+          </div>
         </div>
       </div>
       <div class="a4-preview-box">
@@ -1694,7 +1799,7 @@ const I18N = {
     r_btn_range: 'Mark Range', r_keep_all: '✅ Keep All', r_invert: '🔁 Invert',
     r_desc: 'Har page bada-bada dikhega — jo page hatana ho us par red Remove button tick kar dein, aur end mein Apply daba dein (100% lossless).',
     r_apply_btn: '✅ Apply & Remove Selected Pages',
-    c_title: '3. Genius Color Cleaner & Whiteout Studio v20.16',
+    c_title: '3. Genius Color Cleaner & Whiteout Studio v20.17',
     c_grp_lbl: 'Auto-Detected Page Groups (Concept + Question Dono Crystal-Clear):',
     c_rst_pg: '↺ Reset Pg', c_scope_tip: '💡 Slider ya setting badalne par sirf Current Page par apply hota hai — sabhi pages par same lagane ke liye neeche Apply to ALL Pages dabayein:', c_apply_all_pg: '✅ Apply to ALL Pages', c_apply_grp: '📦 This Group',
     c_out_lbl: '🖨️ Output Color Style',
@@ -1918,7 +2023,7 @@ const I18N = {
     r_btn_range: 'Mark Range', r_keep_all: '✅ Keep All', r_invert: '🔁 Invert',
     r_desc: 'Scroll through large previews, mark unwanted slides to remove, and tap Apply for an instant lossless output PDF.',
     r_apply_btn: '✅ Apply & Remove Selected Pages',
-    c_title: '3. Genius Color Cleaner & Whiteout Studio v20.16',
+    c_title: '3. Genius Color Cleaner & Whiteout Studio v20.17',
     c_grp_lbl: 'Auto-Detected Page Groups (Concept + Question Both Crystal-Clear):',
     c_rst_pg: '↺ Reset Pg', c_scope_tip: '💡 Moving any slider applies to the Current Page ONLY — tap Apply to ALL Pages below to apply the same look across the whole PDF:', c_apply_all_pg: '✅ Apply to ALL Pages', c_apply_grp: '📦 This Group',
     c_out_lbl: '🖨️ Output Color Style',
@@ -2015,7 +2120,7 @@ function parsePageRangeStr(str, maxP) {
   return Array.from(out).sort((a, b) => a - b);
 }
 
-// ==================== 1.5 ZERO-OOM MOBILE ENGINE & SLIDING-WINDOW SCROLL VIRTUALIZER (v20.16) ====================
+// ==================== 1.5 ZERO-OOM MOBILE ENGINE & SLIDING-WINDOW SCROLL VIRTUALIZER (v20.17) ====================
 const IS_MOBILE_MEM = (/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)) || (typeof navigator.deviceMemory === 'number' && navigator.deviceMemory <= 6);
 const IS_TIGHT_LAPTOP = !IS_MOBILE_MEM && (
   (typeof navigator.deviceMemory === 'number' && navigator.deviceMemory <= 8) ||
@@ -2029,7 +2134,7 @@ const IS_ULTRA_TIGHT_LAPTOP = IS_TIGHT_LAPTOP && (
 );
 const IS_SAFE_MEM = IS_MOBILE_MEM || IS_TIGHT_LAPTOP;
 
-// v20.16 ZERO-COPY BLOB-URL PDF.JS OPENER:
+// v20.17 ZERO-COPY BLOB-URL PDF.JS OPENER:
 // Streams directly from native C++ Blob storage -> ZERO `u8.slice(0)` 100MB+ contiguous ArrayBuffer duplication on Laptop & Mobile!
 async function openPdfJsFromBlobOrBytes(blobOrBytes) {
   const blob = blobOrBytes instanceof Blob
@@ -2057,7 +2162,7 @@ async function openPdfJsFromBlobOrBytes(blobOrBytes) {
   }
 }
 
-// v20.16 MARK-AND-SWEEP PDF-LIB GARBAGE COLLECTOR:
+// v20.17 MARK-AND-SWEEP PDF-LIB GARBAGE COLLECTOR:
 // After in-place `src.removePage(i)`, sweeps ONLY unreachable objects (deleted pages' images/streams)
 // without EVER cloning kept pages into a 2nd PDFDocument -> 60% less peak RAM + zero `Array buffer allocation failed`!
 function pruneUnusedPdfLibObjects(pdfDoc) {
@@ -2205,7 +2310,7 @@ function createScrollRenderPool({ maxConc = 1, maxLive = 10, renderItem, evictIt
 }
 
 // ==================== 2. CENTRAL CHAINED PIPELINE WORKSPACE ====================
-const ws = { projectId: null, bytes: null, blob: null, blobUrl: null, pdfDoc: null, numPages: 0, fileName: 'Notes', stageLabel: 'Original', history: [], completedSteps: new Set(), isFinalReady: false, fastJpgPages: null, fastBoxPatches: null, previewFastSpecs: null, previewFastPromise: null };
+const ws = { projectId: null, bytes: null, blob: null, blobUrl: null, pdfDoc: null, numPages: 0, fileName: 'Notes', stageLabel: 'Original', history: [], stageLog: [], pendingAutoReplay: null, _isReplayingStages: false, completedSteps: new Set(), isFinalReady: false, fastJpgPages: null, fastBoxPatches: null, previewFastSpecs: null, previewFastPromise: null };
 
 async function freeRamBeforeHeavyOp(destroyPdfDoc = false, releaseWsBytesToBlob = false) {
   try { closeColorAllPreview(); } catch {}
@@ -2262,13 +2367,20 @@ function markStepDone(stepKey, isFinal = false) {
 function renderStepDoneStates() {
   const stepKeys = ['merge', 'remove', 'color', 'crop', 'multi', 'add'];
   const i18nKeys = { merge: 'nav_1', remove: 'nav_2', color: 'nav_3', crop: 'nav_4', multi: 'nav_5', add: 'nav_6' };
-  stepKeys.forEach(k => {
+  stepKeys.forEach((k, idx) => {
     const btn = document.getElementById('nav_' + k);
-    if (!btn) return;
     const isDone = ws.completedSteps.has(k);
-    btn.classList.toggle('done', isDone);
-    const baseTxt = t(i18nKeys[k]);
-    btn.textContent = isDone ? ('✅ ' + baseTxt) : baseTxt;
+    if (btn) {
+      btn.classList.toggle('done', isDone);
+      const baseTxt = t(i18nKeys[k]);
+      btn.textContent = isDone ? ('✅ ' + baseTxt) : baseTxt;
+    }
+    const hp = document.getElementById('hdrPill_' + k);
+    if (hp) {
+      hp.classList.toggle('done', isDone);
+      hp.classList.toggle('active', k === activeTool);
+      hp.textContent = isDone ? `${idx + 1}✓` : String(idx + 1);
+    }
   });
   const finCard = document.getElementById('finalReadyCard');
   if (finCard) {
@@ -2292,6 +2404,7 @@ async function loadIntoWorkspace(bytesOrBlob, fileName, stageLabel, pushHistory 
     ws.history.push({
       blob: prevBlob, fileName: ws.fileName, stageLabel: ws.stageLabel, numPages: ws.numPages,
       completedSteps: new Set(ws.completedSteps), isFinalReady: ws.isFinalReady,
+      stageLog: (ws.stageLog || []).slice(),
       fastBoxPatches: ws.fastBoxPatches
     });
     const maxHist = IS_SAFE_MEM ? (nextSize > 35 * 1024 * 1024 ? 1 : 2) : 4;
@@ -2440,6 +2553,9 @@ async function undoLastStage() {
   closeColorAllPreview();
   ws.completedSteps = prev.completedSteps ? new Set(prev.completedSteps) : new Set();
   ws.isFinalReady = !!prev.isFinalReady;
+  if (Array.isArray(prev.stageLog)) ws.stageLog = prev.stageLog.slice();
+  ws.pendingAutoReplay = null;
+  if (typeof syncAutoReplayBannerUI === 'function') syncAutoReplayBannerUI();
   const srcObj = prev.blob || prev.bytes;
   await loadIntoWorkspace(srcObj, prev.fileName, prev.stageLabel, false, null, false, null, prev.fastBoxPatches || null);
   scheduleHistorySave(200);
@@ -2493,6 +2609,378 @@ function openHandoffModal(stepDoneLabel, highlightPostMpCrop = false) {
 }
 function closeHandoffModal() { document.getElementById('handoffModal').classList.add('hidden'); }
 function handoffTo(tool) { closeHandoffModal(); switchTool(tool); }
+
+
+// ==================== v20.17 SMART STAGE CHECKPOINTS + SELECTIVE SKIP/RE-EDIT + AUTO-REPLAY ENGINE ====================
+const STAGE_META = {
+  merge:  { num: 1, name: 'Merge / Open' },
+  remove: { num: 2, name: 'Remove Pages' },
+  color:  { num: 3, name: 'Color & Brush' },
+  crop:   { num: 4, name: 'Margin Crop' },
+  multi:  { num: 5, name: 'Multi-Page' },
+  add:    { num: 6, name: 'Add Pages / Cover' }
+};
+
+function recordStageRun(stepKey, beforeSnap, recipe) {
+  if (!ws.blob) return;
+  if (!ws.stageLog) ws.stageLog = [];
+  ws.stageLog.push({
+    id: 'st_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+    stepKey,
+    beforeBlob: beforeSnap ? beforeSnap.blob : ws.blob,
+    afterBlob: ws.blob,
+    beforeNumPages: beforeSnap ? beforeSnap.numPages : ws.numPages,
+    afterNumPages: ws.numPages,
+    stageLabelBefore: beforeSnap ? beforeSnap.stageLabel : 'Original',
+    stageLabelAfter: ws.stageLabel,
+    completedBefore: beforeSnap ? Array.from(beforeSnap.completedSteps || []) : [],
+    completedAfter: Array.from(ws.completedSteps || []),
+    isFinalBefore: beforeSnap ? !!beforeSnap.isFinalReady : false,
+    isFinalAfter: !!ws.isFinalReady,
+    recipe: recipe || null
+  });
+  if (ws.stageLog.length > 10) ws.stageLog.shift();
+}
+
+function captureBeforeStageSnap() {
+  const b = ws.blob || (ws.bytes ? new Blob([ws.bytes], { type: 'application/pdf' }) : null);
+  return {
+    blob: b,
+    numPages: ws.numPages,
+    stageLabel: ws.stageLabel,
+    completedSteps: new Set(ws.completedSteps),
+    isFinalReady: ws.isFinalReady
+  };
+}
+
+function syncAutoReplayBannerUI() {
+  const ban = document.getElementById('autoReplayBanner');
+  const txt = document.getElementById('autoReplayText');
+  const q = ws.pendingAutoReplay;
+  if (!ban) return;
+  if (!q || !q.entries || !q.entries.length) {
+    ban.classList.add('hidden');
+    return;
+  }
+  const editMeta = STAGE_META[q.editingStep] || { num: '?', name: q.editingStep };
+  const afterNames = q.entries.map(e => `${(STAGE_META[e.stepKey]?.num || '')}. ${STAGE_META[e.stepKey]?.name || e.stepKey}`).join(' → ');
+  if (txt) {
+    txt.textContent = tl(
+      `🔄 Auto-Reapply ON: Stage ${editMeta.num} (${editMeta.name}) Apply karte hi aage ki stages (${afterNames}) apne aap lag jayengi!`,
+      `🔄 ऑटो-रीअप्लाई ON: स्टेज ${editMeta.num} लागू करते ही आगे की स्टेज (${afterNames}) स्वतः लागू हो जाएँगी!`,
+      `🔄 Auto-Reapply Armed: Applying Stage ${editMeta.num} will auto-replay ${afterNames}!`
+    );
+  }
+  ban.classList.remove('hidden');
+}
+
+function cancelPendingAutoReplay() {
+  ws.pendingAutoReplay = null;
+  syncAutoReplayBannerUI();
+  toast(tl('Auto-Reapply cancel ho gaya.', 'ऑटो-रीअप्लाई रद्द हो गया।', 'Auto-Reapply cancelled.'));
+}
+
+function findStageLogIndexForStep(stepKey) {
+  const log = ws.stageLog || [];
+  for (let i = log.length - 1; i >= 0; i--) {
+    if (log[i] && log[i].stepKey === stepKey) return i;
+  }
+  return -1;
+}
+
+function onStageNavClick(stepKey) {
+  if (stepKey !== 'merge' && !(ws.bytes || ws.blob)) {
+    toast(tl('Pehle Step 1 mein koi PDF upload karein!', 'पहले स्टेप 1 में कोई PDF अपलोड करें!', 'Please upload a PDF in Step 1 first!'));
+    return;
+  }
+  // If user clicks an ALREADY COMPLETED (green) stage that has a recorded checkpoint, ASK before modifying!
+  if (ws.completedSteps.has(stepKey) && (ws.stageLog || []).length > 0) {
+    const idx = findStageLogIndexForStep(stepKey);
+    if (idx !== -1) {
+      openStageJumpModal(stepKey, idx);
+      return;
+    }
+  }
+  switchTool(stepKey);
+}
+
+function openStageJumpModal(stepKey, logIdx) {
+  const modal = document.getElementById('stageJumpModal');
+  if (!modal) { switchTool(stepKey); return; }
+  const log = ws.stageLog || [];
+  const entry = log[logIdx];
+  const meta = STAGE_META[stepKey] || { num: '?', name: stepKey };
+  const laterEntries = log.slice(logIdx + 1);
+  const hasLater = laterEntries.length > 0;
+  const laterTxt = laterEntries.map(e => `Stage ${STAGE_META[e.stepKey]?.num || ''} (${STAGE_META[e.stepKey]?.name || e.stepKey})`).join(' → ');
+  const canSkipThis = (stepKey !== 'merge' && entry && entry.beforeBlob);
+
+  document.getElementById('stageJumpTitle').textContent = `⚡ Stage ${meta.num}: ${meta.name}`;
+  const chainStr = log.map((e, i) => {
+    const m = STAGE_META[e.stepKey] || { num: '?', name: e.stepKey };
+    return i === logIdx ? `[${m.num}. ${m.name} 👈]` : `${m.num}. ${m.name} ✅`;
+  }).join(' → ');
+  document.getElementById('stageJumpChain').textContent = chainStr;
+
+  document.getElementById('stageJumpPrompt').textContent = hasLater
+    ? tl(
+        `Aapne Stage ${meta.num} (${meta.name}) ke baad ${laterTxt} bhi complete kiya hai. Batayein kya karna chahte hain:`,
+        `आपने स्टेज ${meta.num} (${meta.name}) के बाद ${laterTxt} भी पूरा किया है। चुनें क्या करना चाहते हैं:`,
+        `You already completed ${laterTxt} after Stage ${meta.num}. Choose what you want to do:`
+      )
+    : tl(
+        `Stage ${meta.num} (${meta.name}) complete hai. Batayein kya karna chahte hain:`,
+        `स्टेज ${meta.num} (${meta.name}) पूर्ण है। चुनें क्या करना चाहते हैं:`,
+        `Stage ${meta.num} (${meta.name}) is completed. Choose an option:`
+      );
+
+  const opts = [];
+  if (canSkipThis && hasLater) {
+    opts.push(`
+      <button type="button" class="stage-opt-btn opt-skip" onclick="executeStageJumpChoice('skip_keep_after', ${logIdx})">
+        <strong>🚫 Sirf Stage ${meta.num} (${meta.name}) Chhod Dein — Baaki Sab + Aage Wali Stages (${laterTxt}) Apply Rahein!</strong>
+        <span>Stage ${meta.num} ka effect hat jayega, aur usse pehle ki + aage wali saari stages (${laterTxt}) apne aap dobara apply ho jayengi.</span>
+      </button>
+    `);
+    opts.push(`
+      <button type="button" class="stage-opt-btn opt-reedit" onclick="executeStageJumpChoice('reedit_auto_after', ${logIdx})">
+        <strong>✏️ Stage ${meta.num} (${meta.name}) Dubara Edit Karein + Apply Karte Hi Aage Wali Stages (${laterTxt}) Auto-Apply Hon!</strong>
+        <span>Stage ${meta.num} se pehle ki PDF khulegi — aap Stage ${meta.num} change karke Apply dabayenge to ${laterTxt} apne aap phir se lag jayengi!</span>
+      </button>
+    `);
+  }
+  if (hasLater) {
+    opts.push(`
+      <button type="button" class="stage-opt-btn opt-rewind" onclick="executeStageJumpChoice('rewind_only_upto', ${logIdx})">
+        <strong>⏪ Sidha-Sidha: Sirf Stage 1 se Stage ${meta.num} (${meta.name}) Tak Hi Apply Rahe!</strong>
+        <span>Stage ${meta.num} ke baad wali saari stages (${laterTxt}) hat jayengi — PDF sidha Stage ${meta.num} ke result par aa jayegi.</span>
+      </button>
+    `);
+  } else if (canSkipThis) {
+    opts.push(`
+      <button type="button" class="stage-opt-btn opt-rewind" onclick="executeStageJumpChoice('remove_this_last', ${logIdx})">
+        <strong>🚫 Stage ${meta.num} (${meta.name}) Hatayein (Pichli Stage par Wapas Jayein)</strong>
+        <span>Sirf Stage ${meta.num} ka effect hat jayega aur aap ise dubara edit kar sakte hain.</span>
+      </button>
+    `);
+  }
+  opts.push(`
+    <button type="button" class="stage-opt-btn" onclick="executeStageJumpChoice('just_open', ${logIdx})">
+      <strong>👁️ Kuch Mat Hatayein — Sirf Stage ${meta.num} (${meta.name}) Kholein (Current PDF par)</strong>
+      <span>Saari completed stages waise hi rahengi — current output PDF par sidha Stage ${meta.num} open hoga.</span>
+    </button>
+  `);
+
+  document.getElementById('stageJumpOptions').innerHTML = opts.join('');
+  modal.classList.remove('hidden');
+}
+
+function closeStageJumpModal() {
+  const m = document.getElementById('stageJumpModal');
+  if (m) m.classList.add('hidden');
+}
+
+async function replayStageEntry(entry) {
+  if (!entry || !entry.recipe) return false;
+  const r = entry.recipe;
+  const stepKey = entry.stepKey;
+  if (stepKey === 'remove') {
+    rmRemovedSet.clear();
+    (r.removedPages || []).forEach(p => { if (p >= 1 && p <= ws.numPages) rmRemovedSet.add(p); });
+    if (rmRemovedSet.size === 0 || rmRemovedSet.size >= ws.numPages) return false;
+    await applyRemovePages(true);
+    return true;
+  }
+  if (stepKey === 'color') {
+    colorState.scanned = true;
+    colorState.groups = JSON.parse(JSON.stringify(r.groups || []));
+    colorState.pageGroup = {};
+    const defGid = (colorState.groups[0] && colorState.groups[0].id) || 'g_0';
+    for (let p = 1; p <= ws.numPages; p++) {
+      colorState.pageGroup[p] = (r.pageGroup && r.pageGroup[p]) ? r.pageGroup[p] : defGid;
+    }
+    colorState.pageCustom = JSON.parse(JSON.stringify(r.pageCustom || {}));
+    colorState.masks = JSON.parse(JSON.stringify(r.masks || {}));
+    colorState.logos = (r.logos || []).map(l => ({ ...l }));
+    colorState.logoThresh = r.logoThresh || 0.68;
+    colorState.logoPad = typeof r.logoPad === 'number' ? r.logoPad : 0.03;
+    colorState.smartRemovals = (r.smartRemovals || []).map(x => ({ ...x }));
+    colorState.smartThresh = r.smartThresh || 0.66;
+    colorState.appliedAllFlag = !!r.appliedAllFlag;
+    const dpiEl = document.getElementById('cfgExportDpi'); if (dpiEl && r.dpi) dpiEl.value = String(r.dpi);
+    const fmtEl = document.getElementById('cfgExportFmt'); if (fmtEl && r.fmt) fmtEl.value = r.fmt;
+    const engEl = document.getElementById('cfgExportEngine'); if (engEl && r.engine) engEl.value = r.engine;
+    await applyColorStudioToPdf(true);
+    return true;
+  }
+  if (stepKey === 'crop') {
+    cropState.box = { ...(r.box || { top: 0, bottom: 0, left: 0, right: 0 }) };
+    cropState.curPage = Math.min(ws.numPages, r.curPage || 1);
+    const custEl = document.getElementById('crCustomPages');
+    if (custEl) custEl.value = r.customRange || '';
+    await applyCropToPdf(r.scope || 'all', true);
+    return true;
+  }
+  if (stepKey === 'multi') {
+    const sv = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
+    const sc = (id, v) => { const el = document.getElementById(id); if (el) el.checked = !!v; };
+    sv('cfgMpLayout', r.layout || '1x3');
+    sv('cfgMpOrient', r.orient || 'portrait');
+    sv('cfgMpMargin', r.margin ?? 0);
+    sv('cfgMpGap', r.gap ?? 0);
+    sv('cfgMpCols', r.cols || 1);
+    sv('cfgMpRows', r.rows || 3);
+    sv('cfgMpPkPad', r.pkPad ?? 2.2);
+    sv('cfgMpPkCap', r.pkCap || 3);
+    sc('chkMpBorders', r.borders);
+    sc('chkMpNums', r.nums);
+    if (r.pgNum) {
+      sc('chkMpPageNum', r.pgNum.on);
+      sv('cfgMpPgNumPos', r.pgNum.pos || 'center');
+      sv('cfgMpPgNumFmt', r.pgNum.fmt || 'num');
+      sv('cfgMpPgNumSize', r.pgNum.size || 10);
+      sv('cfgMpPgNumStart', r.pgNum.start || 1);
+    }
+    if (r.ec) {
+      sc('chkMpEdgeClean', r.ec.on);
+      sv('cfgMpEcTop', (r.ec.topFrac || 0) * 100);
+      sv('cfgMpEcBot', (r.ec.botFrac || 0) * 100);
+      sv('cfgMpEcSide', (r.ec.sideFrac || 0) * 100);
+    }
+    await initMultiPageStudio();
+    await applyMultiPageToPdf(true);
+    return true;
+  }
+  if (stepKey === 'add') {
+    addPageQueue = (r.items || []).map(it => ({ ...it }));
+    const sv = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
+    sv('cfgAddPos', r.posMode || 'start');
+    sv('cfgAddImgFit', r.imgFit || 'match_pdf');
+    if (typeof r.rawAfter === 'number') sv('cfgAddAfterPg', r.rawAfter);
+    await applyAddPagesToPdf(true);
+    return true;
+  }
+  return false;
+}
+
+async function runPendingAutoReplayIfArmed(justCompletedStep) {
+  const q = ws.pendingAutoReplay;
+  if (!q || !q.entries || !q.entries.length || ws._isReplayingStages) return false;
+  if (q.editingStep && q.editingStep !== justCompletedStep) return false;
+  const entriesToReplay = q.entries.slice();
+  ws.pendingAutoReplay = null;
+  syncAutoReplayBannerUI();
+  ws._isReplayingStages = true;
+  try {
+    for (let i = 0; i < entriesToReplay.length; i++) {
+      const e = entriesToReplay[i];
+      const m = STAGE_META[e.stepKey] || { num: '?', name: e.stepKey };
+      toast(tl(`🔄 Auto-Reapplying Stage ${m.num} (${m.name})...`, `🔄 स्टेज ${m.num} (${m.name}) स्वतः लागू हो रही है...`, `🔄 Auto-Reapplying Stage ${m.num} (${m.name})...`));
+      await replayStageEntry(e);
+    }
+  } finally {
+    ws._isReplayingStages = false;
+  }
+  const doneNames = entriesToReplay.map(e => `Stage ${STAGE_META[e.stepKey]?.num || ''} (${STAGE_META[e.stepKey]?.name || e.stepKey})`).join(' → ');
+  openHandoffModal(tl(`✅ Stage Update + Auto-Reapply Complete (${doneNames})!`, `✅ स्टेज अपडेट व ऑटो-रीअप्लाई पूर्ण (${doneNames})!`, `✅ Updated & Auto-Reapplied ${doneNames}!`));
+  return true;
+}
+
+async function executeStageJumpChoice(choice, logIdx) {
+  closeStageJumpModal();
+  const log = ws.stageLog || [];
+  const entry = log[logIdx];
+  if (!entry) return;
+  const stepKey = entry.stepKey;
+  const meta = STAGE_META[stepKey] || { num: '?', name: stepKey };
+
+  if (choice === 'just_open') {
+    await switchTool(stepKey);
+    return;
+  }
+
+  if (choice === 'rewind_only_upto') {
+    const keptLog = log.slice(0, logIdx + 1);
+    const prevSteps = new Set(entry.completedAfter || [stepKey]);
+    const prevFinal = !!entry.isFinalAfter;
+    ws.pendingAutoReplay = null;
+    syncAutoReplayBannerUI();
+    await loadIntoWorkspace(entry.afterBlob, ws.fileName, entry.stageLabelAfter, true, null, false, null, null);
+    ws.stageLog = keptLog;
+    ws.completedSteps = prevSteps;
+    ws.isFinalReady = prevFinal;
+    renderStepDoneStates();
+    updateWorkspaceUI();
+    await switchTool(stepKey, true);
+    toast(tl(`⏪ Sidha-Sidha Stage 1 se Stage ${meta.num} (${meta.name}) tak wapas aa gaye — aage ki stages hat gayi!`, `⏪ केवल स्टेज 1 से स्टेज ${meta.num} तक वापस आ गए!`, `⏪ Rewound to Stage 1..${meta.num} (${meta.name}) only!`));
+    return;
+  }
+
+  if (choice === 'remove_this_last') {
+    const keptLog = log.slice(0, logIdx);
+    const prevSteps = new Set(entry.completedBefore || []);
+    const prevFinal = !!entry.isFinalBefore;
+    ws.pendingAutoReplay = null;
+    syncAutoReplayBannerUI();
+    await loadIntoWorkspace(entry.beforeBlob, ws.fileName, entry.stageLabelBefore, true, null, false, null, null);
+    ws.stageLog = keptLog;
+    ws.completedSteps = prevSteps;
+    ws.isFinalReady = prevFinal;
+    renderStepDoneStates();
+    updateWorkspaceUI();
+    await switchTool(stepKey, true);
+    toast(tl(`🚫 Stage ${meta.num} (${meta.name}) hat gayi — ab dubara edit kar sakte hain!`, `🚫 स्टेज ${meta.num} (${meta.name}) हट गई!`, `🚫 Removed Stage ${meta.num} (${meta.name})!`));
+    return;
+  }
+
+  if (choice === 'reedit_auto_after') {
+    const keptLog = log.slice(0, logIdx);
+    const laterEntries = log.slice(logIdx + 1);
+    const prevSteps = new Set(entry.completedBefore || []);
+    const prevFinal = !!entry.isFinalBefore;
+    await loadIntoWorkspace(entry.beforeBlob, ws.fileName, entry.stageLabelBefore, true, null, false, null, null);
+    ws.stageLog = keptLog;
+    ws.completedSteps = prevSteps;
+    ws.isFinalReady = prevFinal;
+    ws.pendingAutoReplay = { editingStep: stepKey, entries: laterEntries };
+    renderStepDoneStates();
+    updateWorkspaceUI();
+    syncAutoReplayBannerUI();
+    await switchTool(stepKey, true);
+    toast(tl(`✏️ Stage ${meta.num} edit karein — Apply dabate hi aage ki ${laterEntries.length} stage(s) apne aap lag jayengi!`, `✏️ स्टेज ${meta.num} एडिट करें — Apply दबाते ही आगे की ${laterEntries.length} स्टेज स्वतः लागू हो जाएँगी!`, `✏️ Edit Stage ${meta.num} — later stages will auto-reapply on Apply!`));
+    return;
+  }
+
+  if (choice === 'skip_keep_after') {
+    const keptLog = log.slice(0, logIdx);
+    const laterEntries = log.slice(logIdx + 1);
+    const prevSteps = new Set(entry.completedBefore || []);
+    const prevFinal = !!entry.isFinalBefore;
+    ws.pendingAutoReplay = null;
+    syncAutoReplayBannerUI();
+    await loadIntoWorkspace(entry.beforeBlob, ws.fileName, entry.stageLabelBefore, true, null, false, null, null);
+    ws.stageLog = keptLog;
+    ws.completedSteps = prevSteps;
+    ws.isFinalReady = prevFinal;
+    renderStepDoneStates();
+    updateWorkspaceUI();
+
+    ws._isReplayingStages = true;
+    try {
+      for (let i = 0; i < laterEntries.length; i++) {
+        await replayStageEntry(laterEntries[i]);
+      }
+    } finally {
+      ws._isReplayingStages = false;
+    }
+    const afterNames = laterEntries.map(e => `Stage ${STAGE_META[e.stepKey]?.num || ''} (${STAGE_META[e.stepKey]?.name || e.stepKey})`).join(' → ');
+    openHandoffModal(tl(
+      `✅ Sirf Stage ${meta.num} (${meta.name}) Hata Diya — Baaki Sab (${afterNames}) Apply Ho Gaya!`,
+      `✅ केवल स्टेज ${meta.num} (${meta.name}) हटाई गई — बाकी (${afterNames}) लागू रहीं!`,
+      `✅ Skipped Stage ${meta.num} (${meta.name}) & Re-Applied ${afterNames}!`
+    ));
+  }
+}
 
 async function switchTool(tool, forceReload = false) {
   if (tool !== 'merge' && !(ws.bytes || ws.blob)) {
@@ -2573,9 +3061,10 @@ async function addMergeFiles(fileList) {
     if (mergeQueue.length === 0 && loadedArr.length === 1 && !(ws.bytes || ws.blob)) {
       const only = loadedArr[0];
       ws.projectId = 'pdf_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
-      ws.completedSteps = new Set(); ws.isFinalReady = false;
+      ws.completedSteps = new Set(); ws.isFinalReady = false; ws.stageLog = []; ws.pendingAutoReplay = null;
       await loadIntoWorkspace(only.blob, only.name.replace(/\.pdf$/i, ''), 'Original', false, only.doc, false, null, null, only.blobUrl);
       markStepDone('merge', false);
+      recordStageRun('merge', null, null);
       closeProcModal();
       openHandoffModal(tl('PDF Ready hai!', 'PDF तैयार है!', 'PDF Loaded & Ready!'));
       return;
@@ -2646,9 +3135,11 @@ async function runMergeTool() {
     let outBytes = await outPdf.save({ useObjectStreams: false });
     const outBlob = new Blob([outBytes], { type: 'application/pdf' });
     outBytes = null;
-    if (!incCur) { ws.projectId = 'pdf_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6); ws.completedSteps = new Set(); ws.isFinalReady = false; }
+    const _preMergeSnap = incCur ? captureBeforeStageSnap() : null;
+    if (!incCur) { ws.projectId = 'pdf_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6); ws.completedSteps = new Set(); ws.isFinalReady = false; ws.stageLog = []; ws.pendingAutoReplay = null; }
     await loadIntoWorkspace(outBlob, sources[0].name.replace(/\.pdf$/i, ''), `Merged_${sources.length}_PDFs`, true);
     markStepDone('merge', false);
+    recordStageRun('merge', _preMergeSnap, null);
     mergeQueue = [];
     renderMergeQueue();
     closeProcModal();
@@ -2776,7 +3267,9 @@ function markRemoveByRange() {
 function clearRemoveMarks() { if (rmRemovedSet.size) pushToolActionUndo('remove'); Array.from(rmRemovedSet).forEach(p => { rmRemovedSet.delete(p); syncRemoveCardUI(p); }); updateRemoveBadges(); }
 function invertRemoveMarks() { pushToolActionUndo('remove'); for (let p = 1; p <= ws.numPages; p++) { if (rmRemovedSet.has(p)) rmRemovedSet.delete(p); else rmRemovedSet.add(p); syncRemoveCardUI(p); } updateRemoveBadges(); }
 
-async function applyRemovePages() {
+async function applyRemovePages(silentReplay = false) {
+  const _preRmSnap = captureBeforeStageSnap();
+  const _rmRecipe = { removedPages: Array.from(rmRemovedSet).sort((a, b) => a - b) };
   const keepIndices = [];
   const removeIndicesDesc = [];
   for (let p = 1; p <= ws.numPages; p++) {
@@ -2827,8 +3320,12 @@ async function applyRemovePages() {
     }
 
     markStepDone('remove', false);
+    recordStageRun('remove', _preRmSnap, _rmRecipe);
     closeProcModal();
-    openHandoffModal(tl(`${removedCnt} Pages Remove Ho Gaye! (${ws.numPages} Bache)`, `${removedCnt} पेज हट गए! (${ws.numPages} शेष)`, `Removed ${removedCnt} Pages! (${ws.numPages} Remaining)`));
+    if (!silentReplay) {
+      const replayed = await runPendingAutoReplayIfArmed('remove');
+      if (!replayed) openHandoffModal(tl(`${removedCnt} Pages Remove Ho Gaye! (${ws.numPages} Bache)`, `${removedCnt} पेज हट गए! (${ws.numPages} शेष)`, `Removed ${removedCnt} Pages! (${ws.numPages} Remaining)`));
+    }
   } catch (err) {
     if (backupBlob && !ws.pdfDoc) {
       try { await loadIntoWorkspace(backupBlob, ws.fileName, ws.stageLabel, false, null, true); } catch {}
@@ -3476,7 +3973,7 @@ async function renderFastPreviewCanvas(pdfDoc, pageNum, targetW) {
           const sy = hasCrop ? Math.round(cr.t * bmp.height) : 0;
           const sw = hasCrop ? Math.max(4, Math.round((1 - cr.l - cr.r) * bmp.width)) : bmp.width;
           const sh = hasCrop ? Math.max(4, Math.round((1 - cr.t - cr.b) * bmp.height)) : bmp.height;
-          // v20.16 Up to 2.5x Bicubic SDF Supersampling for low-res raster slides -> 300-DPI smooth typeset curves!
+          // v20.17 Up to 2.5x Bicubic SDF Supersampling for low-res raster slides -> 300-DPI smooth typeset curves!
           const cw = sw < targetW ? Math.min(targetW, Math.round(sw * 2.8)) : Math.max(1, targetW);
           const ch = Math.max(1, Math.round(cw * sh / Math.max(1, sw)));
           const c = document.createElement('canvas');
@@ -3726,7 +4223,7 @@ function jumpColorPage(v) { const n = parseInt(v, 10); if (!isNaN(n)) loadColorP
 // Finds uploaded OR slide-captured coaching logos ANYWHERE on any page (top, bottom, left, right, corners) and erases them cleanly to #FFFFFF!
 function findAndEraseLogosV7(sData, outData, w, h, logos, logoThresh, logoPad, scratch, noErase = false) {
   if (!logos || !logos.length) return [];
-  // v20.16 GENIUS ORIGINAL-PAGE-FIRST + COLOR-CHANNEL + OCCLUSION-TOLERANT + POSITION-MEMORY WATERMARK ENGINE
+  // v20.17 GENIUS ORIGINAL-PAGE-FIRST + COLOR-CHANNEL + OCCLUSION-TOLERANT + POSITION-MEMORY WATERMARK ENGINE
   // Self-contained (runs identically on Main Thread AND inside Multi-Core Web Workers!)
   const activeLogos = [];
   let minWf = 0.08;
@@ -4267,7 +4764,7 @@ function findAndEraseLogosV7(sData, outData, w, h, logos, logoThresh, logoPad, s
   return kept.map(k => ({ score: k.score, x: k.x, y: k.y, w: k.w, h: k.h, logoId: k.logo && k.logo.id ? k.logo.id : '' }));
 }
 
-// ==================== v20.16 SMART BOX-SAFE IMAGE REMOVER & BORDER AUTO-REPAIR ENGINE ====================
+// ==================== v20.17 SMART BOX-SAFE IMAGE REMOVER & BORDER AUTO-REPAIR ENGINE ====================
 // Erases an image/sticker box `(bx0..bx1, by0..by1)` to pure white AND seamlessly detects & repairs:
 //   1) Straight Horizontal & Vertical Through-Lines entering & exiting opposite sides of the erased region
 //   2) Missing L-Corners (e.g. a cartoon overlapping the corner of a "DID YOU KNOW?" speech-bubble / box!)
@@ -4671,7 +5168,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch,
   const isPureLightSlide = (settings.mode === 'light_clean') || (settings.mode === 'genius_auto' && brightFrac > 0.62 && darkFrac < 0.20);
   const isPureDarkSlide = (settings.mode === 'pw_invert') || (settings.mode === 'genius_auto' && !isPureLightSlide && veryDarkFrac > 0.72);
 
-  // ==================== v20.16 SEED-LOCKED UNIVERSAL HIGHLIGHTER UN-BLENDER ====================
+  // ==================== v20.17 SEED-LOCKED UNIVERSAL HIGHLIGHTER UN-BLENDER ====================
   // Fixes BOTH:
   //   (A) Bright yellow/green handwritten pen on dark maroon/mauve (`30x40x6`, `31x40x6=7440`) & white text on dark green pill (`Sum of Factors`)
   //       can NEVER be dilated into fake highlighter blobs -> ZERO grey blocks & ZERO hollow text even at slider = 10!
@@ -4923,7 +5420,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch,
   for (let k = 0; k < 256; k++) {
     let gInk;
     if (extClarity) {
-      // v20.16 SILKY-SMOOTH ZERO-STAIRCASE VECTOR-LIKE SDF CURVE:
+      // v20.17 SILKY-SMOOTH ZERO-STAIRCASE VECTOR-LIKE SDF CURVE:
       // - k <= 24  -> 0.00 ink (100% snow-white #FFFFFF paper, zero haze!)
       // - k >= 204 -> 1.00 ink (100% jet-black #000000 stroke core!)
       // - 25..203  -> 179 silky anti-aliased subpixel levels (ZERO 1-bit jagged teeth, preserves fine serifs & matras!)
@@ -4948,7 +5445,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch,
   const tp = (typeof settings.textProtect === 'number' && Number.isFinite(settings.textProtect)) ? Math.max(0, Math.min(10, settings.textProtect)) : 6.5;
   const hl = (typeof settings.hlClean === 'number' && Number.isFinite(settings.hlClean)) ? Math.max(0, Math.min(10, settings.hlClean)) : 7.0;
 
-  // v20.16 Wide Anti-Aliasing-Safe Tonal Ramps (~177 smooth gray shades for vector-like Devanagari & English curves!)
+  // v20.17 Wide Anti-Aliasing-Safe Tonal Ramps (~177 smooth gray shades for vector-like Devanagari & English curves!)
   const ltWhite = extClarity
     ? Math.max(176, Math.min(244, 239 - settings.bgCut * 5.0))
     : Math.max(165, Math.min(238, 232 - settings.bgCut * 7.5));
@@ -5026,7 +5523,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch,
           continue;
         }
 
-        // v20.16 DUAL-SCALE BICUBIC LASER DECONVOLUTION (Radius-2 + Radius-1 -> kills dhundhlapan without ringing!)
+        // v20.17 DUAL-SCALE BICUBIC LASER DECONVOLUTION (Radius-2 + Radius-1 -> kills dhundhlapan without ringing!)
         let sLum = lum;
         if (canSharpY && x > 0 && x < w - 1) {
           const lL = (77*workData[idx-4] + 150*workData[idx-3] + 29*workData[idx-2]) >> 8;
@@ -5081,7 +5578,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch,
       }
     }
   } else {
-    // 3) v20.16 ZERO-PASS FUSED UNSHARP (skips 82%+ background pixels -> ~40% faster + 4MB less RAM/worker!)
+    // 3) v20.17 ZERO-PASS FUSED UNSHARP (skips 82%+ background pixels -> ~40% faster + 4MB less RAM/worker!)
     const doSharpDM = settings.typedSharp !== false;
     const rowStride4DM = w << 2;
 
@@ -5449,7 +5946,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch,
         const isCanColor = Math.abs(mr - canR) <= 28 && Math.abs(mg - canG) <= 28 && Math.abs(mb - canB) <= 28;
         const coreRatio = 1.0 - (edgeCnt / Math.max(1, cnt));
         const rawFlatRatio = rawFlatCnt / Math.max(1, cnt);
-        // v20.16 FIX: Only mark canvas-colored regions unconditionally as background if big or solid-core;
+        // v20.17 FIX: Only mark canvas-colored regions unconditionally as background if big or solid-core;
         // tiny isolated white letters (`D,E,C,I,M,A,L` on purple banner) defer to STEP 3 where dark surroundings lock them as SOLID BLACK!
         const isCanComp = isCanColor && (cnt >= Math.max(85, Math.round(N * 0.0025)) || coreRatio >= 0.38);
         const hasRealBox = (bhC >= 7 && bwC >= 14) && ((barCnt >= minBarNeeded) || (enclCnt >= 16));
@@ -5476,7 +5973,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch,
         compId++;
       }
 
-      // STEP 3 (v20.16): NESTED WHITE PILL RESCUE + CANVAS-STOPPING PROXIMITY RECLAMATION + DARK-BOX WHITE-TEXT SHIELD!
+      // STEP 3 (v20.17): NESTED WHITE PILL RESCUE + CANVAS-STOPPING PROXIMITY RECLAMATION + DARK-BOX WHITE-TEXT SHIELD!
       if (bc >= 1.0 && compId > 0) {
         const palTol = Math.round(26 + bc * 1.4);
         for (let pass = 0; pass < 3; pass++) {
@@ -5511,7 +6008,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch,
             if (mlum > 218 && bwC >= 7 && bhC >= 7 && compCnt[cid] >= 30 && otherLightBoxHits >= 4 && otherDarkBoxHits === 0) {
               compIsBg[cid] = 1; compShield[cid] = 0; changed = true; continue;
             }
-            // Rescue 2 (v20.16): Real solid white inner box (e.g. D.S[0] = D.S[9] inside Pink) — NEVER bridged heading letters like `T G` (`rf=0.45, bw=16`)!
+            // Rescue 2 (v20.17): Real solid white inner box (e.g. D.S[0] = D.S[9] inside Pink) — NEVER bridged heading letters like `T G` (`rf=0.45, bw=16`)!
             if (mlum > 220 && bwC >= 22 && bhC >= 8 && compCnt[cid] >= 120 && compRf[cid] >= 0.62) {
               let innerTxt = 0;
               for (let yy = y0 + 1; yy < y1; yy++) {
@@ -5527,7 +6024,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch,
               if (innerTxt >= 8) { compIsBg[cid] = 1; compShield[cid] = 0; changed = true; continue; }
             }
 
-            // CRITICAL v20.16 GUARD: Bright white/light glyphs (`0,1,2,3,4,5`, `T G`) sitting inside a DARK box/banner
+            // CRITICAL v20.17 GUARD: Bright white/light glyphs (`0,1,2,3,4,5`, `T G`) sitting inside a DARK box/banner
             // MUST NEVER be reclaimed into white background (prevents hollow white digits & headings!)
             if (mlum > 205 && otherDarkBoxHits >= 3 && sameBgNear < 2) {
               compShield[cid] = 1; continue;
@@ -5690,7 +6187,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch,
         }
       }
 
-      // STEP 3C (v20.16): LIGHT-CARD-PROTECTED HEAD-START BFS
+      // STEP 3C (v20.17): LIGHT-CARD-PROTECTED HEAD-START BFS
       // Prevents dark outer navy/maroon frames (bgLum < 120) from invading white/cream cards (`Real no's / वास्तविक संख्यायें`)!
       const canLum = (77 * canR + 150 * canG + 29 * canB) >> 8;
       const qBox = new Int32Array(N), qBoxDist = new Uint8Array(N), qBoxCanFlag = new Uint8Array(N), qCan = new Int32Array(N);
@@ -6016,7 +6513,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch,
     }
   }
 
-  // 4.55) v20.16 HIERARCHY-PRESERVING SUBPIXEL SDF TEXT WEIGHT ENGINE (`textBold` 0..5)
+  // 4.55) v20.17 HIERARCHY-PRESERVING SUBPIXEL SDF TEXT WEIGHT ENGINE (`textBold` 0..5)
   const tb = (typeof settings.textBold === 'number' && Number.isFinite(settings.textBold)) ? Math.max(0, Math.min(5, settings.textBold)) : 0;
   if (!keepColor && tb >= 0.05 && w >= 64 && h >= 64) {
     const scaleF = Math.max(0.55, Math.min(1.6, w / 2000.0));
@@ -6069,7 +6566,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch,
     }
   }
 
-  // 4.6) v20.16 ZERO-BLUR L-CORNER SUBPIXEL DIAGONAL CURVE ANTI-ALIASER (Melts jagged staircase teeth on curves ONLY!)
+  // 4.6) v20.17 ZERO-BLUR L-CORNER SUBPIXEL DIAGONAL CURVE ANTI-ALIASER (Melts jagged staircase teeth on curves ONLY!)
   // Straight horizontal bars (Shirorekha), vertical stems, pure white paper, and solid black cores stay 100% untouched!
   if (!keepColor && extClarity && w >= 64 && h >= 64) {
     const aaSrc = (scratch && scratch.aaSrc && scratch.aaSrc.length === Npix) ? scratch.aaSrc : new Uint8Array(Npix);
@@ -6129,7 +6626,7 @@ function coreCleanPixelsV4(sData, w, h, settings, tmplObj, logoPayload, scratch,
     colsToWipe.forEach(wipeCol);
   }
 
-  // 5B) v20.16 UNIVERSAL MULTI-BOX SLIDE/PAGE BORDER REMOVER (Removes 1, 2, 3+ separate rectangular borders ANYWHERE on page!)
+  // 5B) v20.17 UNIVERSAL MULTI-BOX SLIDE/PAGE BORDER REMOVER (Removes 1, 2, 3+ separate rectangular borders ANYWHERE on page!)
   // Corner-connected & thickness-verified: erases ONLY thin rectangular page/slide frames, NEVER touches heading pills, photos, tables, or page numbers!
   let boxCount = 0;
   if (settings.stripPageBoxes === true && w >= 120 && h >= 120) {
@@ -6471,7 +6968,7 @@ function getTurboWorkerPool() {
             const sy = hasCrop ? Math.round(cr.t * bmp.height) : 0;
             const sw = hasCrop ? Math.max(4, Math.round((1 - cr.l - cr.r) * bmp.width)) : bmp.width;
             const sh = hasCrop ? Math.max(4, Math.round((1 - cr.t - cr.b) * bmp.height)) : bmp.height;
-            // v20.16 Up to 2.5x BICUBIC SDF SUPERSAMPLING: smoothly upscales low-res slides (e.g. 1008px -> 2200/2400px) BEFORE cleaning
+            // v20.17 Up to 2.5x BICUBIC SDF SUPERSAMPLING: smoothly upscales low-res slides (e.g. 1008px -> 2200/2400px) BEFORE cleaning
             // so diagonal Devanagari & English curves reconstruct like razor-sharp vector fonts!
             const cw = sw < msg.cw ? Math.min(msg.cw, Math.round(sw * 2.8)) : Math.max(1, msg.cw);
             const ch = Math.max(1, Math.round(cw * sh / Math.max(1, sw)));
@@ -6600,7 +7097,7 @@ async function buildFastJpgPdfBytesSafe(pages, dropSrc = false, forceBlob = fals
       return buildFastJpgPdfBytes(pages, dropSrc);
     } catch {}
   }
-  // v20.16 ZERO-ARRAYBUFFER-HEAP NATIVE BLOB PDF 1.4 PACKER:
+  // v20.17 ZERO-ARRAYBUFFER-HEAP NATIVE BLOB PDF 1.4 PACKER:
   // Streams per-page native Blobs straight into `new Blob(chunks)` -> 0 MB contiguous ArrayBuffer allocation even for 500 pages!
   const enc = new TextEncoder();
   const chunks = [];
@@ -7201,7 +7698,7 @@ function setTouchTool(tool) {
   if (typeof drawLogoHitIndicatorsOnOverlay === 'function') drawLogoHitIndicatorsOnOverlay();
 }
 
-// ==================== v20.16 ZOOMABLE ORIGINAL-PDF LOGO CAPTURE MODAL + AUTO-BORDER-STRIP + SILHOUETTE MASK ====================
+// ==================== v20.17 ZOOMABLE ORIGINAL-PDF LOGO CAPTURE MODAL + AUTO-BORDER-STRIP + SILHOUETTE MASK ====================
 const lgCapState = {
   pageNum: 1,
   zoom: 2.5,
@@ -7521,7 +8018,7 @@ function stripBorderLinesAndTrimLogoCanvas(srcCanvas) {
 })();
 
 
-// ==================== v20.16 ZOOMABLE SMART BOX-SAFE IMAGE / STICKER REMOVER MODAL & BANK ====================
+// ==================== v20.17 ZOOMABLE SMART BOX-SAFE IMAGE / STICKER REMOVER MODAL & BANK ====================
 const srCapState = {
   pageNum: 1,
   zoom: 2.0,
@@ -8684,7 +9181,7 @@ function cursorForBoxHandle(handle) {
     e.preventDefault();
     const pt = getNormPt(e);
 
-    // v20.16 IN-PLACE RESIZE, MOVE & DELETE FOR BOTH BOX WHITEOUT AND CLOSED SHAPE (LASSO)!
+    // v20.17 IN-PLACE RESIZE, MOVE & DELETE FOR BOTH BOX WHITEOUT AND CLOSED SHAPE (LASSO)!
     if (colorState.activeTool === 'rect' || colorState.activeTool === 'lasso') {
       const hit = hitTestRectMasks(pt, ov, e.pointerType, colorState.activeTool);
       if (hit) {
@@ -9008,7 +9505,7 @@ function canvasToImgBytes(canvas, fmt = 'jpg') {
 }
 
 
-// ==================== v20.16 EXTREME ZERO-COLOR B&W + INFINITE-ZOOM TRUE VECTOR ENGINE ====================
+// ==================== v20.17 EXTREME ZERO-COLOR B&W + INFINITE-ZOOM TRUE VECTOR ENGINE ====================
 function u8ToLatin1(u8) {
   const CHUNK = 32768;
   let out = '';
@@ -9199,7 +9696,7 @@ function getExtGStateAlphas(resources, ctx) {
   return map;
 }
 
-// ==================== v20.16 ZERO-COLOR EMBEDDED IMAGE -> CRISP B&W MONOCHROME CONVERTER ====================
+// ==================== v20.17 ZERO-COLOR EMBEDDED IMAGE -> CRISP B&W MONOCHROME CONVERTER ====================
 // Converts EVERY colored JPEG, PNG/FlateDecode RGB/CMYK/ICCBased, and Indexed palette image inside vector PDFs
 // into 100% pure B&W monochrome (zero color!) while keeping SMask transparency & detecting dark heading-pill images!
 function undoPdfImagePredictor(raw, w, h, comps, predictor) {
@@ -9426,7 +9923,7 @@ function analyzeAndBwPixels(buf, w, h, stride, isCmyk, whitenPill, outGrayOrRgba
       // Lift thick chocolate/wood-grain frame smoothly to clean dark greyscale (104..148) instead of near-black!
       gv = lum > 225 ? _VEC_PHOTO_BW_LUT[lum] : Math.max(96, Math.min(168, Math.round(98 + (lum / 255.0) * 84)));
     } else if (docLUT) {
-      // ZERO-DISTORTION Document Table / Diagram Image Converter (v20.16):
+      // ZERO-DISTORTION Document Table / Diagram Image Converter (v20.17):
       // - Dominant canvas tone snaps uniformly via `dBg <= 24`:
       //     * Off-white JPEG canvas (e.g. Islam 5 Pillars `mSat=15`) -> 100% uniform pure snow-white 255 (ZERO grey blotches!)
       //     * Yellowish/cream table canvas (e.g. 18 Puranas `mSat=46`) -> 100% uniform clean light greyscale 232!
@@ -9754,7 +10251,7 @@ function inspectVectorPageCapability(pdfLibPage, ctx) {
 }
 
 // Rewrites a PDF Page (and all Form XObjects & Embedded Images) directly in PURE ZERO-COLOR B&W VECTOR (INFINITE 10,000% ZOOM!)
-// v20.16: ZERO image loss + 100% preserved curved diagram connectors (Vedatrayi) + snow-white cream tables (18 Puranas)!
+// v20.17: ZERO image loss + 100% preserved curved diagram connectors (Vedatrayi) + snow-white cream tables (18 Puranas)!
 async function cleanVectorPdfPageInPlace(pdfDoc, pdfLibPage, settings, masksArr, logoHits, logoPad, imgMetaCache, smartHits = []) {
   const ctx = pdfDoc.context;
   const cb = pdfLibPage.getCropBox();
@@ -10012,7 +10509,7 @@ async function cleanVectorPdfPageInPlace(pdfDoc, pdfLibPage, settings, masksArr,
   };
 
   const whitenDarkPills = pageIsDarkSlide || boxClean >= 8.0;
-  // v20.16 PAINTER'S-ORDER SURFACE STACK: topmost painted surface (white pill OR dark banner OR B&W image) always wins!
+  // v20.17 PAINTER'S-ORDER SURFACE STACK: topmost painted surface (white pill OR dark banner OR B&W image) always wins!
   // Prevents blurred drop-shadows UNDER a white pill bar from ever making text on the white pill turn invisible white!
   const paintedSurfaces = [];
   const pushDarkSurface = (box) => {
@@ -10750,7 +11247,7 @@ async function cleanVectorPdfPageInPlace(pdfDoc, pdfLibPage, settings, masksArr,
         emitOp('sh'); ops.length = 0; continue;
       }
 
-      // ==================== v20.16 SMART DIAGRAM-SAFE VECTOR PATH HANDLER ====================
+      // ==================== v20.17 SMART DIAGRAM-SAFE VECTOR PATH HANDLER ====================
       // Preserves 100% of curved connector rings (Vedatrayi), arrows, circles, and diagrams while converting ALL colors to crisp B&W!
       if (!isOrig && (op === 'f' || op === 'F' || op === 'f*' || op === 'S' || op === 's' || op === 'B' || op === 'B*' || op === 'b' || op === 'b*')) {
         const box = getPathPageBox();
@@ -10811,7 +11308,7 @@ async function cleanVectorPdfPageInPlace(pdfDoc, pdfLibPage, settings, masksArr,
           curPath = newPath(); ops.length = 0; continue;
         }
 
-        // 3-Tier Print-Ready Greyscale Highlight & Column-Tint Classifier (v20.16):
+        // 3-Tier Print-Ready Greyscale Highlight & Column-Tint Classifier (v20.17):
         // Handles Solid, Translucent (`ca < 1`), Translucent `/Form`, AND Pattern-Gradient fills identically!
         //   - Pure white / off-white paper & full/half-slide backdrops -> null (stays 100% pure snow-white `1 g`)
         //   - Vivid highlights (Yellow #FFFF00, Yellow gradients, Gold, Bright Green/Cyan/Pink: effSat >= 0.30) -> '0.84'
@@ -11308,7 +11805,7 @@ async function cleanVectorPdfPageInPlace(pdfDoc, pdfLibPage, settings, masksArr,
   return true;
 }
 // Fast Vector-First Pipeline: keeps ALL native vector pages at INFINITE 10,000% ZOOM + 100% ZERO-COLOR PURE B&W!
-async function tryRunTrueVectorColorClean(total, targetW, exportFmt, jpgQuality, t0) {
+async function tryRunTrueVectorColorClean(total, targetW, exportFmt, jpgQuality, t0, silentReplay = false, preColSnap = null, colRecipe = null) {
   const backupBlob = ws.blob || (ws.bytes ? new Blob([ws.bytes], { type: 'application/pdf' }) : null);
   if (!backupBlob) return false;
 
@@ -11408,21 +11905,41 @@ async function tryRunTrueVectorColorClean(total, targetW, exportFmt, jpgQuality,
   const totalSec = ((Date.now() - t0) / 1000).toFixed(1);
   await loadIntoWorkspace(outBlob, ws.fileName, 'Vector_BW_Clean', true, null, false, null);
   markStepDone('color', false);
+  recordStageRun('color', preColSnap, colRecipe);
   closeProcModal();
-  openHandoffModal(tl(
-    `👑 Pure B&W Vector Clean Complete! (${vecCount}/${total} Infinite-Zoom Pages • ${imgMetaCache.size} Images→B&W in ${totalSec}s!)`,
-    `👑 प्योर B&W वेक्टर क्लीन पूरा! (${vecCount}/${total} इनफिनिट-ज़ूम पेज • ${imgMetaCache.size} इमेज→B&W, ${totalSec}s में!)`,
-    `👑 Pure B&W Vector Clean Complete! (${vecCount}/${total} Infinite-Zoom Pages • ${imgMetaCache.size} Images→B&W in ${totalSec}s!)`
-  ));
+  if (!silentReplay) {
+    const replayed = await runPendingAutoReplayIfArmed('color');
+    if (!replayed) openHandoffModal(tl(
+      `👑 Pure B&W Vector Clean Complete! (${vecCount}/${total} Infinite-Zoom Pages • ${imgMetaCache.size} Images→B&W in ${totalSec}s!)`,
+      `👑 प्योर B&W वेक्टर क्लीन पूरा! (${vecCount}/${total} इनफिनिट-ज़ूम पेज • ${imgMetaCache.size} इमेज→B&W, ${totalSec}s में!)`,
+      `👑 Pure B&W Vector Clean Complete! (${vecCount}/${total} Infinite-Zoom Pages • ${imgMetaCache.size} Images→B&W in ${totalSec}s!)`
+    ));
+  }
   return true;
 }
 
-async function applyColorStudioToPdf() {
+async function applyColorStudioToPdf(silentReplay = false) {
   const requestedW = parseInt(document.getElementById('cfgExportDpi').value, 10) || 2200;
   const exportFmt = document.getElementById('cfgExportFmt')?.value || 'jpg';
   const total = ws.numPages;
+  const _preColSnap = captureBeforeStageSnap();
+  const _colRecipe = {
+    groups: JSON.parse(JSON.stringify(colorState.groups || [])),
+    pageGroup: { ...(colorState.pageGroup || {}) },
+    pageCustom: JSON.parse(JSON.stringify(colorState.pageCustom || {})),
+    masks: JSON.parse(JSON.stringify(colorState.masks || {})),
+    logos: (colorState.logos || []).map(l => ({ ...l })),
+    logoThresh: colorState.logoThresh,
+    logoPad: colorState.logoPad,
+    smartRemovals: (colorState.smartRemovals || []).map(r => ({ ...r })),
+    smartThresh: colorState.smartThresh,
+    appliedAllFlag: !!colorState.appliedAllFlag,
+    dpi: requestedW,
+    fmt: exportFmt,
+    engine: document.getElementById('cfgExportEngine')?.value || 'auto_vector'
+  };
 
-  // ZERO-OOM MOBILE RAM PROTECTION (v20.16):
+  // ZERO-OOM MOBILE RAM PROTECTION (v20.17):
   // 1) Free all preview caches & off-screen DOM canvases BEFORE starting batch processing (~150-250MB freed immediately!)
   closeColorAllPreview();
   clearColorPreviewCaches(true);
@@ -11430,7 +11947,7 @@ async function applyColorStudioToPdf() {
   freeDomCanvases(document.getElementById('removePagesContainer'));
   freeDomCanvases(document.getElementById('cropAllPagesGrid'));
 
-  // 2) DUAL-PROFILE RAM + LASER CLARITY ENGINE (v20.16):
+  // 2) DUAL-PROFILE RAM + LASER CLARITY ENGINE (v20.17):
   //    - MOBILE (`IS_MOBILE_MEM`): 100% full multi-core speed (ZERO laptop throttling!)
   //    - LAPTOP (`!IS_MOBILE_MEM`): Native Disk-Backed Blob per-page storage + bounded workers + 24-page GC sweep
   //      -> NEVER crashes/ends at Page 80-90 even at full 2800px Laser 300-DPI!
@@ -11458,10 +11975,10 @@ async function applyColorStudioToPdf() {
       await colorState.scanPromise;
     }
 
-    // v20.16 TRUE VECTOR-FIRST PATH: preserves 100% native PDF vector fonts (infinite 10,000% zoom, zero pixelation!)
+    // v20.17 TRUE VECTOR-FIRST PATH: preserves 100% native PDF vector fonts (infinite 10,000% zoom, zero pixelation!)
     const exportEngine = document.getElementById('cfgExportEngine')?.value || 'auto_vector';
     if (exportEngine === 'auto_vector') {
-      const vecHandled = await tryRunTrueVectorColorClean(total, targetW, exportFmt, jpgQuality, t0);
+      const vecHandled = await tryRunTrueVectorColorClean(total, targetW, exportFmt, jpgQuality, t0, silentReplay, _preColSnap, _colRecipe);
       if (vecHandled) return;
     }
 
@@ -11718,8 +12235,12 @@ async function applyColorStudioToPdf() {
     const avgSpd = (total / Math.max(0.1, parseFloat(totalSec))).toFixed(1);
     await loadIntoWorkspace(outPayload, ws.fileName, 'Color_Cleaned', true, null, false, fastCache);
     markStepDone('color', false);
+    recordStageRun('color', _preColSnap, _colRecipe);
     closeProcModal();
-    openHandoffModal(tl(`⚡ Color Clean Complete (${total}p sirf ${totalSec}s • ${avgSpd} pg/s)!`, `⚡ कलर क्लीन पूरा (${total} पेज ${totalSec}s में • ${avgSpd} pg/s)!`, `⚡ Color Clean Complete (${total}p in ${totalSec}s • ${avgSpd} pg/s)!`));
+    if (!silentReplay) {
+      const replayed = await runPendingAutoReplayIfArmed('color');
+      if (!replayed) openHandoffModal(tl(`⚡ Color Clean Complete (${total}p sirf ${totalSec}s • ${avgSpd} pg/s)!`, `⚡ कलर क्लीन पूरा (${total} पेज ${totalSec}s में • ${avgSpd} pg/s)!`, `⚡ Color Clean Complete (${total}p in ${totalSec}s • ${avgSpd} pg/s)!`));
+    }
   } catch (err) {
     await releaseWorkerPoolMemory().catch(() => {});
     if (ws.blob && !ws.pdfDoc) { try { await loadIntoWorkspace(ws.blob, ws.fileName, ws.stageLabel, false, null, true); } catch {} }
@@ -12069,7 +12590,9 @@ function autoDetectCropBoxOnPreview() {
   toast(tl('✨ Crop box exact content par snap ho gaya!', '✨ क्रॉप बॉक्स सामग्री पर फिट हो गया!', '✨ Snapped to exact content!'));
 }
 
-async function applyCropToPdf(scope = 'all') {
+async function applyCropToPdf(scope = 'all', silentReplay = false) {
+  const _preCropSnap = captureBeforeStageSnap();
+  const _cropRecipe = { scope, box: { ...cropState.box }, customRange: document.getElementById('crCustomPages')?.value || '', curPage: cropState.curPage };
   openProcModal(tl('⚡ Zero-RAM Lossless Crop apply ho raha hai...', '⚡ ज़ीरो-RAM लॉसलेस क्रॉप लागू हो रहा है...', '⚡ Applying Zero-RAM Lossless Crop...'));
   try {
     const totalP = ws.numPages;
@@ -12191,8 +12714,12 @@ async function applyCropToPdf(scope = 'all') {
 
     await loadIntoWorkspace(outBytes, ws.fileName, afterMp ? 'FINAL_Print_Ready' : (scope === 'smart_each' ? 'Smart_Cropped' : 'Cropped_All'), true, null, false, nextFastJpg, nextBoxPatches);
     markStepDone('crop', afterMp);
+    recordStageRun('crop', _preCropSnap, _cropRecipe);
     closeProcModal();
-    openHandoffModal(afterMp ? tl(`🎉 Final Printable PDF Ready (${ws.numPages} A4 Pages)!`, `🎉 फाइनल प्रिंट PDF तैयार (${ws.numPages} A4 पेज)!`, `🎉 Final Printable PDF Ready (${ws.numPages} A4 Pages)!`) : tl(`Margin Crop Done (${targetPages.length} Pages)!`, `मार्जिन क्रॉप पूरा (${targetPages.length} पेज)!`, `Margin Crop Done (${targetPages.length} Pages)!`));
+    if (!silentReplay) {
+      const replayed = await runPendingAutoReplayIfArmed('crop');
+      if (!replayed) openHandoffModal(afterMp ? tl(`🎉 Final Printable PDF Ready (${ws.numPages} A4 Pages)!`, `🎉 फाइनल प्रिंट PDF तैयार (${ws.numPages} A4 पेज)!`, `🎉 Final Printable PDF Ready (${ws.numPages} A4 Pages)!`) : tl(`Margin Crop Done (${targetPages.length} Pages)!`, `मार्जिन क्रॉप पूरा (${targetPages.length} पेज)!`, `Margin Crop Done (${targetPages.length} Pages)!`));
+    }
   } catch (err) {
     if (ws.blob && !ws.pdfDoc) { try { await loadIntoWorkspace(ws.blob, ws.fileName, ws.stageLabel, false, null, true); } catch {} }
     closeProcModal();
@@ -12586,10 +13113,22 @@ function stepMpPreview(d) {
   renderMpPreviewSheet();
 }
 
+function jumpMpPreview(val) {
+  if (!mpState.plan.length) return;
+  const n = parseInt(val, 10);
+  if (isNaN(n)) return;
+  const clamped = Math.max(1, Math.min(mpState.plan.length, n));
+  mpState.curSheet = clamped - 1;
+  renderMpPreviewSheet();
+  if (n !== clamped) toast(tl(`Sheet 1 se ${mpState.plan.length} ke beech hai — Sheet ${clamped} khul gaya.`, `शीट 1 से ${mpState.plan.length} के बीच है — शीट ${clamped} खुली।`, `Jumped to Sheet ${clamped} (range 1–${mpState.plan.length}).`));
+}
+
 async function renderMpPreviewSheet() {
   if (!mpState.plan.length) return;
   const sheet = mpState.plan[mpState.curSheet];
   document.getElementById('mpSheetLbl').textContent = `Sheet ${mpState.curSheet + 1} / ${mpState.plan.length} (${sheet.length} ${sheet.length === 1 ? 'Page' : 'Slides'})`;
+  const jmpInp = document.getElementById('mpSheetJumpInp');
+  if (jmpInp) { jmpInp.max = mpState.plan.length; jmpInp.value = mpState.curSheet + 1; }
   const c = document.getElementById('mpPreviewCanvas');
   const scale = IS_MOBILE_MEM ? 1.6 : 2.2;
   c.width = Math.round(mpState.pw * scale);
@@ -12670,8 +13209,23 @@ async function renderMpPreviewSheet() {
   }
 }
 
-async function applyMultiPageToPdf() {
+async function applyMultiPageToPdf(silentReplay = false) {
   if (!mpState.plan.length) return;
+  const _preMpSnap = captureBeforeStageSnap();
+  const _mpRecipe = {
+    layout: document.getElementById('cfgMpLayout')?.value || '1x3',
+    orient: document.getElementById('cfgMpOrient')?.value || 'portrait',
+    margin: parseInt(document.getElementById('cfgMpMargin')?.value, 10) || 0,
+    gap: parseInt(document.getElementById('cfgMpGap')?.value, 10) || 0,
+    cols: parseInt(document.getElementById('cfgMpCols')?.value, 10) || 1,
+    rows: parseInt(document.getElementById('cfgMpRows')?.value, 10) || 3,
+    pkPad: parseFloat(document.getElementById('cfgMpPkPad')?.value) || 2.2,
+    pkCap: parseInt(document.getElementById('cfgMpPkCap')?.value, 10) || 3,
+    borders: !!document.getElementById('chkMpBorders')?.checked,
+    nums: !!document.getElementById('chkMpNums')?.checked,
+    pgNum: getMpPageNumCfg(),
+    ec: getMpEdgeCleanCfg()
+  };
   openProcModal(tl('⚡ Ultra-Fast A4 Multi-Page PDF ban rahi hai...', '⚡ अल्ट्रा-फास्ट A4 मल्टी-पेज PDF बन रही है...', '⚡ Building Ultra-Fast A4 Multi-Page PDF...'));
   const t0 = Date.now();
   try {
@@ -12792,8 +13346,12 @@ async function applyMultiPageToPdf() {
     const layoutTag = document.getElementById('cfgMpLayout').value;
     await loadIntoWorkspace(outBytes, ws.fileName, `Print_${layoutTag}_A4`, true, null, false, null, nextBoxPatches);
     markStepDone('multi', true);
+    recordStageRun('multi', _preMpSnap, _mpRecipe);
     closeProcModal();
-    openHandoffModal(tl(`🎉 Multi-Page Ready (${ws.numPages} A4 Pages sirf ${totalSec}s Mein)!`, `🎉 मल्टी-पेज तैयार (${ws.numPages} A4 पेज केवल ${totalSec}s में)!`, `🎉 Multi-Page Ready (${ws.numPages} A4 Sheets in ${totalSec}s)!`), true);
+    if (!silentReplay) {
+      const replayed = await runPendingAutoReplayIfArmed('multi');
+      if (!replayed) openHandoffModal(tl(`🎉 Multi-Page Ready (${ws.numPages} A4 Pages sirf ${totalSec}s Mein)!`, `🎉 मल्टी-पेज तैयार (${ws.numPages} A4 पेज केवल ${totalSec}s में)!`, `🎉 Multi-Page Ready (${ws.numPages} A4 Sheets in ${totalSec}s)!`), true);
+    }
   } catch (err) {
     if (ws.blob && !ws.pdfDoc) { try { await loadIntoWorkspace(ws.blob, ws.fileName, ws.stageLabel, false, null, true); } catch {} }
     closeProcModal();
@@ -13027,7 +13585,8 @@ async function encodeImageBlobForPdfLib(blob) {
   }
 }
 
-async function applyAddPagesToPdf() {
+async function applyAddPagesToPdf(silentReplay = false) {
+  const _preAddSnap = captureBeforeStageSnap();
   if (!addPageQueue.length) {
     toast(tl('Pehle koi Cover Image ya PDF add karein!', 'पहले कोई कवर इमेज या PDF जोड़ें!', 'Please select a Cover image or PDF first!'));
     return;
@@ -13039,6 +13598,7 @@ async function applyAddPagesToPdf() {
   const imgFit = document.getElementById('cfgAddImgFit')?.value || 'match_pdf';
   const rawAfter = parseInt(document.getElementById('cfgAddAfterPg')?.value, 10);
   const itemsToInsert = addPageQueue.slice();
+  const _addRecipe = { posMode, rawAfter, imgFit, items: itemsToInsert.map(it => ({ ...it })) };
   const prevWasFinal = !!ws.isFinalReady || ws.completedSteps.has('multi');
 
   openProcModal(tl('➕ Safe-RAM Cover / Pages PDF mein add ho rahe hain...', '➕ सेफ़-RAM कवर / पेज PDF में जोड़े जा रहे हैं...', '➕ Inserting Cover / Pages (Safe-RAM)...'));
@@ -13130,14 +13690,18 @@ async function applyAddPagesToPdf() {
     const stageTag = (posMode === 'start' && addedPagesCount === 1) ? 'With_Cover' : `Added_${addedPagesCount}p`;
     await loadIntoWorkspace(outBlob, ws.fileName, stageTag, true, null, false, null, null);
     markStepDone('add', prevWasFinal);
+    recordStageRun('add', _preAddSnap, _addRecipe);
     addPageQueue = [];
     renderAddPageQueue();
     closeProcModal();
-    openHandoffModal(tl(
-      `✅ ${addedPagesCount} Page${addedPagesCount > 1 ? 's' : ''} / Cover Add Ho Gaya! (Total: ${ws.numPages} Pages)`,
-      `✅ ${addedPagesCount} पेज / कवर जुड़ गया! (कुल: ${ws.numPages} पेज)`,
-      `✅ Added ${addedPagesCount} Page(s) / Cover! (Total: ${ws.numPages} Pages)`
-    ));
+    if (!silentReplay) {
+      const replayed = await runPendingAutoReplayIfArmed('add');
+      if (!replayed) openHandoffModal(tl(
+        `✅ ${addedPagesCount} Page${addedPagesCount > 1 ? 's' : ''} / Cover Add Ho Gaya! (Total: ${ws.numPages} Pages)`,
+        `✅ ${addedPagesCount} पेज / कवर जुड़ गया! (कुल: ${ws.numPages} पेज)`,
+        `✅ Added ${addedPagesCount} Page(s) / Cover! (Total: ${ws.numPages} Pages)`
+      ));
+    }
   } catch (err) {
     if (backupBlob && !ws.pdfDoc) {
       try { await loadIntoWorkspace(backupBlob, ws.fileName, ws.stageLabel, false, null, true); } catch {}
@@ -13331,6 +13895,8 @@ async function openHistoryItem(id) {
     closeHistoryModal();
     ws.projectId = rec.id;
     ws.history = [];
+    ws.stageLog = [];
+    ws.pendingAutoReplay = null;
     ws.completedSteps = new Set(rec.completedSteps || []);
     ws.isFinalReady = !!rec.isFinalReady;
     await loadIntoWorkspace(rec.blob || rec.bytes, rec.fileName, rec.stageLabel, false, null, true);
@@ -13415,6 +13981,14 @@ function syncTopUndoBarUI() {
   };
   const tagEl = document.getElementById('hdrStageTag');
   if (tagEl) tagEl.textContent = stageLabels[activeTool] || 'Studio';
+  ['merge', 'remove', 'color', 'crop', 'multi', 'add'].forEach((k, idx) => {
+    const hp = document.getElementById('hdrPill_' + k);
+    if (!hp) return;
+    const isDone = ws.completedSteps.has(k);
+    hp.classList.toggle('done', isDone);
+    hp.classList.toggle('active', k === activeTool);
+    hp.textContent = isDone ? `${idx + 1}✓` : String(idx + 1);
+  });
 
   const actBtn = document.getElementById('btnTopUndoAct');
   if (actBtn) {
@@ -13631,7 +14205,7 @@ async function undoToolAction(tool) {
   }
 }
 
-// ==================== STANDALONE A4 PRINT MARGIN & BOX RULER CALCULATOR (v20.16) ====================
+// ==================== STANDALONE A4 PRINT MARGIN & BOX RULER CALCULATOR (v20.17) ====================
 const a4CalcState = {
   sourceType: null,   // 'pdf' | 'image' | 'workspace'
   sourceName: '',
@@ -13657,15 +14231,245 @@ const a4CalcState = {
   lines: { left: null, right: null, top: null, bottom: null },
   // Measured rectangle box (stored in A4 mm coords: { x0, y0, x1, y1 })
   box: null,
-  isDragging: false
+  isDragging: false,
+  // v20.17 Complete A4 Size Audit Report (PDF every page OR uploaded Image!)
+  audit: null,
+  origImgPx: null
 };
 
+function setA4CalcLoadingUI(on, msg = '') {
+  const ld = document.getElementById('a4CalcLoading');
+  if (!ld) return;
+  if (msg) ld.textContent = msg;
+  ld.classList.toggle('hidden', !on);
+}
+
+function classifyPaperNameMm(wMm, hMm) {
+  const s = Math.min(wMm, hMm), l = Math.max(wMm, hMm);
+  const near = (a, b, tol = 2.5) => Math.abs(s - a) <= tol && Math.abs(l - b) <= tol;
+  if (near(210, 297, 1.5)) return 'A4';
+  if (near(215.9, 279.4, 2.5)) return 'US Letter';
+  if (near(215.9, 355.6, 3.0)) return 'US Legal';
+  if (near(148, 210, 2.0)) return 'A5';
+  if (near(297, 420, 3.0)) return 'A3';
+  if (near(176, 250, 2.5)) return 'B5';
+  if (Math.abs((l / Math.max(1, s)) - (16 / 9)) < 0.04) return '16:9 Slide';
+  if (Math.abs((l / Math.max(1, s)) - (4 / 3)) < 0.04) return '4:3 Slide';
+  if (Math.abs(l - s) < 3.0) return 'Square';
+  return 'Custom';
+}
+
+function analyzeDimVsA4(wMm, hMm) {
+  const isLand = wMm > hMm * 1.02;
+  const targetW = isLand ? 297.0 : 210.0;
+  const targetH = isLand ? 210.0 : 297.0;
+  const dw = targetW - wMm;
+  const dh = targetH - hMm;
+  const isExactA4 = Math.abs(dw) <= 1.5 && Math.abs(dh) <= 1.5;
+  const paperName = classifyPaperNameMm(wMm, hMm);
+
+  const a4Ratio = targetW / targetH;
+  const curRatio = wMm / Math.max(0.1, hMm);
+  const ratioDiff = Math.abs(curRatio - a4Ratio) / a4Ratio;
+  const isA4Ratio = ratioDiff <= 0.012;
+
+  let ratioFixHtml = '';
+  if (isExactA4) {
+    ratioFixHtml = '✅ Exact A4 size hai — koi badlav zaroori nahi!';
+  } else if (isA4Ratio) {
+    const scalePct = (targetW / Math.max(0.1, wMm)) * 100;
+    ratioFixHtml = `✅ Aspect Ratio A4 jaisa hai — sirf Print/Fit to A4 (${scalePct.toFixed(1)}% scale) karein.`;
+  } else if (curRatio > a4Ratio) {
+    // Wider than A4 -> Cut Width OR Add Height
+    const cutW = wMm - hMm * a4Ratio;
+    const cutPct = (cutW / Math.max(0.1, wMm)) * 100;
+    const addH = (wMm / a4Ratio) - hMm;
+    ratioFixHtml = `✂️ <strong>Width ${cutW.toFixed(2)} mm (${cutPct.toFixed(2)}% • Left/Right ${(cutPct / 2).toFixed(2)}% each) ghatayein</strong> YA ➕ <strong>Height +${addH.toFixed(2)} mm badhayein</strong>`;
+  } else {
+    // Taller than A4 -> Cut Height OR Add Width
+    const cutH = hMm - (wMm / a4Ratio);
+    const cutPct = (cutH / Math.max(0.1, hMm)) * 100;
+    const addW = (hMm * a4Ratio) - wMm;
+    ratioFixHtml = `✂️ <strong>Height ${cutH.toFixed(2)} mm (${cutPct.toFixed(2)}% • Top/Bottom ${(cutPct / 2).toFixed(2)}% each) ghatayein</strong> YA ➕ <strong>Width +${addW.toFixed(2)} mm badhayein</strong>`;
+  }
+
+  const fmtDelta = (d, lbl) => {
+    if (Math.abs(d) <= 0.4) return `${lbl} OK`;
+    return d > 0 ? `${lbl} <strong>+${d.toFixed(2)} mm badhayein</strong>` : `${lbl} <strong>−${Math.abs(d).toFixed(2)} mm ghatayein</strong>`;
+  };
+  const directFixHtml = isExactA4 ? 'Exact 210×297 mm' : `${fmtDelta(dw, 'Width')} &amp; ${fmtDelta(dh, 'Height')}`;
+
+  return { wMm, hMm, isLand, targetW, targetH, dw, dh, isExactA4, isA4Ratio, paperName, directFixHtml, ratioFixHtml };
+}
+
+function compactPageRangesStr(pagesArr) {
+  if (!pagesArr || !pagesArr.length) return '';
+  const sorted = Array.from(new Set(pagesArr)).sort((a, b) => a - b);
+  const parts = [];
+  let s = sorted[0], e = sorted[0];
+  for (let i = 1; i < sorted.length; i++) {
+    if (sorted[i] === e + 1) e = sorted[i];
+    else { parts.push(s === e ? `Pg ${s}` : `Pg ${s}–${e}`); s = e = sorted[i]; }
+  }
+  parts.push(s === e ? `Pg ${s}` : `Pg ${s}–${e}`);
+  return parts.join(', ');
+}
+
+async function auditA4CalcPdfPages(pdfDoc) {
+  if (!pdfDoc) { a4CalcState.audit = null; renderA4CalcAuditBox(); return; }
+  const n = pdfDoc.numPages;
+  const PT_TO_MM = 25.4 / 72.0;
+  const pagesInfo = new Array(n);
+  const nonA4Pages = [];
+  const groupsMap = new Map();
+
+  for (let p = 1; p <= n; p++) {
+    const pg = await pdfDoc.getPage(p);
+    const vp = pg.getViewport({ scale: 1.0 });
+    const wMm = vp.width * PT_TO_MM;
+    const hMm = vp.height * PT_TO_MM;
+    const info = analyzeDimVsA4(wMm, hMm);
+    info.page = p;
+    pagesInfo[p - 1] = info;
+    if (!info.isExactA4) {
+      nonA4Pages.push(p);
+      const gk = `${wMm.toFixed(1)}x${hMm.toFixed(1)}`;
+      if (!groupsMap.has(gk)) groupsMap.set(gk, { info, pages: [] });
+      groupsMap.get(gk).pages.push(p);
+    }
+    if ((p & 31) === 31) await new Promise(r => setTimeout(r, 0));
+  }
+
+  const groups = Array.from(groupsMap.values()).sort((a, b) => b.pages.length - a.pages.length);
+  a4CalcState.audit = {
+    kind: 'pdf',
+    total: n,
+    a4Count: n - nonA4Pages.length,
+    nonA4Count: nonA4Pages.length,
+    nonA4Pages,
+    groups,
+    pagesInfo
+  };
+  renderA4CalcAuditBox();
+}
+
+function auditA4CalcImage(natW, natH) {
+  const isLand = natW > natH * 1.02;
+  const targetW = isLand ? 297.0 : 210.0;
+  const targetH = isLand ? 210.0 : 297.0;
+  const a4Ratio = targetW / targetH;
+  const curRatio = natW / Math.max(1, natH);
+  const isA4Ratio = Math.abs(curRatio - a4Ratio) / a4Ratio <= 0.015;
+  const mm300W = natW * 25.4 / 300.0;
+  const mm300H = natH * 25.4 / 300.0;
+  const fitScale = Math.min(targetW / natW, targetH / natH);
+  const fitWmm = natW * fitScale, fitHmm = natH * fitScale;
+
+  let fixLine = '✅ Ye image exact A4 ratio mein hai — bina kate full A4 par print hogi!';
+  if (!isA4Ratio) {
+    if (curRatio > a4Ratio) {
+      const targetPxW = Math.round(natH * a4Ratio);
+      const cutPxW = natW - targetPxW;
+      const cutPct = (cutPxW / natW) * 100;
+      const addPxH = Math.round(natW / a4Ratio) - natH;
+      const gapMmH = targetH - fitHmm;
+      fixLine = `✂️ <strong>Width se ${cutPxW} px (${cutPct.toFixed(2)}% • Left/Right ${(cutPct/2).toFixed(2)}% each) ghatayein</strong> YA ➕ <strong>Height mein +${addPxH} px (+${gapMmH.toFixed(2)} mm A4 space) badhayein</strong>`;
+    } else {
+      const targetPxH = Math.round(natW / a4Ratio);
+      const cutPxH = natH - targetPxH;
+      const cutPct = (cutPxH / natH) * 100;
+      const addPxW = Math.round(natH * a4Ratio) - natW;
+      const gapMmW = targetW - fitWmm;
+      fixLine = `✂️ <strong>Height se ${cutPxH} px (${cutPct.toFixed(2)}% • Top/Bottom ${(cutPct/2).toFixed(2)}% each) ghatayein</strong> YA ➕ <strong>Width mein +${addPxW} px (+${gapMmW.toFixed(2)} mm A4 space) badhayein</strong>`;
+    }
+  }
+  a4CalcState.audit = {
+    kind: 'image',
+    natW, natH, isLand, targetW, targetH, isA4Ratio, mm300W, mm300H, fitWmm, fitHmm, fixLine
+  };
+  renderA4CalcAuditBox();
+}
+
+function renderA4CalcAuditBox() {
+  const box = document.getElementById('a4CalcAuditBox');
+  if (!box) return;
+  const au = a4CalcState.audit;
+  if (!au) { box.classList.add('hidden'); return; }
+  box.classList.remove('hidden');
+
+  if (au.kind === 'image') {
+    box.classList.toggle('non-a4', !au.isA4Ratio);
+    const ori = au.isLand ? 'Landscape (297×210 mm)' : 'Portrait (210×297 mm)';
+    box.innerHTML = `
+      <div class="between" style="gap:6px;">
+        <strong style="color:${au.isA4Ratio ? '#86efac' : '#fde68a'};">
+          ${au.isA4Ratio ? '✅ Image Exact A4 Ratio Hai!' : '⚠️ Image Exact A4 Size / Ratio NAHI Hai!'}
+        </strong>
+        <span class="badge ${au.isA4Ratio ? 'b-green' : 'b-amber'}">${au.natW} × ${au.natH} px • A4 Fit: ${au.fitWmm.toFixed(1)}×${au.fitHmm.toFixed(1)} mm</span>
+      </div>
+      <div style="margin-top:4px;">300-DPI Print Size: <strong>${au.mm300W.toFixed(1)} × ${au.mm300H.toFixed(1)} mm</strong> (Target ${ori})</div>
+      <div style="margin-top:3px;">${au.fixLine}</div>
+    `;
+    return;
+  }
+
+  // PDF Audit Report (ALL Pages!)
+  const isAllA4 = au.nonA4Count === 0;
+  box.classList.toggle('non-a4', !isAllA4);
+  const curInfo = au.pagesInfo && au.pagesInfo[a4CalcState.curPage - 1];
+  const curBadge = curInfo
+    ? `<span class="badge ${curInfo.isExactA4 ? 'b-green' : 'b-red'}" style="font-size:0.67rem;">Pg ${curInfo.page}: ${curInfo.wMm.toFixed(1)}×${curInfo.hMm.toFixed(1)} mm (${curInfo.isExactA4 ? 'Exact A4' : curInfo.paperName})</span>`
+    : '';
+
+  if (isAllA4) {
+    box.innerHTML = `
+      <div class="between" style="gap:6px;">
+        <strong style="color:#86efac;">✅ 100% Exact A4 Size PDF Hai! (Sabhi ${au.total} / ${au.total} Pages A4 hain)</strong>
+        ${curBadge}
+      </div>
+    `;
+    return;
+  }
+
+  const groupRows = au.groups.map(g => {
+    const inf = g.info;
+    const rangeStr = compactPageRangesStr(g.pages);
+    const sampleChips = g.pages.slice(0, 12).map(pn =>
+      `<button type="button" class="a4calc-pg-chip" onclick="jumpA4CalcPage(${pn})">Pg ${pn}</button>`
+    ).join('') + (g.pages.length > 12 ? `<span class="muted" style="font-size:0.67rem;"> +${g.pages.length - 12} more</span>` : '');
+    return `
+      <div class="a4calc-audit-group">
+        <div class="between" style="gap:5px; margin-bottom:2px;">
+          <strong style="color:#fde68a;">📄 ${g.pages.length} Page${g.pages.length > 1 ? 's' : ''} (${esc(rangeStr)})</strong>
+          <span class="badge b-red" style="font-size:0.66rem;">${inf.wMm.toFixed(1)} × ${inf.hMm.toFixed(1)} mm (${inf.paperName})</span>
+        </div>
+        <div>📐 <strong>A4 (${inf.targetW}×${inf.targetH} mm) Diff:</strong> ${inf.directFixHtml}</div>
+        <div>🎯 <strong>Bina Stretch Exact A4 Ratio:</strong> ${inf.ratioFixHtml}</div>
+        <div style="margin-top:3px;">${sampleChips}</div>
+      </div>
+    `;
+  }).join('');
+
+  box.innerHTML = `
+    <div class="between" style="gap:6px;">
+      <strong style="color:#fde68a;">⚠️ Ye PDF Poori A4 Size NAHI Hai! — ${au.nonA4Count} / ${au.total} Pages Non-A4 (A4: ${au.a4Count})</strong>
+      ${curBadge}
+    </div>
+    <details open style="margin-top:4px;">
+      <summary style="cursor:pointer; font-size:0.72rem; color:#7dd3fc; font-weight:800;">📋 Exact Non-A4 Pages &amp; Kya Ghatayein / Badhayein (Tap page # to jump)</summary>
+      ${groupRows}
+    </details>
+  `;
+}
+
 async function openA4CalcModal(autoLoadWs = false) {
-  document.getElementById('a4CalcModal').classList.remove('hidden');
+  const modal = document.getElementById('a4CalcModal');
+  modal.classList.remove('hidden');
   const hasWs = !!(ws.pdfDoc && ws.numPages > 0);
   const wsBtn = document.getElementById('btnA4LoadWs');
   if (wsBtn) wsBtn.classList.toggle('hidden', !hasWs);
   setA4CalcMode(a4CalcState.mode || 'left');
+  await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
   if (autoLoadWs && hasWs) {
     await loadWorkspaceIntoA4Calc();
   } else if (!a4CalcState.srcCanvas && hasWs) {
@@ -13674,6 +14478,7 @@ async function openA4CalcModal(autoLoadWs = false) {
     applyA4CalcZoomLayout();
     drawA4CalcOverlay();
     renderA4CalcReadouts();
+    renderA4CalcAuditBox();
   }
 }
 
@@ -13697,16 +14502,24 @@ async function releaseA4CalcOwnedPdf() {
 
 async function loadWorkspaceIntoA4Calc() {
   if (!ws.pdfDoc) { toast(tl('Workspace mein koi PDF open nahi hai.', 'वर्कस्पेस में कोई PDF खुली नहीं है।', 'No active PDF in workspace.')); return; }
-  await releaseA4CalcOwnedPdf();
-  a4CalcState.sourceType = 'workspace';
-  a4CalcState.sourceName = ws.fileName + '.pdf';
-  a4CalcState.pdfDoc = ws.pdfDoc;
-  a4CalcState.numPages = ws.numPages;
-  a4CalcState.curPage = activeTool === 'crop' ? (cropState.curPage || 1) : (activeTool === 'color' ? (colorState.curPage || 1) : 1);
-  a4CalcState.lines = { left: null, right: null, top: null, bottom: null };
-  a4CalcState.box = null;
-  await renderA4CalcCurrentSource();
-  toast(tl(`📏 "${ws.fileName}.pdf" A4 Ruler mein load ho gayi!`, `📏 "${ws.fileName}.pdf" A4 रूलर में लोड हो गई!`, `📏 Loaded "${ws.fileName}.pdf" into A4 Ruler!`));
+  setA4CalcLoadingUI(true, '⏳ Current PDF A4 Size Check aur load ho rahi hai...');
+  document.getElementById('a4CalcEmpty').classList.add('hidden');
+  try {
+    await releaseA4CalcOwnedPdf();
+    a4CalcState.sourceType = 'workspace';
+    a4CalcState.sourceName = ws.fileName + '.pdf';
+    a4CalcState.pdfDoc = ws.pdfDoc;
+    a4CalcState.numPages = ws.numPages;
+    a4CalcState.curPage = activeTool === 'crop' ? (cropState.curPage || 1) : (activeTool === 'color' ? (colorState.curPage || 1) : 1);
+    a4CalcState.lines = { left: null, right: null, top: null, bottom: null };
+    a4CalcState.box = null;
+    a4CalcState.zoom = 1.0;
+    await renderA4CalcCurrentSource();
+    await auditA4CalcPdfPages(a4CalcState.pdfDoc);
+    toast(tl(`📏 "${ws.fileName}.pdf" A4 Ruler mein load + A4 check complete!`, `📏 "${ws.fileName}.pdf" A4 रूलर में लोड हो गई!`, `📏 Loaded & audited "${ws.fileName}.pdf" in A4 Ruler!`));
+  } finally {
+    setA4CalcLoadingUI(false);
+  }
 }
 
 document.getElementById('a4CalcUpload')?.addEventListener('change', async e => {
@@ -13718,10 +14531,13 @@ document.getElementById('a4CalcUpload')?.addEventListener('change', async e => {
 
 async function loadA4CalcFile(file) {
   const isPdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name);
+  setA4CalcLoadingUI(true, `⏳ "${file.name}" load + A4 Size Audit chal raha hai...`);
+  document.getElementById('a4CalcEmpty').classList.add('hidden');
   try {
     await releaseA4CalcOwnedPdf();
     a4CalcState.lines = { left: null, right: null, top: null, bottom: null };
     a4CalcState.box = null;
+    a4CalcState.zoom = 1.0;
     if (isPdf) {
       const opened = await openPdfJsFromBlobOrBytes(file);
       a4CalcState.sourceType = 'pdf';
@@ -13731,6 +14547,7 @@ async function loadA4CalcFile(file) {
       a4CalcState.numPages = opened.doc.numPages;
       a4CalcState.curPage = 1;
       await renderA4CalcCurrentSource();
+      await auditA4CalcPdfPages(a4CalcState.pdfDoc);
     } else {
       const url = URL.createObjectURL(file);
       const img = await new Promise((res, rej) => {
@@ -13740,11 +14557,13 @@ async function loadA4CalcFile(file) {
         im.src = url;
       });
       URL.revokeObjectURL(url);
+      const natW = Math.max(1, img.naturalWidth), natH = Math.max(1, img.naturalHeight);
+      a4CalcState.origImgPx = { w: natW, h: natH };
       const maxS = IS_SAFE_MEM ? 2000 : 2400;
-      const sc = Math.min(1.0, maxS / Math.max(1, img.naturalWidth, img.naturalHeight));
+      const sc = Math.min(1.0, maxS / Math.max(1, natW, natH));
       const c = document.createElement('canvas');
-      c.width = Math.max(2, Math.round(img.naturalWidth * sc));
-      c.height = Math.max(2, Math.round(img.naturalHeight * sc));
+      c.width = Math.max(2, Math.round(natW * sc));
+      c.height = Math.max(2, Math.round(natH * sc));
       const ctx = c.getContext('2d', { alpha: false });
       ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, c.width, c.height);
       ctx.drawImage(img, 0, 0, c.width, c.height);
@@ -13755,10 +14574,13 @@ async function loadA4CalcFile(file) {
       a4CalcState.numPages = 1;
       a4CalcState.curPage = 1;
       renderA4CalcSheetCanvas();
+      auditA4CalcImage(natW, natH);
     }
-    toast(tl(`📏 "${file.name}" A4 Sheet par exact fit ho gayi!`, `📏 "${file.name}" A4 शीट पर फिट हो गई!`, `📏 Fitted "${file.name}" onto exact A4 sheet!`));
+    toast(tl(`📏 "${file.name}" A4 Sheet par exact fit + A4 Size Check complete!`, `📏 "${file.name}" A4 शीट पर फिट हो गई!`, `📏 Fitted & audited "${file.name}" onto A4 sheet!`));
   } catch (err) {
     toast('Load Error: ' + err.message);
+  } finally {
+    setA4CalcLoadingUI(false);
   }
 }
 
@@ -13894,6 +14716,7 @@ function renderA4CalcSheetCanvas() {
   applyA4CalcZoomLayout();
   drawA4CalcOverlay();
   renderA4CalcReadouts();
+  renderA4CalcAuditBox();
 }
 
 function applyA4CalcZoomLayout() {
@@ -13901,9 +14724,14 @@ function applyA4CalcZoomLayout() {
   const stack = document.getElementById('a4CalcStack');
   const base = document.getElementById('a4CalcBaseCanvas');
   if (!vp || !stack || !base || !base.width) return;
-  const maxFitW = Math.max(240, vp.clientWidth - 34);
-  const maxFitH = Math.max(220, vp.clientHeight - 28);
-  const fitScale = Math.min(maxFitW / base.width, maxFitH / base.height);
+  const rawVpW = vp.clientWidth > 120 ? vp.clientWidth : Math.max(280, window.innerWidth - 38);
+  const rawVpH = vp.clientHeight > 120 ? vp.clientHeight : Math.max(280, Math.round(window.innerHeight * 0.48));
+  const maxFitW = Math.max(220, rawVpW - 20);
+  const maxFitH = Math.max(240, rawVpH - 18);
+  // On narrow mobile screens, fit cleanly to viewport width (so A4 sheet is large, readable & never tiny!)
+  const fitScale = (window.innerWidth <= 768)
+    ? (maxFitW / base.width)
+    : Math.min(maxFitW / base.width, maxFitH / base.height);
   const baseCssW = Math.max(200, Math.round(base.width * fitScale));
   const cssW = Math.round(baseCssW * a4CalcState.zoom);
   const cssH = Math.round(cssW * base.height / Math.max(1, base.width));
@@ -13913,6 +14741,11 @@ function applyA4CalcZoomLayout() {
   base.style.height = cssH + 'px';
   document.getElementById('a4CalcZoomLbl').textContent = Math.round(a4CalcState.zoom * 100) + '%';
 }
+window.addEventListener('resize', () => {
+  if (!document.getElementById('a4CalcModal')?.classList.contains('hidden') && a4CalcState.srcCanvas) {
+    applyA4CalcZoomLayout();
+  }
+});
 
 function setA4CalcZoom(z) {
   const vp = document.getElementById('a4CalcViewport');
